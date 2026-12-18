@@ -50,7 +50,7 @@
     "stepCount": 44,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54,
+    "installs": 56,
     "testsShipped": false,
     "readMinutes": 27,
     "toolClasses": 0
@@ -63,12 +63,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Overlaps with the capability that sets up a repository with agent instructions and checks, but adds hooks, a check script, a pre-commit runner and cloud session setup."
+    "reason": "Shares the repository setup capability, which also adds agent instructions and checks, but this skill focuses on the check harness and its hooks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 47.12,
     "parts": [
@@ -204,13 +204,13 @@
     "github"
   ],
   "summary": {
-    "text": "Sets up a repository's Claude Code agent harness with one check script, a pre-commit runner, linters, formatters, typecheckers, tests and hooks that run them after each edit and at each turn end. It also prepares cloud sessions and pins third-party tools.",
+    "text": "Sets up a repository's agent harness for Claude Code, with one check script, a pre-commit runner, linters, formatters, typecheckers, tests, edit and turn-end hooks and pinned language servers, after a confirmed diff and install check.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "fd41bde8da6561ec3f67b2ae109442db352245c39ba8f9cb3d5394143862a161",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "1be051cbe45d9f5014301ec837c3488b48e6ca6a",
   "instructionHash": "4d93a72b38a66dff1cf258ab28184eb670cf01d4e9f8e13f93ffc217b589f278",
   "kind": "skill",
@@ -397,27 +397,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it runs on a first setup and on any re-run for a gap report, and that it should run before the setup-skills skill."
+        "reason": "It states to run it before setup-skills and to re-run it any time for a gap report."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered process of preconditions, profile reading, explore, present and write steps with explicit checks."
+        "reason": "It gives a numbered procedure of explore, present, confirm, write and prove, with preconditions first."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It gives concrete commands and report layouts, but no worked example of a complete run or its output."
+        "answer": "no",
+        "reason": "No usage examples appear in the shown text, and the rest of the file is cut off."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It lists preconditions, stops on an unsupported Claude Code version or a newer schema, and sets write-path contracts and a confirm-before-write rule."
+        "answer": "partly",
+        "reason": "It names preconditions, stop conditions and a refusal to write before confirmation, but no explicit risk section appears in the shown text."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs git, curl, python3, npx and claude commands and writes hooks and settings, which is broad but tied to setting up the harness."
+        "reason": "Writing hooks, settings and packages fits its setup task, but it needs broad write and install access across the repository."
       }
     }
   },

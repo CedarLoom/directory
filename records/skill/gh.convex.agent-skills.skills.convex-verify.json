@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a feature-level Convex test flow that none of the listed capabilities cover, and hands any authz defect it finds to a fix step."
+    "reason": "It adds a Convex-specific proof step with multi-identity authorization tests, which the review and fix flow does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 65.54,
+    "total": 65.56,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Proves a Convex feature works by seeding data, calling it as the owner, a second user and an anonymous caller in convex-test, and asserting both allowed and refused access.",
+    "text": "Proves a Convex feature works by seeding data, calling its functions as the owner, another user and an anonymous caller, and asserting both allowed and refused access. It runs in process with convex-test, so no deployment is needed.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "bd710749841536164487cbbac303c508cc102c6e5a1fc78c91c29df8ef5bcad7",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "c5776e22113a4be9a2673ebf1507bb39bf62d08b11f038c4ac1d4e2d0475b344",
   "kind": "skill",
@@ -259,32 +259,6 @@
       "line": 6
     }
   ],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "it names the trigger of a feature just built or changed and says to ask a question when the intended behavior is unstated."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "it gives a numbered workflow from identifying the feature through setup, seeding, driving, asserting and running the tests."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "it includes code showing withIdentity calls and a rejects assertion for a forbidden caller."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "it states that convex-test runs in-process, needs a specific vitest config, and that failing tests must not be weakened."
-      },
-      "toolAccess": {
-        "answer": "partly",
-        "reason": "it installs dev dependencies, writes a config file and runs tests, which goes beyond a read-only check."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

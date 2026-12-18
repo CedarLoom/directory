@@ -51,7 +51,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 33000,
+    "installs": 34000,
     "testsShipped": false,
     "readMinutes": 14,
     "toolClasses": 1
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds reading of linked financial data, which CedarLoom does not cover, and shares only the rule of acting within the owner's own steps."
+    "reason": "It covers Link payment-network financial data, which none of the listed capabilities reads, and it adds no session, worker or watcher behaviour of its own."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.63,
+        "points": 7.67,
         "max": 10
       },
       {
@@ -202,17 +202,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Reads a user's linked Link financial data, such as transactions, balances, wallet sources and precomputed shopping insights, so agents can answer spending questions. All commands are read-only and do not move money.",
+    "text": "Reads a user's Link financial data, including transactions, balances and linked wallet sources, so an agent can answer spending questions and use precomputed shopping preference insights. All commands are read-only, and it requests only the access a question needs.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "d364136372a666206f4ea041379010062f03686f2fdf6314c048dd92aea8da90",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "1e2d0da6355628f624aaed139217e1f0e5148644",
   "instructionHash": "873455e00b93e3b5093c0425eaf96991d193815c2cd5f3a9f6eafbc0af1efe76",
   "kind": "skill",
@@ -414,27 +413,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists the phrases and questions that trigger it."
+        "reason": "The description lists trigger phrases such as check my balance and how much did I spend, and names the kinds of questions it answers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives an authentication check, a command table and an output format procedure to follow."
+        "reason": "It gives a command selection table, an authentication sequence and output formatting rules to follow."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it maps sample user questions to the specific commands to run."
+        "reason": "It maps sample user questions to the specific commands to run for each one."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it states that commands are read-only, require authentication and must not expose sensitive identifiers."
+        "reason": "It states the commands are read-only, forbids exposing credentials, requires authentication first and limits data retrieval to what the question needs."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it allows all link-cli subcommands and a global npm install, which is broader than a read-only task strictly needs."
+        "reason": "Tool use is limited to the link-cli commands, but the allowed tools also include a global npm install of the package."
       }
     }
   },

@@ -40,7 +40,7 @@
     "stars": 280,
     "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 44,
+    "adoption": 46,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -55,7 +55,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 11,
+    "installs": 12,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -73,12 +73,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds web research on business contacts beside CedarLoom, which focuses on code changes and pull requests rather than sourcing business information."
+    "reason": "It shares web retrieval and page reading with the watcher's workflow but adds business contact lookup, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 68.76,
     "parts": [
@@ -216,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "Finds published business email addresses, contact pages and shared phone numbers for companies using the Firecrawl MCP, citing each source and leaving unfound fields empty. It excludes named employees' private details and sends no outreach.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Finds published business email addresses, contact pages and listed phone numbers for companies and local services, using web search, page scraping and optional business-listing data, and notes the source of each contact.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "e3c472d71fef2b40ed32c7597724a1b890193cdb3503906ca92aff397eb0dd41",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "1378a50024342aadee5ff542e1bb09156bcccffb",
   "instructionHash": "e5bb1ed8ecff6559541ae19f50cd6374534b70e0677b2b6dabe46bbca9bb1033",
   "kind": "skill",
@@ -265,28 +265,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "Its description says to use it for sourced business contacts or outreach research."
+        "reason": "It states that it applies when the user asks for sourced business contacts or outreach research."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Four numbered steps cover searching, scraping contact pages, reporting fields and respecting limits."
+        "reason": "It gives a numbered procedure covering search, page checks, field reporting and handling of user-supplied site lists."
       },
       "examples": {
         "answer": "no",
-        "reason": "It shows no sample input or output, only tool names and option settings."
+        "reason": "It includes no worked example of inputs or outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It bars inferred addresses, personal contacts and outreach messages, and says to respect requests not to browse."
+        "reason": "It restricts results to published organizational channels, excludes personal details, sends no outreach and respects requests not to browse."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It uses Firecrawl search and scrape plus an optional provider library, which fits the task but is broad."
+        "reason": "It uses web scraping, a library search and read tool and a shell search, which suit lookup, but paid listing provider calls reach beyond a plain contact search."
       }
     }
   },

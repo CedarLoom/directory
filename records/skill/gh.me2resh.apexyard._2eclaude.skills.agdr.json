@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T08:54:49Z",
+    "pushedAt": "2026-12-18T14:22:45Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v6.1.0",
@@ -79,14 +79,14 @@
     "software-engineering"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "none of the plugin's listed capabilities covers recalling past decisions, so this item adds a read-only lookup beside them."
+    "reason": "adds a searchable library of past decisions across projects, which none of the listed capabilities provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.76,
     "parts": [
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "Lists, searches and shows the architecture decision records (AgDRs) kept across every managed project, so a session can check whether a decision was already made.",
+    "text": "Browses, searches, shows and counts decision records called AgDRs across every project in a portfolio, so a user can check whether a decision was made before. It reads local clones or the GitHub API and groups records into six fixed categories.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "6825f7e768e1335b10768f2de66f7b8ff0578a8a2f6a6cdeb90ac0076ceb3411",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "3fcea212c12cb132778f8602022c815a690919f1",
   "instructionHash": "ed6113df35842f9e48da6ee61893726e6a39b17417a8a70f14d9e21212d4659e",
   "kind": "skill",
@@ -448,27 +448,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the opening line state plainly that it answers whether a decision was made before."
+        "reason": "The skill states it recalls whether a decision was made before and lists four subcommands with their purposes."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The process section gives numbered steps for resolving the portfolio, collecting records, parsing frontmatter, building the index and answering the query."
+        "reason": "A numbered process resolves the portfolio, collects records, parses frontmatter, builds an index and answers the query."
       },
       "examples": {
         "answer": "yes",
-        "reason": "A usage block gives concrete commands for browse, search, show and stats, with flags."
+        "reason": "A usage block shows browse, search, show and stats commands with flags and comments."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes the session cache, the fallback category for legacy records and the small-portfolio speed assumption, but does not name failure cases such as unreachable repositories."
+        "reason": "It covers the cache and the default category for legacy files, but it names no clear risks or limits of its own."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The skill needs file reads and GitHub queries, but it asks for unrestricted Bash rather than a narrower command set."
+        "reason": "It asks for general Bash access, which goes beyond the file reads and GitHub calls the task needs."
       }
     }
   },

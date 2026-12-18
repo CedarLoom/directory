@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-10-30",
@@ -57,7 +57,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 8800,
+    "installs": 8900,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds compaction timing guidance and a context size hook, which sit beside the plugin's session rules and phase based risk flow without overlapping them."
+    "reason": "It shares only the goal of keeping session context useful, while CedarLoom's own capabilities cover working rules, risk classes and workflow rather than compaction timing."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 85.77,
+    "total": 85.78,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.89,
+        "points": 5.9,
         "max": 10
       },
       {
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "Suggests manual context compaction at task phase boundaries, using context size and tool call counts as signals, so compaction happens at logical points instead of mid-task.",
+    "text": "Suggests running a manual context compaction at natural task boundaries, such as after planning or debugging, based on context size and tool-call count rather than automatic compaction mid-task.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "4cf5f2f4b37169e4c2a375267bebe053760467c15d0591c2f7589123a5518dfc",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
   "instructionHash": "6b2d642a93ed4b2970c3111fd5d6978388544693f7a132f0e5b594d054c8a6ae",
   "kind": "skill",
   "frontmatterFields": [
@@ -269,32 +269,32 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/strategic-compact",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill lists specific activation situations, such as long sessions nearing context limits and natural breaks between task phases."
+        "reason": "it plainly states it applies when a session nears a context limit and a task phase is a natural place to compact."
       },
       "steps": {
         "answer": "partly",
-        "reason": "it gives a phase transition decision table and a write the plan to a file first rule, but no numbered procedure."
+        "reason": "it gives a phase decision table and hook setup notes but no ordered procedure for carrying out the compaction."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it includes a phase transition table and a file first example, but no worked session."
+        "reason": "its phase transition table gives reasoned cases, though no full worked example is included."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names what survives compaction, notes that the task list may be missing, and explains window detection caveats."
+        "reason": "it names the weak tool-call proxy, the possibly missing task list and the window detection caveats."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "the skill itself asks for no tools, and the hook it registers only reads the session transcript for token counts."
+        "answer": "partly",
+        "reason": "its hook reads the session transcript and runs on edit and write calls, which goes beyond what advice alone would need."
       }
     }
   },

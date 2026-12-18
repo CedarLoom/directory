@@ -14,7 +14,7 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T17:29:03Z",
+    "pushedAt": "2026-12-17T21:38:31Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "c82f95bc9d46711013adb11f692bcd915f559ce0"
@@ -37,10 +37,10 @@
   ],
   "signals": {
     "stars": 210000,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 24000,
-    "sentiment": 0.3,
+    "adoption": 25000,
+    "sentiment": 0.4,
     "release": false,
     "nameValid": true,
     "descriptionLength": 204,
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds browser testing of local web apps through Playwright and server startup helpers, which the plugin's own build, review and fix flow does not provide."
+    "reason": "It adds browser testing of local web apps, which none of the listed capabilities cover, though it can feed the build and review flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.42,
     "parts": [
@@ -211,13 +211,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Gives Claude a guide for writing Python Playwright scripts that test and debug local web apps, with a helper that starts dev servers and tips on screenshots and browser console logs.",
+    "text": "Guides an agent to write Python Playwright scripts that test local web apps, with a helper that starts the dev servers, a DOM inspection pattern, and examples for screenshots and browser console logs.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "7358f3976f1542791da7561975cfce0c5a6122d11486223a47f9f687838ea116",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
   "instructionHash": "6e338f166ce681fcfd875007eb8e83e94976e8d91d9d617fbb6f0ba1f920cf99",
   "kind": "skill",
@@ -278,27 +278,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text states that it applies to testing local web applications with Playwright, covering frontend checks, UI debugging, screenshots and browser logs."
+        "reason": "It states it is a toolkit for testing local web applications and gives a decision tree for static versus dynamic apps."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a decision tree and a numbered reconnaissance-then-action pattern for inspecting the rendered page and then acting on it."
+        "reason": "It gives a decision tree and a numbered reconnaissance-then-action procedure for inspecting and acting on pages."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes shell commands for starting one or several servers and a complete Python Playwright script, plus reference example files."
+        "reason": "It includes shell commands for the server helper and a complete Python Playwright automation script."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It warns about waiting for network idle and says to use the helper as a black box, but it does not name clear limits of the approach."
+        "reason": "It names a common pitfall and says to use bundled scripts as black boxes, but it states no explicit scope limits or risks such as target environments."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It asks only for running its helper script and driving a headless browser, which matches the testing task it describes."
+        "answer": "partly",
+        "reason": "It needs a shell to run scripts and start servers, which fits the task, but it also runs arbitrary project commands such as npm run dev without stated bounds."
       }
     }
   },

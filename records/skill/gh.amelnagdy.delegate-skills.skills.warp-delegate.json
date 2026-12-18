@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Like the plugin's per-issue workers, it hands a task to a separate implementer and reviews the diff before committing, but it drives the external Warp Agent CLI instead of local subagents."
+    "reason": "Shares the per-task worker and diff review steps with the plugin's fresh-subagent diff review and one-worker-per-issue flow, but adds a separate external implementer CLI."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -196,13 +196,13 @@
     "github"
   ],
   "summary": {
-    "text": "Delegates a bounded coding task to the Warp Agent CLI as a headless background implementer, then reviews its diff, re-runs the project gates and commits the result yourself.",
+    "text": "Delegates a coding task to the Warp Agent CLI as a background implementer, then has the orchestrating agent review the diff against the brief and commit the change itself. Requires the oz CLI installed and logged in with AI quota.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "430eede4fe90ef0e135e9834eaef84cbcde766e5d5b40e71ef51eb2ca77ddcf0",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "40efaaecbc75c4554b65d1285d3b97bd8bd3fa1848903cd844fa400118075cc4",
   "kind": "skill",
@@ -335,27 +335,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists trigger phrasings and states clearly when not to use the skill."
+        "reason": "The skill names clear trigger phrasings and a DO NOT USE list covering small tasks, inline writing and the interactive TUI."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a five-step loop covering brief, dispatch, wait, review and landing, with commands."
+        "reason": "It gives a five-step loop covering brief, dispatch, wait, review and land, with the relay commands for each."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes shell examples of the relay command and its options."
+        "reason": "It includes shell command examples for dispatch with model, profile, conversation and timeout options."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as no sandbox, no read-only mode, snapshot uploads and missing quota."
+        "reason": "It names limits such as no sandbox, no read-only mode, snapshot upload, server-side conversations and the need for AI quota."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell and file access, but the implementer it launches runs with full user permissions and no restriction."
+        "reason": "It needs shell and file access, which the task requires, but the delegated run executes with full user permissions and no restriction."
       }
     }
   }

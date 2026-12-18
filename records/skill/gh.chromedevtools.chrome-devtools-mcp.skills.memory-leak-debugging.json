@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:35:19Z",
+    "pushedAt": "2026-12-18T13:00:55Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "chrome-devtools-mcp-v1.16.0",
-      "date": "2026-12-09"
+      "tag": "chrome-devtools-mcp-v1.17.0",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "0116ba240d85927f6ae3e571a4b2b368f2b6b4eb"
+    "headSha": "a14ac44b81cbfbdd98be13913bcfa86859a15a2c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11260967?v=4",
   "itemLastCommit": "2026-08-27",
@@ -57,7 +57,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5000,
+    "installs": 5100,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a specialized memory leak debugging workflow that the plugin's build, review and audit flows do not cover."
+    "reason": "It adds heap snapshot analysis for finding memory leaks, a area the plugin does not cover beside its review, fix and repository workflows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 80.64,
+    "total": 80.67,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.14,
+        "points": 5.17,
         "max": 10
       },
       {
@@ -190,16 +190,17 @@
   "provenance": [
     "official-marketplace",
     "community-marketplace",
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Guides finding and fixing memory leaks in JavaScript and Node apps by capturing, comparing and inspecting heap snapshots with Chrome DevTools MCP tools. Covers retainer chains and leak types such as detached DOM nodes.",
+    "text": "Guides memory leak debugging in JavaScript and Node applications by capturing, comparing and inspecting heap snapshots with Chrome DevTools MCP memory tools.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "ddcfd5bf08cb89f126d430847e650cdba2b399da2c4fb0c194fae65b98ae41b6",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a878bcad39584337e055778353246820deafa7c0",
   "instructionHash": "6bb70ef16c5719a0b155fe62ebb821cddbd42b5ec54ca3ce575699578686524d",
   "kind": "skill",
@@ -243,27 +244,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text states it applies when a user reports high memory usage, OOM errors or wants to inspect heap snapshots."
+        "reason": "The description and prerequisites state clearly when to apply it, such as high memory usage, OOM errors or heap snapshot inspection."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered workflows for capturing snapshots, comparing them and inspecting retainers with named tool calls."
+        "reason": "It gives numbered workflows for capturing snapshots, comparing them, inspecting retainers and running categorized filters."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It names filter values and points to a common leaks reference file, but it includes no worked example itself."
+        "reason": "It has no inline examples and only points to a separate reference file for common leak examples."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It warns to ask the owner before nulling detached DOM nodes and notes the server flag needed, but it states no wider limits."
+        "reason": "It names a flag prerequisite and asks the user before nulling detached DOM nodes, but it does not set out wider limits on scope."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs Chrome DevTools MCP tools and may read the MCP configuration file, which reaches beyond the heap analysis task."
+        "reason": "It needs memory tools plus page interaction tools such as click and navigate, which go beyond pure analysis, though the page actions serve the reproduction task."
       }
     }
   }

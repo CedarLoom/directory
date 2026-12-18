@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 3500,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 240,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 115,
@@ -62,12 +62,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a WeCom messaging skill that finds reachable chats and sends messages through wecom-cli, a capability the plugin does not provide beside its own workflow and watcher."
+    "reason": "Adds WeCom chat messaging, which none of the listed capabilities cover, so it does not repeat any repository or agent workflow step."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 83.46,
     "parts": [
@@ -203,13 +203,13 @@
     "github"
   ],
   "summary": {
-    "text": "Lists the chats this WeCom bot can reach and sends text, Markdown, image, file, AMR voice or video messages through the wecom-cli tool. Targets must come from the current session list, and sends are limited to the owner or recent conversations.",
+    "text": "Lists the chats the bot can message, then sends text, Markdown, image, file, voice or video messages through the WeCom command line tool to a direct or group chat taken from that list.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "81fa28080cb584fd582311ebb1a7447680e159e9d03b2a9b2f3706d3a2c1a707",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "e65c6a09421a5c24d6d539f104c5ea08c229d44f",
   "instructionHash": "c73c58f45135d0ce7d73f7a27e0414278310bce1456bf228a9c5656863fdffd0",
   "kind": "skill",
@@ -505,27 +505,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists trigger phrases such as sending a message to someone, notifying a group or sending a file to WeCom."
+        "reason": "the description and the usage section name clear triggers such as sending to a person, notifying a group or sending media."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill gives a numbered procedure that lists sessions, matches the target, uploads media if needed and then calls send."
+        "reason": "the skill gives a fixed sequence of listing sessions, matching the target, copying the chat ID and then calling the send command."
       },
       "examples": {
         "answer": "yes",
-        "reason": "each message type has a complete wecom-cli command with a JSON body, and the video section shows optional fields."
+        "reason": "each message type has a complete command example with its required fields."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names byte limits, the recent-session scope, the ban on invented IDs and the rule against truncating content silently."
+        "reason": "it states byte limits, the recent-sessions restriction, and that internal IDs must never be shown or invented."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it needs only the wecom-cli binary plus the two companion skills it reads, which matches the messaging task."
+        "reason": "it only calls the wecom-cli message and identity commands, plus reading two related skill files for setup and media upload."
       }
     }
   },

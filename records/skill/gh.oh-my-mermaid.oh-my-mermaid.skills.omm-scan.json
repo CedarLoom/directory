@@ -78,12 +78,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Generates architecture diagrams and nested element docs, a capability CedarLoom does not cover, beside its audit and repository setup features."
+    "reason": "Generates architecture diagrams and docs that none of the listed capabilities cover, beside the audit of docs and code."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.42,
     "parts": [
@@ -219,13 +219,13 @@
     "github"
   ],
   "summary": {
-    "text": "Scans a codebase and writes architecture diagrams and element notes into an omm documentation folder, recursing into subcomponents that have their own structure.",
+    "text": "Scans a codebase and writes or updates architecture documentation as diagrams organized by perspective, drilling deeper into each component until it reaches leaves.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "6debd03f6d7a066ba9a82be8f705244ce9bff068a9c68a8661319aefee2c7ddd",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8ea4fba9bdb8d8e3b90ac92b2246225cfd755a2e",
   "instructionHash": "b5f8c3eff764fc6334de403fe6e774c68d51aa7368237c35196fb05b15f4484d",
   "kind": "skill",
@@ -375,27 +375,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists its trigger phrases, so it is clear when to invoke it."
+        "reason": "The description lists exact trigger phrases such as omm scan and refresh diagrams."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered steps from checking the language through exploring the code, writing diagrams and summarizing."
+        "reason": "The skill gives numbered steps from checking the language to exploring, selecting perspectives, drilling down and summarizing."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a sample diagram and a worked recursion example."
+        "reason": "It includes a Mermaid diagram sample, a label format and a worked recursion example."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It warns against forcing unused perspectives and against circular references but does not state its scope or failure limits."
+        "reason": "It sets rules such as no circular references and no forced perspectives, but it does not state scope or risk limits."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs a global npm install through Bash alongside reads and writes, which goes beyond pure codebase analysis."
+        "reason": "It needs Bash for the omm tool and a global npm install, which goes beyond reading and writing the docs."
       }
     }
   },

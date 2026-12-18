@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.codex-qa",
@@ -8,11 +8,11 @@
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
       "score": 60.93,
-      "stars": 71561,
+      "stars": 71577,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:09Z",
+      "pushedAt": "2026-12-18T18:39:06Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -32,14 +32,14 @@
         "tui",
         "typescript"
       ],
-      "summary": "This skill runs isolated QA against the omo Codex Light plugin, using a local mock model and a separate Codex home to prove hooks fire.",
+      "summary": "Runs isolated QA on the OmO Codex Light plugin using a separate Codex home and a local mock model, so the real setup is never touched. It proves hook firing through the app-server stream, checks installs, probes hooks and smoke tests the terminal UI.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a Codex plugin test harness with hook, install and TUI checks, which the audit and maintenance capability does not cover."
+      "fitReason": "Adds isolated end to end QA of a Codex plugin, with mock model hook proofs and TUI smoke tests, which CedarLoom does not offer beside its build and review flow."
     },
     {
       "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.get-unpublished-changes",
@@ -48,11 +48,11 @@
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
       "score": 69.16,
-      "stars": 71561,
+      "stars": 71577,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:09Z",
+      "pushedAt": "2026-12-18T18:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -72,14 +72,14 @@
         "tui",
         "typescript"
       ],
-      "summary": "Summarizes unpublished changes between the current commit and the latest published npm versions of three packages, grouping them into pure components, OpenCode and Codex layers, with suggested version bumps.",
+      "summary": "Compares the repository HEAD with the latest published npm versions of its packages and lists unpublished changes grouped by release layer, with a suggested version bump per layer and an overall release bump.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds release-layer analysis of unpublished changes and version bump suggestions, which the release setup and repository maintenance capabilities do not cover."
+      "fitReason": "It adds npm release gap reporting and per layer version bump suggestions, which none of the listed capabilities cover."
     },
     {
       "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.github-triage",
@@ -88,11 +88,11 @@
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
       "score": 72.92,
-      "stars": 71561,
+      "stars": 71577,
       "licenseClass": "none",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:09Z",
+      "pushedAt": "2026-12-18T18:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -112,14 +112,14 @@
         "tui",
         "typescript"
       ],
-      "summary": "github-triage is a read-only skill that analyzes every open GitHub issue and pull request in parallel and writes evidence-backed reports to a temporary folder. It takes no action on GitHub, so it posts no comments and makes no merges, closes or labels.",
+      "summary": "GitHub triage skill that fetches open issues and pull requests, then has a background subagent write an evidence-backed report for each one into a temp folder, with no GitHub actions taken.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the one worker per issue idea with CedarLoom but only reports and never acts on GitHub, adding a read-only triage pass beside its merge and fix flows."
+      "fitReason": "It shares the fresh subagent per item pattern and the reading of open issues and pull requests with the watcher, but it only writes reports and takes no action on GitHub."
     },
     {
       "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.hyperplan",
@@ -127,12 +127,12 @@
       "name": "hyperplan",
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
-      "score": 82.04,
-      "stars": 71561,
+      "score": 82.06,
+      "stars": 71577,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:09Z",
+      "pushedAt": "2026-12-18T18:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -152,14 +152,14 @@
         "tui",
         "typescript"
       ],
-      "summary": "Adversarial planning skill that has five hostile team members critique each other's findings, keeps only the insights that survive, and hands them to a plan agent to produce an executable plan.",
+      "summary": "Five hostile team members critique each other's planning findings in a team-mode debate, then the surviving insights are handed to a plan agent that produces an executable plan.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a multi-agent debate stage for planning that CedarLoom does not offer, and it passes its output to a separate plan agent."
+      "fitReason": "It adds an adversarial multi-agent planning debate that CedarLoom does not offer, and its plan handoff sits beside the build and review flow."
     }
   ]
 }

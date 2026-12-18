@@ -83,7 +83,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 67.28,
     "parts": [
@@ -193,13 +193,13 @@
     "github"
   ],
   "summary": {
-    "text": "Hands a plan or finished implementation to other agent CLIs, by default the opposite one plus Antigravity, for an independent read-only review. The host builds a self-contained brief, runs the reviewers and passes their results to review intake as claims to check.",
+    "text": "Hands a plan or finished implementation to other agent CLIs, by default the opposite one plus Antigravity, for an independent read-only review, then passes their findings to review intake as claims to check.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "153de50d40f47bb3066c7aa1cedd060bfb69e568cc5cc2871ac8f8bebe5fe7b8",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "86d5762d3afc78b0dffaae8114a35861f80f6c4a5ff356e1913a5af3cc028bca",
   "kind": "skill",
@@ -754,27 +754,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the trigger table state when to run it, by mode and by calling skill."
+        "reason": "The description and the trigger table state clearly when the skill runs and when an automatic call applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The workflow gives numbered steps from confirming the target through selecting material to review intake."
+        "reason": "The workflow gives numbered steps from confirming the dependency through material selection to review intake."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows argument forms and the trigger table, but no complete worked example appears in the visible text."
+        "reason": "Argument forms and reviewer pairings are listed, but no complete worked run appears in the text shown."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names exclusions, the read-only policy, the missing dependency case and the fallback when a reviewer fails."
+        "reason": "It names read-only review, secret exclusions, the unavailable outcome and that a cross-review never blocks a plan handoff."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs external agent CLIs and reads selected repository files, which fits the task, but the full tool scope is only partly visible."
+        "reason": "Running external CLIs and reading the repository fit the task, but the shown text sets no explicit tool allowlist."
       }
     }
   }

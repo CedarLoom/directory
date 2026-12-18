@@ -74,12 +74,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a detailed test-first method for behavior changes alongside the risk-based build, review and fix flow, without replacing it."
+    "reason": "It adds a test-first method with risk-scaled test depth that the plugin's build flow could follow, sharing only the risk idea."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 77.23,
     "parts": [
@@ -186,17 +186,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Test-first skill that drives one behavior through a red, green, refactor cycle, requiring each failing test to fail for the right reason before production code is written.",
+    "text": "Guides test-driven development through short red-green-refactor cycles, starting each behavior change with a meaningful failing test. It covers features, bug fixes and refactors, and scales test depth with risk.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "7023f32a89fa87e8dc239882ced5f7ad6706260d222fb1f84c8a6585998e05c7",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "dad9d6bbbd955d1895167bb2a7851d22f77cb9b5b517b70452810847abf20f42",
   "kind": "skill",
@@ -242,27 +241,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill lists the triggers for new behavior, bug fixes, refactors and risky test changes, and names the mechanical edits to exclude."
+        "reason": "It lists triggers for features, bug fixes, refactors and API or state changes, and routes purely mechanical edits elsewhere."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill gives an ordered cycle from defining the behavior through red, green and refactor, with the evidence to record at each stage."
+        "reason": "It gives a numbered cycle from defining the behavior through red, green and refactor, with verification steps at each stage."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it includes a failure-contract template and a stub example, but no worked test example in the part shown."
+        "reason": "It shows a cycle diagram and evidence templates, but the shown text contains no concrete code examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "the skill names invalid RED results, high-risk depth requirements and cases where the method does not apply."
+        "reason": "It names invalid red cases, a rule against writing production code before a valid red, and an exception for bootstrapping new APIs."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "the skill names no tool list, but its work of running targeted test commands and editing code fits the task."
+        "answer": "yes",
+        "reason": "It asks for no tool access of its own and only runs targeted test commands through the applicable project skill."
       }
     }
   }

@@ -39,7 +39,7 @@
     }
   ],
   "signals": {
-    "stars": 28000,
+    "stars": 29000,
     "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 3100,
@@ -72,12 +72,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a release procedure with version bumps, changelogs and GitHub Releases, which CedarLoom only sets up files for and refuses to perform on its own."
+    "reason": "Adds a release workflow for version bumps, changelogs and GitHub Releases, which the Directory's capabilities cover only through setting up release files."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 84.96,
     "parts": [
@@ -213,13 +213,13 @@
     "github"
   ],
   "summary": {
-    "text": "Runs a universal release workflow that detects version files and changelogs, picks a version bump, writes multi-language changelog entries and can create tags and GitHub Releases.",
+    "text": "Runs a release workflow for any project type that detects version files and changelogs, bumps the version, writes multi-language changelog entries, tags and creates GitHub Releases, and can backfill missing releases.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "28f2b8f0e131313f45bfa9caa6478d985527af62b998cf9ac7e341a110be3fef",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
   "instructionHash": "e865324f5f5d380845f2a5247c86d910cd7c2792376987efcfeef960b39d7bad",
   "kind": "skill",
@@ -359,27 +359,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists trigger phrases such as release, bump version, push and backfill releases."
+        "reason": "The description and trigger phrases state clearly when the skill should be invoked."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered workflow steps for detection, change analysis, version bump and changelog generation."
+        "reason": "Numbered steps detect the configuration, analyze changes, set the version bump and generate changelogs."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes a sample detection output and git commands for reading changes since the last tag."
+        "answer": "partly",
+        "reason": "It shows one output example and a few commands but no complete worked release."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It warns on breaking changes and falls back to a generic flow, but the shown text has no explicit limits section."
+        "reason": "It warns about breaking changes and hook fallbacks but names no limits on pushing or publishing."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Git, gh and file writes fit a release, but the shown text does not state the tool permissions it asks for."
+        "reason": "It needs git, gh and project hooks that can run arbitrary commands, which is wider than read-only analysis."
       }
     }
   },

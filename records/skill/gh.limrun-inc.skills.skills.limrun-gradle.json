@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:54:08Z",
+    "pushedAt": "2026-12-18T15:28:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.5.18",
@@ -77,14 +77,14 @@
     "xcode"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the remote build and sandbox workflow of the Limrun plugin, while adding Gradle disk snapshot reuse and Expo prebuild handling beside the plugin's build flow."
+    "reason": "It adds a remote Android build workflow that the plugin's own build flow does not provide, sharing only the general goal of building changes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 73.08,
     "parts": [
@@ -194,13 +194,13 @@
     "github"
   ],
   "summary": {
-    "text": "Builds Android apps on a remote Gradle sandbox through the lim CLI, instead of local Gradle or Android Studio, with snapshots for reusing caches and guidance for APK, AAB, signing and Expo projects.",
+    "text": "Builds Android projects on a remote Gradle sandbox with the lim command from any environment, producing APK or AAB files with cache reuse, disk snapshots and private tunnel access. Suited to native Android, React Native and Expo projects.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "bc5296f24bf0ea6ba27df1ecebc6195bb687c6d358e2d6f9780a70aca5af64bf",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757",
   "sinceLastRating": {
     "commit": "a47c86aa237d4ed051db84961d745fd818fba19b",
@@ -503,27 +503,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names clear triggers such as building an APK or AAB, signing a release, preparing a Play Store publish and reading build logs."
+        "reason": "The description and opening section name concrete triggers such as building an APK or AAB and preparing a Play Store publish."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered sequence of create, build and delete commands with snapshot handling."
+        "reason": "It gives an ordered procedure for creating a sandbox with a snapshot key, building, and deleting it with a snapshot wait."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes runnable bash examples for building, choosing tasks, setting project paths and managing snapshots."
+        "reason": "It includes runnable lim gradle build commands with task, project path and Expo flags."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It notes that timeouts can leave remote work running, that snapshot keys have format rules and that iOS and emulator tasks belong to other skills."
+        "reason": "It names limits such as timeouts that can leave remote work running, snapshot key rules and the detach behavior."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It relies on the lim CLI, shell commands and feedback submission, and asks for snapshot asset permissions, which goes beyond the build task itself."
+        "reason": "It needs shell execution and a Limrun credential, which is wider than building, though it is reasonable for a remote build task."
       }
     }
   }

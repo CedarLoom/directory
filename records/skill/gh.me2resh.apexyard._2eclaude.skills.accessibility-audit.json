@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T08:54:49Z",
+    "pushedAt": "2026-12-18T14:22:45Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v6.1.0",
@@ -78,12 +78,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares CedarLoom's audit of code and docs from its maintenance passes, but limits the audit to accessibility findings and adds a saved score trend across runs."
+    "reason": "It shares the code audit done by the capability that audits instructions, docs and code, adding a focused accessibility check with its own findings list."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.77,
     "parts": [
@@ -219,13 +219,13 @@
     "github"
   ],
   "summary": {
-    "text": "Audits a user-facing project against the Web Content Accessibility Guidelines at level AA by searching the code for common structural and ARIA failures. It outputs a prioritized findings table with fix steps, saves the run and shows a score trend across runs.",
+    "text": "Runs a deep accessibility review of a user-facing project against the Web Content Accessibility Guidelines level AA. It scans code for structural and ARIA problems, then lists prioritized findings with copy-ready fixes and saves results to a trend history.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "190fe841730bd1df9292f4b6c2cc1993d9f2f81670ad7b230676155fc4af7155",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "3fcea212c12cb132778f8602022c815a690919f1",
   "instructionHash": "4cd77c0f7ae88cf3fdc0dc30af951a9b7d7da20ec27268ae6dc0cc4486be7833",
   "kind": "skill",
@@ -403,27 +403,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it is invoked when the launch check's accessibility row shows WARN or FAIL, or proactively for any user-facing app."
+        "reason": "It states it runs when the launch check shows a warning or failure, or proactively for any user-facing app."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives three numbered steps covering the code scan, the ARIA check and the findings output."
+        "reason": "Three numbered steps cover scanning for structural issues, checking ARIA usage and printing the findings table."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a usage block with two commands and a sample findings table with fix text."
+        "reason": "It gives usage lines for the current directory and a path, plus a sample findings table with fixes."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It skips non-UI projects, but it does not say that grep-based scans miss problems that need a browser or assistive technology test."
+        "reason": "It says non-UI projects auto pass but never states that grep scans miss visual or runtime problems."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs search, file reads and the audit history script, which fit its task, but it declares no tool list to confirm that scope."
+        "reason": "It declares no allowed tools list, so it can run any command, though its grep scans and audit file writes fit the task."
       }
     }
   },

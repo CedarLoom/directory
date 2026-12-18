@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:09:53Z",
+    "pushedAt": "2026-12-18T03:41:00Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "66ba5f9707b703ba5e699f5361e29ec86040b580"
+    "headSha": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/9919?v=4",
   "itemLastCommit": "2026-09-16",
@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 42000,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 5600,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 366,
@@ -74,12 +74,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a repository mapping pass that writes evidence-backed docs, sitting beside the audit and setup capabilities rather than repeating them."
+    "reason": "It adds repository discovery and documentation, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74.78,
     "parts": [
@@ -215,14 +215,14 @@
     "github"
   ],
   "summary": {
-    "text": "Maps an existing codebase by running a scan and writing seven documents on stack, structure, architecture, conventions, integrations, testing and concerns. Every claim must trace to files or command output, and unknowns are marked for the owner to answer.",
+    "text": "Maps an existing codebase by running a scan script, then writes seven documents covering stack, structure, architecture, conventions, integrations, testing and concerns, with unknowns left for the owner to answer.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "3f62e90fe85dfb3d8e3055c39e0f74221131690f232b837776be1327aac480ab",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "66ba5f9707b703ba5e699f5361e29ec86040b580",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172",
   "instructionHash": "2f570967454fddea08916a389f68bf41590fc5c4323c17dd34cd52874a5fb40f",
   "kind": "skill",
   "frontmatterFields": [
@@ -285,7 +285,7 @@
   "copyFrom": {
     "repository": "github/awesome-copilot",
     "path": "skills/acquire-codebase-knowledge",
-    "commit": "66ba5f9707b703ba5e699f5361e29ec86040b580"
+    "commit": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172"
   },
   "flagLines": [
     {
@@ -296,27 +296,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names explicit trigger phrases and excludes routine feature work, bug fixes and narrow edits."
+        "reason": "the skill names explicit trigger prompts and states when it should not trigger."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a four-phase workflow with a checklist covering scan, investigation, template population and validation."
+        "reason": "it gives four numbered phases with a checklist and a validation loop."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It lists sample trigger prompts and an anti-pattern table but includes no worked example of a finished document."
+        "answer": "yes",
+        "reason": "it lists sample trigger prompts and a table of do and don't examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states evidence rules, marks unknowns as TODO and gives gotchas for monorepos, generated output and test TODOs."
+        "reason": "it names gotchas for monorepos, outdated READMEs, generated output and test TODOs, and it marks unverifiable claims as unknown."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only the scan script, file reads and writing the seven documents, with no extra access requested."
+        "answer": "partly",
+        "reason": "it needs to run a Python script and read git history, and it writes files into the project without stating a narrower write scope."
       }
     }
   },

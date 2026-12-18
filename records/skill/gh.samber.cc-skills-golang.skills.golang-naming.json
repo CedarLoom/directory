@@ -87,12 +87,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Go naming rules that an audit or set-up pass could apply, which CedarLoom does not itself provide."
+    "reason": "It adds Go identifier naming rules that the plugin's audit and review passes could apply, but it does not define any of those workflows itself."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.8,
     "parts": [
@@ -202,13 +202,13 @@
     "github"
   ],
   "summary": {
-    "text": "Gives Go naming rules for packages, constructors, structs, interfaces, constants, errors, booleans, receivers, getters, options, acronyms and test names, plus help choosing between naming alternatives.",
+    "text": "Gives Go naming conventions for packages, constructors, interfaces, constants, errors, booleans, receivers, functional options and test names, for use when writing or reviewing Go code or choosing between naming options.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "6a538896fc12d5b69f4b65f2aa0eaece39d37dd5e57467f7304d7345f02622c6",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
   "instructionHash": "df33eaff0e88ff011d943d98b9e920a7202541a15f3ea22ca4d715d6b80952ce",
   "kind": "skill",
@@ -274,27 +274,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description names the situations, such as writing, reviewing or refactoring Go code and debating package names."
+        "reason": "The description lists clear triggers such as naming decisions and MixedCaps questions, and it excludes general Go implementation questions."
       },
       "steps": {
         "answer": "partly",
-        "reason": "it gives a quick reference table and rule sections but no step-by-step procedure."
+        "reason": "The body gives rules and a quick reference table, but no step-by-step procedure for applying them."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes Go code samples showing good and bad names for most rules."
+        "reason": "The text includes good and bad Go code snippets for MixedCaps, stuttering, constructors and error strings."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it says to add a comment to ignore a rule and excludes general Go implementation questions."
+        "answer": "partly",
+        "reason": "It names exceptions to the MixedCaps rule and says a comment can override a rule, but it does not discuss wider risks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it requests Agent, Git and Bash access that a naming check does not clearly need."
+        "reason": "It reads and edits Go files, but it also requests git, golangci-lint and Agent access that naming checks do not clearly need."
       }
     }
   }

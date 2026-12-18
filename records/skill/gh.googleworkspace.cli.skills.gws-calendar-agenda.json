@@ -41,7 +41,7 @@
     "stars": 33000,
     "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 2000,
+    "adoption": 2100,
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -83,18 +83,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a read-only calendar lookup that none of the plugin's workflow, repository or session capabilities provide."
+    "reason": "It adds read-only calendar viewing, which none of the plugin's session, build, review, pull request or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 75.3,
+    "total": 75.32,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -221,16 +221,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Lists upcoming events from all Google Calendar calendars for today, tomorrow, this week or a set number of days. It is read-only and can filter by calendar or timezone.",
+    "text": "Shows upcoming Google Calendar events across all calendars for today, tomorrow, this week or a chosen number of days, with optional filtering by calendar and timezone. It only reads events and never changes them.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f562eca0fd31d03f8b0dbf56361bcaf49e8b448efc4a438ca8842da43004189c",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a03c82b813732736e64d62910fd98f48b01a40c7",
   "instructionHash": "b254282275f52b89569dbb5dec8607aa0098b062aa93afa39f7e2714a8837075",
   "kind": "skill",
@@ -306,27 +307,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states clearly which time ranges it shows, such as today, tomorrow, this week or a number of days ahead."
+        "reason": "The flags for today, tomorrow and week make the moments of use clear."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a single usage command and a flag table, but no multi-step procedure."
+        "reason": "It gives a usage line and a flag table but no step-by-step procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes five runnable command examples covering the main flags."
+        "reason": "Five command examples cover the default view, today, week, days with a calendar filter and timezone override."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It states that it is read-only and queries all calendars by default, but it names no rate, permission or account limits."
+        "reason": "The tips say it is read-only and filters by calendar, but it names no failure cases beyond the prerequisite setup."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only the gws command to run a read-only calendar query, which fits its task."
+        "reason": "It needs only the gws command for read-only calendar queries, which matches its task."
       }
     }
   },

@@ -57,7 +57,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 710,
+    "installs": 740,
     "testsShipped": false,
     "readMinutes": 122,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds save, resume and usage checks for session checkpoints, which the plugin's session start rules and worktree flow do not provide."
+    "reason": "It adds session checkpoints, resume drift checks and context usage reports, which the listed capabilities do not cover, while sharing the session-start context loading."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 53.57,
+    "total": 53.63,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.57,
+        "points": 2.63,
         "max": 10
       },
       {
@@ -192,13 +192,13 @@
     "github"
   ],
   "summary": {
-    "text": "Saves a checkpoint of the current work, project state and context usage so a later session can resume it. It also checks whether the saved state still matches the repository before the work resumes.",
+    "text": "Saves an agent session's work into a checkable checkpoint file, then resumes it later by comparing the saved Git state with the current worktree, and reports context usage. Its checks and steps are local, read-only Git and script runs.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "46ff569993fe85cea5db40d7a4136eff4be57c20287cd14d197e9729172e1b29",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "4a4d9e9862b74bdc4f2873bb93595618670ce60fd82bb63e4418c8bbe3efe1dc",
   "kind": "skill",
@@ -693,27 +693,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states clearly that it applies when the user asks to save, resume or check a checkpoint, or to hand work to a new session."
+        "reason": "The description and the Save, Resume and Check sections each state when to run them."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps for save and resume, each with the exact script command to run."
+        "reason": "Save, Resume and Check are each given as numbered steps with exact script commands."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The skill gives no worked example of a checkpoint, resume prompt or command output."
+        "answer": "partly",
+        "reason": "It shows command forms such as resume with an id and terminal resume commands, but no worked sample input and output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, such as state outside the checkpoint worktree not being covered by the verdict and secrets the patterns cannot detect."
+        "reason": "The Security Model section lists refusals, the scope of the drift verdict, and what is not covered by it."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It runs one local Python script with read-only Git commands and makes no network calls, and save changes no project files."
+        "reason": "It runs one local script with read-only Git commands and makes no network calls, which fits saving and resuming checkpoints."
       }
     }
   }

@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -56,7 +56,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 460000,
+    "installs": 470000,
     "testsShipped": false,
     "readMinutes": 428,
     "toolClasses": 0
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Lark slide creation and editing, which none of the Directory capabilities cover, beside the plugin's session rules and review flow."
+    "reason": "It shares the agent instruction format of the plugin's rules but adds Lark slide editing, which the plugin does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 92,
     "parts": [
@@ -211,13 +211,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill lets an agent create and edit Lark slide decks through the lark-cli tool, covering new presentations, reading slide content, and adding, deleting, reading or partly replacing individual pages. It also sets detailed design and layout rules for the generated slides.",
+    "text": "Creates and edits Lark slide presentations through the Lark command line tool, including reading slides and creating, deleting, reading or partly replacing individual pages. It sets strict layout and image rules for dense slide designs.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "006be6d1bb6a8572e20e1f0564472c71740508d6422f197f63528a70e707dfc7",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "73ac6063a4d89ef3f71a4e3b1126d7ffa56d19c5479c3a12228567f3d968d8bf",
   "kind": "skill",
@@ -764,27 +764,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states clearly that it applies when the user asks to create or edit slides or to read or change a single page."
+        "reason": "It states that it applies when creating or editing slides, reading or changing single pages, or when given a Doubao slide link."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "The shown text gives a planning order and a quick reference table, but the full step-by-step procedure is cut off after 8000 bytes."
+        "answer": "yes",
+        "reason": "It lists a quick reference mapping each scenario to a command and the documents to read first, plus a required reading order."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The shown part of the text includes no worked examples of commands or slide output."
+        "answer": "partly",
+        "reason": "The visible part has a scenario table but no worked example of a full slide or page edit."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names what it does not cover, such as cloud document editing, standalone whiteboards and ordinary file transfer, and points to other skills for those."
+        "reason": "It names the tasks it does not cover, such as document editing, whiteboards and ordinary file transfer, and lists many hard rules on layout and images."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It requires only the lark-cli binary, but its rules call for image generation and image search tools as well."
+        "reason": "It requires only the lark-cli binary, but its rules call image generation and image search tools that the shown text does not declare."
       }
     }
   },

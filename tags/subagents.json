@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.rjmurillo.ai-agents.src.claude",
@@ -12,7 +12,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:08:02Z",
+      "pushedAt": "2026-12-18T18:34:11Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -37,7 +37,7 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "Project-toolkit is an open source plugin for Claude Code and GitHub Copilot CLI that bundles 30 agents for planning, building, reviewing and shipping work, with review and security gates and a plugin marketplace.",
+      "summary": "An open source toolkit for Claude Code and GitHub Copilot CLI that bundles thirty agents, plan to ship workflows, review and security gates, and a plugin marketplace.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -71,7 +71,7 @@
         "subagents",
         "workflow-automation"
       ],
-      "summary": "Toru Claude Agents is a Claude Code plugin with seven AI specialists that run a dev workflow where work must pass tests, lint and build, then a security audit, before it counts as done.",
+      "summary": "A Claude Code plugin with seven AI specialists for planning, building, security, design, data and writing, running a dev cycle that counts work as done only once tests, lint and build pass.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -114,7 +114,7 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "Adds five Claude Code subagents; Echo maps code, Newton researches with sources, Hypatia challenges plans, Iris writes design specs, and Lyra builds changes. Only Lyra may write files, and an optional hook adds project file hints.",
+      "summary": "A plugin of five Claude Code subagents where Echo maps code, Newton researches with sources, Hypatia challenges plans, Iris writes design specs and Lyra builds, plus an optional context-loader hook.",
       "agents": [
         "claude-code",
         "codex",
@@ -128,10 +128,10 @@
       "name": "figure-it-out",
       "owner": "pickleboxer",
       "repo": "pstack",
-      "score": 61.44,
-      "stars": 57,
+      "score": 61.56,
+      "stars": 62,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-10-08T06:38:05Z",
       "archived": false,
@@ -157,14 +157,14 @@
         "subagents",
         "verification"
       ],
-      "summary": "Designs a custom multi-phase playbook for large or open-ended tasks that no narrower playbook covers, scaling rigor to the task, running a hypothesis loop and logging decisions for later human review.",
+      "summary": "Designs an auditable playbook for large or ambitious tasks that no narrower playbook covers, scaling rigor to the task and logging each decision as the work proceeds.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It overlaps with the risk classing and build, review and fix flow, and adds the design of a new playbook for tasks that no narrower flow handles."
+      "fitReason": "Shares risk-scaled rigor and staged build review with the change classification and flow, but adds a hypothesis loop and designed phase plans for work no narrower playbook covers."
     },
     {
       "id": "gh.pickleboxer.pstack.skills.principle-guard-the-context-window",
@@ -172,8 +172,8 @@
       "name": "principle-guard-the-context-window",
       "owner": "pickleboxer",
       "repo": "pstack",
-      "score": 53.44,
-      "stars": 57,
+      "score": 53.56,
+      "stars": 62,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -201,14 +201,14 @@
         "subagents",
         "verification"
       ],
-      "summary": "Guides agents to keep the context window lean by routing large outputs to subagents, keeping frequently used templates inline, and limiting files and turn budgets per phase, since context overflow degrades reasoning.",
+      "summary": "Guides agents to keep the context window lean by routing large outputs to subagents, keeping common templates inline and limiting files and turns per phase.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a context budget principle beside the plugin's session rules, and it has no counterpart among the plugin's routing, review or repository setup capabilities."
+      "fitReason": "It shares subagent isolation with the branch review flow but adds context budgeting rules that none of the listed capabilities cover."
     },
     {
       "id": "gh.pickleboxer.pstack.skills.principle-model-the-domain",
@@ -216,8 +216,8 @@
       "name": "principle-model-the-domain",
       "owner": "pickleboxer",
       "repo": "pstack",
-      "score": 53.44,
-      "stars": 57,
+      "score": 53.56,
+      "stars": 62,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -245,14 +245,14 @@
         "subagents",
         "verification"
       ],
-      "summary": "Teaches the agent to encode a domain in a fitting data structure, such as a state machine, typed model or lookup table, instead of scattering conditionals, while warning against forced abstractions.",
+      "summary": "Guides the agent to encode a domain in a fitting data structure, such as a state machine, typed model or lookup table, instead of scattered conditionals. It also warns against adding abstractions where plain code already works.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a design guideline for modelling data that the audit and maintenance passes could apply when reviewing code shape, without doing any of those jobs itself."
+      "fitReason": "it adds a code design rule that the audit and maintenance passes could apply, while the plugin's workflow and risk classes stay separate."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-architecture-contract",
@@ -265,7 +265,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:08:02Z",
+      "pushedAt": "2026-12-18T18:34:11Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -290,14 +290,14 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "This skill explains which tree in the repository is canonical, which generators write mirrors, and which invariants are enforced by gates. It is meant to be read before changes that touch several trees, hooks, plugin surfaces or generated files.",
+      "summary": "The design contract for the ai-agents repository, explaining which tree is canonical, which files are generated, which invariants gates enforce, and where the structure is weak. It points to other skills for running generators or CI.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It documents the design of one repository rather than running a workflow, so it sits beside the plugin's audit and maintenance passes without repeating them."
+      "fitReason": "It explains the source of truth and generation seam behind agent trees, which the setup and maintenance capabilities depend on without repeating their work."
     },
     {
       "id": "gh.rjmurillo.ai-agents._2eclaude.skills.ai-agents-build-and-env",
@@ -310,7 +310,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:08:02Z",
+      "pushedAt": "2026-12-18T18:34:11Z",
       "archived": false,
       "flagCount": 5,
       "tags": [
@@ -335,14 +335,14 @@
         "spec-driven-development",
         "subagents"
       ],
-      "summary": "Sets up a working dev environment for the ai-agents repository from a fresh clone, covering uv Python, Git hooks, MCP servers and known setup traps, then checks that the install works. It is a contributor runbook, not a general setup tool.",
+      "summary": "Guides an agent through recreating a working dev environment for a repository from a fresh clone, covering uv Python, Lefthook git hooks, MCP server config, PEP 668 traps and a smoke probe that confirms the install.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the repository setup capability by installing tools, hooks and MCP configuration, but it is a fixed runbook for one repository rather than a flow where the owner picks parts."
+      "fitReason": "It shares the repository setup capability by installing hooks and tooling, but covers only the dev environment, not agent instructions, checks or labels."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.ai-development-guide",
@@ -351,9 +351,9 @@
       "owner": "shinpr",
       "repo": "claude-code-workflows",
       "score": 81.92,
-      "stars": 727,
+      "stars": 728,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-17T05:51:33Z",
       "archived": false,
@@ -375,14 +375,14 @@
         "productivity",
         "subagents"
       ],
-      "summary": "ai-development-guide is a skill that gives technical decision criteria, anti-pattern detection, debugging guidance and quality gates for backend and frontend code. It covers fail-fast error handling, deciding when code duplication should be merged, and common failure patterns.",
+      "summary": "ai-development-guide is a skill that gives decision criteria for code design, including fail-fast error handling, when to consolidate duplicated code, and common failure patterns such as symptom fixes and unverified premises, for implementing, reviewing or debugging backend and frontend code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the code review and quality focus of CedarLoom's audit and maintenance passes, but is a reference guide rather than a workflow that runs reviews or fixes."
+      "fitReason": "It adds coding-level review criteria beside CedarLoom's risk classes and review flow, and shares only the goal of checking code before a change lands."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.coding-principles",
@@ -391,9 +391,9 @@
       "owner": "shinpr",
       "repo": "claude-code-workflows",
       "score": 73.04,
-      "stars": 727,
+      "stars": 728,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-17T05:51:33Z",
       "archived": false,
@@ -415,14 +415,14 @@
         "productivity",
         "subagents"
       ],
-      "summary": "Language-agnostic coding principles covering final state, local structure, naming, function design, error handling, comments, performance and file organization, for use when implementing, refactoring or reviewing code.",
+      "summary": "Language-agnostic coding principles covering final-state simplicity, local structure, readability, function design, error handling, comments and performance, for writing and reviewing code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares with the audit capability its focus on code quality, and with the working rules its guidance on final state and design convergence."
+      "fitReason": "It shares the working-rules idea with the session context capability but offers only general coding principles, not a build, review or repository workflow."
     }
   ]
 }

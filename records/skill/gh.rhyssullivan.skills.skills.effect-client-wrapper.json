@@ -50,7 +50,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 410,
+    "installs": 420,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -60,18 +60,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a library-specific coding pattern for wrapping external SDKs with typed errors, tracing and config secrets beside the Directory's session and workflow capabilities."
+    "reason": "It adds a coding pattern for Effect service wrappers, which none of the plugin's workflow, review or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 67.37,
+    "total": 67.4,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.85,
+        "points": 1.88,
         "max": 10
       },
       {
@@ -175,13 +175,13 @@
     "github"
   ],
   "summary": {
-    "text": "Shows how to wrap third party SDK clients such as Stripe with the Effect library through one use method that turns errors into typed errors, adds tracing spans and injects the client as a layer.",
+    "text": "Teaches a pattern for wrapping third-party SDK clients such as Stripe or Resend inside Effect services. It covers tagged errors, a generic use method that adds tracing spans, config-based keys, retry policies and named operations.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "523ce10f1c40c16982a5fef2ebbdf0d7ec515e8efb3c2547b325b1bd75913aaf",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "42c5cd67d68fd5a4de688bdedad0c399c15a5a9e",
   "instructionHash": "23d8873d9056d1b5bc810654a7bea0565c988d8d0515a39ab558b606173706c3",
   "kind": "skill",
@@ -225,27 +225,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it is for creating Effect services that wrap external libraries with Promise-based APIs."
+        "reason": "It states that it applies when creating Effect services that wrap external libraries with Promise-based APIs."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It shows a numbered code structure for the service but not a step-by-step procedure for applying it."
+        "reason": "It shows the pattern as numbered code sections and a usage snippet, but gives no explicit step-by-step procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a usage snippet and a complete Stripe example."
+        "reason": "It includes a base pattern, usage code, several variations and a full Stripe example."
       },
       "limits": {
         "answer": "no",
-        "reason": "It names no limits or risks, such as when the pattern does not fit or what the Effect dependency costs."
+        "reason": "It names no limits, risks or situations where the pattern should not be used."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks for no tool permissions and only shows code that a developer writes by hand."
+        "reason": "It requests no tool access, since it only describes a code pattern for the reader to apply."
       }
     }
   }

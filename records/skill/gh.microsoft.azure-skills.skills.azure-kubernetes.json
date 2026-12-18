@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-10-28",
@@ -57,7 +57,7 @@
     "stepCount": 17,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 780000,
+    "installs": 790000,
     "testsShipped": false,
     "readMinutes": 10,
     "toolClasses": 0
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Azure cluster planning guidance that none of the listed capabilities cover, such as SKU choice and networking design for AKS clusters."
+    "reason": "It adds Azure cluster planning guidance that none of the plugin's repository, watcher or review capabilities cover, sharing only the general idea of setting up and auditing infrastructure."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -213,14 +213,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Plans, creates and configures Azure Kubernetes Service clusters, covering Day-0 choices such as SKU, networking, identity and observability, plus upgrade, autoscaling and cost guidance. It points to related skills for app deployment and troubleshooting.",
+    "text": "Plans and configures production AKS clusters on Azure, covering Day-0 choices such as SKU, networking and security, plus day-two work like autoscaling, upgrades and cost analysis.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "638cda7828256902443840e2f0cf11f8953d76401cfe4a79c6c953d1eb6e0353",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "dc41579b57549a95a31ec43d4e256c6a471ce6a9aa1de564d4c28611fb6350fc",
   "kind": "skill",
   "frontmatterFields": [
@@ -266,9 +266,35 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-kubernetes",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It lists clear cases such as creating a cluster, designing networking and enabling observability."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow from cluster type through networking, security, observability, upgrades and node pools."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It names CLI commands and tools, but the shown text includes no worked example."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes that cost savings vary and points to other skills for adjacent tasks, but it names few explicit risks."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for the Azure MCP server and Azure CLI, which suit cluster planning, though the CLI can create and change resources beyond a read-only task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:59:07Z",
+    "pushedAt": "2026-12-18T18:36:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v16.5.2",
-      "date": "2026-12-15"
+      "tag": "v16.5.3",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "f0efc31e164cd41737740eaeb962ab1e4e62b61a"
+    "headSha": "86df940dd96bdf5a70666a81e85001663db55302"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14985020?v=4",
   "itemLastCommit": "2026-12-01",
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1100,
+    "installs": 1200,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -81,18 +81,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a focused performance diagnosis workflow for Next apps, while the Directory plugin provides session rules, risk classes and repository audits that this skill does not cover."
+    "reason": "Adds Next specific performance diagnosis of server requests and client bundles, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 78.15,
+    "total": 78.26,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.15,
+        "points": 3.26,
         "max": 10
       },
       {
@@ -222,14 +222,14 @@
     "github"
   ],
   "summary": {
-    "text": "Diagnoses slow or intermittent Next app routes, browser startup and navigation, and heavy client JavaScript, starting from the app's local request insights before any self-run measurements. It edits only on request.",
+    "text": "Diagnoses slow or intermittent Next routes, slow browser startup and heavy client JavaScript by inspecting server requests and bundles, then reports the measured bottleneck and edits only when asked.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "870a01267df3f7b481e77d4f2d7bff9d273916b60b6edfdcd8d74c516d3826ed",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "f0efc31e164cd41737740eaeb962ab1e4e62b61a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "86df940dd96bdf5a70666a81e85001663db55302",
   "instructionHash": "9814f70a031df81fbcdd15855d9b74aba5748b8e182e44a098bf7f3d58541f5c",
   "kind": "skill",
   "frontmatterFields": [
@@ -273,32 +273,32 @@
   "copyFrom": {
     "repository": "vercel/next.js",
     "path": "skills/next-performance",
-    "commit": "f0efc31e164cd41737740eaeb962ab1e4e62b61a"
+    "commit": "86df940dd96bdf5a70666a81e85001663db55302"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening line name the triggers, including slow routes, slow navigation, heavy client JavaScript and unknown slow sides."
+        "reason": "The description names the triggers, including slow routes, slow navigation, heavy client JavaScript and an unknown slow side."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives a routing procedure for server, browser and unknown cases, with ordered actions and a required report format."
+        "reason": "The routing section gives ordered steps for server requests, browser bundles and unknown cases, ending with a report."
       },
       "examples": {
-        "answer": "no",
-        "reason": "It includes no worked example, though it shows one install command and the request insights commands."
+        "answer": "partly",
+        "reason": "It shows commands for the request insights tool and the bundle optimizer install, but no worked example of a finished report."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states the default diagnose-only mode, the 500-request retention cap, the need to ask before config changes and that unrecorded requests cannot be recovered."
+        "reason": "It defaults to diagnosis, asks before installing packages or changing config, and notes that unrecorded requests cannot be recovered."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks before installing a package or changing next config and otherwise limits itself to running local diagnostics the task needs."
+        "reason": "It runs local development commands and installs a package only after asking, which its diagnostic task needs."
       }
     }
   },

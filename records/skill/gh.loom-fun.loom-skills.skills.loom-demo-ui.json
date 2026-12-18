@@ -35,8 +35,8 @@
     }
   ],
   "signals": {
-    "stars": 81,
-    "starTrend": 0.08,
+    "stars": 82,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 18,
     "sentiment": 0.6,
@@ -63,14 +63,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a browser demo front end for Loom model servers, which the plugin's working rules, risk checks and workflow features do not cover."
+    "reason": "It adds a browser demo front end for model servers, which none of the listed agent, repository or watcher capabilities provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 73.07,
+    "total": 73.09,
     "parts": [
       {
         "signal": "installs",
@@ -79,7 +79,7 @@
       },
       {
         "signal": "stars",
-        "points": 2.95,
+        "points": 2.97,
         "max": 10
       },
       {
@@ -204,13 +204,13 @@
     "github"
   ],
   "summary": {
-    "text": "Starts a browser Playground UI that proxies to running loom-serve instances and finds their models for chat, transcription, speech, image generation and embedding similarity. It is meant for demoing Loom models in a browser.",
+    "text": "Starts and uses a browser playground for Loom models that proxies to running model servers, covering chat, transcription, speech, image generation and embedding similarity.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "ef6f5a61901e1b8adcd9885df5b7ae4e450d0b716fdaf3fd7fb0b654432b521b",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ccb275c0b1ab63607418b4fd886d4fd1da19a2a1",
   "instructionHash": "613e82dd6acc5e9d9cbd6e29e07f6e4aa7f3bfb2ea0ca26143894099b1d1bfb7",
   "kind": "skill",
@@ -295,27 +295,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states that it applies when the user wants a browser demo or UI for Loom models."
+        "reason": "It states it applies when the user wants a browser demo or UI for Loom models."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered start steps, a launch command and headless verification commands."
+        "reason": "It gives numbered start steps for the model servers and the UI, with ports and environment variables."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a sample upstream setting, a launch command, a tunnel command and a headless check."
+        "reason": "It includes a launch command, curl checks and a headless Chromium verification command."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names limits such as the microphone needing localhost or https, the stdout caveat for headless Chromium and model switching delays."
+        "answer": "partly",
+        "reason": "It notes that the microphone needs localhost or https and that model switching takes seconds, but has no dedicated limits section."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs a shell to start, check and stop the UI and to run headless Chromium, which fits the task."
+        "answer": "partly",
+        "reason": "It runs shell commands, starts and kills background processes and calls Chromium, which goes beyond a simple page launch."
       }
     }
   },

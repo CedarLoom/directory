@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.google.elephant-goldfish-model._.egm",
@@ -8,11 +8,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 78.97,
-      "stars": 27442,
+      "stars": 27575,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T14:10:54Z",
+      "pushedAt": "2026-12-18T18:11:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -33,7 +33,7 @@
         "prompt-engineering",
         "spec-driven-development"
       ],
-      "summary": "EGM is a plugin for coding agents that drafts software design specifications and has fresh reviewers, without the earlier conversation, examine them. The owner makes the trade-offs, approves the spec, and runs drift reports against the code.",
+      "summary": "EGM is a plugin where an agent holds project context and drafts a software specification, then fresh reviewers without that conversation examine the draft for gaps and blind spots. It also reports drift between documents and code.",
       "agents": [
         "claude-code",
         "codex",
@@ -77,14 +77,14 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "Explains how Claude Code plugin parts work in this repository, covering manifests, skills, commands, agents, hooks and the marketplace registry. It serves as a reference for authoring or debugging plugins, not for operations.",
+      "summary": "Reference for how Claude Code plugin parts work in this repository, covering manifests, skills, commands, agents, hooks and the marketplace registry. Use it when writing or debugging plugins, not for operations.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It explains plugin mechanics that sit beside the session rules and repository setup capabilities, and it adds no actions of its own."
+      "fitReason": "It explains plugin machinery rather than performing any listed task, though it supports the setup and audit work."
     },
     {
       "id": "gh.athola.claude-night-market._2eclaude.skills.night-market-architecture-contract",
@@ -122,14 +122,14 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "Records the load-bearing design decisions, enforced invariants and accepted weak points of the claude-night-market plugin repository, to read before proposing a design change. Gating questions are sent to a separate change control skill.",
+      "summary": "Records the load-bearing design decisions, enforced invariants and accepted weak points of a multi-plugin Claude Code repository, so that a proposed design change can be judged against them. Gating questions are left to a separate change-control skill.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It holds the repository's design rules, invariants and known weak points for judging a change, while gating and review stay with the change classification and review capabilities."
+      "fitReason": "It records design rules and their evidence rather than running audits, reviews or merges, though it touches the audit and version-bump areas the capabilities cover."
     },
     {
       "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.codex-qa",
@@ -138,11 +138,11 @@
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
       "score": 60.93,
-      "stars": 71561,
+      "stars": 71577,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:09Z",
+      "pushedAt": "2026-12-18T18:39:06Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -162,14 +162,14 @@
         "tui",
         "typescript"
       ],
-      "summary": "This skill runs isolated QA against the omo Codex Light plugin, using a local mock model and a separate Codex home to prove hooks fire.",
+      "summary": "Runs isolated QA on the OmO Codex Light plugin using a separate Codex home and a local mock model, so the real setup is never touched. It proves hook firing through the app-server stream, checks installs, probes hooks and smoke tests the terminal UI.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a Codex plugin test harness with hook, install and TUI checks, which the audit and maintenance capability does not cover."
+      "fitReason": "Adds isolated end to end QA of a Codex plugin, with mock model hook proofs and TUI smoke tests, which CedarLoom does not offer beside its build and review flow."
     },
     {
       "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.get-unpublished-changes",
@@ -178,11 +178,11 @@
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
       "score": 69.16,
-      "stars": 71561,
+      "stars": 71577,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:09Z",
+      "pushedAt": "2026-12-18T18:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -202,14 +202,14 @@
         "tui",
         "typescript"
       ],
-      "summary": "Summarizes unpublished changes between the current commit and the latest published npm versions of three packages, grouping them into pure components, OpenCode and Codex layers, with suggested version bumps.",
+      "summary": "Compares the repository HEAD with the latest published npm versions of its packages and lists unpublished changes grouped by release layer, with a suggested version bump per layer and an overall release bump.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds release-layer analysis of unpublished changes and version bump suggestions, which the release setup and repository maintenance capabilities do not cover."
+      "fitReason": "It adds npm release gap reporting and per layer version bump suggestions, which none of the listed capabilities cover."
     },
     {
       "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.github-triage",
@@ -218,11 +218,11 @@
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
       "score": 72.92,
-      "stars": 71561,
+      "stars": 71577,
       "licenseClass": "none",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:09Z",
+      "pushedAt": "2026-12-18T18:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -242,14 +242,14 @@
         "tui",
         "typescript"
       ],
-      "summary": "github-triage is a read-only skill that analyzes every open GitHub issue and pull request in parallel and writes evidence-backed reports to a temporary folder. It takes no action on GitHub, so it posts no comments and makes no merges, closes or labels.",
+      "summary": "GitHub triage skill that fetches open issues and pull requests, then has a background subagent write an evidence-backed report for each one into a temp folder, with no GitHub actions taken.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the one worker per issue idea with CedarLoom but only reports and never acts on GitHub, adding a read-only triage pass beside its merge and fix flows."
+      "fitReason": "It shares the fresh subagent per item pattern and the reading of open issues and pull requests with the watcher, but it only writes reports and takes no action on GitHub."
     },
     {
       "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.hyperplan",
@@ -257,12 +257,12 @@
       "name": "hyperplan",
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
-      "score": 82.04,
-      "stars": 71561,
+      "score": 82.06,
+      "stars": 71577,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:09Z",
+      "pushedAt": "2026-12-18T18:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -282,14 +282,14 @@
         "tui",
         "typescript"
       ],
-      "summary": "Adversarial planning skill that has five hostile team members critique each other's findings, keeps only the insights that survive, and hands them to a plan agent to produce an executable plan.",
+      "summary": "Five hostile team members critique each other's planning findings in a team-mode debate, then the surviving insights are handed to a plan agent that produces an executable plan.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a multi-agent debate stage for planning that CedarLoom does not offer, and it passes its output to a separate plan agent."
+      "fitReason": "It adds an adversarial multi-agent planning debate that CedarLoom does not offer, and its plan handoff sits beside the build and review flow."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-adk-code",
@@ -298,11 +298,11 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 86.39,
-      "stars": 6597,
+      "stars": 6600,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T17:01:01Z",
+      "pushedAt": "2026-12-18T18:28:43Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -315,16 +315,16 @@
         "generative-ai",
         "google-cloud"
       ],
-      "summary": "Writes and fixes agent code for Google's Agent Development Kit in Python, Go, Java, Kotlin and TypeScript, including tools, state, sub-agents, workflows and MCP. Hands off to sibling skills for design, scaffolding, evaluation, deployment and publishing.",
-      "installs": 645379,
-      "installs24h": 3278,
+      "summary": "This skill guides a coding agent in writing and fixing Agent Development Kit code in Python, Go, Java, Kotlin and TypeScript, covering tools, callbacks, state, sub-agents, graph workflows, MCP servers, Live voice and a recipe catalog.",
+      "installs": 648722,
+      "installs24h": 1967,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds ADK-specific coding guidance and a recipe catalog that CedarLoom does not cover, and routes work to other stage skills beside its own review and maintenance flow."
+      "fitReason": "It adds ADK code-writing guidance and recipes beside the plugin's session rules, change risk flow and repository setup, and it hands off to other stage skills rather than doing their work."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-deploy",
@@ -333,11 +333,11 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 74,
-      "stars": 6597,
+      "stars": 6600,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T17:01:01Z",
+      "pushedAt": "2026-12-18T18:28:43Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -350,16 +350,16 @@
         "generative-ai",
         "google-cloud"
       ],
-      "summary": "Guides deployment of an agent built with agents-cli to Google Cloud Agent Runtime, Cloud Run or GKE, covering target choice, owner sign off before each deploy, Terraform, secrets, IAM, pipelines, rollback and gateways.",
-      "installs": 644357,
-      "installs24h": 3281,
+      "summary": "Guides deploying an agent built with agents-cli to Google Agent Runtime, Cloud Run or GKE, covering the explicit go-ahead before each deploy, infrastructure order, CI and CD, secrets, IAM, rollback and batch inference from BigQuery.",
+      "installs": 647691,
+      "installs24h": 1966,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "it shares CedarLoom's rule of waiting for the owner's explicit yes before deploying and its setup of pipelines and infrastructure, while adding Google Cloud agent deployment."
+      "fitReason": "It adds Google Cloud deployment targets, Terraform, IAM and rollback guidance, while sharing only the idea of getting the owner's explicit yes before a deploy."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-eval",
@@ -368,11 +368,11 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 76.31,
-      "stars": 6597,
+      "stars": 6600,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T17:01:01Z",
+      "pushedAt": "2026-12-18T18:28:43Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -385,16 +385,16 @@
         "generative-ai",
         "google-cloud"
       ],
-      "summary": "Guides an agent through evaluating agents built with agents-cli, covering eval cases, LLM-judge metrics, scoring runs and a fix loop that repeats until the cases meet the bar.",
-      "installs": 642310,
-      "installs24h": 3250,
+      "summary": "Guides evaluation of AI agents built with agents-cli, covering eval cases, LLM-judge metrics, scored runs, a fix loop and hill climbing toward quality or cost goals.",
+      "installs": 645612,
+      "installs24h": 1940,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds an eval workflow with cases, judge metrics and a score-driven fix loop that CedarLoom does not cover, beside its build, review and fix flow."
+      "fitReason": "Adds scored agent evaluation with metrics and a fix loop, which CedarLoom does not cover beside its review, audit and maintenance steps."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-observability",
@@ -403,11 +403,11 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 76.29,
-      "stars": 6597,
+      "stars": 6600,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T17:01:01Z",
+      "pushedAt": "2026-12-18T18:28:43Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -420,16 +420,16 @@
         "generative-ai",
         "google-cloud"
       ],
-      "summary": "Traces and monitors AI agents and OpenTelemetry apps locally or on Google Cloud, covering logs, token and cost tracking, alerts, dashboards, transcript retention and turning production failures into eval cases. It also covers third-party tools such as AgentOps and Phoenix.",
-      "installs": 642125,
-      "installs24h": 3250,
+      "summary": "Traces and monitors agents on Google Cloud or locally, covering logs, token and cost tracking, alerts, dashboards, transcript retention, single-conversation debugging and export to third-party tools.",
+      "installs": 645426,
+      "installs24h": 1939,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It gives step-by-step guidance for observing agents, including telemetry setup, content retention and quality review, which the plugin's own capabilities do not cover."
+      "fitReason": "It adds agent telemetry, monitoring and quality review for deployed apps, which the Directory's build, review, watch and maintenance capabilities do not cover."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-publish",
@@ -438,11 +438,11 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 95.39,
-      "stars": 6597,
+      "stars": 6600,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T17:01:01Z",
+      "pushedAt": "2026-12-18T18:28:43Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -455,16 +455,16 @@
         "generative-ai",
         "google-cloud"
       ],
-      "summary": "Registers deployed AI agents with a Gemini Enterprise app and manages their entries in Agent Registry. It covers A2A card registration, Agent Runtime and Cloud Run setup, and listing, updating or removing agents and MCP servers.",
-      "installs": 644163,
-      "installs24h": 3272,
+      "summary": "Registers agents built with Google's agents CLI in Gemini Enterprise and Agent Registry. It covers Agent Runtime and A2A card registration on Cloud Run or GKE, CI use, and common registration errors.",
+      "installs": 647505,
+      "installs24h": 1974,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Gemini Enterprise and Agent Registry publishing, which none of the directory's own capabilities cover."
+      "fitReason": "It adds a publishing step for Google Cloud agents, while CedarLoom covers session rules, change risk, reviews and repository watching rather than agent registration."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-scaffold",
@@ -473,11 +473,11 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 81.39,
-      "stars": 6597,
+      "stars": 6600,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T17:01:01Z",
+      "pushedAt": "2026-12-18T18:28:43Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -490,16 +490,16 @@
         "generative-ai",
         "google-cloud"
       ],
-      "summary": "Scaffolds, enhances and upgrades agents-cli projects from framework templates for building AI agents on Google Cloud. It covers choosing a template, adding a manifest to existing agent code and merging newer template versions into a project.",
-      "installs": 642161,
-      "installs24h": 3250,
+      "summary": "Creates, enhances and upgrades agents-cli projects from a framework template for AI agents on Google Cloud. It covers template choice, the project manifest, deployment wiring and handoffs to the related workflow and deploy skills.",
+      "installs": 645462,
+      "installs24h": 1939,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Scaffolds agent projects from framework templates, a different job from repository setup, and it adds no working rules, review flow or watcher of its own."
+      "fitReason": "It shares the template-based project setup that the repository setup capability provides, but it is specific to agents-cli agent projects and their Google framework templates."
     },
     {
       "id": "gh.google.agents-cli.skills.google-agents-cli-workflow",
@@ -508,11 +508,11 @@
       "owner": "google",
       "repo": "agents-cli",
       "score": 74,
-      "stars": 6597,
+      "stars": 6600,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-09T17:01:01Z",
+      "pushedAt": "2026-12-18T18:28:43Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -525,16 +525,16 @@
         "generative-ai",
         "google-cloud"
       ],
-      "summary": "Guides an assistant through planning, building, evaluating, deploying and publishing a new AI agent with the agents-cli tool on Google Cloud. It runs in ordered stages and calls companion skills for each one.",
-      "installs": 642334,
-      "installs24h": 3251,
+      "summary": "Guides an agent through planning, scaffolding, building, evaluating, deploying and publishing a new AI agent on Google Cloud with the agents-cli tool, starting from a design interview and a spec the user must confirm.",
+      "installs": 645640,
+      "installs24h": 1944,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a stage-by-stage workflow for building Google ADK agents, which sits beside CedarLoom's own build, review and fix flow."
+      "fitReason": "It covers the agent build lifecycle from design to observability, which CedarLoom's repository setup and maintenance capabilities do not cover."
     },
     {
       "id": "gh.google.elephant-goldfish-model.skills.egm-bootstrap",
@@ -543,11 +543,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 72.17,
-      "stars": 27442,
+      "stars": 27575,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T14:10:54Z",
+      "pushedAt": "2026-12-18T18:11:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -568,14 +568,14 @@
         "prompt-engineering",
         "spec-driven-development"
       ],
-      "summary": "EGM bootstrap skill creates and checks README contract files across a directory tree, splitting work into leaf and parent docs with subagent workers and a user approval gate above 15 subdirectories. Its scope is documentation only and no commits.",
+      "summary": "Creates, updates and checks README contract files across a directory tree, writing Interface, Invariants and Side Effects sections for leaf packages and parent indexes. It uses scouts and parallel workers on large trees and asks the owner before a very large run.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the repository setup and audit work of the Directory's capabilities by generating agent instructions and checking docs across a repo, while adding README contract generation for directory trees."
+      "fitReason": "it shares repository setup and documentation audit work with the plugin, and adds contract README generation across a directory tree."
     },
     {
       "id": "gh.google.elephant-goldfish-model.skills.egm-brainstorm",
@@ -584,11 +584,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 77.17,
-      "stars": 27442,
+      "stars": 27575,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T14:10:54Z",
+      "pushedAt": "2026-12-18T18:11:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -609,14 +609,14 @@
         "prompt-engineering",
         "spec-driven-development"
       ],
-      "summary": "Interactive brainstorming skill for the Elephant-Goldfish Model (EGM) that turns rough concepts into hypotheses through clarifying questions and parallel review lenses. It writes a concepts brief for human review or a later design step.",
+      "summary": "Interactive brainstorming skill for the Elephant-Goldfish Model that turns rough concepts into hypotheses through open questions and parallel lens reviews, producing a concepts brief file for later drafting or peer review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the fresh subagent review idea with the branch diff review, but applies it to concept ideation before any code is written."
+      "fitReason": "It shares the fresh subagent review pattern with the branch review capability, though it reviews concepts rather than code diffs."
     },
     {
       "id": "gh.nyldn.claude-octopus._2eclaude.skills.extract-skill",
@@ -625,11 +625,11 @@
       "owner": "nyldn",
       "repo": "claude-octopus",
       "score": 70.98,
-      "stars": 4584,
+      "stars": 4588,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:40:31Z",
+      "pushedAt": "2026-12-18T17:46:20Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -646,14 +646,14 @@
         "multi-llm",
         "ollama"
       ],
-      "summary": "Recovers design tokens, components and product architecture from an existing codebase. Several parts, such as URL extraction and Storybook generation, are still planned rather than built.",
+      "summary": "Reverse-engineers design tokens, components and product architecture from a codebase or URL into structured docs, using several AI providers and logging their disagreements. The skeleton version has only command setup, metadata and multi-AI detection finished.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the multi-AI consensus idea of the repository but adds design token and architecture extraction beside CedarLoom's review and audit capabilities."
+      "fitReason": "Adds reverse-engineering of design tokens, components and product architecture, which none of the plugin's capabilities cover."
     },
     {
       "id": "gh.nyldn.claude-octopus._2eclaude.skills.flow-define",
@@ -662,11 +662,11 @@
       "owner": "nyldn",
       "repo": "claude-octopus",
       "score": 73.87,
-      "stars": 4584,
+      "stars": 4588,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:40:31Z",
+      "pushedAt": "2026-12-18T17:46:20Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -683,14 +683,14 @@
         "multi-llm",
         "ollama"
       ],
-      "summary": "Scopes requirements for a task by running several external AI providers during the Define phase and synthesizing their answers into agreed requirements. It asks the owner clarifying questions first and records the resulting decisions in the project state.",
+      "summary": "Scopes a task's requirements by asking the owner clarifying questions and gathering views from several external AI providers in a define phase. It reads prior discovery notes and writes a synthesis file of agreed requirements.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a requirements scoping phase run across several external providers, while CedarLoom covers risk-classed building, subagent review and the pull request flow beside it."
+      "fitReason": "It adds a multi provider requirements phase that the listed capabilities do not cover, sharing only the owner question step with the session mode switch."
     },
     {
       "id": "gh.samber.cc-skills-golang.skills.golang-data-structures",
@@ -699,7 +699,7 @@
       "owner": "samber",
       "repo": "cc-skills-golang",
       "score": 86.93,
-      "stars": 4163,
+      "stars": 4170,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -727,14 +727,14 @@
         "skillsmp",
         "vibe-coding"
       ],
-      "summary": "Teaches a coding agent Go data structures, covering slice and map internals, arrays, container packages, string builders, generic collections and pointer types, with guidance on choosing among them.",
+      "summary": "Teaches Go data structures and their internals, covering slices, maps, arrays, container packages, string builders, generics and pointers, with guidance on choosing, preallocating and copying them.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds reference material on Go's built-in and standard library data structures, a topic the plugin's rules and checks do not cover."
+      "fitReason": "It adds Go language guidance on data structure choice and internals, which the plugin's workflow, review and repository capabilities do not cover."
     },
     {
       "id": "gh.samber.cc-skills-golang.skills.golang-naming",
@@ -743,7 +743,7 @@
       "owner": "samber",
       "repo": "cc-skills-golang",
       "score": 81.8,
-      "stars": 4163,
+      "stars": 4170,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -771,14 +771,14 @@
         "skillsmp",
         "vibe-coding"
       ],
-      "summary": "Gives Go naming rules for packages, constructors, structs, interfaces, constants, errors, booleans, receivers, getters, options, acronyms and test names, plus help choosing between naming alternatives.",
+      "summary": "Gives Go naming conventions for packages, constructors, interfaces, constants, errors, booleans, receivers, functional options and test names, for use when writing or reviewing Go code or choosing between naming options.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Go naming rules that an audit or set-up pass could apply, which CedarLoom does not itself provide."
+      "fitReason": "It adds Go identifier naming rules that the plugin's audit and review passes could apply, but it does not define any of those workflows itself."
     },
     {
       "id": "gh.vercel.ai.skills.ai-sdk",
@@ -786,12 +786,12 @@
       "name": "ai-sdk",
       "owner": "vercel",
       "repo": "ai",
-      "score": 82.71,
-      "stars": 28605,
+      "score": 85.67,
+      "stars": 28638,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T05:04:26Z",
+      "pushedAt": "2026-12-18T18:24:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -811,14 +811,14 @@
         "vercel",
         "vue"
       ],
-      "summary": "Guides an agent to build AI features in TypeScript with the AI SDK, checking each API against the docs and source of the installed version rather than memory. Covers text generation, streaming, tools, agents, embeddings, images, speech and chat UIs.",
+      "summary": "The skill guides coding agents to build TypeScript AI features with the AI SDK package, checking each API against the bundled docs and source of the installed version. It covers text, streaming, tools, agents, embeddings and media generation.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds SDK coding guidance for application code, while CedarLoom covers session rules, review flow and GitHub work beside it."
+      "fitReason": "It gives coding guidance for one library and adds no session, review, repository setup or watcher work beside the listed capabilities."
     },
     {
       "id": "gh.vercel.ai.skills.migrate-ai-sdk-v6-to-v7",
@@ -826,12 +826,12 @@
       "name": "migrate-ai-sdk-v6-to-v7",
       "owner": "vercel",
       "repo": "ai",
-      "score": 75.49,
-      "stars": 28605,
+      "score": 75.51,
+      "stars": 28638,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T05:04:26Z",
+      "pushedAt": "2026-12-18T18:24:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -851,14 +851,14 @@
         "vercel",
         "vue"
       ],
-      "summary": "Guides the migration of an application from AI SDK version 6 to version 7 with a checklist of renamed APIs, moved options, changed streaming and tool behavior and package-specific changes to check.",
+      "summary": "Guides migration of an application from AI SDK 6 to AI SDK 7 with a checklist of renamed APIs, moved options, changed result shapes and package updates, and points to the upstream migration guide for exact examples.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a version-specific migration checklist that the plugin's build, review and audit capabilities do not provide."
+      "fitReason": "It adds a checklist for one SDK's version upgrade, which the plugin's workflow, review, watcher and dependency-release reading capabilities do not cover."
     }
   ]
 }

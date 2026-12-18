@@ -12,14 +12,14 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T10:00:25Z",
+    "pushedAt": "2026-12-18T18:39:16Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.8",
       "date": "2026-12-10"
     },
     "archived": false,
-    "headSha": "d3533464038a46acf01b6abcaec75a57fedabc73"
+    "headSha": "73c9cfb7a582b1e3206fa08119a087e8bf46eaea"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/187777663?v=4",
   "itemLastCommit": "2026-11-17",
@@ -56,7 +56,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 14,
+    "installs": 16,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -80,12 +80,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a repository-specific decision record and Spec workflow that sits beside CedarLoom's change classification and pull request handling."
+    "reason": "It shares the pull request and stacked change flow with the watcher, but adds its own Spec and note lifecycle rules that CedarLoom does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 77,
     "parts": [
@@ -221,14 +221,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides agents on when a Cherry Studio change needs an Agent Note, how to write and stack Specs, and how to move notes between proposed, implemented and rejected states.",
+    "text": "Guides an agent through Cherry Studio's Agent Note rules; deciding whether a change needs a note, writing Specs with acceptance criteria, stacking implementation layers, and moving notes between proposed, implemented and rejected states.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "3a016debcec1b1ee25ef99b391ffee0d995da63f3d7f727b2c241f27c1ca5773",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "d3533464038a46acf01b6abcaec75a57fedabc73",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "73c9cfb7a582b1e3206fa08119a087e8bf46eaea",
   "instructionHash": "0783e8c557dc6389a49a6ebf4763b388f680a24d7c50dce151c4f91424485d1f",
   "kind": "skill",
   "frontmatterFields": [
@@ -266,32 +266,32 @@
   "copyFrom": {
     "repository": "CherryHQ/cherry-studio",
     "path": ".agents/skills/agent-notes",
-    "commit": "d3533464038a46acf01b6abcaec75a57fedabc73"
+    "commit": "73c9cfb7a582b1e3206fa08119a087e8bf46eaea"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states clearly when to use it, covering Agent Note decisions, Specs, bug-fix records and supersession checks."
+        "reason": "The opening description and first section state when to apply it, such as deciding whether a change needs a note or authoring a Spec."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered steps for the Spec-first stack and a list of validation commands to run after a lifecycle move."
+        "reason": "It gives numbered Spec stack steps and a validation sequence to run for lifecycle moves."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no worked examples of a note, a Spec or a stack."
+        "reason": "The text gives no worked examples of notes, Specs or stack commands."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as no archive lifecycle, rejection only by explicit human decision, and no deletion of notes without approval."
+        "reason": "It names limits such as no archive lifecycle, rejection only by an explicit human decision, and no note deletion without explicit human sign off."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It requests no tool access of its own and names only the repository commands and GitHub steps that its task uses."
+        "answer": "partly",
+        "reason": "It relies on gh, gh-stack and pnpm commands that its task needs, but does not state the scope of that access."
       }
     }
   },

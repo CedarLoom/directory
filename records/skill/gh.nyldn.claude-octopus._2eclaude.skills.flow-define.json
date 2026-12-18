@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:40:31Z",
+    "pushedAt": "2026-12-18T17:46:20Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v11.36.0",
-      "date": "2026-12-14"
+      "tag": "v11.36.1",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "16ad36a29b0e3651cc7bef3e9b0afaf11749b9d0"
+    "headSha": "75506ea0b23483a2c33f1833e88d55aab95df4ac"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/4805949?u=dcdfea9bb3750fadaffebf830e964f34904be9d8&v=4",
   "itemLastCommit": "2026-12-02",
@@ -42,7 +42,7 @@
     "stars": 4600,
     "starTrend": 0.02,
     "starsGained30d": 0,
-    "adoption": 420,
+    "adoption": 430,
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
@@ -84,12 +84,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a requirements scoping phase run across several external providers, while CedarLoom covers risk-classed building, subagent review and the pull request flow beside it."
+    "reason": "It adds a multi provider requirements phase that the listed capabilities do not cover, sharing only the owner question step with the session mode switch."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 73.87,
     "parts": [
@@ -225,14 +225,14 @@
     "github"
   ],
   "summary": {
-    "text": "Scopes requirements for a task by running several external AI providers during the Define phase and synthesizing their answers into agreed requirements. It asks the owner clarifying questions first and records the resulting decisions in the project state.",
+    "text": "Scopes a task's requirements by asking the owner clarifying questions and gathering views from several external AI providers in a define phase. It reads prior discovery notes and writes a synthesis file of agreed requirements.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f6da5585d90c8aa8e99cae2d5d5442df25e697a7692d2de4b6e2181233e46720",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "16ad36a29b0e3651cc7bef3e9b0afaf11749b9d0",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "75506ea0b23483a2c33f1833e88d55aab95df4ac",
   "instructionHash": "cca657b9d227234520197f93e88a3ee79ee2488ddc651ecb47db200d6dc82708",
   "kind": "skill",
   "frontmatterFields": [
@@ -780,7 +780,7 @@
   "copyFrom": {
     "repository": "nyldn/claude-octopus",
     "path": ".claude/skills/flow-define",
-    "commit": "16ad36a29b0e3651cc7bef3e9b0afaf11749b9d0"
+    "commit": "75506ea0b23483a2c33f1833e88d55aab95df4ac"
   },
   "flagLines": [
     {
@@ -791,27 +791,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The trigger section lists concrete phrases for scoping requests and names the tasks it should not handle."
+        "reason": "The trigger section lists explicit example requests and separate do not use cases for implementation, research, review and built-in commands."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives an ordered execution contract with numbered steps for provider checks, state reads and the question phase."
+        "reason": "The execution contract gives numbered steps covering the provider check, banner, prior state read and a structured question phase."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It lists sample trigger phrases and sample clarifying questions, but shows no complete worked run from start to finish."
+        "reason": "Trigger phrases such as define the requirements for X act as examples, but the visible text includes no worked example of the output."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names excluded task types, shows a cost and time estimate, and states that providers filtered by the allowlist must not be invoked."
+        "answer": "partly",
+        "reason": "It names non use cases and shows a cost estimate, but the text is cut off so any further limits cannot be confirmed."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It uses Bash to run provider checks and state scripts and asks the owner questions, which is broader than a requirements discussion strictly needs."
+        "reason": "It requires Bash for provider checks and state scripts plus the question tool, which is broader than a scoping task strictly needs."
       }
     }
   },

@@ -10,10 +10,10 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T20:17:53Z",
+    "pushedAt": "2026-12-17T22:06:21Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "c14d56b51048ac2197434ff71142cdefd497f673"
+    "headSha": "8d349f8596f5504737660eb84760126f85831df1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/347400?u=d4827035f604e4b3b937c1bd1ade725e94f383f1&v=4",
   "itemLastCommit": "2026-12-14",
@@ -50,7 +50,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6200,
+    "installs": 6300,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -68,13 +68,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 54.18,
+    "total": 54.21,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.42,
+        "points": 5.45,
         "max": 10
       },
       {
@@ -204,14 +204,14 @@
     "github"
   ],
   "summary": {
-    "text": "Reviews a pinned GitHub pull request unattended in CI and publishes one formal review with evidence-backed findings and a grade.",
+    "text": "Reviews a pinned GitHub pull request in unattended CI, reusing prior review coverage on follow-ups, and publishes one formal review with graded, evidence-backed findings.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "847abbcf49daedbf5e654b97ef621ac8767f6bb1020f0533a35deb473085bcca",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c14d56b51048ac2197434ff71142cdefd497f673",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "8d349f8596f5504737660eb84760126f85831df1",
   "instructionHash": "c2d3d48becc7ddb4260063fed15b0c15ad5291892d4ffb7bfb3f64d5461c6e55",
   "kind": "skill",
   "frontmatterFields": [
@@ -250,7 +250,7 @@
   "copyFrom": {
     "repository": "dbpolito/skills",
     "path": "skills/review-pr",
-    "commit": "c14d56b51048ac2197434ff71142cdefd497f673"
+    "commit": "8d349f8596f5504737660eb84760126f85831df1"
   },
   "flagLines": [
     {
@@ -261,27 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "It states it reviews a pinned PR in CI and explains how follow-up reviews differ from full passes."
+        "answer": "partly",
+        "reason": "It describes unattended CI runs on a pinned pull request but gives no explicit trigger conditions or situations where it should not be used."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered stages (pin, select scope, investigate, reconcile, compose) with specific actions in each."
+        "reason": "Five numbered sections walk through pinning the target, selecting scope, investigating, reconciling prior feedback and composing the review."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It shows one JSON state comment template, but no worked review example."
+        "answer": "no",
+        "reason": "The shown text contains no example inputs, outputs or sample review comments."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It stops on closed or draft PRs, refuses merges and dismissals, and limits test runs to explicit requests."
+        "reason": "It bars merges, dismissals, thread resolution, metadata edits and reviewer requests, and runs tests only on explicit user request."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It limits GitHub writes to one review or failure comment and allows test execution only with explicit permission."
+        "reason": "Tool use is limited to git, gh and jq, with GitHub writes restricted to one formal review or a failure comment."
       }
     }
   },

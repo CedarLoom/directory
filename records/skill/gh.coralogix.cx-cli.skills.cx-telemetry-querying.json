@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-12-17",
@@ -56,7 +56,7 @@
     "stepCount": 22,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 8400,
+    "installs": 8500,
     "testsShipped": false,
     "readMinutes": 12,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds telemetry querying for investigations, which the plugin's own capabilities do not cover, though its mishap log and maintenance passes could draw on it."
+    "reason": "It adds Coralogix telemetry querying, which none of the listed capabilities cover, beside the watcher and review flows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 82.68,
+    "total": 82.7,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.82,
+        "points": 5.84,
         "max": 10
       },
       {
@@ -192,14 +192,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent to pick the right telemetry source, logs, metrics, traces or RUM, load matching reference files and run read-only queries against Coralogix data with the cx command line tool.",
+    "text": "Guides an agent through telemetry investigations on Coralogix, choosing between metrics, logs, traces and RUM and loading matching reference files before running read-only cx queries. Starts with field and metric discovery.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "c67e65166c19ce7ed9aaf596708cdbfd733fe8d247cb7f1a2c5c238821d65066",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "sinceLastRating": {
     "commit": "15a6d38e48339d079df95d3f019572ccc6694045",
     "newAuthors": 1,
@@ -321,32 +321,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-telemetry-querying",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists many trigger phrases and question types that clearly say when the skill applies."
+        "reason": "The skill lists many trigger phrases and states it is the entry point for any telemetry investigation or data question."
       },
       "steps": {
         "answer": "yes",
-        "reason": "a numbered discovery workflow walks through searching metrics, searching fields, searching the codebase, choosing a pillar and showing evidence."
+        "reason": "A numbered discovery workflow runs from metric search and field search through codebase search, querying and showing evidence."
       },
       "examples": {
         "answer": "yes",
-        "reason": "the text includes concrete command examples for metric search, field search, value search and field listing."
+        "reason": "It gives many concrete cx commands with flags for metrics, field search, dataset fields and field values."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it states the read-only nature of queries and a seven day cap on field search ranges, but it does not cover every limit or risk."
+        "reason": "It notes the read-only mode, the 7 day range limit and the credential need, but has no dedicated limits section in the visible text."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it needs only read-only query commands and codebase search, though it asks for stored Coralogix credentials to run them."
+        "reason": "It needs only the cx query commands and codebase search for its task, and the queries are read-only and need no confirmation."
       }
     }
   }

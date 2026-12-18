@@ -57,7 +57,7 @@
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 9200,
+    "installs": 9300,
     "testsShipped": false,
     "readMinutes": 13,
     "toolClasses": 0
@@ -80,18 +80,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Terraform and OpenTofu diagnosis, module, testing and CI guidance that the plugin's general change workflow does not cover."
+    "reason": "Adds Terraform and OpenTofu diagnosis and response rules that none of the listed capabilities cover, beside the repository audit and maintenance passes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.94,
+        "points": 5.96,
         "max": 10
       },
       {
@@ -218,16 +218,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Guides an agent through writing, reviewing and debugging Terraform and OpenTofu modules, tests, CI, scans and state operations, diagnosing the failure mode first and applying version-aware checks.",
+    "text": "Guides an agent through writing, reviewing and debugging Terraform or OpenTofu modules, tests, CI pipelines and state operations. It diagnoses the failure mode first, such as identity churn, secret exposure or blast radius, then loads matching reference files on demand.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "87af7b73c7abac95863afc63a623b17e0594a317a1c2d4facf81946cbb372b84",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f5a195992d84c8fb075b0176d666967cd07d2081",
   "instructionHash": "cab4f1c4c3e7466cbb130a96c5a978bee68af74873d8d97d1b7b926ddc6f39c7",
   "kind": "skill",
@@ -284,27 +285,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists activation triggers and cases where the skill should not be used."
+        "reason": "The text lists activating situations and a separate don't-use list."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a seven-step workflow from capturing context through validation and the closing response contract."
+        "reason": "A seven-step workflow runs from capturing context to emitting the response contract."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows a directory layout and a routing table, but the shown text has few worked examples."
+        "reason": "It gives tables and reference links, but the shown part has few inline code examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names what the skill does not cover and requires plan-destroy review and explicit confirmation before destroy."
+        "reason": "It has a don't-use list and rules that block direct production apply and destroy without a reviewed plan."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It does not declare allowed tools, though it directs running Terraform commands, which its task needs."
+        "reason": "No tool list appears in the shown part, and it directs the agent to run Terraform commands such as plan and validate."
       }
     }
   },

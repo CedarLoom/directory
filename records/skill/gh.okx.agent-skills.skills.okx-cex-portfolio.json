@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 210,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 33,
     "sentiment": 0.4,
@@ -74,12 +74,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It handles OKX exchange account data, which none of the CedarLoom workflow, review or repository capabilities cover."
+    "reason": "it adds OKX exchange account and balance queries beside the repository workflow, sharing only the idea of reporting on positions."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -189,13 +189,13 @@
     "github"
   ],
   "summary": {
-    "text": "Lets an agent check OKX account balances, open and closed positions, profit and loss, bills, fee tiers and fund transfers through the okx CLI, with API credentials required. It also covers total asset snapshots and points market data, orders and bots to sibling skills.",
+    "text": "Shows OKX account balances, open and closed positions, P and L, bills, trading fees and fund transfers through the okx CLI. It requires API credentials and covers account queries only, leaving market data, orders and bots to other skills.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "174943be67468d27426e13132e23aa6df9cf93126912f09369b488b904eef4b1",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "63f2b7ab2aeafc28e53bcef4d4a2db0d12ac846b",
   "sinceLastRating": {
     "commit": "7b938410c6470495e64e2e6d4c75c0a4a8d124c6",
@@ -523,7 +523,7 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
@@ -531,19 +531,19 @@
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a credential check with ordered branches, a mode confirmation step and a command index."
+        "reason": "it gives a preflight, a credential check, a mode confirmation and a routing procedure before commands run."
       },
       "examples": {
         "answer": "yes",
-        "reason": "the quickstart includes runnable command examples for balances, positions, bills, fees and transfers."
+        "reason": "the Quickstart block gives concrete okx commands for balances, positions, bills, fees and transfers."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it states that API credentials are required, separates demo and live mode and forbids accepting credentials in chat."
+        "reason": "it states that credentials are required, that demo mode exists, and that mode must be confirmed before writes."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs the okx CLI and API keys, and its transfer and position mode commands move funds or change settings, which the task requires but goes beyond read only."
+        "reason": "it only needs the okx CLI, but that CLI can move funds and change position mode, which goes beyond read-only account viewing."
       }
     }
   }

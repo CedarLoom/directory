@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Covers a Convex app's payment setup and access gating, which CedarLoom does not offer; it shares only the general idea of setting up a repository with agent instructions and checks."
+    "reason": "It adds a Stripe billing feature to a Convex app, which none of the listed capabilities covers beyond general repository setup."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 68.54,
+    "total": 68.56,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Adds Stripe billing to a Convex app through the Stripe component, with a checkout action, a webhook route that handles payment events, and a server-side query that checks whether a user has an active subscription.",
+    "text": "Adds Stripe billing to a Convex app with the Stripe component, covering a checkout action, a webhook route, stored subscription state and a server-side query that gates access.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "8eae02ea1cdde076dd6b012cc41e7d9ca183c17f2d7cfd96104c6278a9f2e3ff",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "05368e9bed745fec94cb400cd8fd723d6b8378c49937a653829ac2db72691590",
   "kind": "skill",
@@ -287,27 +287,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and steps state plainly that the skill applies when adding Stripe billing or payments to a Convex app."
+        "reason": "The description states it adds Stripe billing and payments to a Convex app, so the trigger is clear."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered workflow walks through installing the component, configuring routes, storing keys, creating functions and setting up the Stripe webhook."
+        "reason": "The workflow gives numbered steps from installing the component through registering the webhook and setting the dashboard endpoint."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes complete code for the config file, the HTTP route file and the billing functions."
+        "reason": "It includes code snippets for the config file, the HTTP route and the billing functions."
       },
       "limits": {
-        "answer": "no",
-        "reason": "It names no limits or risks of its own, and its rules cover coding choices rather than known constraints or failure cases."
+        "answer": "partly",
+        "reason": "The rules name required keys and forbid a manual webhook, but it states no risks or limits of testing against live payments."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks only for a package install, a Convex dev push and the env power that storing the Stripe keys needs."
+        "reason": "It needs package installs, a Convex dev push and the env tool, all of which the billing setup itself requires."
       }
     }
   },

@@ -80,12 +80,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log."
+    "reason": "It blocks risky agent actions and keeps an audit log of decisions, sharing ground with the watcher's refusals of unapproved actions and the mishap log."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 73.24,
     "parts": [
@@ -221,13 +221,13 @@
     "github"
   ],
   "summary": {
-    "text": "Enforces deterministic policies on each agent action, blocking or warning on risky shell, file and MCP calls and scanning configs for OWASP ASI10 issues. It also logs every decision and tracks configuration drift over time.",
+    "text": "Reins is a skill that enforces deterministic security policies on agent actions such as shell commands, file writes and MCP calls, blocking or warning on risky ones and logging each decision to an audit trail.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "05cc8eea0a408cd688b78859c04e9e71c249358d0830487906c16ba80545bb7d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "4bd8a7f6f9261487628b3da80581b4107dbf3a97",
   "instructionHash": "a09f09f513573e27ecd590076fe57a7dccd13cf0b9ef0605d1216773cd444ac7",
   "kind": "skill",
@@ -355,27 +355,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists specific triggers such as blocked commands, deletions, credentials, MCP access and network requests."
+        "reason": "The description clearly names the situations to use it, such as shell commands, deletions, credentials and irreversible actions."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a hook exit table, a required response procedure for blocks and a CLI reference with ordered commands."
+        "reason": "It gives hook exit codes, a required format for reporting a block and the CLI commands to run in order."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a sample block message and a sample JSONL audit entry showing the expected format."
+        "reason": "It includes a sample blocked-action message and a sample audit log entry."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It explains the merge order and the fallback to cached policies when the cloud is unreachable, but it does not name the item's own coverage limits."
+        "reason": "It notes that cached policies still apply when the cloud is unreachable and that users can override rules, but it names few risks of the tool itself."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It installs hooks into settings, installs a global package and reads a cloud API key, which goes beyond advice and needs the owner's consent."
+        "reason": "Installing a global npm package and writing hooks into the settings file goes beyond reading, though setup needs it."
       }
     }
   },

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.ds1.probe._.probe",
@@ -34,12 +34,12 @@
         "slash-commands",
         "socratic-method"
       ],
-      "summary": "Claude Code plugin with six lens commands that examine a decision, proposal or set of notes from angles such as hidden assumptions, evidence quality and alternative viewpoints, then synthesize a verdict.",
+      "summary": "Claude Code plugin of slash commands that examine a decision, proposal, or set of notes from six critical angles, such as hidden assumptions, evidence quality, and alternative views, then synthesize a verdict.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "It analyzes written proposals and ideas with independent lens agents, while CedarLoom reviews code diffs and runs repository workflows, sharing only the idea of fresh subagent review."
+      "fitReason": "It shares a document-review theme with the audit capability, but adds a separate set of six reasoning lenses for analyzing ideas rather than changing instructions, docs, or code."
     },
     {
       "id": "gh.wrg32786.operator-kit._.operator-kit",
@@ -77,7 +77,7 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "Adds five Claude Code subagents; Echo maps code, Newton researches with sources, Hypatia challenges plans, Iris writes design specs, and Lyra builds changes. Only Lyra may write files, and an optional hook adds project file hints.",
+      "summary": "A plugin of five Claude Code subagents where Echo maps code, Newton researches with sources, Hypatia challenges plans, Iris writes design specs and Lyra builds, plus an optional context-loader hook.",
       "agents": [
         "claude-code",
         "codex",
@@ -94,7 +94,7 @@
       "score": 50.02,
       "stars": 21,
       "licenseClass": "none",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-09-29T10:24:16Z",
       "archived": true,
@@ -111,14 +111,14 @@
         "context-engineering",
         "token-optimization"
       ],
-      "summary": "Diagnoses a Catalyst local install and fixes what it can, covering tools, database, config, OTel, direnv and the cloud replica mirror. The repository is marked as deprecated in favour of two newer repositories.",
+      "summary": "Diagnoses a local Catalyst install with a health check, then automatically fixes directories, database setup, config drift and similar issues before re-running the check. This repository is deprecated, and its description points to newer repositories for the same work.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds environment diagnosis and automatic repair for Catalyst installs, which the repository setup and audit capabilities do not cover."
+      "fitReason": "It diagnoses and repairs a repository's environment, which overlaps with the capability that sets up a repository's checks and config and the one that audits and maintains them."
     },
     {
       "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-meta-validate-frontmatter",
@@ -146,14 +146,14 @@
         "context-engineering",
         "token-optimization"
       ],
-      "summary": "Checks the frontmatter of plugin skill and agent files against a project standard, covering required fields, invocation settings, tool field names and fields that must not appear. It reports drift and proposes fixes.",
+      "summary": "Checks the frontmatter of skill and agent files in plugin folders against the repository's standard, reporting missing fields, wrong invocation flags and leaked skill-only fields, and proposing mechanical fixes that apply after confirmation.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It checks instruction files for drift, much as CedarLoom's audit pass does, but only for plugin frontmatter."
+      "fitReason": "Shares the audit of agent instruction files and their metadata with the audit capability, adding a field-level check that the audit capability does not describe."
     },
     {
       "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-context-isolation",
@@ -162,7 +162,7 @@
       "owner": "parcadei",
       "repo": "Continuous-Claude-v3",
       "score": 66.85,
-      "stars": 3966,
+      "stars": 3967,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -180,14 +180,14 @@
         "claude-skills",
         "mcp"
       ],
-      "summary": "Teaches agents to run in the background and pass results through files, so long agent transcripts do not flood the main context window. It also tells sessions to verify work with tests rather than reading full task output.",
+      "summary": "Tells agents to run subagents in the background and pass results through files rather than the TaskOutput tool, keeping full transcripts out of the main context window. Also covers spotting stuck agents.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the isolated agent context and subagent orchestration that CedarLoom runs, adding file-based handoff rules and a warning against reading full task output."
+      "fitReason": "Shares the isolated subagent approach with the plugin's fresh-subagent review and per-issue worker flows, but this skill is only written guidance for file-based handoffs."
     },
     {
       "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-orchestration",
@@ -196,7 +196,7 @@
       "owner": "parcadei",
       "repo": "Continuous-Claude-v3",
       "score": 61.87,
-      "stars": 3966,
+      "stars": 3967,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -214,14 +214,14 @@
         "claude-skills",
         "mcp"
       ],
-      "summary": "Tells Claude to hand implementation work to subagents when the user asks to build or implement something, so the main session keeps its context small. It gives a table of when to use an agent, an example prompt and trigger words.",
+      "summary": "Tells the main session to hand implementation work, such as multi-file edits and plan phases, to subagents so its own context stays small. Simple one-line fixes and quick config changes stay in the main session.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the plugin's agent orchestration capability of running implementation work in isolated agents to keep the main context small."
+      "fitReason": "Shares the idea of delegating implementation work to isolated subagents, which CedarLoom also uses for its per-issue workers and fresh review agents."
     },
     {
       "id": "gh.rhowardstone.claude-code-scientist._2eclaude.skills.brainstorming",
@@ -250,14 +250,14 @@
         "science-research",
         "scientific-papers"
       ],
-      "summary": "Guides Claude through an intent, requirements and design exploration step before creative work such as experiments, hypotheses, features or architecture decisions. It asks clarifying questions and compares at least two approaches before implementation begins.",
+      "summary": "Guides the agent to clarify intent, requirements and two or three design options before creative work, then record the decision. Includes checklists for experiments and research questions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a design exploration step before implementation, which the listed capabilities do not cover, while the risk classification and build flow stay separate."
+      "fitReason": "It adds a design exploration step before implementation, beside the risk classes and build flow that CedarLoom sets."
     },
     {
       "id": "gh.rhowardstone.claude-code-scientist._2eclaude.skills.claim-extraction",
@@ -286,14 +286,14 @@
         "science-research",
         "scientific-papers"
       ],
-      "summary": "Guides evidence extraction from research papers, with exact quotes, DOIs, page locations and justified confidence scores for each claim. Use it when reviewing literature so that every claim keeps its provenance.",
+      "summary": "Guides a researcher through pulling evidence from academic papers, recording each claim with its exact quote, source identifier, location and a justified confidence score. It also covers handling conflicts between papers and saving the findings to an evidence report file.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds literature evidence extraction for scientific review, which the coding workflow capabilities do not cover, while sharing a focus on checked and justified outputs."
+      "fitReason": "It adds a literature evidence workflow that none of the listed repository, session or watcher capabilities cover, though its structured report format resembles the mishap log records."
     },
     {
       "id": "gh.tonone-ai.tonone.skills.apex",
@@ -304,9 +304,9 @@
       "score": 56.55,
       "stars": 87,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-15T13:20:32Z",
+      "pushedAt": "2026-12-17T23:29:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -323,13 +323,14 @@
         "multi-agent",
         "solo-founder"
       ],
-      "summary": "Apex is an engineering lead skill that takes any task, routes it to one of five specialist skills for planning, orientation, review, project status or codebase takeover, and runs the chosen one. Its default is the status check.",
+      "summary": "Apex is an engineering lead skill that takes any task, routes it to a matching sub-skill for planning, orientation, review, status or codebase takeover, and falls back to status when the request is unclear.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "Its review sub-skill checks recently completed work, which overlaps with the plugin's branch diff review, while its planning and takeover sub-skills add to the plugin's set."
     },
     {
       "id": "gh.tonone-ai.tonone.skills.apex-decisions",
@@ -340,9 +341,9 @@
       "score": 70.68,
       "stars": 87,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-15T13:20:32Z",
+      "pushedAt": "2026-12-17T23:29:11Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -359,14 +360,14 @@
         "multi-agent",
         "solo-founder"
       ],
-      "summary": "Keeps an append-only log of settled project decisions and learnings in a committed JSONL file, shown at session start. Adds, supersedes, redacts and looks up entries through a Node CLI.",
+      "summary": "Keeps an append-only log of settled project decisions and short lessons, and shows the active ones at session start. Lets you add, supersede, redact and look up entries through a command line tool.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a committed decision and learning memory with supersede and redact steps, which CedarLoom does not offer beside its mishap log and session rules."
+      "fitReason": "both inject project rules into each session start, but this adds a supersedable log of decisions and lessons beside those rules."
     }
   ]
 }

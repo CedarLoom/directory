@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 250,
-    "starTrend": 0.17,
+    "starTrend": 0.25,
     "starsGained30d": 0,
     "adoption": 30,
     "sentiment": 0.5,
@@ -57,7 +57,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2400,
+    "installs": 2500,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -83,18 +83,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Covers game chat code, which is outside CedarLoom's workflow capabilities."
+    "reason": "it adds Roblox chat and text filtering guidance that none of the plugin's workflow, review or repository capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 81.69,
+    "total": 81.75,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.17,
+        "points": 4.23,
         "max": 10
       },
       {
@@ -224,13 +224,13 @@
     "github"
   ],
   "summary": {
-    "text": "Covers chat and player text handling in Roblox, including channels, commands, mandatory filtering of player-written text, rate limits, privacy checks, policy restrictions and the move to platform chat.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Guides Roblox developers on chat features and on filtering player-written text through TextService before display, covering TextChatService, rate limits, privacy checks, PolicyService and migration to platform-integrated chat.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "38c50d8eb2e584a1177d60455d7f847d64a5d78cdf93b26ff657610edb85b160",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "726361be30971bc58076b9fc0d3b71b089c1e54c",
   "instructionHash": "c8278eb54b368c063ff751aae027a0edec55390cff221bfef0965fc182c23e69",
   "kind": "skill",
@@ -273,28 +273,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says to use it when adding chat, commands or any feature that shows one player's text to others."
+        "reason": "The description and the opening rules say when to apply it, such as adding chat features or showing one player's text to others."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It lists rules and a message flow rather than a single ordered procedure."
+        "answer": "yes",
+        "reason": "It gives an ordered flow for chat delivery and a filter-then-display procedure with fail-closed handling."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Luau samples show filtering, chat tags and an admin command."
+        "reason": "It includes Luau code for filtering text, a chat tag callback and a server-side admin command."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states firm rules, a fail closed approach for filtering and the dated platform chat migration."
+        "reason": "It names rate limits, the fail-closed rule, the callbacks that must not yield and the May 2027 platform change that hides message text."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only code editing and Studio settings."
+        "reason": "It is reference guidance that requests no tool access at all, which fits its task."
       }
     }
   },

@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T15:17:51Z",
+    "pushedAt": "2026-12-18T10:42:49Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.3.1",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 690,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 45,
     "sentiment": 0.5,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 4900,
+    "installs": 5000,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -82,18 +82,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Docker Compose domain rules that none of the plugin's own capabilities provide, while the plugin's session rules and repository setup stay separate."
+    "reason": "Adds Docker Compose rules beside the directory's build, review and watcher workflows, sharing only the idea of asking the owner before destructive actions."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.11,
+        "points": 5.14,
         "max": 10
       },
       {
@@ -223,13 +223,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides creating, reviewing and debugging Docker Compose files, covering service definitions, health checks, dependency ordering, volumes, networks, environment variables and development overrides. It also requires confirmation before commands that delete volumes.",
+    "text": "Gives rules for Docker Compose service wiring, covering service definitions, health checks, dependency ordering, volumes, networks, environment variables and dev overrides. Warns before commands that delete volume data.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "4a757f3bcfc2fd94d199962a821a93b644dfa691fa6689e3b4d6c8cda79036bb",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8dda0341f9789928a2bc94d76b5fa822500ad830",
   "instructionHash": "725ea60c9099b992e6c5a8841ef36b51b093a334c42ce049ab2f5cbf424cdacb",
   "kind": "skill",
@@ -301,27 +301,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states clearly when to activate, including creating, modifying and debugging Compose files and adding services."
+        "reason": "The description and the 'When to use' section name clear triggers, such as creating or debugging Compose files or adding a database service."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives rules and a few ordered practices for health checks and watch actions, but not a full step-by-step procedure."
+        "reason": "It gives ordered rules and a sidecar health check procedure, but no step-by-step workflow for a full task."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a complete YAML sidecar example and snippets for dependency conditions."
+        "reason": "It includes a full YAML sidecar health check example and a worker dependency snippet."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It has a section listing when not to use it and a warning list of destructive commands that need explicit confirmation."
+        "reason": "It lists when not to use the skill and requires explicit confirmation before commands that delete volume data."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The frontmatter requests no tool grants, and its only command guidance is gated by user confirmation for destructive actions."
+        "reason": "The text asks for no tool grants and only guides Compose commands, requiring confirmation before any data deletion."
       }
     }
   },

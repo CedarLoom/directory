@@ -12,13 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T02:23:13Z",
+    "pushedAt": "2026-12-18T08:33:20Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "475c0ce78c9447a7a1e175a60d640d5c8f83dd4e"
+    "headSha": "901b79d01de1e89cb70c79073a86635be162a14e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/4142719?u=2271ee0201b40d7ea8d939b3e72090797a461a0f&v=4",
-  "itemLastCommit": "2026-11-30",
+  "itemLastCommit": "2026-12-18",
   "popularity": [
     {
       "signal": "stars",
@@ -52,7 +52,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 520,
+    "installs": 560,
     "testsShipped": false,
     "readMinutes": 1227,
     "toolClasses": 0
@@ -68,18 +68,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a one-off migration of existing documentation sites, which none of the plugin's capabilities cover."
+    "reason": "It adds a docs site migration workflow that none of the listed capabilities cover, though its audit and maintenance work touches similar content."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 74.44,
+    "total": 74.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.16,
+        "points": 2.26,
         "max": 10
       },
       {
@@ -183,14 +183,14 @@
     "github"
   ],
   "summary": {
-    "text": "Converts an existing documentation site from many frameworks, such as Mintlify, Docusaurus or MkDocs, into an idiomatic Blume project by translating config, restructuring content, rewriting callouts and icons, and reporting anything dropped.",
+    "text": "Guides an agent through converting an existing docs site from frameworks such as Mintlify, MkDocs or Docusaurus into a Blume project, mapping config, navigation, callouts and icons and reporting anything dropped.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "01175bb7a3cc3a86f9f8e9250c20095cd760dcec4bde1335e64f013952bf380a",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "475c0ce78c9447a7a1e175a60d640d5c8f83dd4e",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "901b79d01de1e89cb70c79073a86635be162a14e",
   "instructionHash": "2e6d0c737f05a9fa50f30b69baa1c7d7b85d7a703ea40f35d48572cb48811bf1",
   "kind": "skill",
   "frontmatterFields": [
@@ -649,32 +649,32 @@
   "copyFrom": {
     "repository": "haydenbleasel/blume",
     "path": "skills/blume-migrate",
-    "commit": "475c0ce78c9447a7a1e175a60d640d5c8f83dd4e"
+    "commit": "901b79d01de1e89cb70c79073a86635be162a14e"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names clear triggers, such as a request to migrate a docs repo or the presence of specific framework config files."
+        "reason": "The skill states clear triggers, such as a request to migrate a docs repo or the presence of specific framework config files."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow from detecting the source framework through conversion and reporting."
+        "reason": "It gives a numbered workflow that detects the source framework, reads its reference file and runs a convert and build loop."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It maps framework features to Blume equivalents, but the visible text shows no worked input and output examples."
+        "reason": "It points to per-framework reference files for mappings, but the shown text includes no worked examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It requires reporting unmappable chrome, converting strict frontmatter and building the old site first."
+        "reason": "It requires reporting every dropped or approximated item and says unmappable chrome must not be silently discarded or faked."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs codemod scripts and builds, which needs shell access, and the visible text does not list the tools it uses."
+        "reason": "It runs codemod scripts with write flags over the content directory, which is more file access than reading alone, though this fits a conversion task."
       }
     }
   }

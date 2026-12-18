@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:54:08Z",
+    "pushedAt": "2026-12-18T15:28:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.5.18",
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Shares no workflow with CedarLoom's rules, risk classes or pull request flow, but its remote build and test commands could serve the build step that CedarLoom runs for Apple projects."
+    "reason": "Provides remote Xcode build, run, test and signing commands for Apple projects, which the plugin's own build and review flow does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -220,13 +220,13 @@
     "github"
   ],
   "summary": {
-    "text": "Builds, runs and tests Apple app projects on Limrun's remote Xcode from any operating system, using the lim command line tool, and hands off simulator interaction and Bazel workspaces to other skills.",
+    "text": "Builds, runs and tests Apple apps on Limrun's remote Xcode from any environment with the lim command, and hands simulator interaction to a separate skill.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "5a38f654efffaa60e563b1a5c88e8e7d706241310b682d7477671367f2834a15",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757",
   "sinceLastRating": {
     "commit": "dd6586e5ca8464d65082b776a78050e901f96195",
@@ -542,6 +542,32 @@
     "commit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill clearly names its triggers, such as building or testing non-Bazel Apple projects, and it points Bazel workspaces to another skill."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives ordered commands for building, recovering from failed builds, choosing an Xcode version and reading detached build logs."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The skill includes many concrete command lines covering build flags, scheme selection, Xcode version pinning and log following."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The skill states that remote work can keep running after a timeout, that local Xcode is excluded and that simulator interaction belongs to another skill."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The skill needs the lim CLI, a Limrun API key and upload rights for signed IPA builds, which reaches beyond a plain build task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

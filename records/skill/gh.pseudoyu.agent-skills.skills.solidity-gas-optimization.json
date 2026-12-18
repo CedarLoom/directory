@@ -60,12 +60,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a Solidity gas rulebook that its audit and code review capabilities can draw on, but it does not run an audit or review itself."
+    "reason": "Adds Solidity gas guidance that none of the listed capabilities cover, since it targets contract code rather than agent sessions, plugins or repository maintenance."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 62.46,
     "parts": [
@@ -201,13 +201,13 @@
     "github"
   ],
   "summary": {
-    "text": "Gives Solidity gas optimization guidelines of more than 80 techniques across eight categories, drawn from the RareSkills gas book. It tells the agent when to apply them while writing, reviewing or auditing contracts.",
+    "text": "Gives guidance for cutting gas use in Solidity smart contracts across storage layout, calldata, deployment, cross-contract calls, compiler settings and assembly, and lists risky techniques to avoid. Used when writing or reviewing contracts.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "572bb4b89a2b3016f11602c0e1d81ad9ef773eaf77c62e76da3d97201c0133d9",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "2364eaed43518e27ff84af71c21f11bac8a41594",
   "instructionHash": "dc3436dcdb323ad42a309b148e2760875a69c500f751e36d8f651adbc34043a0",
   "kind": "skill",
@@ -267,27 +267,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly that it applies when writing, reviewing or auditing Solidity code."
+        "reason": "It names writing, reviewing, auditing, refactoring and design-pattern choices as the moments to apply it."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It lists categories and rules in priority order and a grep lookup, but gives no step by step procedure."
+        "reason": "It gives a priority table and grep lookups but no step-by-step procedure for applying the changes."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code examples for storage packing, custom errors, calldata, loops and assembly checks."
+        "reason": "It includes code examples for packing, caching, custom errors, calldata, loops and bitshifts."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It labels some techniques as dangerous and advises benchmarking, but it does not set out clear boundaries on where the rules fail."
+        "reason": "It advises benchmarking and warns about readability and risky techniques, but it sets no explicit scope boundaries."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "Its only tool use is a grep lookup inside its own reference files, which fits a text guidance task."
+        "reason": "It asks for no tool access beyond suggested grep lookups in its own reference folder, which fits a reading task."
       }
     }
   },

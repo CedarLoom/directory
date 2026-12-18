@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Lark Base data operations, which none of the listed capabilities covers, beside the session rules and the GitHub pull request flow."
+    "reason": "It adds Lark Base data handling, which none of the listed capabilities covers, and it leaves repository workflow to CedarLoom."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 92.88,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Operates Lark Base data through the lark-cli tool, covering tables, fields, records, views, dashboards, workflows, roles, BaseApp pages and template search. Use it when a task mentions a Base or bitable link.",
+    "text": "Guides an agent through Lark Base operations such as creating tables, fields, records, views, formulas, forms, dashboards, workflows, roles and template lookups. It also covers BaseApp pages and workspace listing, and hands file transfer and authentication to other skills.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "8f6a0e3ecffcbfa33a00d4081e201e09b147f0bd3d637808a76d967bfd4c4dc5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "c731851149db71047d5cd4cc4355e8763e23cbee08f423e52c67d08b610d038a",
   "kind": "skill",
@@ -356,6 +356,32 @@
     "commit": "ed1250820a5838b150a94488a8ecde50a0bdf009"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the triggers directly, such as Base, bitable, BaseApp and matching links, and says when to use the skill."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered entry procedure for resolving the target and then lists the commands for reading and writing."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete command lines for URL resolution, title lookup and candidate listing."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It routes file transfer and authentication elsewhere and sets identity rules, but the shown part names no explicit failure cases."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the lark-cli tool and defaults to user identity, switching to bot identity only on request, though its broad operations span many Base resources."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

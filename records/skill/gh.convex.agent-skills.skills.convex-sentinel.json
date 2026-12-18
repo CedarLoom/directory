@@ -52,7 +52,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds production error capture inside a Convex deployment, which CedarLoom does not cover, though its triage hands fixes to a pull request flow like CedarLoom's."
+    "reason": "It adds production error capture for Convex apps, which none of the CedarLoom capabilities cover, though its optional triage opening fix pull requests resembles the watcher's follow-ups."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 60.54,
+    "total": 60.56,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Sets up Sentinel to capture production errors from server functions and client crashes into a table in your own Convex deployment, with redaction at write time and an optional cron that triages recurring errors.",
+    "text": "Sets up Sentinel production error capture in a Convex deployment, storing redacted errors in the user's own data and optionally triaging recurring ones into fix pull requests.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "df16c66a5fca5ca1d359467723c6219f595179397b988c6da34d5c6cdf0d741b",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "988aec4fbfbee8084323dd18067cec4c9fa8091f5adc7c79cb586ea309872290",
   "kind": "skill",
@@ -261,27 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The skill states it is for capturing production errors in a user's own Convex deployment, and it names the setup conditions."
+        "answer": "partly",
+        "reason": "The description says what it sets up and captures, but it never states the situations in which to choose it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a five-step workflow covering installation, client wiring, redaction, reading errors and an optional self-healing cron."
+        "reason": "The workflow lists numbered steps from installing the component through enabling the optional self-healing cron."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no worked examples, only commands, component names and rules."
+        "reason": "The skill includes no code samples or worked examples of setup or reading errors."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states rules on redaction, data residency, sampling and cost, and notes that capturing production errors needs a deployed cloud app."
+        "reason": "The rules name limits, including redaction being mandatory, data staying in the deployment, sampling and capping, and needing a deployed cloud app for prod errors."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It reads data through the Convex CLI and may hand fixes to ai-runner to open pull requests, which goes beyond reading errors alone."
+        "reason": "Setup needs only install and client wiring, but the optional cron hands errors to ai-runner to open fix pull requests, which reaches beyond what setup alone requires."
       }
     }
   },

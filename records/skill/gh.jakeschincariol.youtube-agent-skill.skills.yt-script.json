@@ -35,10 +35,10 @@
     }
   ],
   "signals": {
-    "stars": 10000,
-    "starTrend": 0.15,
+    "stars": 11000,
+    "starTrend": 0.18,
     "starsGained30d": 0,
-    "adoption": 2700,
+    "adoption": 2800,
     "sentiment": 0.25,
     "release": false,
     "nameValid": true,
@@ -63,12 +63,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds YouTube script writing and hook scoring, which none of the listed session rules, review, repository setup or maintenance capabilities cover."
+    "reason": "It writes video content for a channel, while CedarLoom handles coding repositories and agent workflows, so the two share no capability and this skill adds a separate writing tool."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 77.05,
     "parts": [
@@ -201,17 +201,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Writes a YouTube video script from a raw idea by drafting five hook options from 21 formulas, scoring them with a bundled script, then producing a beat-by-beat spoken script with on-screen cues. It reads a saved voice profile first and asks for sample videos if none exists.",
+    "text": "Writes a YouTube video script from a raw idea, scoring hook options against 21 formulas, then producing the full spoken script with on-screen cues marked beat by beat.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "6259501f2551677017fd565862dabfa79cba9cdd6d7652a141b661d37b010275",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
   "instructionHash": "829a05fefea4e78b3822addae2a2ee8fdce17d19a64042ebac9abb00e4dedcd7",
   "kind": "skill",
@@ -266,27 +265,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description names clear triggers such as a request for a video script, a hook or an opening line."
+        "reason": "The description lists clear triggers, such as a request for a video script, a hook, an opening line or a first fifteen seconds."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a numbered shape from hook through turn, body, payoff and close, plus a fixed list of outputs."
+        "reason": "The text gives a numbered shape for the script and a list of what to hand back to the user."
       },
       "examples": {
-        "answer": "no",
-        "reason": "it shows only two command lines and includes no worked script, sample hook or sample output."
+        "answer": "partly",
+        "reason": "It names hook formulas and on-screen cue markers, but it includes no worked example script or sample hook."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it forbids invented figures and publishing, but it does not name the cases where the scoring or voice profile fails."
+        "reason": "It says nothing publishes without the user and that missing figures must be asked for, but it names no wider limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it needs only to run its bundled Python scripts and to read or write the voice profile file."
+        "reason": "It runs only its bundled hook scorer on a local text file, which fits the task of ranking hook lines."
       }
     }
   },

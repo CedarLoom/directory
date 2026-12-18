@@ -72,12 +72,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the plugin's agent orchestration capability of running implementation work in isolated agents to keep the main context small."
+    "reason": "Shares the idea of delegating implementation work to isolated subagents, which CedarLoom also uses for its per-issue workers and fresh review agents."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 61.87,
     "parts": [
@@ -213,13 +213,13 @@
     "github"
   ],
   "summary": {
-    "text": "Tells Claude to hand implementation work to subagents when the user asks to build or implement something, so the main session keeps its context small. It gives a table of when to use an agent, an example prompt and trigger words.",
+    "text": "Tells the main session to hand implementation work, such as multi-file edits and plan phases, to subagents so its own context stays small. Simple one-line fixes and quick config changes stay in the main session.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "e97bd567459d1fbd59202c3c5561fc1198b347010625a1a5ef84f3931272cdac",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d07ff4b06b62f43771bc0c927d0211b734d6149e",
   "instructionHash": "0d5315cc497e9ea6829dac5b1498ed717ddc402ea5f1d6c3eac8b8ff5a4b5bfc",
   "kind": "skill",
@@ -264,27 +264,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states that it applies when the user asks to implement something and lists trigger words and task types."
+        "reason": "it states which task types call for an agent and lists trigger words such as implement and build."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It describes a spawn-and-summary pattern and an example prompt but gives no numbered procedure for running the work."
+        "reason": "it describes a delegation pattern and what to tell the agent, but gives no numbered procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a full example prompt showing how to direct an agent to implement a plan phase."
+        "reason": "it includes a full example prompt for implementing a plan phase."
       },
       "limits": {
         "answer": "partly",
-        "reason": "A table names tasks where agents are not worth the overhead, but it states no risks or failure handling."
+        "reason": "it names cases where a direct edit is better, but it names no risks of delegating work."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The text requests no tool permissions and only directs the use of implementation agents for implementation tasks."
+        "reason": "it grants no tools and only tells the main session to spawn implementation agents for implementation tasks."
       }
     }
   },

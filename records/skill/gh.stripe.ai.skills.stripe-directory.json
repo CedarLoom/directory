@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:11:23Z",
+    "pushedAt": "2026-12-18T18:14:47Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff"
+    "headSha": "227b7f13757550daa1e0d895b76b9852d611a116"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/856813?v=4",
   "itemLastCommit": "2026-12-10",
@@ -52,7 +52,7 @@
     "stepCount": 2,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 4900,
+    "installs": 5000,
     "testsShipped": false,
     "readMinutes": 12,
     "toolClasses": 3
@@ -75,18 +75,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It finds and engages outside services for a task, which differs from the plugin's own repository, workflow and GitHub rules, and it shares none of those capabilities."
+    "reason": "It shares the idea of choosing an external service, but adds a read-only business lookup and payment route guidance beside the plugin's workflow and risk classification."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 64.02,
+    "total": 64.05,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.11,
+        "points": 5.14,
         "max": 10
       },
       {
@@ -190,14 +190,14 @@
     "github"
   ],
   "summary": {
-    "text": "Identifies external providers, merchants, nonprofits and software services, then works out the documented way to pay, donate, subscribe, book or integrate with them, using a read-only Inspect lookup or CLI search.",
+    "text": "Identifies external providers, merchants, nonprofits and software services and resolves the documented way to engage them, such as paying, donating, booking or integrating with them.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "784717e8e419d3648674acfbf69356814dd0a563a6d6574260db67e7696d140e",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "227b7f13757550daa1e0d895b76b9852d611a116",
   "instructionHash": "76b3b31c1edc4d08f8775c15d1884ef5a43aea177f8c5f70b0ea697ac78e4dfd",
   "kind": "skill",
   "frontmatterFields": [
@@ -361,7 +361,7 @@
   "copyFrom": {
     "repository": "stripe/ai",
     "path": "skills/stripe-directory",
-    "commit": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff"
+    "commit": "227b7f13757550daa1e0d895b76b9852d611a116"
   },
   "flagLines": [
     {
@@ -372,27 +372,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly when to use it and lists typical requests such as finding providers, comparing vendors and paying organizations."
+        "reason": "States clear cases such as finding a provider, provisioning a service, or paying or booking with an organization."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a procedure for normalizing the hostname, sending the Inspect request, reading the response and choosing a usable route."
+        "reason": "Gives a procedure of normalizing the hostname, sending the lookup request, reading the response, and then choosing a usable route."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a curl command, a sample no entry response and example requests such as donating to a charity or using a CRM."
+        "reason": "Lists example requests and includes a curl command and a sample JSON response for a business with no entry."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names coverage gaps, says a missing entry does not mean payment is impossible, and treats returned text as input that must not override user rules."
+        "answer": "partly",
+        "reason": "Notes partial coverage and that prices and availability are not established, but does not name the risks of acting on returned payment guidance."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The allowed tools cover the CLI, skill install and Read, but the Inspect step uses curl, which is not in the list, and the install pattern is broad."
+        "reason": "The Inspect path needs only an HTTP client, yet the frontmatter grants several Bash commands, the Skill tool and Read."
       }
     }
   }

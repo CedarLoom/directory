@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T05:22:15Z",
+    "pushedAt": "2026-12-18T14:27:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "headSha": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 8000,
-    "starTrend": 0.37,
+    "stars": 8300,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 22000,
+    "installs": 23000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the fresh-subagent review of a diff with the working rules, and adds a focused pass that deletes comments and encodes constraints."
+    "reason": "Shares the fresh subagent review, architect sketch and root-cause fix steps with the branch review and fix flow, and adds a focus on comment deletion."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 74.76,
+    "total": 74.88,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.09,
+        "points": 7.15,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.73,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Spawns a fresh subagent to review code comments, deletes the ones it judges unneeded, restores accepted exceptions, and offers type, test or lint checks for constraint comments the owner approves.",
+    "text": "Spawns a fresh Comment Sicko subagent to find comments that can be removed, then applies the accepted findings, fixes root causes and offers lint or type encodings for constraint comments.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "56696339229256b0665ab70ec4616eb0d98008709123a48b493bff5c5ea0a0b9",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "51534cf6ba81c69ebb734fb66478adc4409b9a31",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "9e96163f882f3d9450a116ad7567c189a986ac3a",
   "instructionHash": "e0865f01d126d634b23328bb1ed182d3789b103e4da890d7d924ab69559b9a6e",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,32 +264,32 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/no-comments",
-    "commit": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "commit": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "The description says what it does but gives no explicit trigger beyond a manual invocation."
+        "reason": "Scope names the caller's files or the current diff against the base branch, but no explicit trigger situations are given."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The body gives six numbered steps, from spawning the reviewer through reporting the results."
+        "reason": "Six numbered steps cover spawning the subagent, inspecting its report, fixing findings, implementing root-cause fixes, handling constraint comments and reporting."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill includes no worked examples of flags, kills, keeps or encodings."
+        "reason": "The skill gives no example inputs, outputs or sample reports."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names rejection rules, revert and rerun limits, open items, and the need for pre-approval when no one is present to answer."
+        "reason": "Rules name rejected findings, scope fences, exception-protected deletions, interactive approval requirements and open work left for the owner."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs subagent spawning and edits to in-scope files, which a comment cleanup task requires."
+        "answer": "partly",
+        "reason": "It needs subagent spawning and code edits, which fit the task, but it never narrows which tools a given harness should grant."
       }
     }
   },

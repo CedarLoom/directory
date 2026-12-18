@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Covers Convex component design, while the plugin provides session rules, risk-based build and review flows and GitHub pull request handling for any change in a repository."
+    "reason": "It adds a Convex component design workflow that none of CedarLoom's capabilities cover, while its setup and watcher features work on repositories in general."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -206,13 +206,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides an agent in building reusable Convex components that own isolated tables and backend functions, exposing a small API that the app calls through its own wrapper functions.",
+    "text": "Guides an agent through building reusable Convex components with isolated tables, a small app-facing API and wiring into an app. It covers local, packaged and hybrid shapes, with rules on authentication, environment access and component boundaries.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "0f372b0f810411a8986533df365866e4cf6f4ea483f787a50ba191df94125ba2",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "88e082748949c4b7f7e563213aeed290fb7b499546dc47c7d31ab8aec2905223",
   "kind": "skill",
@@ -267,27 +267,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly when to use it, listing new components, reusable backend modules, integrations and component boundary work."
+        "reason": "It states clear when to use and when not to use lists."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered workflow walks through choosing the shape, planning tables and functions, wiring the app and running codegen."
+        "reason": "It gives a numbered workflow from planning through wiring and running codegen."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a full component skeleton with schema, functions, app wiring and a wrapper, plus good and bad patterns."
+        "reason": "It includes a full component skeleton with schema, functions and app wrappers, plus bad and good patterns."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It has a When Not to Use list and Critical Rules covering auth, env access, ID types, HTTP routes and pagination."
+        "reason": "It names when not to use the skill and lists critical boundary rules that limit what components can do."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It asks the agent to run npx convex dev and create files, but it does not state any explicit tool grant or limit on what the agent may touch."
+        "answer": "yes",
+        "reason": "It only needs to write component files and run the Convex dev command, which fits its task."
       }
     }
   },

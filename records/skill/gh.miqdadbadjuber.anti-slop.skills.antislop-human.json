@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 12000,
-    "starTrend": 0.06,
+    "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 760,
     "sentiment": 0.75,
@@ -78,12 +78,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Loads beside the core rules as an add-on, and its UI review sits apart from the core's audit pass for instructions and code, while its contrast checker is extra."
+    "reason": "Adds UI accessibility depth and a contrast checker, which the listed audits and maintenance passes do not provide on their own."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 79.37,
     "parts": [
@@ -216,17 +216,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Human and accessibility skill for UI work that covers contrast, keyboard use, focus, states and mobile details, with a contrast checker that computes WCAG ratios by formula, reference table or script.",
+    "text": "Accessibility skill for UI work covering contrast, keyboard use, focus, states and interaction affordances, with a contrast checker offered as a formula, reference table and script.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "706a8e1f0228c83a29cae194761ee87af3ee738a9f9f4ebaa8373fa39ecfbb77",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "823aa67efe896817bc6699769dd778f0dea04059",
   "instructionHash": "aa201b2cd3c1e528d2496d372a6293104b6953dbd481e2a44b98968c78ece550",
   "kind": "skill",
@@ -286,27 +285,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening section say to load it whenever a task builds or edits UI, together with the core file."
+        "reason": "It states it should be loaded with the core whenever a task builds or edits UI, and it says when to use the contrast checker."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Each entry gives a Tell, Why and Fix, and the contrast section gives a numbered formula with clear calculation steps."
+        "reason": "It gives a stepwise contrast formula and a Tell, Why and Fix procedure for each pattern it covers."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The text gives hex color examples, a sample script call with output, and a reference table of computed pairings."
+        "reason": "It includes a script command with sample output, a worked near-threshold case and a reference table of common color pairings."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It notes that the script is optional and that near-threshold pairings need the formula, but the visible text does not state wider limits or risks."
+        "answer": "yes",
+        "reason": "It names its scope, says the reference table is no substitute for computing unlisted pairings and states that the script is optional."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Python execution and file reads fit the contrast checker, but Write and Edit are broader than a review skill strictly needs."
+        "reason": "Python execution is needed for the script, but Write and Edit go beyond the checker, though editing UI is part of the task."
       }
     }
   },

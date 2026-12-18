@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-06-11",
@@ -57,7 +57,7 @@
     "stepCount": 6,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 8100,
+    "installs": 8200,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares the fresh-subagent idea with the branch diff reviewer, but it weighs decisions and tradeoffs rather than reviewing diffs or running the pull request flow."
+    "reason": "It adds multi-voice decision making under ambiguity, which none of the listed capabilities does, though it shares the fresh subagent isolation used for branch review."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 88.74,
+    "total": 88.75,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.78,
+        "points": 5.79,
         "max": 10
       },
       {
@@ -191,14 +191,14 @@
     "github"
   ],
   "summary": {
-    "text": "Convenes four advisors, the in-context Claude plus Skeptic, Pragmatist and Critic subagents, for ambiguous go or no-go calls and tradeoffs. Subagents see only the question and compact context, and the verdict keeps dissent visible.",
+    "text": "Convenes four voices, one in the main context and three fresh subagents, to weigh ambiguous decisions and tradeoffs through structured disagreement before giving a verdict. It is not meant for code review or implementation planning.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "fe91bc4c567af45084ebac452fed34804b4ff3bf816818bd5a5fe1b9135eb001",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
   "instructionHash": "7de0e8339f833ce02f32be64ff3cdf822799ffd4e4d9d3c63bb465365655efb0",
   "kind": "skill",
   "frontmatterFields": [
@@ -237,32 +237,32 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/council",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists clear conditions and examples for when to convene the council and when not to."
+        "reason": "The skill states when to use council and gives a table of alternatives for other cases."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives six numbered workflow steps, from extracting the question to presenting a compact verdict."
+        "reason": "It gives six numbered workflow steps with a prompt shape for the subagents."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes sample decisions and a worked example question with the likely shape of each voice."
+        "reason": "It includes sample decision questions and an example of the expected council output."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It names what the skill is not for and a one-round default, but does not discuss cost, latency or the risk of a poor verdict."
+        "answer": "yes",
+        "reason": "It names its limits, such as one round by default and a list of anti-patterns to avoid."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It launches subagents and may update GitHub or Linear issues, but it does not name the tools it needs or limit them."
+        "reason": "Subagents receive only the question and relevant context, but the skill does not state which tools they may use."
       }
     }
   }

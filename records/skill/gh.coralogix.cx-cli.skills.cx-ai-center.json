@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-11-03",
@@ -56,7 +56,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5300,
+    "installs": 5500,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Coralogix AI Center telemetry and configuration access that the plugin's session rules, change workflow and GitHub automation do not provide."
+    "reason": "It adds Coralogix AI Center telemetry queries and configuration management, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 82.71,
+    "total": 82.76,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.22,
+        "points": 5.27,
         "max": 10
       },
       {
@@ -192,14 +192,14 @@
     "github"
   ],
   "summary": {
-    "text": "A skill for questions and actions about AI and GenAI applications in Coralogix, covering their GenAI span telemetry and AI Center configuration of apps, evaluations, policies and model pricing via the cx CLI.",
+    "text": "Answers questions about Coralogix AI Center apps from configuration and GenAI telemetry, and manages their evaluations, policies and model pricing through the cx CLI, with confirmation before writes.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "540adc2d245006623fa87c465339d7c73fcfff3c613319f280a6fff86fe656db",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "instructionHash": "efe4067d1d229d862649be3bccfe9296b33f0579afebfb336c89637388db36d0",
   "kind": "skill",
   "frontmatterFields": [
@@ -249,32 +249,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-ai-center",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies to any question or action about AI or GenAI applications, agents or their telemetry."
+        "reason": "It states that it applies to any question or action about the user's AI or GenAI applications or agents."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a source-matching rule, read and write command groups, and a confirmation sequence before any write."
+        "reason": "It gives a procedure for each write, from describing the operation to confirming it and then running it."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It gives example questions mapped to config or telemetry and lists concrete cx commands with their arguments."
+        "answer": "partly",
+        "reason": "It gives example questions mapped to a data source and query commands, but the full examples sit beyond the shown text."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names the confirmation gate, read-only mode, the absence of delete commands and the team-wide scope of model pricing."
+        "reason": "It names its limits, including the lack of delete commands, the read-only mode and the rule to read transcripts for content questions."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs the cx command line and can change AI Center configuration, though writes require explicit owner approval first."
+        "reason": "It needs the cx CLI with write commands, which are gated behind explicit user approval and risky-command settings."
       }
     }
   }

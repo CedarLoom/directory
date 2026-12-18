@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:54:08Z",
+    "pushedAt": "2026-12-18T15:28:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.5.18",
@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Maestro UI testing on remote iOS simulators, which the session rules, build flows and review steps do not cover."
+    "reason": "Adds iOS UI test runs on remote simulators, separate from the plugin's review, repository setup and watcher duties, though it also reports tool failures as feedback."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 78.97,
     "parts": [
@@ -215,17 +215,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Runs Maestro YAML UI flows against a remote Limrun iOS simulator through the lim ios maestro command, covering setup, running, Expo builds, flow gotchas and cleanup, from any operating system.",
+    "text": "Runs Maestro YAML test flows against a remote Limrun iOS simulator through the lim command line tool, covering setup checks, example flows, Expo dev-client notes and selector and troubleshooting tips.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "426a1a1a339795552ad9c3eb494d5eb03c95f4cd5a9a8ae995b6c7c2552d7001",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757",
   "sinceLastRating": {
     "commit": "dd6586e5ca8464d65082b776a78050e901f96195",
@@ -392,27 +391,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it applies to running, writing or debugging Maestro flows on iOS and points to other skills for Detox or direct simulator control."
+        "reason": "The description and body name clear triggers, such as running or writing Maestro flows on iOS and migrating an existing suite."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered prerequisites, a setup check, run commands and cleanup steps."
+        "reason": "It gives an ordered setup check, then run, instance setup, Expo and cleanup procedures with commands."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a complete hello flow file and several lim ios maestro command lines."
+        "reason": "It includes a complete hello flow in YAML and several lim command invocations."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It lists iOS only, unsupported Maestro commands, the https requirement and fleet timing variance."
+        "reason": "It states iOS only, unsupported Maestro commands, the Java 17 requirement and the rule against passing certain flags."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It directs use of lim commands including instance creation and deletion and feedback submission, which goes beyond running tests."
+        "reason": "It needs shell access and the lim CLI with auth, and it also deletes instances and submits feedback, which goes beyond running tests."
       }
     }
   },

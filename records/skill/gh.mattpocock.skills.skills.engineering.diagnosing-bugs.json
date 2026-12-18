@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:23:59Z",
+    "pushedAt": "2026-12-18T14:01:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "61703f8f71d668e40369940cc95e0d758d02e67b"
+    "headSha": "349eb107553f051004ac8fb48323ba4e0e804193"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "itemLastCommit": "2026-10-07",
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a bug diagnosis method that the plugin's build and fix flow does not cover, and it asks the owner to redact secrets before command output is shown."
+    "reason": "It adds a debugging method for hard bugs and slow regressions, while the plugin's build, review and fix flow governs how the resulting change is made and checked."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 86.84,
     "parts": [
@@ -213,13 +213,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Skill for diagnosing hard bugs and performance regressions, starting by building a tight pass or fail feedback loop, then reproducing, minimising, testing ranked hypotheses and adding a regression test before the fix.",
+    "text": "Guides an agent through a disciplined loop for hard bugs and performance regressions, building a fast repro before ranked hypotheses and a regression test before the fix. Secrets are redacted from shown output.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "1c04f51bbfc2f170001679cb867d628537eaf355331f4a7a4c311299bd734bfd",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "e97e31de184ea4fd6a481390934a52cd2df33537cc17f6f8fc3a67f80b1b3076",
   "kind": "skill",
@@ -274,27 +274,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body say to use it when the user asks to diagnose or debug, or reports something broken, throwing, failing or slow."
+        "reason": "It states clearly that it applies when the user says diagnose or debug this, or reports something broken, throwing, failing or slow."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives five ordered phases, each with its own checks, from feedback loop through to fix and regression test."
+        "reason": "It gives ordered phases covering the feedback loop, reproduction and minimising, hypotheses, instrumentation, and fix with regression test."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It lists ten kinds of feedback loop and a hypothesis format, but gives no worked example of a full diagnosis."
+        "reason": "It lists loop types and a hypothesis format, but includes no worked example of a full diagnosis."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It says to stop and ask the user when no loop can be built or redacted output is not enough, but it does not state a scope boundary."
+        "answer": "yes",
+        "reason": "It requires redacting secrets, asks the user when redacted output is insufficient, and says to stop and ask when no loop can be built."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs to run commands, browsers and debuggers, which the task requires, and it asks permission before adding production instrumentation, but it sets no explicit tool limit."
+        "reason": "No tool list is given, yet it implies running commands, adding logs, using a debugger and git bisect, which exceeds a read-only task."
       }
     }
   },

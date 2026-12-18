@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T07:45:52Z",
+    "pushedAt": "2026-12-18T15:43:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "42c2d124ccb62d32d3b7dd8af480dedc4dcec46f"
+    "headSha": "c06841ef69327d3007203e249266ce7597d96f79"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/74989412?v=4",
   "itemLastCommit": "2026-11-20",
@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds library documentation lookup and Context7 MCP setup, which none of the listed capabilities provide, though it could support the dependency review."
+    "reason": "It adds library documentation lookup, which none of the plugin's capabilities provide, and its editor setup step only partly resembles the repository setup capability."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.18,
     "parts": [
@@ -185,14 +185,14 @@
     "github"
   ],
   "summary": {
-    "text": "Explains how to use the ctx7 command line tool to look up current documentation for software libraries and to set up Context7 for an AI coding agent's editor, including login and API key options.",
+    "text": "The skill teaches an agent to use the ctx7 command line tool to fetch current library documentation through Context7, and to set up Context7 MCP for editors such as Claude Code and Cursor, with login and API key options.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "d3c68891e0ac6f2bda3bd1f7e3efcd863cddbaef911c87fa2cfddca18fc0a2b3",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "42c2d124ccb62d32d3b7dd8af480dedc4dcec46f",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c06841ef69327d3007203e249266ce7597d96f79",
   "instructionHash": "aa129657075220eb75ae3f60923ad31d6c02af4c1e43ede94c9564906e4bb207",
   "kind": "skill",
   "frontmatterFields": [
@@ -311,7 +311,7 @@
   "copyFrom": {
     "repository": "upstash/context7",
     "path": "skills/context7-cli",
-    "commit": "42c2d124ccb62d32d3b7dd8af480dedc4dcec46f"
+    "commit": "c06841ef69327d3007203e249266ce7597d96f79"
   },
   "flagLines": [
     {
@@ -322,27 +322,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists clear triggers such as mentions of ctx7 or Context7, needs for current library docs, and editor setup requests."
+        "reason": "The description names the triggers, including the ctx7 or Context7 mentions and needs for current library docs or editor setup."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the text gives install commands and a two-step flow of resolving the library ID before fetching docs."
+        "reason": "It gives install commands, a two-step library lookup and fetch flow, and setup and login commands in order."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "the quick reference shows command lines, but there are no worked examples with inputs and expected outputs."
+        "answer": "yes",
+        "reason": "It includes a quick reference with command examples and a short list of common mistakes with correct forms."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it notes that login is needed for setup and higher rate limits, but it does not state limits on documentation accuracy or other risks."
+        "reason": "It notes that setup needs login or an API key and that library IDs need a slash prefix, but it does not describe token storage risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it needs only the ctx7 CLI, its login or API key and a browser for OAuth, which fit a documentation and setup task."
+        "reason": "It needs the CLI installed, a browser login and stored tokens, which fit the task of fetching docs and configuring Context7."
       }
     }
   }

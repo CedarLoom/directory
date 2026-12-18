@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-08-12",
@@ -57,7 +57,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 8300,
+    "installs": 8400,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the audit of agent instructions and configuration with the setup and audit capabilities, but adds a dedicated external scanner with graded reports and CI output."
+    "reason": "It audits agent instructions and settings and can apply fixes, which the Directory's audit capability also does for instructions and code."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 87.31,
+    "total": 87.32,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.81,
+        "points": 5.82,
         "max": 10
       },
       {
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "Scans the Claude Code configuration directory for security issues, misconfigurations and injection risks using the AgentShield tool, and can apply automatic fixes to some findings.",
+    "text": "Scans the Claude Code configuration folder for security issues, misconfigurations and injection risks using the AgentShield tool, covering the CLAUDE file, settings, MCP servers, hooks and agent definitions. It can also apply auto-fixes and scaffold a fresh configuration.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "1498985291fa5d38796f4888f2abddb2c9f722176c6bd0ae80f1ff06490a02c1",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
   "instructionHash": "08c4c99c4a4da8525e9417f8bdbb8d49713d72ecfd0edd554c9ef61c66fa22c3",
   "kind": "skill",
   "frontmatterFields": [
@@ -354,32 +354,32 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/security-scan",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists clear activation triggers, such as setting up a project, changing settings or MCP configs, and periodic hygiene checks."
+        "reason": "Lists clear activation cases such as new projects, config edits before commits and periodic checks."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a clear sequence of install, scan, output format and auto-fix commands."
+        "reason": "Gives a sequence of install, scan, output format choice, optional auto-fix and CI integration."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes runnable command examples for scans, output formats, auto-fix, deep analysis and CI use."
+        "reason": "Includes concrete command lines for scans, output formats, auto-fix, init and the GitHub Action."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names prerequisites and severity grades but does not state clearly what the scan cannot detect."
+        "reason": "Explains severity grades and the API key needed for deep analysis, but does not state what the scan misses."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Auto-fix edits config files and the optional deep mode needs an API key, which goes beyond what a read-only scan requires."
+        "reason": "Needs package installs and npx runs, and auto-fix can rewrite config files, which goes beyond a read-only scan."
       }
     }
   },

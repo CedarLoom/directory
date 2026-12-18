@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.mariostosic0806.billing-watchdog.plugins.billing-watchdog",
@@ -34,12 +34,12 @@
         "vercel-ai-sdk",
         "vibe-coding"
       ],
-      "summary": "Runs offline static checks on Stripe, Postgres, Supabase and Next js code for billing bugs, Row-Level Security gaps and unpinned MCP tool definitions.",
+      "summary": "Runs 20 offline static checks on billing code for Stripe, Postgres, Supabase and ORM projects, covering credit leaks, webhook double grants, permissive tenant read policies and unpinned MCP tool definitions. It runs locally and changes no repository files.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "It adds billing, webhook and tenant-security checks for database and MCP files, beyond the general audit of instructions, docs and code."
+      "fitReason": "It adds billing, row-level security and MCP manifest checks for Stripe and Postgres code, which CedarLoom's general audit does not cover."
     },
     {
       "id": "gh.timescale.pg-aiguide._.pg",
@@ -73,11 +73,11 @@
         "postgresql",
         "skills"
       ],
-      "summary": "Claude Code plugin that gives coding assistants curated PostgreSQL practice skills and semantic search over PostgreSQL, TimescaleDB and PostGIS manuals. It is also served through a public MCP server that other AI coding agents can use.",
+      "summary": "Gives Claude Code PostgreSQL skills and semantic search over the PostgreSQL, TimescaleDB and PostGIS manuals, so generated Postgres code follows current patterns and constraints.",
       "agents": [
         "claude-code"
       ],
-      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover."
+      "fitReason": "It shares only the plugin mechanism of loading guidance into sessions, and adds PostgreSQL reference knowledge and search that none of these capabilities provide."
     },
     {
       "id": "gh.bytebase.dbhub.skills.dbhub",
@@ -86,11 +86,11 @@
       "owner": "bytebase",
       "repo": "dbhub",
       "score": 74,
-      "stars": 4157,
+      "stars": 4162,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T06:42:18Z",
+      "pushedAt": "2026-12-18T10:56:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -115,14 +115,14 @@
         "sqlite",
         "sqlserver"
       ],
-      "summary": "Guide for querying databases through the DBHub MCP server. It sets an explore first routine that inspects schemas, tables and columns before running SQL through its object search and SQL execution tools.",
+      "summary": "Guides an agent to query databases through the DBHub MCP server by exploring schemas and tables first, then running SQL with the right detail level and per-source tool names.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds database querying guidance for an MCP server, a capability outside the plugin's session rules, change classification and GitHub workflow tools."
+      "fitReason": "Adds database query guidance beside the CedarLoom capabilities, which do not cover querying databases through an MCP server."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgis-tables",
@@ -156,14 +156,14 @@
         "postgresql",
         "skills"
       ],
-      "summary": "Reference skill for designing PostGIS spatial tables. It covers geometry and geography types, coordinate systems, spatial indexing and performance patterns for location-based applications.",
+      "summary": "Skill that guides the design of PostGIS spatial tables, covering geometry types, SRID choice, GiST indexing and performance patterns for location data in PostgreSQL 15 or later.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide."
+      "fitReason": "Adds PostGIS schema guidance that none of CedarLoom's capabilities cover, beside its repository setup, review and watcher flows."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgres-tables",
@@ -197,14 +197,14 @@
         "postgresql",
         "skills"
       ],
-      "summary": "Offers general PostgreSQL table design guidance covering data types, constraints, indexes, JSONB, partitioning and row-level security. It applies when creating or changing tables and choosing indexes.",
+      "summary": "Reference guide for PostgreSQL table design covering data types, constraints, indexes, JSONB patterns, partitioning and row-level security.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository."
+      "fitReason": "It adds PostgreSQL table design guidance, while the plugin's capabilities cover workflow, risk checks, repository setup and maintenance rather than database schema rules."
     }
   ]
 }

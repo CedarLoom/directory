@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It covers Convex schema rehearsal on preview copies, which none of the plugin's capabilities do, though it shares the owner's explicit approval before production changes."
+    "reason": "It shares the idea of an explicit owner yes before production changes, but adds a Convex schema rehearsal on a preview copy with snapshot rollback that none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 62.54,
+    "total": 62.56,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Rehearses a Convex schema change and data backfill on a preview deployment seeded from a production snapshot, checks that the change passes, then applies the same steps to production with the snapshot kept for rollback.",
+    "text": "Rehearses a Convex schema change and its data backfill on a preview deployment seeded from a production snapshot, then promotes the proven steps to production with the snapshot kept for rollback.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "d8c55a02ed1797a691f82783f95ad4b18f8c22a4dbbb594ff0774b5439031f7a",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "986591874d9001f4a28a8a7d0dc1105af908793b40228e862bc3390ec523c66c",
   "kind": "skill",
@@ -261,27 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states it is for rehearsing a live-app schema change with a backfill and points plain migration guidance to another skill."
+        "reason": "It states clearly that it is for a live-app schema change with a backfill and points to migrate for cases without live data."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it lists numbered steps from preconditions through snapshot, preview rehearsal, verification, promotion and cleanup."
+        "reason": "It gives a numbered workflow from the precondition through snapshot, preview, rehearsal, verification, promotion and cleanup."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows command lines for each step but has no separate worked example."
+        "reason": "It shows the exact commands inline for each step, but it has no separate worked example of a full run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names the paid preview feature, the data lost on a snapshot restore, the preview expiry and the handling of sensitive exports."
+        "reason": "It names the paid-tier preview key requirement, the loss of data written after the snapshot, preview expiry and the need to keep the snapshot private."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "it needs deploy keys, production deploys and export of real data, which the task requires but which is broad."
+        "answer": "yes",
+        "reason": "It needs deploy and import access only for the Convex steps, and production writes are held behind the owner's explicit yes."
       }
     }
   },

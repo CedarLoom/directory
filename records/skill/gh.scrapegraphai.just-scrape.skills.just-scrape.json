@@ -86,12 +86,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "The skill adds web search, scraping and page monitoring tools that the Directory's workflow capabilities do not cover, and it needs its own CLI install and API key."
+    "reason": "Adds web search, scraping and page monitoring through a separate CLI, which none of the plugin's own capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 66.77,
     "parts": [
@@ -228,13 +228,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Lets Claude search the web, scrape pages into markdown, HTML or screenshots, extract structured JSON from a prompt, crawl site sections and monitor pages for changes through the just-scrape CLI and ScrapeGraph AI API.",
+    "text": "Lets an agent search the web, scrape pages into markdown or other formats, extract structured JSON, crawl site sections and monitor pages for changes through the just-scrape CLI and ScrapeGraph AI API.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "fed1243d2d91d9df8b8d3a8a6871b7def247a5e1349fda64052e54694202b236",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a3d179ffe2695c5bb7aacffec2c6018d3d9f056e",
   "instructionHash": "b1e0a697545537100e30cebf9ce702cc4dc39b8d4e1bc6e247bca377c454e543",
   "kind": "skill",
@@ -791,27 +791,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists the specific user requests that should load the skill."
+        "reason": "The description lists explicit triggers such as searching the web, scraping a URL, crawling docs and monitoring a page."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a five-level escalation order and a setup sequence of install, validate, credits and a small test request."
+        "reason": "The skill gives an escalation workflow from search to monitor, a command table and a setup check before real work."
       },
       "examples": {
         "answer": "yes",
-        "reason": "each command has a runnable bash example covering search, scrape, extract, crawl, monitor, history and credits."
+        "reason": "Each command group includes concrete example invocations with options for formats, schemas, crawls and monitors."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it advises on credits, crawl bounds and avoiding redundant fetches but does not name failure modes or the risks of scraping pages."
+        "reason": "It notes credit consumption, advises setting page and depth caps before broad crawls and avoids redundant fetches, but names no clear failure or misuse risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it requests only Bash, which the just-scrape CLI needs to run."
+        "reason": "It asks only for Bash, which the CLI commands need, and no other tools."
       }
     }
   },

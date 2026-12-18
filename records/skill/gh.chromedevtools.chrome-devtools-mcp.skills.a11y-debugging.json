@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:35:19Z",
+    "pushedAt": "2026-12-18T13:00:55Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "chrome-devtools-mcp-v1.16.0",
-      "date": "2026-12-09"
+      "tag": "chrome-devtools-mcp-v1.17.0",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "0116ba240d85927f6ae3e571a4b2b368f2b6b4eb"
+    "headSha": "a14ac44b81cbfbdd98be13913bcfa86859a15a2c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11260967?v=4",
   "itemLastCommit": "2026-10-15",
@@ -57,7 +57,7 @@
     "stepCount": 25,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 5700,
+    "installs": 5800,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -74,20 +74,20 @@
     "puppeteer"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the audit and check flow of the Directory's review and maintenance passes, but adds browser-driven accessibility testing that CedarLoom does not perform itself."
+    "reason": "It checks rendered web pages rather than repository instructions, docs and code, so it shares only the idea of running audits and adds browser-based accessibility checks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 85.31,
+    "total": 85.34,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.31,
+        "points": 5.34,
         "max": 10
       },
       {
@@ -216,16 +216,17 @@
   "provenance": [
     "official-marketplace",
     "community-marketplace",
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Accessibility debugging skill that drives Chrome DevTools MCP to run Lighthouse audits, read browser issues, check headings, labels, focus order, keyboard navigation, tap target sizes and color contrast.",
+    "text": "Guides an agent through accessibility debugging of a web page with Chrome DevTools tools, covering a Lighthouse audit, browser issue checks, heading and landmark structure, labels, keyboard focus, tap target sizes and color contrast.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "0652a5e35845231c61765412bab0d201e2670210ee449ae225389e7b20202be0",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a878bcad39584337e055778353246820deafa7c0",
   "instructionHash": "26bf0a32b713c19e53a2e1d95dfd52b774dc72c17c5de8134064f8aaff88e3d6",
   "kind": "skill",
@@ -278,6 +279,32 @@
     "commit": "a878bcad39584337e055778353246820deafa7c0"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the core section state clearly when to use it, such as testing semantic HTML, ARIA labels, focus states and color contrast."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Section 1 to 8 give numbered workflow steps with specific tool calls and parameters for each check."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives concrete tool parameters and one shell command, but few complete worked examples of a run."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes that headless environments may lack native contrast reports and that screenshots cannot give exact contrast ratios, but it names no wider limits."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "Every tool it names, such as take-snapshot, press-key and lighthouse-audit, serves page inspection, which is what the task needs."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

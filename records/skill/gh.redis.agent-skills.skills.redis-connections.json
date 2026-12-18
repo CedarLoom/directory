@@ -52,7 +52,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3900,
+    "installs": 4000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -67,18 +67,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Redis client tuning guidance that none of the listed capabilities cover, beside the session rules and repository workflows."
+    "reason": "It adds Redis client guidance that none of the plugin's capabilities cover, sharing only the general idea of rules for agents to follow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.81,
+        "points": 4.85,
         "max": 10
       },
       {
@@ -182,13 +182,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guidance for Redis clients on connection pooling, pipelining, SCAN in place of slow commands, client-side caching and socket timeouts, aimed at redis-py, Jedis, Lettuce and NRedisStack users.",
+    "text": "Guidance for efficient Redis client use, covering connection pooling and multiplexing, pipelining, client-side caching with RESP3, avoiding slow commands like KEYS, and setting connect and read timeouts.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "b9eef0b4afed9a44367aec6c4732e7e03b44096303c8d5f3a442bee3a7774a39",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
   "instructionHash": "4d5ffd70e10949e4061b3da528634d75dc202fca70fefed4263f15d7aeb7441d",
   "kind": "skill",
@@ -260,27 +260,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It clearly lists when to apply it, such as configuring a client, batching commands, iterating keys or setting timeouts."
+        "reason": "The description and body list specific triggers, such as configuring a client, batching commands, iterating keyspaces and setting timeouts."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives sectioned, ordered guidance covering pooling, pipelining, SCAN, client-side caching and timeouts."
+        "reason": "Each section gives a concrete procedure, such as choosing pooling or multiplexing, then batching calls with pipelining."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes Python snippets for connection pools, pipelines, SCAN loops, RESP3 caching and timeout settings."
+        "reason": "Each section includes Python code snippets for pool setup, pipelining, SCAN loops, client caching and timeout settings."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names some caveats, such as skipping caching for write-heavy data and not using blocking commands on multiplexed connections, but gives no overall scope limits."
+        "reason": "It notes when caching and blocking commands fail, but has no dedicated limits section on client or version differences."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only gives client guidance and requests no tools or permissions beyond what its task needs."
+        "reason": "The skill requests no tools and only gives written guidance, so it asks for no more access than its task needs."
       }
     }
   }

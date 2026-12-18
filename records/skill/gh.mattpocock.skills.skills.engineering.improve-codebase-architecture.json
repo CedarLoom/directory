@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:23:59Z",
+    "pushedAt": "2026-12-18T14:01:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "61703f8f71d668e40369940cc95e0d758d02e67b"
+    "headSha": "349eb107553f051004ac8fb48323ba4e0e804193"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "itemLastCommit": "2026-09-17",
@@ -65,14 +65,14 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds an architecture review that finds shallow modules and deepening refactors, a task beyond the listed capabilities, though it shares the code audit idea."
+    "reason": "Both audit the code and propose changes, though this skill presents refactor candidates for the owner to pick rather than applying findings."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 79.5,
     "parts": [
@@ -211,13 +211,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Scans a codebase for shallow modules and refactors that would deepen them, writes a visual HTML report of the candidates, then works through the chosen one in a guided question loop.",
+    "text": "Scans a codebase for shallow modules and friction, writes a visual HTML report of deepening candidates with before and after diagrams, then walks through a grilling session on the candidate the user picks.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f4639a639822c02c1084f5bd4156b1efe4a3298051c8e34b706b115e0fc8b487",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "9e114382a0676fb59b7f0be2b74190b2dbd765d99b49d319f7ef05c6cd8ac648",
   "kind": "skill",
@@ -262,27 +262,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "It is invoked on demand and the grilling step follows a user pick, but no explicit trigger situations are listed."
+        "reason": "The description says what it does but never states when to run it, beyond the user picking a candidate afterwards."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered process covering exploration, the HTML report and a grilling loop with domain model updates."
+        "reason": "The process is numbered in stages; explore, present the HTML report, then run the grilling loop."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes small illustrations, such as naming a module after a glossary term and a sample ADR warning callout, but no full worked case."
+        "reason": "Only short inline phrases illustrate naming, such as the Order intake module, with no worked example of a full report."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names limits such as ADR conflicts, withholding interface proposals before a pick and skipping theoretical refactors, but gives no general risk statement."
+        "reason": "It warns against re-suggesting ADR-recorded decisions and skipping theoretical refactors, but states no overall scope limits."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks for sub-agents, git log reads, temp file writes and shell commands to open the report, which exceed pure analysis though they fit the task."
+        "reason": "It needs shell commands to open the report and temp directory writes, plus sub-agent and skill calls, which go beyond pure reading."
       }
     }
   },

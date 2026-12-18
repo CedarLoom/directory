@@ -12,14 +12,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-07T12:19:45Z",
+    "pushedAt": "2026-12-18T14:55:31Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "2.8.1",
       "date": "2026-12-07"
     },
     "archived": false,
-    "headSha": "dd029146e280247526089c5e4150415211974332"
+    "headSha": "3fbdc32ffb61660f61a685aff219a2d5b6785295"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/545988?v=4",
   "itemLastCommit": "2026-11-05",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 120,
-    "starTrend": 0.03,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 8,
     "sentiment": 0.5,
@@ -56,7 +56,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 4100,
+    "installs": 4700,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 2
@@ -70,18 +70,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds SonarQube coverage lookups that CedarLoom lacks, beside its own review, audit and maintenance capabilities."
+    "reason": "It adds SonarQube coverage lookups that the listed capabilities do not cover, sitting beside the change checks and watcher flows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 72.49,
+    "total": 72.67,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.88,
+        "points": 5.06,
         "max": 10
       },
       {
@@ -212,14 +212,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Finds the files with the lowest test coverage in a SonarQube project and lists the uncovered and partly covered lines of a chosen file, using the SonarQube MCP tools with the sonar command line as a fallback.",
+    "text": "Finds files with low test coverage in a SonarQube project and lists the uncovered and partly covered lines of a chosen file, using the SonarQube MCP tools with the sonar command line as fallback.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "f02049a38117349944ec71b3f465eae27cf012a58cd1fe58e804a803c863b609",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "dd029146e280247526089c5e4150415211974332",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "3fbdc32ffb61660f61a685aff219a2d5b6785295",
   "instructionHash": "7e5e219058c72d151967c51a3c220b779839691ca4b4f074de1ef311e1ab0af1",
   "kind": "skill",
   "frontmatterFields": [
@@ -313,32 +313,32 @@
   "copyFrom": {
     "repository": "sonarsource/sonarqube-agent-plugins",
     "path": "skills/sonar-coverage",
-    "commit": "dd029146e280247526089c5e4150415211974332"
+    "commit": "3fbdc32ffb61660f61a685aff219a2d5b6785295"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states plainly that it finds low-coverage files and inspects uncovered lines, with usage lines showing each case."
+        "reason": "The description and usage section state that it finds low-coverage files or inspects a file's uncovered lines."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives four numbered steps covering project key resolution, flag parsing, the file list or line detail flow, and next steps."
+        "reason": "Flow A and Flow B give numbered steps for resolving the project key, parsing flags, calling the tools and presenting results."
       },
       "examples": {
         "answer": "yes",
-        "reason": "A usage block shows four concrete command forms, and the output tables show what results look like."
+        "reason": "A usage block shows four command examples with flags and expected results."
       },
       "limits": {
         "answer": "partly",
-        "reason": "Prerequisites and failure handling explain what must be set up and what to do when tools fail, but no clear statement of the skill's own limits appears."
+        "reason": "It names prerequisites and fallback paths, but the file is cut off and no explicit risk section appears in the shown text."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It is read-only analysis, yet it grants broad shell patterns such as sonar and container ps commands beyond what the lookup strictly needs."
+        "reason": "Read and Grep fit the task, but the wildcard sonar and container-runtime ps permissions are broader than the coverage lookups need."
       }
     }
   },

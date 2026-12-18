@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:44:01Z",
+    "pushedAt": "2026-12-17T18:34:58Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
+    "headSha": "632f781b4a1f889050af7dbf70e83375135ba1ad"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-10-27",
@@ -36,10 +36,10 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0.03,
+    "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 390,
-    "sentiment": 0.45,
+    "adoption": 400,
+    "sentiment": 0.5,
     "release": false,
     "nameValid": true,
     "descriptionLength": 125,
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a website performance audit that CedarLoom does not cover, using a browser trace and Core Web Vitals, while CedarLoom's audit capability covers instructions, docs and code."
+    "reason": "It audits a website's runtime speed rather than repository instructions or code quality, though it shares the audit and report pattern."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 79.21,
     "parts": [
@@ -210,14 +210,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Audits and optimizes website loading and interaction speed by tracing a page in Chrome DevTools, then reviewing Core Web Vitals, network requests, accessibility gaps and the build setup of the codebase. Ends with a prioritized list of issues.",
+    "text": "Audits a website's loading and interaction speed using a browser performance trace, Core Web Vitals, network requests, an accessibility snapshot and the site's code, then ranks the issues by estimated time saved.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "882902359474676fbd9fecdaed35b7eae57a7a3f5968342acc11216af0fd37f3",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
   "instructionHash": "d93fe3592f9e40012c9867253f70e9f329f3c8740873b62635c8c153bdabf8bb",
   "kind": "skill",
   "frontmatterFields": [
@@ -276,32 +276,32 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/web-perf",
-    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
+    "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and opening section name auditing, diagnosing and optimizing loading speed, interaction speed and Core Web Vitals for a website."
+        "reason": "the skill states it is for auditing, diagnosing or optimizing loading and interaction performance and Core Web Vitals scores."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill sets out five numbered phases with a progress checklist, from performance trace through codebase analysis, each with concrete tool calls."
+        "reason": "it lays out a five phase workflow with a progress checklist and specific tool calls for each phase."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it gives tool call examples for navigating, tracing and analyzing insights, plus a sample server configuration entry."
+        "reason": "it includes concrete tool call examples, insight names and a sample MCP server entry."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it notes fallbacks when trace tools are missing and skips codebase analysis for third-party sites, but it does not spell out broader risks or boundaries."
+        "reason": "it has fallbacks when trace tools are missing and asks before changing setup, but it does not state clear scope boundaries."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs browser and trace tools for its task, but it also allows changing MCP configuration when the user has authorized that setup, which goes beyond analysis."
+        "reason": "it needs browser, trace and codebase read access, though it may install and change MCP configuration."
       }
     }
   },

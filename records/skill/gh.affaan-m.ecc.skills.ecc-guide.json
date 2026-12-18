@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-10-01",
@@ -57,7 +57,7 @@
     "stepCount": 13,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 8000,
+    "installs": 8100,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Both set up a repository with agent instructions and decide which parts to apply, and both check a project's harness readiness."
+    "reason": "It shares project setup, install guidance and harness audit steps with the list, but answers questions from files instead of applying changes to a repository."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 91.76,
+    "total": 91.78,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.76,
+        "points": 5.78,
         "max": 10
       },
       {
@@ -191,14 +191,14 @@
     "github"
   ],
   "summary": {
-    "text": "Answers questions about the ECC harness by reading its live files for skills, commands, agents, hooks, rules and install profiles. Points to the fitting component and the install, reset or onboarding steps.",
+    "text": "Answers questions about the ECC agent harness by reading its repository files directly, covering agents, skills, commands, hooks, install profiles and onboarding. It points to the exact file or command to check and suggests one next step.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "ff897bdbf375b46bf3e31b7da4f9971185f037cd6842f17570c622e5d0305758",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
   "instructionHash": "9aa47adf9a7b0b363a954dde18bb483a4245e14c38f5b29d99bf90dd3e3e4433",
   "kind": "skill",
   "frontmatterFields": [
@@ -333,32 +333,32 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/ecc-guide",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists clear triggers such as asking what ECC includes or how to install or reset it."
+        "reason": "The skill lists clear triggers, such as asking what ECC includes, finding a skill or command, installing or resetting, and onboarding a project."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered response shape and command sequences for install guidance and project onboarding."
+        "reason": "It gives a numbered response shape, a project onboarding sequence and search and install procedures to follow."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It shows command templates and output layouts but no worked question with a full answer."
+        "answer": "yes",
+        "reason": "It includes concrete shell commands for listing profiles, dry-run installs and searches, plus output templates for answers."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It says to answer from current files and warns about duplicate installs, but it does not state a clear scope boundary."
+        "reason": "It warns against stacking installs and requires approval before applying changes, but it does not state clear limits on what the answers can cover."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs Node scripts, find, rg and npm commands, which is broader than a read-only guide strictly needs."
+        "reason": "Reading files and running dry-run plans fit a guide, but commands such as npm test and the harness audit go beyond answering questions."
       }
     }
   }

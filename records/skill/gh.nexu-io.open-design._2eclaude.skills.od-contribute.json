@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:57:35Z",
+    "pushedAt": "2026-12-18T18:03:50Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "open-design-v0.27.4",
       "date": "2026-12-09"
     },
     "archived": false,
-    "headSha": "a23b2a34d55db8ffc1159d877993c630c1f55f5f"
+    "headSha": "cf58d3857424853f2307c92566c48cdd314c2c12"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/263625318?v=4",
   "itemLastCommit": "2026-08-18",
@@ -56,7 +56,7 @@
     "stepCount": 11,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 2200,
+    "installs": 2300,
     "testsShipped": false,
     "readMinutes": 62,
     "toolClasses": 5
@@ -91,18 +91,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Opens a GitHub pull request or issue for a contribution, which matches CedarLoom's pull request handling, while adding type-specific validators for users without coding background."
+    "reason": "It opens a GitHub pull request like the plugin's pull request step, but only against the upstream OpenDesign project through a fork."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 67.54,
+    "total": 67.6,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.06,
+        "points": 4.12,
         "max": 10
       },
       {
@@ -232,14 +232,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides a non-coder through a one-click contribution to the OpenDesign project, validating a Skill, Design System, translation, docs fix or bug report and then opening a GitHub pull request or issue.",
+    "text": "Guides a contributor with no coding background through sending work to the OpenDesign project on GitHub. They pick a card for a Skill, Design System, translation, docs fix or bug report, the agent checks the files, and it opens a pull request or issue.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "dd8483f5d0e163e975f2af90435cef9c632a07af6a41c7a8591722f5b4bbdd04",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a23b2a34d55db8ffc1159d877993c630c1f55f5f",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "cf58d3857424853f2307c92566c48cdd314c2c12",
   "instructionHash": "71f5948bc206e0ca8dd88cc3f222e5bc82e8e9806e7b9bed3f0fb6c3f7d397f7",
   "kind": "skill",
   "frontmatterFields": [
@@ -625,7 +625,7 @@
   "copyFrom": {
     "repository": "nexu-io/open-design",
     "path": ".claude/skills/od-contribute",
-    "commit": "a23b2a34d55db8ffc1159d877993c630c1f55f5f"
+    "commit": "cf58d3857424853f2307c92566c48cdd314c2c12"
   },
   "flagLines": [
     {
@@ -636,27 +636,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The trigger phrases and four contribution cards state clearly when the skill applies."
+        "reason": "The description lists trigger phrases and the four contribution cards that set the branch."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered flow from prerequisite checks through type selection, validation, rendering the PR body and pushing."
+        "reason": "It gives numbered steps from prerequisite check through workspace setup, validation, template rendering and pull request."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows option labels and sample translation targets but no complete worked example from start to finish."
+        "reason": "Trigger phrases and sample labels appear, but the visible text has few worked examples of a finished contribution."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It is locked to one repository, requires English generated artifacts and says never to push a failing artifact."
+        "reason": "It is locked to one repository, requires failing checks to be fixed before pushing, and requires English generated artifacts."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It requests broad Bash and Write and Edit access, which the PR workflow needs, but Bash is wider than the listed steps strictly require."
+        "reason": "It requests Bash, Write, Edit and WebFetch, and Bash covers forking and pushing, which is broader than a validate and file-prep task strictly needs."
       }
     }
   },

@@ -65,14 +65,14 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "shares the build, check and new project setup work of the owner setup and session rules, but adds command guidance specific to the Kotlin Toolchain and its YAML configuration."
+    "reason": "It covers Kotlin build tooling, which none of the plugin's workflow, review or repository capabilities address."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 61.83,
     "parts": [
@@ -208,13 +208,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through building, running, testing, linting and configuring Kotlin or Java projects with the Kotlin Toolchain CLI, including scaffolding new projects and setting up declarative YAML module files.",
+    "text": "Guides an agent through building, running, testing, packaging, linting and configuring Kotlin or Java projects with the Kotlin Toolchain CLI, including scaffolding new projects and writing its YAML config.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "8dfb11eb4ae504daa1577194fe8035e97f3c08e286e80db8911cbd058ac7bce3",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "698af2dc51df8052a29284f14e6494805c23989d",
   "instructionHash": "a47dcdfaa3fef7693cedb8f54c4cf29416020051b2a7f5c34fb6844ce52c2064",
   "kind": "skill",
@@ -295,6 +295,32 @@
       "line": 145
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states clearly when to load it and when to skip it for existing Gradle or Maven projects."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives install and invocation steps and points to the CLI help, but has no full build or test procedure."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes YAML examples for module settings, dependencies and shared templates."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names the Alpha status, the lack of bundled linters, the iOS plist requirement and the policy against switching build tools."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only asks the agent to run the kotlin command and its help, which matches the task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

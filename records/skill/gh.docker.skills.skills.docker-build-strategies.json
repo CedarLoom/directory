@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T15:17:51Z",
+    "pushedAt": "2026-12-18T10:42:49Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.3.1",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 690,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 45,
     "sentiment": 0.5,
@@ -57,7 +57,7 @@
     "stepCount": 24,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 3500,
+    "installs": 3600,
     "testsShipped": false,
     "readMinutes": 10,
     "toolClasses": 0
@@ -82,18 +82,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Covers container image build rules, which CedarLoom's workflow and review capabilities do not include."
+    "reason": "It adds Docker image build guidance that the repository audit and setup capabilities could apply, but it does not itself audit, set up, merge or run anything in a repository."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.67,
+        "points": 4.71,
         "max": 10
       },
       {
@@ -223,13 +223,13 @@
     "github"
   ],
   "summary": {
-    "text": "Gives rules for writing, reviewing and optimizing Dockerfiles, including multi-stage builds, layer caching, build secrets and SSH mounts, ignore files and non-root users. It aims to cut image size and build time.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Guides writing, reviewing and tuning Docker build files with multi-stage builds, layer caching, dockerignore rules, non-root users, build secrets and smaller runtime images.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "3a29eccf6df8449d82cf7d374b084d317aa670f638ab7050d7186e33f91abe5e",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8dda0341f9789928a2bc94d76b5fa822500ad830",
   "instructionHash": "dd26ac520694c56f64eab19450d9bf82cd4544e4d630506bafc15e2bea044f7b",
   "kind": "skill",
@@ -315,28 +315,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It has sections for when to use it and when not to, such as compose wiring and first scaffolds."
+        "reason": "The description and the when and when not to use sections state clearly which Docker build tasks activate the skill and which tasks do not."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered rules for stages, caching, secrets and ignore files."
+        "reason": "The core guidance gives numbered steps for multi-stage builds, layer caching, build secrets and SSH access, and a dockerignore file."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes Dockerfile and build command samples for secrets, SSH and cache mounts."
+        "reason": "It includes Dockerfile snippets for bind mounts, cache mounts, secret mounts and SSH mounts, plus a buildx command example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It lists when not to use it and warns about credentials leaking into layers and logs."
+        "reason": "It names when not to use the skill, notes the Docker version requirement and warns about credentials, secrets and passphrase-protected SSH keys."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only file edits and Docker build commands, and leaves SSH agent setup to the user."
+        "answer": "partly",
+        "reason": "The skill requests no tool access itself, but it tells the agent to run ssh-add, ssh-agent and buildx commands and to ask the user to run some steps."
       }
     }
   },

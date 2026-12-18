@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.redis.agent-skills.skills.add-agent-memory",
@@ -7,7 +7,7 @@
       "name": "add-agent-memory",
       "owner": "redis",
       "repo": "agent-skills",
-      "score": 73.04,
+      "score": 73.12,
       "stars": 182,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -19,14 +19,14 @@
         "agent-skills",
         "redis"
       ],
-      "summary": "Wires Redis Agent Memory into an existing agent so it recalls and stores user memories across sessions. It asks five setup questions, writes a service config, provisions the service from the terminal and adds recall and write-back to each turn.",
+      "summary": "Wires Redis Agent Memory into an existing agent so it remembers users across sessions. It asks five questions about what to keep, share, exclude and expire, provisions the service with the iris command line tool, then adds recall and write-back to each turn.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds long-term user memory to agents, a function none of the listed capabilities cover, though it shares the terminal-driven setup style of the session tooling."
+      "fitReason": "it adds long-term user memory to an application agent, which the plugin's own capabilities do not cover."
     },
     {
       "id": "gh.redis.agent-skills.skills.redis-clustering",
@@ -46,14 +46,14 @@
         "agent-skills",
         "redis"
       ],
-      "summary": "Guidance on designing Redis Cluster keys with hash tags to avoid CROSSSLOT errors, and on sending reads to replicas to scale read-heavy workloads.",
+      "summary": "Guidance for designing Redis Cluster keys with hash tags so multi-key commands avoid CROSSSLOT errors, and for routing reads to replicas to scale read-heavy workloads.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Redis data design advice that none of the plugin's workflow, review, risk or repository setup capabilities cover."
+      "fitReason": "It adds Redis key design and replica read guidance that none of the listed plugin capabilities provides."
     },
     {
       "id": "gh.redis.agent-skills.skills.redis-connections",
@@ -73,14 +73,14 @@
         "agent-skills",
         "redis"
       ],
-      "summary": "Guidance for Redis clients on connection pooling, pipelining, SCAN in place of slow commands, client-side caching and socket timeouts, aimed at redis-py, Jedis, Lettuce and NRedisStack users.",
+      "summary": "Guidance for efficient Redis client use, covering connection pooling and multiplexing, pipelining, client-side caching with RESP3, avoiding slow commands like KEYS, and setting connect and read timeouts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Redis client tuning guidance that none of the listed capabilities cover, beside the session rules and repository workflows."
+      "fitReason": "It adds Redis client guidance that none of the plugin's capabilities cover, sharing only the general idea of rules for agents to follow."
     },
     {
       "id": "gh.redis.agent-skills.skills.redis-core",
@@ -88,7 +88,7 @@
       "name": "redis-core",
       "owner": "redis",
       "repo": "agent-skills",
-      "score": 73.21,
+      "score": 73.23,
       "stars": 182,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -100,14 +100,14 @@
         "agent-skills",
         "redis"
       ],
-      "summary": "Guidance for modeling data in Redis by picking a data structure such as String, Hash, List, Set, Sorted Set, JSON, Stream or Vector Set, and by naming keys with consistent colon-separated segments.",
+      "summary": "Guides an agent in choosing a Redis data structure, such as String, Hash, Sorted Set or JSON, and in naming keys with consistent colon-separated segments.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Redis data modeling guidance that none of the listed capabilities cover, beside the plugin's workflow, review and repository setup tooling."
+      "fitReason": "Supplies Redis data type and key naming know-how that none of the capabilities provide, and only touches the key name review capability."
     },
     {
       "id": "gh.redis.agent-skills.skills.redis-observability",
@@ -127,14 +127,14 @@
         "agent-skills",
         "redis"
       ],
-      "summary": "Guidance on which Redis metrics to monitor, which built-in commands help when diagnosing slow queries or memory pressure, and when to use the Redis Insight GUI.",
+      "summary": "Guidance on which Redis metrics to monitor, which built-in commands to use for incident triage such as the slow log and memory checks, and when to use the Redis Insight GUI for interactive work.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Redis specific monitoring and diagnostics guidance that none of the listed capabilities cover, though its incident triage steps loosely resemble the mishap log."
+      "fitReason": "It adds Redis-specific monitoring and debugging guidance, while the plugin shares only its general watching of repositories and alerts on security issues."
     },
     {
       "id": "gh.redis.agent-skills.skills.redis-search",
@@ -154,14 +154,14 @@
         "agent-skills",
         "redis"
       ],
-      "summary": "Guidance for designing Redis Search indexes, choosing field types, writing search, aggregation and hybrid queries, tuning vector HNSW or FLAT settings, building RAG pipelines and debugging slow or empty results.",
+      "summary": "Guidance for Redis Search covering index schema design, field types, query commands, vector and hybrid retrieval, RAG pipelines and query debugging. Used when building or troubleshooting Redis search indexes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It covers Redis search indexes and queries, which none of the listed capabilities touch, so it adds a separate domain beside them."
+      "fitReason": "It adds Redis-specific indexing and query know-how that none of the capabilities cover, since it gives guidance rather than running repository tasks."
     },
     {
       "id": "gh.redis.agent-skills.skills.redis-security",
@@ -181,14 +181,14 @@
         "agent-skills",
         "redis"
       ],
-      "summary": "Guidance for hardening a Redis deployment through authentication, TLS, ACL least-privilege users, network binding and firewall rules, and disabling dangerous commands.",
+      "summary": "Guidance for hardening Redis deployments through authentication with passwords and TLS, least-privilege ACL users, and network controls such as bind, protected-mode and firewall rules.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It covers Redis server configuration and access rules that the CedarLoom capabilities do not touch, sharing only the idea of least-privilege access with the repository setup and audit features."
+      "fitReason": "It adds Redis-specific hardening guidance that the plugin's audit and repository setup flows could apply, but it does not itself audit, merge or change anything."
     },
     {
       "id": "gh.redis.agent-skills.skills.redis-semantic-cache",
@@ -208,14 +208,14 @@
         "agent-skills",
         "redis"
       ],
-      "summary": "Guidance for semantic caching of LLM responses on the Redis Cloud LangCache service, covering cache-aside calls, similarity threshold tuning, and splitting caches by task or attribute. Useful for cutting API cost and latency.",
+      "summary": "Guidance for adding a semantic cache in front of LLM calls using Redis Cloud LangCache, covering search and set through an SDK or REST API, tuning the similarity threshold, and splitting caches by task type or attribute.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds LLM response caching on Redis Cloud, which none of the plugin's workflow, review or repository management capabilities cover."
+      "fitReason": "It adds LLM response caching, which sits beside the working rules and workflows, since none of the capabilities cover caching model calls."
     }
   ]
 }

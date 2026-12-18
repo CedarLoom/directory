@@ -53,7 +53,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 4800,
+    "installs": 4900,
     "testsShipped": false,
     "readMinutes": 19,
     "toolClasses": 0
@@ -63,18 +63,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds remote Linux and macOS machines for builds, tests, Docker hosts and shared web previews, which none of the listed capabilities provide."
+    "reason": "It shares only the general idea of running work in separate environments, while adding remote machine creation and management that CedarLoom does not provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 74.38,
+    "total": 74.4,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.09,
+        "points": 5.11,
         "max": 10
       },
       {
@@ -204,13 +204,13 @@
     "github"
   ],
   "summary": {
-    "text": "Creates, runs, shares and tears down remote Namespace devboxes, which are Linux or macOS machines, using the devbox or boxctl CLI.",
+    "text": "Creates, runs, shares and tears down Namespace devboxes, which are remote Linux or macOS machines, through the devbox or boxctl tools. It covers file transfer, toolchain setup, running commands, sharing web links with teammates and lifecycle cleanup.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "d0ff63d120bed9423afbd2c4e35c045bedd3df880e9a638142b6f6362a5723fc",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "3c0031ff270db83e9241d826a5ff03a5755612b5",
   "instructionHash": "81e30be8c40caf063dcb7061aa2ccc4ce8cddb38b6e4216950d57ddcef302eb3",
   "kind": "skill",
@@ -755,27 +755,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the opening section list the triggers for isolated environments, remote builds, Docker hosts, capacity limits and working inside a devbox."
+        "reason": "The description names the situations clearly, such as isolated environments, remote builds and working inside a devbox."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered sections for setup, creation, checkout fallback, file transfer and teardown, with command templates."
+        "reason": "It gives a numbered checkout fallback and a sequence for preflight, creation and command execution."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes command templates and a few concrete commands, but few complete worked examples."
+        "reason": "It includes command templates and a checkout sequence but no complete worked example from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names failure cases, plan limits, size-related kills, case-sensitive org names and the HTTPS-only token behaviour."
+        "reason": "It names plan limits, machine size guidance, case-sensitive org matching and the HTTPS-only restriction of the forwarded GitHub token."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It drives many devbox commands and forwards a GitHub token into a devbox, which goes beyond a narrow task but fits the stated purpose."
+        "reason": "It needs the devbox CLI, a forwarded GitHub token and rights to create and expire machines, which go beyond read-only needs but fit its task."
       }
     }
   },

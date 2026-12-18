@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 4700,
     "sentiment": 0.85,
@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a focused content quality review for web pages and a draft cleanup script, which the plugin's instruction, doc and code audits do not cover."
+    "reason": "It adds web page content analysis and draft cleanup, which CedarLoom's audits of instructions, docs and code do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 84.31,
     "parts": [
@@ -216,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "Evaluates page content for usefulness, E-E-A-T, readability, thinness and AI citation readiness, and cleans up drafts by removing AI-typical phrasing and invisible Unicode characters. It covers content-only analysis, not full-page technical checks.",
+    "text": "Evaluates page content for usefulness, E-E-A-T signals, readability, thin text and AI citation readiness, and cleans draft text by removing AI-typical phrasing and invisible Unicode characters.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "85e92b1ffd333b9d19751893da8bbbf085fa5684a9e777d9493c6cfe56c193c4",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
   "sinceLastRating": {
     "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
@@ -307,27 +307,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body state it is for content-only analysis, not full-page technical checks, and name the cleanup requests it serves."
+        "reason": "It states clearly that it is for content-only analysis and draft cleanup, not full-page technical checks."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It gives evaluation criteria and command sequences for cleanup and hidden text, but the audit itself is a list of criteria rather than an ordered procedure."
+        "answer": "yes",
+        "reason": "It gives a Who How Why test, scoring criteria and script commands for cleanup and hidden text checks."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows command lines with a file name and a URL placeholder, but gives no worked example of a finished report or cleaned draft."
+        "reason": "It shows script command lines and output keys, but gives few worked examples of findings."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that scores are heuristics, that no tool detects statistical watermarks reliably, and that it declines to strip provenance from content the user does not own."
+        "reason": "It states that scores are heuristics, that no tool reliably detects statistical watermarks, and that it declines to strip provenance from others' content."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It runs bundled scripts and fetches pages, which fits the task, but the frontmatter sets no explicit tool list to show the access is limited."
+        "answer": "yes",
+        "reason": "It runs only the bundled cleanup and HTML parsing scripts on content the user supplies or a given URL, which fits its task."
       }
     }
   },

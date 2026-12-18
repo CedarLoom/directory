@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the delegate, diff review and commit-by-owner flow of the plugin's implementer loop, but targets the OpenCode CLI rather than Claude Code's own workers."
+    "reason": "It shares the idea of handing a coding task to a separate worker and reviewing its diff before landing it, like the branch diff review and per-issue workers."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "Hands a coding task to the OpenCode CLI as a background implementer, then has the orchestrating agent review the diff and commit the result itself. Includes a helper script that runs OpenCode and writes a structured result file.",
+    "text": "Hands a bounded coding task to the OpenCode CLI as a background implementer, then has the orchestrating agent re-run the gates, read the diff and commit the result itself.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "0e2584680abe11d9e2a9cbdf73c0741b5053d8f3a9db0c51f1b767cd31ea6d96",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "0bc24eadb9e70718f5923087916788f8c1ffea3608c69fe84ba37eae048f4191",
   "kind": "skill",
@@ -341,27 +341,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names trigger phrasings, a clear use case and explicit cases where it should not be used."
+        "reason": "It names trigger phrases for delegating work to OpenCode and states when not to use it, such as tasks small enough to do inline."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a five-step loop covering the brief, dispatch, waiting, review and landing the change."
+        "reason": "It gives a numbered five-step loop covering brief writing, dispatch, waiting, review and landing, with commands for each."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes bash command examples with flags and notes on how to run the helper."
+        "answer": "partly",
+        "reason": "It shows a shell command with flags and comments, but no complete worked example of a brief or a finished run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It lists prerequisites, when not to use it, model selection constraints and the risk of metered models."
+        "reason": "It names prerequisites, the need to choose a model explicitly, a time limit option and that other orchestrators are not yet proven."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only shell commands and file reads, which the delegation loop requires, and the writing happens inside OpenCode's own session."
+        "reason": "It needs only shell commands and file reading, which its task of dispatching work and reviewing the diff requires."
       }
     }
   },

@@ -42,7 +42,7 @@
     "stars": 130000,
     "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 7400,
+    "adoption": 7500,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 680000,
+    "installs": 690000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -76,14 +76,14 @@
     "tokens"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the session-wide response style setting with the Directory's session modes that switch between asking questions and working alone, but it only changes wording and adds no workflow or risk rules."
+    "reason": "Adds a response style that changes how answers read, sharing only the session start idea with CedarLoom's context rules and nothing in its build, review or watcher flows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 83.49,
     "parts": [
@@ -221,13 +221,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "caveman makes the assistant answer in terse caveman-style prose to cut output tokens, keeping technical content intact. It has intensity levels from lite to ultra and wenyan variants, and auto-triggers on requests for brevity.",
+    "text": "Makes the agent answer in terse caveman style to cut output tokens while keeping technical content exact. Starts on phrases such as caveman mode or be brief, and can switch intensity levels.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f1215977cd97abec7de1dc034c61c933ddc8350a7dcc2080a500b9082f4e765c",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "309834233183478e6fd7800d26e1fbaa6210274e",
   "instructionHash": "2692c40b2e5c188d0fe1c2eabf8b395579821678076b85c46ee17322374e90f2",
   "kind": "skill",
@@ -269,6 +269,32 @@
     "commit": "309834233183478e6fd7800d26e1fbaa6210274e"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the trigger phrases and the slash command clearly."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives rules and intensity levels but no step by step procedure."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It gives paired examples of the same answer at several intensity levels."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names exceptions for security warnings, irreversible actions and unclear compression, but no scope limits on its use."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for no tools, since it only changes how replies are written."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

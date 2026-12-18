@@ -54,7 +54,7 @@
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 990000,
+    "installs": 1000000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -62,14 +62,14 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a UI rule check beside the plugin's diff review and build flow, which cover code changes rather than interface guidelines."
+    "reason": "Shares the code audit capability by checking files against a rule set and reporting findings, but covers only UI guidelines rather than maintenance passes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 82,
     "parts": [
@@ -206,13 +206,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Reviews UI code against a bundled snapshot of Web Interface Guidelines and reports findings as file and line entries. Use it when asked to review a UI, check accessibility, audit design or check a site against the rules.",
+    "text": "Reviews UI files against a bundled snapshot of web interface guidelines, covering accessibility, design and UX, and reports findings with file and line references.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "3371d8368c10abc32704df38e31bbcdaa7efcdd1d7bbc7050c4ae0e08be9acde",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
   "instructionHash": "1b782c717661455905f33fa7217145140ac68077a32895c6663896e1f6746864",
   "kind": "skill",
@@ -268,27 +268,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists the phrases that trigger the skill and what it covers."
+        "reason": "The description lists trigger phrases such as review my UI and check accessibility, so the use case is clear."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the How It Works section gives a numbered procedure from reading the guidelines to writing findings."
+        "reason": "It gives a numbered flow from reading the guidelines to outputting findings in a file and line format."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "the Usage section shows the argument pattern, but no sample invocation or sample findings are given."
+        "answer": "no",
+        "reason": "It includes no sample input or sample findings output, only usage steps."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it pins a snapshot and bars network fetches, but it does not state what the review can miss."
+        "reason": "It states the rules are a pinned snapshot that must not be fetched from the network, but names no scope limits."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "a review needs only file reading, yet the update steps call gh, curl and shasum."
+        "reason": "Review needs only file reads, but the update steps call the GitHub CLI, curl and a zip rebuild."
       }
     }
   },

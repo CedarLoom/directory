@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1300,
+    "installs": 1400,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -82,18 +82,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a Three JS testing playbook beside the plugin's risk-based review and build flow, covering visual and GPU checks that those capabilities do not describe."
+    "reason": "Adds visual QA and browser testing guidance for Three scenes, which CedarLoom does not cover, while sharing its focus on checking changes before they ship."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 56.53,
+    "total": 56.62,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.37,
+        "points": 3.46,
         "max": 10
       },
       {
@@ -197,13 +197,13 @@
     "github"
   ],
   "summary": {
-    "text": "Teaches an agent how to test Three JS features with browser checks, seeded visual fixtures, lifecycle tests and device-specific evidence, including backend logging and baseline review on upgrades.",
+    "text": "Teaches agents how to test Three scenes with browser checks, seeded visual fixtures, lifecycle tests, backend logging and device-specific evidence, and how to handle visual baselines across upgrades.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "43b88a07e21da6d5a226927c03dcb03b22f77f1a3a2d06c25c688665a18ef86c",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b7d31cb4a05806ace4143fb33f840e51fc871827",
   "instructionHash": "235683c935e09bfddac70a6206ddd0e057e45d57b808dd1fb9fccf7983c26ea8",
   "kind": "skill",
@@ -255,5 +255,31 @@
     "path": "skills/threejs-testing",
     "commit": "b7d31cb4a05806ace4143fb33f840e51fc871827"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The opening lines and description state clearly that it applies to testing Three features with browser checks and visual QA."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure covering module parsing, seeding, fixed camera settings, waiting for readiness and collecting failures with screenshots."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It names concrete commands and a documentation link, but it includes no worked example of a test or fixture."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that mocks only cover application behavior and that mobile, XR and assistive technology need device or runtime evidence."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks only for what testing needs, namely a browser, Node syntax checks and Playwright, with no broader access implied."
+      }
+    }
+  }
 }

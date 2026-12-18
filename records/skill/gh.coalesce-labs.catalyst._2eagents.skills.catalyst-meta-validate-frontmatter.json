@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It checks instruction files for drift, much as CedarLoom's audit pass does, but only for plugin frontmatter."
+    "reason": "Shares the audit of agent instruction files and their metadata with the audit capability, adding a field-level check that the audit capability does not describe."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 48.93,
     "parts": [
@@ -216,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "Checks the frontmatter of plugin skill and agent files against a project standard, covering required fields, invocation settings, tool field names and fields that must not appear. It reports drift and proposes fixes.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Checks the frontmatter of skill and agent files in plugin folders against the repository's standard, reporting missing fields, wrong invocation flags and leaked skill-only fields, and proposing mechanical fixes that apply after confirmation.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "75e1ea249ca7f59c8986d6c335047abec090ec6166c43bf715e4fc8a5ab8ceb0",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "155ba81b448f752036407d67181962f43b1c0b2e",
   "instructionHash": "2c61c461e2fea405a99c598a07131e1b6d60d711646c309837d5d702fe91bee3",
   "kind": "skill",
@@ -265,28 +265,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says to use it when adding or editing a skill or agent or before a pull request touching plugins."
+        "reason": "It states clearly when to use it, such as when adding or editing a skill or agent, before a pull request touching plugin files, or after a cleanup."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A four step process finds the files, checks each skill and agent and reports issues grouped by file."
+        "reason": "It gives a numbered procedure that globs the files, checks each field, reports issues by file and applies confirmed fixes."
       },
       "examples": {
         "answer": "no",
-        "reason": "It gives no worked input and output examples, only rules and a pairing note."
+        "reason": "It gives no worked examples, only rules and a pointer to a separate checklist file."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says never to auto fix invocation settings or descriptions and to confirm edits first."
+        "reason": "It names its limits, since invocation flags and descriptions need a human decision and only mechanical fixes are proposed."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only file search and edits, with confirmation before changes."
+        "reason": "It needs file search, reading and Edit only for confirmed fixes, which fits a checking task."
       }
     }
   },

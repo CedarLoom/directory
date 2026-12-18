@@ -55,7 +55,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3400,
+    "installs": 3700,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -63,20 +63,20 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a read-only triage step for deferred-work ledgers that groups open entries into bundles for the bmad-loop orchestrator, which CedarLoom does not provide."
+    "reason": "Shares the maintenance idea of auditing open findings and sorting them into fixes, deferrals and decisions for automated runs."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 67.43,
+    "total": 67.54,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.63,
+        "points": 4.74,
         "max": 10
       },
       {
@@ -177,17 +177,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Classifies open entries in a bmad-loop deferred-work ledger against the code and returns a machine-readable plan of bundles, resolved items, blocked items, skips and human decisions.",
+    "text": "Triages the open deferred-work ledger for the bmad-loop orchestrator by checking each selected entry against the codebase and returning a machine-readable partition into bundles, resolved, blocked, skipped and human decision groups. It can also migrate older ledger formats.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "abf22062b9191970b3fb30f5d3b080a91ec7daa3faa0f399ff0ec2187c6fa820",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "1bb0c431bc7ce9d629a757ec05f52d44dc3cb29c",
   "instructionHash": "b359040b3f8ed6530eae8c4ae619b0741ea12fda9c00dd3238c958853ec0154b",
   "kind": "skill",
@@ -237,27 +236,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it runs only inside a bmad-loop sweep session and is meant for automation, not for humans."
+        "reason": "It states that it runs only inside a bmad-loop sweep session and is not meant for humans."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps covering the automation check, locating the ledger, verifying each entry against the code, partitioning entries and writing the result."
+        "reason": "It gives a numbered procedure from automation check through locating the ledger, verifying each entry, partitioning and writing the result."
       },
       "examples": {
         "answer": "no",
-        "reason": "The shown text includes no worked examples of inputs or outputs."
+        "reason": "The visible text includes no worked example of an input, a partition or a result file."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It is read-only, never edits code or asks questions, and sends decisions to a human instead of bundling them."
+        "reason": "It is read-only apart from the result file, never asks questions, and is bound by the scope named in the invocation, with migration mode as a stated exception."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs shell echo commands, reads files, checks git history and may use sub-agents, and migration mode also edits the ledger, which goes beyond pure reading."
+        "reason": "It runs shell echo commands, reads the codebase and git log, may start sub-agents, and in migration mode edits the ledger, which goes a little beyond pure reading."
       }
     }
   }

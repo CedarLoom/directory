@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.nullspace-bitcradle.ats-resume-agent._.ats-resume-agent",
@@ -31,12 +31,12 @@
         "resume-tailoring",
         "zero-fabrication"
       ],
-      "summary": "Plugin that writes ATS-friendly LaTeX resumes and cover letters tailored to a job description, drawing only on a career document. A validator checks claims such as numbers, dates, titles and skills against that document, and CI builds the templates.",
+      "summary": "Claude Code plugin that writes ATS-friendly LaTeX resumes and cover letters for a job description, drawing only on your career document. A validator checks numbers, dates, titles and skills against that document, and an interview helps build it.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "It adds resume and cover letter generation, which none of the listed capabilities cover, though its CI and setup steps touch on repository setup."
+      "fitReason": "It adds resume and cover letter generation, which none of CedarLoom's capabilities cover."
     },
     {
       "id": "gh.reactive-resume.reactive-resume._2eagents.skills.fill-translations",
@@ -45,11 +45,11 @@
       "owner": "reactive-resume",
       "repo": "reactive-resume",
       "score": 82.85,
-      "stars": 46679,
+      "stars": 46715,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:46:39Z",
+      "pushedAt": "2026-12-18T07:13:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -64,14 +64,14 @@
         "self-hosted",
         "typescript"
       ],
-      "summary": "Fills missing translation strings across all configured web and mobile locales of a Reactive Resume checkout using parallel subagents, then checks catalog completeness.",
+      "summary": "Fills missing translation entries across all configured web and mobile locales of Reactive Resume using parallel subagents, then checks that the catalogs are complete and consistent. Edits are limited to catalog files.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a translation completion workflow with parallel subagent workers and catalog gate checks, which the listed capabilities do not cover."
+      "fitReason": "It adds translation catalog completion, which none of the listed capabilities cover, though it shares the subagent delegation and review pattern."
     },
     {
       "id": "gh.reactive-resume.reactive-resume._2eagents.skills.release",
@@ -80,11 +80,11 @@
       "owner": "reactive-resume",
       "repo": "reactive-resume",
       "score": 83,
-      "stars": 46679,
+      "stars": 46715,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:46:39Z",
+      "pushedAt": "2026-12-18T07:13:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -99,14 +99,14 @@
         "self-hosted",
         "typescript"
       ],
-      "summary": "Guides a new release of Reactive Resume through a version bump, changelog entry, pull request, squash-merge, tag and GitHub release. It also covers the Cloudron package update and waits for the owner's explicit yes before merging or publishing.",
+      "summary": "Guides a release of Reactive Resume; bumping the root version, writing the changelog entry, running checks, merging a pull request, tagging and publishing the GitHub release. It waits for the owner's yes before publishing.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the pull request, check-waiting and owner-confirmation steps of the release flow, but applies them only to this project's release pipeline."
+      "fitReason": "Opens pull requests and runs a release flow, which CedarLoom also does through its pull request handling and release file setup."
     }
   ]
 }

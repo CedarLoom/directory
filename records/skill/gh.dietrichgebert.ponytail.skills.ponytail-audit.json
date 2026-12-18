@@ -57,7 +57,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 81000,
+    "installs": 82000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -76,19 +76,20 @@
     "yagni"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "it shares repo-wide review and cleanup findings with CedarLoom's audit and maintenance passes, and adds a read-only one-shot report that never edits files."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 85.81,
+    "total": 85.83,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.81,
+        "points": 8.83,
         "max": 10
       },
       {
@@ -216,17 +217,16 @@
   },
   "provenance": [
     "community-marketplace",
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Audits a whole repository for bugs, security holes, scale problems, missing tests, slow paths and code that could be deleted, merged or split. Produces a ranked one-shot report and changes no code.",
+    "text": "Audits a whole repository for bugs, security holes, scale problems, missing tests, slow paths and code to delete or merge, then gives a ranked plain English report. It changes no code.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "114d893d16c0d5f7f6285a1f11743aaf76e0306c5a762a6b7ee3d492973c6009",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
   "instructionHash": "de607b7da8532a9ff216c957e2c94ba7bdd0b586139fc37165278263be286315",
   "kind": "skill",
@@ -270,27 +270,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill names the phrases and requests that trigger it, such as audit this codebase or find bloat."
+        "reason": "The description lists trigger phrases such as audit this codebase and find bloat, plus a command name."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered procedure covering mapping the repo, looking for issues, checking findings and formatting the output."
+        "reason": "Section 1 maps the repo and section 2 lists checks in order, with a fixed output format."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes trigger phrases and a sample finding showing the four-part layout."
+        "reason": "The output section shows a complete sample finding with its four parts."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that it is a one-shot report, changes no code, and must list the parts it did not read or could not run."
+        "reason": "It says which parts were not read or run and states the assumed load, and it changes no code."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs to read files and search the tree, and it mentions running code without saying whether execution is required."
+        "reason": "It only reads and reports, but it traces flows and says it may run code, which goes beyond pure reading."
       }
     }
   },

@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 890,
+    "installs": 900,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -82,20 +82,20 @@
     "state-management"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It sits beside the Directory's memory-related capabilities by giving terminal and agent access to a memory platform, adding a separate CLI interface to memory operations."
+    "reason": "It adds a memory store tool for agents, which none of the plugin's session, review, repository or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 80.67,
+    "total": 80.68,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.87,
+        "points": 2.88,
         "max": 10
       },
       {
@@ -226,13 +226,13 @@
     "github"
   ],
   "summary": {
-    "text": "Mem0 CLI is a skill for running Mem0 memory operations from a terminal, covering adding, searching, listing, updating and deleting memories through the mem0 command.",
+    "text": "Command-line guide for the Mem0 memory platform that adds, searches, lists, updates and deletes memories from a terminal, with JSON output for agents and scripts.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "00e8012408c57e036e43a3813b469897310ef0489e407cd6017230e7e3b82ab8",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "54a03cc7217c22afdc6153a9e61cc6413416001f",
   "instructionHash": "b3c8f0f467cc4f781ea6b4e7c2f86d5f6e99e0b169278d9141ec3a47f605ff75",
   "kind": "skill",
@@ -361,27 +361,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists explicit trigger phrases and says when not to use it, naming the SDK and Vercel AI SDK skills instead."
+        "reason": "It names trigger phrases and clearly lists cases where it applies and where it does not."
       },
       "steps": {
         "answer": "partly",
-        "reason": "The Quick Reference gives one command per operation and setup steps, but it is not a sequenced procedure."
+        "reason": "It gives install, setup and a quick reference of commands, but no multi-step procedure for complex workflows, which it leaves to reference files."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes bash command examples and a JSON output envelope for both success and error cases."
+        "reason": "It includes runnable command examples and sample JSON output for both success and error cases."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes async processing delay and the mutually exclusive delete modes, but does not state broader limits or risks."
+        "reason": "It notes edge cases such as async processing delay, mutually exclusive delete modes and scope override, but does not warn that bulk deletion cannot be undone."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill only runs the mem0 command line tool and reads an API key from the environment, which fits its task."
+        "reason": "It needs only the mem0 command line tool and an API key, which fits the task of managing memories from a terminal."
       }
     }
   },

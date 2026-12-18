@@ -12,14 +12,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T07:20:34Z",
+    "pushedAt": "2026-12-18T13:37:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.21",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "a8e3eb4361268077faa012fc8a9ccd7dd789f2d9"
+    "headSha": "ba53c52c6ebfe6fc7aeabd384e1a24a9f76b9d07"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6067714?u=263fd8c4c1dda349256475eeeeda265ab95c2095&v=4",
   "itemLastCommit": "2026-11-14",
@@ -87,12 +87,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here."
+    "reason": "It reports context savings from the separate context-mode plugin, which CedarLoom does not track, so it adds a usage view beside CedarLoom's own tool and skill reporting."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 65.56,
     "parts": [
@@ -228,14 +228,14 @@
     "github"
   ],
   "summary": {
-    "text": "Shows a detailed report of how much context the context-mode plugin saved, then names the largest saving. Run it on demand and it prints the tool's text block unchanged.",
+    "text": "Shows a detailed report of how much context the context-mode plugin saved, by calling its stats tool and displaying the result in a code block, then names the largest saving.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "7c6e262306b640f7da11b44eaf60af59dc2cb486fb4935ef330d4be6648f3b43",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a8e3eb4361268077faa012fc8a9ccd7dd789f2d9",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "ba53c52c6ebfe6fc7aeabd384e1a24a9f76b9d07",
   "instructionHash": "6aab70ef23be61796c48e839baea3bb7e0e2c697b9e4a0cebb32fadad51ed7a1",
   "kind": "skill",
   "frontmatterFields": [
@@ -280,9 +280,35 @@
   "copyFrom": {
     "repository": "mksglu/context-mode",
     "path": "plugins/claude-code/skills/ctx-stats",
-    "commit": "a8e3eb4361268077faa012fc8a9ccd7dd789f2d9"
+    "commit": "ba53c52c6ebfe6fc7aeabd384e1a24a9f76b9d07"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "The description says what it shows but gives no explicit trigger for when to run it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The body gives a clear sequence of calling the tool, showing its text unchanged in a code block and adding one sentence."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The skill includes no example output or sample invocation."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It names no limits, such as the tool being missing or the report being empty."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only the single stats tool from the context-mode plugin, which matches its task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

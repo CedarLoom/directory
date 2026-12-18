@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T19:39:05Z",
+    "pushedAt": "2026-12-18T00:20:23Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "dart_skills_lint-v0.4.0",
       "date": "2026-06-18"
     },
     "archived": false,
-    "headSha": "0ffe36981289c0c551426036efe4b0c72cd8717d"
+    "headSha": "e5558ea6eab37fb384e5a562633f1acd0da1fb25"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14101776?v=4",
   "itemLastCommit": "2026-04-21",
@@ -43,7 +43,7 @@
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 200,
-    "sentiment": 0.65,
+    "sentiment": 0.55,
     "release": true,
     "nameValid": true,
     "descriptionLength": 215,
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Flutter layout repair knowledge that none of the plugin's capabilities cover, though its fix and rerun loop resembles the build and fix flow."
+    "reason": "It adds a Flutter-specific layout fix recipe that none of the plugin's session, review, repository or watcher capabilities cover, though its checklist could run inside the build flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.46,
     "parts": [
@@ -179,18 +179,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Explains common Flutter layout errors such as overflows and unbounded constraints, then gives a checklist and Dart examples for fixing them with Expanded, Flexible or SizedBox widgets and the Dart and Flutter MCP tools.",
+    "text": "Fixes Flutter layout errors such as overflows and unbounded height or width by reading the error message and wrapping the faulty widget in Expanded, Flexible or SizedBox. It uses Dart and Flutter MCP tools and includes before and after code examples.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "165e4905b6a56609d6f4934476042ff9aa4fe651266b77cd368d3f95df1234b8",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "0ffe36981289c0c551426036efe4b0c72cd8717d",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "e5558ea6eab37fb384e5a562633f1acd0da1fb25",
   "instructionHash": "633b60e6176e482c3020b576369c14d39be634c4865a7ff49cb438d89ca5904c",
   "kind": "skill",
   "frontmatterFields": [
@@ -229,32 +228,32 @@
   "copyFrom": {
     "repository": "flutter/agent-plugins",
     "path": "skills/flutter-fix-layout-issues",
-    "commit": "0ffe36981289c0c551426036efe4b0c72cd8717d"
+    "commit": "e5558ea6eab37fb384e5a562633f1acd0da1fb25"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body name the exact error messages that trigger the skill."
+        "reason": "The description and the diagnostics section name the exact layout error messages that trigger the skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A checklist maps each error type to a specific fix and ends with a hot reload and a check of the screen."
+        "reason": "A task progress checklist lists the debug run, error identification, conditional fix per error type, hot reload and a re-check loop."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Three paired input and output Dart examples show the error state and the resolved layout for each common case."
+        "reason": "Three input and output pairs show unbounded height, unbounded width and overflow fixes with working code."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It says to ignore cascading errors but names no limits, such as when wrapping changes the intended layout."
+        "reason": "It warns to ignore cascading errors but does not mention side effects of Expanded or Flexible, such as hiding overflow or changing layout."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It names Dart and Flutter MCP tools without listing them, and running the app and hot reloading need more access than a layout fix strictly requires."
+        "reason": "It relies on Dart and Flutter MCP tools without listing which ones or stating that only those are needed for the task."
       }
     }
   }

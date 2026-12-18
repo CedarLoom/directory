@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds federation schema authoring guidance that none of the plugin's capabilities cover, though the build and review flow could use it for a repository's subgraph changes."
+    "reason": "It adds GraphQL federation schema guidance, which the plugin's workflow, repository setup and audit capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 73.9,
     "parts": [
@@ -186,13 +186,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guide for writing Apollo Federation 2 subgraph schemas, covering entity keys, shared types, federation directives, composition errors and the rover commands used to validate them.",
+    "text": "Guides authoring Apollo Federation 2 subgraph schemas, covering entity keys, shared and external fields, federation directives, composition errors and schema design patterns, with rover checks for composition.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "027ba893f422fd513d5bbdc9f31148da27cced7aa9f00d8c53184f37118bea13",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "7bb6475737811c4e20d6cee177d582b091ad44e0",
   "instructionHash": "30e407199ee89bf56328131df64170badcea114fb532af5185efef1409150ea9",
   "kind": "skill",
@@ -260,27 +260,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists six clear triggers, such as creating subgraphs, defining entities and troubleshooting composition errors."
+        "reason": "It lists six clear situations, such as creating subgraphs, defining entities and troubleshooting composition errors."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a setup step and validation commands, but it is mostly reference material rather than an ordered procedure."
+        "reason": "It shows setup and pattern snippets with ground rules, but gives no ordered procedure for authoring a subgraph."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Each directive and key pattern has a short GraphQL example block."
+        "reason": "It includes schema examples for entities, computed fields, value types and entity stubs."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that the shown version is illustrative and warns against shareable fields that return different values, but it names no wider limits or risks."
+        "reason": "It has ground rules, such as importing only used directives and matching shared field values, but names no explicit scope limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "Shell access is limited to rover commands, and the other tools are file operations that fit the authoring task."
+        "reason": "Shell access is restricted to rover commands, with reading, writing and editing that schema authoring needs."
       }
     }
   }

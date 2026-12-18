@@ -12,10 +12,10 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:25:28Z",
+    "pushedAt": "2026-12-18T17:19:47Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "headSha": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/332268629?v=4",
   "itemLastCommit": "2026-12-14",
@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 89000,
-    "starTrend": 0.06,
+    "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 12000,
     "sentiment": 0.5,
@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 2300,
+    "installs": 2400,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -84,18 +84,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It documents an external image generation API rather than sharing any of the Directory's own workflow, review, repository or session capabilities."
+    "reason": "Adds BFL image generation API guidance that none of the listed capabilities cover, though it shares the setup and API key handling concerns of the repository setup capability."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.12,
+        "points": 4.17,
         "max": 10
       },
       {
@@ -196,18 +196,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Guide for integrating the BFL FLUX image generation API, covering endpoints, async polling, rate limits, error handling, webhooks and regional endpoints with code examples.",
+    "text": "Guide for integrating the BFL FLUX image API, covering endpoints, async polling, rate limits, error handling, webhooks and regional endpoints, with curl examples and setup steps.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "be2165f41b44c357328184f07816b2c1b3badf0ec40aec20dd63bf4b94b377f6",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "4daa0566053be270ee6109dee0b0c940bcce7301",
   "instructionHash": "42addaf1b45a7b47b3ecaf59e33e552eb30599e14ebf95bf37a965550d748447",
   "kind": "skill",
   "frontmatterFields": [
@@ -447,32 +446,32 @@
   "copyFrom": {
     "repository": "openmontageinc/openmontage",
     "path": ".agents/skills/bfl-api",
-    "commit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "commit": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill opens with a clear list of situations for using it, such as setting up the client, polling and webhooks."
+        "reason": "the skill states it applies when integrating BFL FLUX APIs for image generation, editing and processing, and lists the situations."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A basic request flow lists numbered steps from posting a request through polling to downloading the result."
+        "reason": "it gives a basic request flow with polling and a setup sequence for the API key."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes curl examples for single image editing and multi-reference editing with the API key header."
+        "reason": "it includes curl examples for single and multi-reference image editing requests."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that result URLs expire after 10 minutes and gives a concurrency limit, but it does not state the scope of what it does not cover."
+        "reason": "it names the 10-minute expiry of result URLs and the concurrency limit, but it does not state its own scope boundaries or failure risks in full."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs only an API key and network calls, but its setup step also appends an entry to the gitignore file, which goes beyond the API task."
+        "reason": "its checks run shell commands and it suggests editing the gitignore file, which goes slightly beyond reading guidance but stays close to setup."
       }
     }
   }

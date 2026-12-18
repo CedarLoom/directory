@@ -65,12 +65,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds InsForge client SDK integration guidance beside the CedarLoom workflow rules, while InsForge backend operations stay with the separate insforge-cli skill."
+    "reason": "It covers client SDK code inside app projects, which the plugin does not, while its project setup step touches on agent instructions the plugin also manages."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -206,13 +206,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides app code that uses the InsForge SDK for database access, auth, file storage, functions, AI calls, realtime, email and Stripe or Razorpay payments. Backend setup such as migrations and CLI tasks is left to a separate skill.",
+    "text": "Guides app code that uses the InsForge SDK for database, auth, storage, functions, AI, realtime, email and Stripe or Razorpay payments, and points S3 tools at InsForge Storage.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "279016ebae1a5fb2e91790eed5719d96e3eea4dbadd246d53abf06a61552980d",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "83cc02fb576c2936253aea4b85fe597dda49ea63",
   "instructionHash": "d88b1ae8fb6f2345fe2d6d5f9fe424804c70307d33b18014c690a084cb926708",
   "kind": "skill",
@@ -313,27 +313,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names clear triggers such as add auth, fetch data, upload files or send email, and says when to use insforge-cli instead."
+        "reason": "the description lists trigger requests and names the insforge-cli skill for infrastructure, migrations and payment provider setup."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives numbered setup steps for installing the SDK, linking the project, writing environment variables and initializing the client."
+        "reason": "it gives numbered steps for installing the SDK, setting environment variables and initializing the client."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code examples for several frameworks, along with environment file samples and an admin client example."
+        "reason": "it includes example env files and client setup code for several frameworks."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It warns to keep environment files local and to use the anon key for user-scoped clients, but it has no dedicated limits section."
+        "reason": "it warns to keep env files out of git and to use the admin key only on the server, but the rest of the file is cut off so later limits are unseen."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks the agent to run CLI commands that read project secrets and link projects, which goes beyond the client SDK code the task needs."
+        "reason": "it has the agent run CLI commands that read project secrets and write env files, which goes beyond pure SDK coding."
       }
     }
   },

@@ -41,7 +41,7 @@
     "stars": 33000,
     "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 2000,
+    "adoption": 2100,
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
@@ -83,12 +83,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a Gmail inbox reader for Google Workspace, which none of the CedarLoom capabilities cover."
+    "reason": "It reads Gmail mail through a command line tool, which none of CedarLoom's capabilities do, so it sits beside the agent workflow rules."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 75.25,
     "parts": [
@@ -221,16 +221,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Shows a read-only summary of unread Gmail messages, listing sender, subject and date, with optional limits, search queries and label names. It is a command-line helper for a Google Workspace inbox.",
+    "text": "Lists unread Gmail messages as a summary of sender, subject and date through the gws command line tool. It is read-only and can filter by search query, limit the count and show label names.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "72f20fab78d24be7dd77dbf31619da3581c97f6c3874fe0ab227021f5c4969c6",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a03c82b813732736e64d62910fd98f48b01a40c7",
   "instructionHash": "c1adfd198b4552cfc7bcee93aebdf6bebc46a50335ed79cff94e7990bfb732b4",
   "kind": "skill",
@@ -301,27 +302,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "The description says it shows an unread inbox summary, but it gives no guidance on when to choose it over the other Gmail commands."
+        "reason": "It states what the summary shows but gives no guidance on when to call it."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a single command with a flag table and usage lines, but no ordered procedure to follow."
+        "reason": "It gives a usage line and a flag table but no step-by-step procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The skill includes four runnable examples covering a row limit, a sender query, JSON piping and label output."
+        "reason": "It includes four command examples covering the default call, filters, a JSON pipe and labels."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It states that it is read-only and defaults to table output, but names no rate or quota limits beyond a prerequisite pointer."
+        "reason": "It notes the command is read-only and points to the shared file for auth, but names no other limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only the gws binary and only reads the mailbox, which matches the task of listing unread messages."
+        "reason": "It needs only read access to the mailbox through the gws tool, which matches a read-only summary task."
       }
     }
   },

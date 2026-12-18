@@ -35,10 +35,10 @@
     }
   ],
   "signals": {
-    "stars": 36,
+    "stars": 38,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 7,
+    "adoption": 8,
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
@@ -53,7 +53,7 @@
     "stepCount": 17,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 54,
+    "installs": 55,
     "testsShipped": true,
     "readMinutes": 19,
     "toolClasses": 0
@@ -78,14 +78,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Supplies GIS analysis workflows with a check after each step, a domain CedarLoom does not cover, though it shares the habit of verifying each change before moving on."
+    "reason": "It adds geospatial analysis procedures with per-step checks, which none of the listed repository, review, issue or session capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 69.27,
+    "total": 69.35,
     "parts": [
       {
         "signal": "installs",
@@ -94,7 +94,7 @@
       },
       {
         "signal": "stars",
-        "points": 1.78,
+        "points": 1.86,
         "max": 10
       },
       {
@@ -219,13 +219,13 @@
     "github"
   ],
   "summary": {
-    "text": "Runs vector and raster spatial analysis as ordered workflows with a check after each step, covering joins, buffers, overlays, zonal statistics, terrain, hydrology, flood and suitability maps, and network accessibility in QGIS, GeoPandas, GDAL and related tools.",
+    "text": "Runs vector and raster spatial analysis as ordered workflows with a check after each step, using QGIS, GeoPandas, Shapely or GDAL for joins, buffers, overlays, terrain, hydrology, zonal statistics and accessibility.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "ad9d5d9c575e2beee825fa3621c8119e7eadacb460e49fb7c7c7c7e481b2b87f",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "fa3d4f7a7dfd02f7b0324ddd6098811ccafff408",
   "instructionHash": "62b7d8dd61f734edd4e137f7da1619c47746e16afadab1b7086bd2a94e0354e8",
   "kind": "skill",
@@ -291,6 +291,32 @@
       "line": 122
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists clear triggers such as buffer, clip, slope, watershed, flood map and questions about why a distance or overlay looks wrong."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered workflows, starting with input inspection and a projected CRS, and requires a check after each step."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a GeoPandas join snippet and a qgis-process command with parameters."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It says when the data cannot answer a question, asks for assumptions, and warns against measuring in geographic coordinates."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It calls only geospatial command-line tools and bundled helper scripts, which match the analysis tasks it describes."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

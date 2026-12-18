@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T05:22:15Z",
+    "pushedAt": "2026-12-18T14:27:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "headSha": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 8000,
-    "starTrend": 0.37,
+    "stars": 8300,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 22000,
+    "installs": 23000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -74,25 +74,25 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It shares the skill-audit and mishap-review ideas with CedarLoom maintenance passes, but adds mining of the live session for lessons routed into skill edits."
+    "reason": "It shares the approval-gated application of findings to agent instructions with the audit and maintenance capability, and the review of session failures with the mishap log."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 75.76,
+    "total": 75.88,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.09,
+        "points": 7.15,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.73,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Mines the current session transcript for durable lessons, such as user corrections and missed checks, and proposes edits to existing skills once the owner approves them.",
+    "text": "Mines the current session transcript for lasting lessons, such as user corrections and skipped checks, and routes each one to a tuned edit on an existing skill. It edits a copy of that skill only after the owner approves the accepted and rejected findings.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "0ab70a0354dda04392e6b9c6d63bb4a7f3288c464a739d9b4b357e61aca9f027",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "51534cf6ba81c69ebb734fb66478adc4409b9a31",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "9e96163f882f3d9450a116ad7567c189a986ac3a",
   "instructionHash": "34239dd04904dd4a92cfb31d2d8f874fa57ef5eef3387cc7fad84fbb4c4f4e50",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,32 +264,32 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/reflect",
-    "commit": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "commit": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies when the user says reflect."
+        "reason": "The description and body state that it runs when the user says reflect."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a clear sequence of reading the transcript, filtering findings, reading the target skill, presenting accepted and rejected items, and waiting for approval."
+        "reason": "It gives an ordered procedure covering reading the transcript, filtering findings, presenting them, waiting for approval, copying the skill and editing the copy."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text gives no worked examples of findings or proposed edits."
+        "reason": "The skill includes no worked examples of findings or edits."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names limits such as ignoring other projects' sessions, dropping details that drift, never opening a pull request or pushing, and never editing cached plugin skills."
+        "answer": "partly",
+        "reason": "It sets guardrails such as no edits before approval and no pull requests, but it does not describe other risks or failure modes."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs to read the session directory and edit a copied skill folder, which matches the task without asking for network or other broad access."
+        "reason": "It reads only the active session directory and edits a copied skill folder, which fits the task."
       }
     }
   },

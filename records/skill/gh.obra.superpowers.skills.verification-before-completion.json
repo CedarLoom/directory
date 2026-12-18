@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:56:55Z",
+    "pushedAt": "2026-12-18T17:52:18Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v7.1.0",
@@ -76,12 +76,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares CedarLoom's build, review and fix flow by requiring checks to pass before any success claim, a step CedarLoom runs through its own gates."
+    "reason": "It shares the check-before-claiming idea with the build, review and fix flow and the checks on subagent reports, adding a strict evidence gate before any success claim."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 86.5,
     "parts": [
@@ -220,13 +220,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill requires running the relevant verification commands and reading their full output before claiming that work is complete, fixed or passing. It also lists common failures, red flags and excuses to reject.",
+    "text": "Skill that tells an agent to run the full verification command and read its output before claiming work is complete, fixed or passing, or before committing or opening a pull request.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "dff6cc5edaf5bd0d7cc1c8b71d0bf9e28657d01356a41d70a1df211f54db2e31",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "4fd5ca441c55d6c07f47f6e0e307aff88513f0f163a32f83e4ef398fb773a7e0",
   "kind": "skill",
@@ -270,27 +270,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly that it applies before completion claims, commits, pull requests and delegation to agents."
+        "reason": "It states that it applies before any completion claim, commit or pull request."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered gate function that identifies, runs, reads, verifies and only then claims."
+        "reason": "It gives a five-step gate covering identify, run, read, verify and claim."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a table of claims with required evidence and key patterns showing good and bad wording."
+        "reason": "It shows good and bad examples for tests, builds, bug fixes, regression tests and agent work."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names failure modes and rationalizations to resist but does not state the scope or limits of its own rule."
+        "reason": "It sets firm rules and no exceptions, but it names no limits such as checks that cannot run in a given environment."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only the ability to run verification commands and read their output, and names no extra tool access."
+        "reason": "It asks only for running the verification commands that a task already needs."
       }
     }
   },

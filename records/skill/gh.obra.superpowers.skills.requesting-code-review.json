@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:56:55Z",
+    "pushedAt": "2026-12-18T17:52:18Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v7.1.0",
@@ -81,7 +81,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 88,
     "parts": [
@@ -220,13 +220,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Requests a fresh reviewer subagent with crafted context to check a change against its requirements before merge, and sets when to ask for review and how to act on its findings.",
+    "text": "Teaches an agent to request a code review by dispatching a fresh reviewer subagent with crafted context, then acting on critical, important and minor findings.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "395d7f3a11d1c09d884ba1aa07b22cf3aeca0754e28613a46012315a14818e93",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "88cf6038e8d496ab6b767733e40c31f248edb744b1724502686f8c1ba1ae6fc3",
   "kind": "skill",
@@ -281,27 +281,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states mandatory review points, such as after each task and before merge, plus optional cases like being stuck."
+        "reason": "It names the moments to request review, including after each task, after a major feature and before merging to main."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps for getting commit SHAs, dispatching the reviewer and acting on the feedback by severity."
+        "reason": "It gives numbered steps for getting the commit range, dispatching the reviewer and acting on the feedback."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a worked example showing the SHAs, the dispatch and the returned findings."
+        "reason": "It includes a worked example showing the commit range, the dispatch and the reviewer's findings."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It lists rules such as never skipping review and how to push back on a wrong reviewer, but it does not name limits or risks of the skill itself."
+        "reason": "It lists rules such as never skipping review and how to push back on a wrong reviewer, but it does not name size or scope limits."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It dispatches a general-purpose subagent, which grants more tools than a read-only review needs, and it does not state any tool restriction."
+        "reason": "It needs git and a general-purpose subagent, which is broader than a read-only reviewer would need."
       }
     }
   },

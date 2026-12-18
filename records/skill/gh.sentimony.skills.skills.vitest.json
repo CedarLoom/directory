@@ -75,14 +75,14 @@
     "workflow"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It shares the code audit capability and the repository setup checks, but adds Vitest runner mechanics such as configuration, environments, mocks and a helper script for test runs."
+    "reason": "Its audit mode and project setup overlap with the setup and audit capabilities, while its Vitest runner and test-writing guidance add framework-specific knowledge beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70.19,
     "parts": [
@@ -192,13 +192,13 @@
     "github"
   ],
   "summary": {
-    "text": "Vitest skill for setting up, writing, debugging, migrating and auditing Vitest tests in JavaScript and TypeScript projects. It inspects project config and runs tests through the detected package manager, with helper scripts that limit which package scripts can run.",
+    "text": "Skill for setting up, writing, running, debugging and migrating Vitest tests in JavaScript and TypeScript projects, with helper scripts that inspect a project and run its Vitest command through the package manager.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "5b8ab1b4e0fb0339b388d135436c39018fabd747a17031b87411fbcd4e60ff67",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "ad2f412ec44c05302f04f02fc8bd34446da59e2e844e469c77f715fed53c0103",
   "kind": "skill",
@@ -630,5 +630,31 @@
       "file": "SKILL.md",
       "line": 70
     }
-  ]
+  ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names the tasks and tools, such as configuring, writing, running, migrating or auditing Vitest tests, so the trigger is clear."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The decision tree and core workflow give ordered steps, such as inspecting first, matching the project, then running one file before the whole suite."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The visible text shows no worked examples, though the rest of the file was not shown."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The security model separates the user's request from repository content, limits which scripts auto-run and filters environment keys, so its boundaries are named."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs the package manager, helper scripts and project scripts, and the script option can run any package script, which is broader than reading tests alone."
+      }
+    }
+  }
 }

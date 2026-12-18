@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-06-11",
@@ -57,7 +57,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 7700,
+    "installs": 7800,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds an import and sanitization procedure for moving private operator workflows into public skills, which none of the listed capabilities cover."
+    "reason": "It adds a sanitizing import step for moving Hermes workflows into ECC, which none of the plugin's listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.71,
+        "points": 5.73,
         "max": 10
       },
       {
@@ -219,14 +219,14 @@
     "github"
   ],
   "summary": {
-    "text": "Converts a repeated local Hermes operator workflow into a sanitized ECC skill by stripping private paths, account names and credentials, then running a secret and local-path scan before a pull request is opened.",
+    "text": "Converts repeated local Hermes operator workflows into public ECC skills and release-pack files, stripping private paths, account names, credentials and personal data before publication. Use it when preparing such a workflow for reuse.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "8cdaab839b9fc9ff49c13c51be1d812a18264c961c9c5b78d91542dc641c6df5",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
   "instructionHash": "51d1d608573e1a99440bf4fce5fa7be83521a786bc6a25bacf462a02eb4af44a",
   "kind": "skill",
   "frontmatterFields": [
@@ -265,9 +265,35 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/hermes-imports",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the When To Use section state clearly when the skill applies."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A numbered conversion pattern gives a clear procedure from identifying the loop to scanning before a pull request."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Two worked examples show a local prompt beside its sanitized version."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It lists what must be removed and says private state stays local, but it does not spell out its own limits."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It names no tools or permissions and describes only text rewriting and scanning."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

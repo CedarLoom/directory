@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:59:07Z",
+    "pushedAt": "2026-12-18T18:36:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v16.5.2",
-      "date": "2026-12-15"
+      "tag": "v16.5.3",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "f0efc31e164cd41737740eaeb962ab1e4e62b61a"
+    "headSha": "86df940dd96bdf5a70666a81e85001663db55302"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14985020?v=4",
   "itemLastCommit": "2026-12-09",
@@ -56,7 +56,7 @@
     "stepCount": 10,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 7200,
+    "installs": 7300,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -79,20 +79,20 @@
     "vercel"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Shares the plugin's habit of separating audit from fix and checking changes against risk, but adds a focused analysis workflow for Next client bundles."
+    "reason": "It shares the code audit capability and changes code only after the owner agrees, but focuses on Next browser bundle size."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 88.46,
+    "total": 88.48,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.62,
+        "points": 5.64,
         "max": 10
       },
       {
@@ -222,14 +222,14 @@
     "github"
   ],
   "summary": {
-    "text": "Audits a Next app's browser initial-load work, reporting oversized client bundles, duplicate dependencies and features that can wait for interaction, and changing source only when the owner asks for fixes.",
+    "text": "Audits a Next app's browser initial load for oversized client bundles, duplicate dependencies and features that could wait for interaction, reporting candidates from build analyzer data. It changes app code only in fix mode after an explicit request.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "7dc46a0b204c4fcbba0d3fe55ad4950bb1ce49db1c2abe3f3834831465850e1b",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "f0efc31e164cd41737740eaeb962ab1e4e62b61a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "86df940dd96bdf5a70666a81e85001663db55302",
   "instructionHash": "8c10c0830a50d04eb5270955e71de8a9f371ff093687305b3c166fec327178b8",
   "kind": "skill",
   "frontmatterFields": [
@@ -303,32 +303,32 @@
   "copyFrom": {
     "repository": "vercel/next.js",
     "path": "skills/next-bundle-optimizer",
-    "commit": "f0efc31e164cd41737740eaeb962ab1e4e62b61a"
+    "commit": "86df940dd96bdf5a70666a81e85001663db55302"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and first section name the triggers, such as slow route startup, oversized client bundles, duplicate dependencies and deferrable features."
+        "reason": "The description and opening section name slow startup, oversized client bundles, duplicate dependencies and deferrable features as triggers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Numbered sections set scope, capture a baseline, interpret the evidence, then explain and rank candidates in order."
+        "reason": "Numbered sections give a clear procedure from scoping through capture, export, schema reading and candidate explanation."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives concrete shell commands for capture and export, but no worked example of a finished analysis or report."
+        "reason": "Shows shell commands for capture and export, but no worked example of interpreting results or a final report."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It separates build evidence from browser claims, asks before changing behavior, and states a sandbox rule and completion checks for each stage."
+        "reason": "It sets audit as the default, requires explicit fix requests, separates build evidence from browser claims and blocks sandboxed capture."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Its task needs running the analyzer and reading files, but it also installs skills with npx and may run captures outside the sandbox, which goes past pure analysis."
+        "reason": "It runs package manager commands, may install other skills and may capture outside the sandbox, which is more than pure analysis needs."
       }
     }
   },

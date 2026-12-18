@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 680,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 100,
     "sentiment": 0.6,
@@ -91,12 +91,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds video analysis export as a single offline HTML page, which the repository workflow capabilities do not cover."
+    "reason": "It adds a shareable HTML export of video findings beside the listed repository, session and watcher tools, and shares none of their merge or watcher duties."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 63.49,
     "parts": [
@@ -232,13 +232,13 @@
     "github"
   ],
   "summary": {
-    "text": "Builds a self-contained offline HTML viewer for an analyzed video, with key frames, transcript, on-screen text and every cached answer with its timestamped evidence, so results can be shared or handed off.",
+    "text": "Renders a self-contained offline HTML page for an analyzed video, with frames, transcript, on-screen text and every cached answer with its timestamped evidence. The single file can be sent to a team or attached to a ticket.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "9c3ac301f6f77907d453bb0fa2d6f123e8ac25c71f3b2523cded8a26279cccac",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "7f01bac6db9b70ddeba7c19409fa17df893490ee8085f1ec05e5f9bfb48a62c1",
   "kind": "skill",
@@ -305,27 +305,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists trigger phrases and states plainly when to render a shareable page."
+        "reason": "The description lists trigger phrases such as send this analysis to my team or export the findings, so the situations are clear."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives the generating command and the order of asking questions before rendering the page."
+        "reason": "The skill gives the viewer command and says to ask questions before generating the page so cached answers are included."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes sample user requests and two hand-off patterns for bug tickets and review requests."
+        "reason": "It gives two hand-off patterns, a bug ticket and a review request, with the commands and reasons for each."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that the page needs cached answers and gives an approximate file size, but names no other limits."
+        "reason": "It notes the page holds only cached answers and frames and that the file is typically small, but it does not list other limits or risks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Bash is needed to run the command, while Read is not clearly required by the described task."
+        "reason": "It asks for Bash and Read, and Bash is broader than the single watch-skill viewer command the task needs."
       }
     }
   },

@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-11-26",
@@ -56,7 +56,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1700,
+    "installs": 1800,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds dataset discovery through the cx CLI, which sits beside the telemetry querying and field tools rather than repeating their workflows."
+    "reason": "It adds Coralogix dataset discovery, which the plugin's repository and session capabilities do not cover, and it feeds the DataPrime query work that other skills handle."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 81.01,
+    "total": 81.09,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.72,
+        "points": 3.8,
         "max": 10
       },
       {
@@ -192,14 +192,14 @@
     "github"
   ],
   "summary": {
-    "text": "Lists the datasets a Coralogix team can query with the cx CLI, along with the fields and sample values of each, so the dataspace and dataset names can be found before running DataPrime queries.",
+    "text": "Lists the datasets a Coralogix team can query with the cx CLI, giving each fully qualified dataspace and dataset name for DataPrime source commands, plus the fields and sample values each one holds.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "995faa9f56be92701ed9be7104e6f73d110af1ad0dd7b11a478156544ff5f70d",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "instructionHash": "c63c723bcc6d5a6192b86bd61d28aac6f4f46f5328b081f7d7d42f0f76e24ffa",
   "kind": "skill",
   "frontmatterFields": [
@@ -304,32 +304,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-datasets",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists many specific trigger phrases and states when to list or filter datasets before a query."
+        "reason": "The description and trigger phrases clearly name the situations where it applies, such as listing datasets or finding fields."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered workflow walks through listing, filtering, checking fields and querying a dataset."
+        "reason": "The workflow gives numbered steps from listing datasets through filtering, field discovery and querying."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Each step includes runnable cx and jq commands with realistic dataset and field names."
+        "reason": "It includes copy-paste cx commands for listing, filtering, field lookup and querying."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It notes the read-only behaviour, that only read-enabled latest-version datasets appear, and the required version tag for DPXL filters."
+        "answer": "partly",
+        "reason": "It notes read-only behavior and filter syntax rules, but it has no dedicated section on its limits or risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only needs read-only cx datasets commands and jq for formatting, with no write or confirmation steps."
+        "reason": "It uses only read-only cx datasets commands, which matches a task that only discovers queryable datasets."
       }
     }
   }

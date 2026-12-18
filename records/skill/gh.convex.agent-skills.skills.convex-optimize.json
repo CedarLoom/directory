@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the audit then act on findings flow with the maintenance capability, and adds Convex specific readiness scoring and observability setup."
+    "reason": "Shares the audit then apply flow with the capability that reviews code and docs and applies confirmed findings, and adds Convex specific checks plus observability setup."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 64.06,
     "parts": [
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Audits an existing Convex app through a scored readiness assessment, then plans fixes and observability setup, applies them only after the owner confirms, and re-checks the score afterward.",
+    "text": "Audits an existing Convex app with a scored assessment, then plans fixes with security and data-loss risks first, sets up error monitoring, and re-scores the app to show the change after confirmed fixes are applied.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "e6dc5c31ec8260db893e48d4a7a23a5c90276bb495365c483c6115fa6d1a28b9",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "bf42705ef47d47bd3e04dda095386903e0e903e627ef373392c8d7f9d03e1d66",
   "kind": "skill",
@@ -261,27 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The skill states it is for an existing Convex app that needs auditing and optimizing, which makes its purpose clear."
+        "answer": "partly",
+        "reason": "The description names the target, an existing Convex app, but gives no explicit list of situations that call for the skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives five numbered workflow steps, from detecting the app to re-running the assessment and showing the score change."
+        "reason": "A numbered workflow runs from detecting the app through assessment, observability, a combined plan, confirmed fixes and a re-assessment."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill includes no examples of inputs, outputs or sample runs."
+        "reason": "The skill includes no example inputs, outputs or sample runs."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "Its rules require a read-only first pass, owner confirmation and no auto-landing on production, but it does not list other boundaries."
+        "answer": "yes",
+        "reason": "Rules require a read-only first pass, explicit confirmation before file changes, and no automatic landing of changes on production apps."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It reads the app and edits files only after confirmation, with no network or GitHub access requested in its text."
+        "answer": "partly",
+        "reason": "No tools are listed, but the workflow only reads and plans until the owner confirms, and it delegates the audit to another skill."
       }
     }
   },

@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:06:15Z",
+    "pushedAt": "2026-12-18T17:48:09Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "a934a52d241f9c6648a153680ea52bd13eb924a1"
+    "headSha": "b37b8de86abf8da35698ac8a0249118959330ed6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/139895814?v=4",
   "itemLastCommit": "2026-07-03",
@@ -52,7 +52,7 @@
     "stepCount": 13,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 49000,
+    "installs": 50000,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -82,18 +82,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "adds a specific library migration procedure that the plugin's general workflow and risk rules do not cover."
+    "reason": "Adds a library migration workflow with per-component commits and reports, which the plugin's repository setup, audit and watcher features do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 73.57,
+    "total": 73.59,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.15,
+        "points": 8.17,
         "max": 10
       },
       {
@@ -194,18 +194,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Guides an agent through migrating React projects and shadcn components from Radix UI to Base UI, one component at a time or across a whole project, keeping the build passing and writing a report per component.",
+    "text": "Migrates React projects and components from Radix UI to Base UI, either one component or a whole project, using the shadcn CLI golden pair where available and a manual transformation fallback. Keeps the build working at each step.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "0fe39ba5ec31507633f7088497229797d7f4ccba6492eda2058be35a03666d49",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a934a52d241f9c6648a153680ea52bd13eb924a1",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "b37b8de86abf8da35698ac8a0249118959330ed6",
   "instructionHash": "57e5ed1a11dac13a87a09a282675bd01ac9c6081e4531d90db388a7e12688210",
   "kind": "skill",
   "frontmatterFields": [
@@ -259,7 +258,7 @@
   "copyFrom": {
     "repository": "shadcn-ui/ui",
     "path": "skills/migrate-radix-to-base",
-    "commit": "a934a52d241f9c6648a153680ea52bd13eb924a1"
+    "commit": "b37b8de86abf8da35698ac8a0249118959330ed6"
   },
   "flagLines": [
     {
@@ -270,27 +269,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names trigger phrases such as migrate from radix and move to base-ui, and covers both single component and whole project scope."
+        "reason": "the description and body name trigger phrases such as migrate from radix and move to base-ui, plus single-component and whole-project scopes."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a preflight list, a strategy for golden pairs and a fallback engine, and ordered steps for progressive and whole project modes."
+        "reason": "it gives a numbered preflight, a strategy choice, progressive and whole-project modes, and a verify and report procedure."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives short sample requests such as migrate accordion and a two component run, but no worked code samples in the shown text."
+        "reason": "it names example requests such as migrate accordion and migrate alert-dialog and dropdown-menu, but shows no worked code examples in the visible text."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It lists hard rules, libraries to leave untouched, components with no Base UI counterpart, and behavior changes that must be flagged rather than patched."
+        "reason": "it lists hard rules, untouched non-Radix libraries, components with no Base UI counterpart, and behavior changes that must be flagged rather than patched."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs shell, git, package manager and shadcn CLI access to install, typecheck and write files, which the migration itself requires."
+        "reason": "it needs shell, package installs, git branches and commits, and file edits, which the migration itself requires."
       }
     }
   }

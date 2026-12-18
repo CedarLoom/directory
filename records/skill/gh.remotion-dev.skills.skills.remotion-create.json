@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9600,
-    "starTrend": 0.11,
+    "stars": 9700,
+    "starTrend": 0.13,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 600000,
+    "installs": 610000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -63,14 +63,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Remotion video creation steps, a domain skill that sits beside the plugin's own repository setup and build flow, and hands follow-up work to other Remotion skills."
+    "reason": "It adds Remotion video project creation, which none of the listed capabilities cover, alongside the working rules and repository setup."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 61.94,
+    "total": 61.96,
     "parts": [
       {
         "signal": "installs",
@@ -79,7 +79,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.94,
+        "points": 9.96,
         "max": 10
       },
       {
@@ -205,13 +205,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides an agent through scaffolding a new Remotion video project, opening Remotion Studio for preview, and building the composition, with pointers to related Remotion skills for follow-up work.",
+    "text": "Guides an agent through creating a new Remotion video project, from scaffolding with create-video and opening the Studio preview to designing compositions and timelines with related Remotion guidance.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "7a23551da2c2427a7b43e44094dd4fa3881e72b2132d777b960ee2b555614620",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -287,6 +287,32 @@
       "line": 27
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It says when to skip the steps, such as when a project already exists, and points to another skill for follow-up work."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered steps for checking the folder, scaffolding, installing dependencies, opening the preview and designing the video."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes command lines for scaffolding in an empty folder and in a new subfolder, but no sample composition code."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It warns not to delete hidden files such as env files or git folders, but it does not state wider limits on what the agent may change."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs a shell for npx and npm commands and a browser for the preview, which fits the scaffolding and preview task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.costiash.claude-code-docs.plugin",
@@ -12,7 +12,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T06:18:18Z",
+      "pushedAt": "2026-12-18T18:18:54Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,7 +37,7 @@
         "mcp",
         "prompt-engineering"
       ],
-      "summary": "Fetches Claude documentation live from Anthropic's servers on demand without storing or redistributing the content. It offers an auto-discovery skill, quick search, interactive HTML courses, and reports on documentation changes.",
+      "summary": "Gives Claude Code on-demand access to Anthropic's Claude documentation by fetching it live rather than copying it, with search, a discovery skill, interactive HTML courses and changelog reports on doc changes.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -72,12 +72,12 @@
         "python",
         "skiils"
       ],
-      "summary": "Plugin that runs several AI agents to analyze a codebase and generate a README and AI assistant configuration files, with an optional GitLab mode that opens merge requests with fresh analysis.",
+      "summary": "Analyzes a codebase with five parallel AI agents, then writes a README and AI assistant rule files, shipped as a Claude Code plugin with three skills. It can also run a GitLab cronjob that opens merge requests with fresh analysis.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "It shares repository documentation and agent instruction setup with CedarLoom, but adds multi-agent code analysis and GitLab merge request automation beside those capabilities."
+      "fitReason": "It shares agent instruction generation and documentation work with the repository setup and audit capabilities, and its cronjob that opens merge requests resembles the watcher."
     },
     {
       "id": "gh.oh-my-mermaid.oh-my-mermaid._.oh-my-mermaid",
@@ -86,7 +86,7 @@
       "owner": "oh-my-mermaid",
       "repo": "oh-my-mermaid",
       "score": 82.5,
-      "stars": 3505,
+      "stars": 3508,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -105,12 +105,12 @@
         "documentation",
         "mermaid"
       ],
-      "summary": "Oh-my-mermaid is a plugin that has the AI analyze a codebase and generate architecture diagrams and descriptions in an omm directory, with a local interactive viewer and optional cloud storage for sharing.",
+      "summary": "Oh-my-mermaid turns a codebase into nested Mermaid architecture diagrams and descriptions through an AI scan skill, viewable locally and optionally shared to the cloud. It stores results in a folder the team can commit and explore.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "It produces visual architecture diagrams for people to read, which adds to CedarLoom's docs audits and repository setup rather than repeating them."
+      "fitReason": "It documents codebase architecture with diagrams, which none of the listed workflow, review or watcher capabilities do, though it could feed their context."
     },
     {
       "id": "gh.timescale.pg-aiguide._.pg",
@@ -144,11 +144,11 @@
         "postgresql",
         "skills"
       ],
-      "summary": "Claude Code plugin that gives coding assistants curated PostgreSQL practice skills and semantic search over PostgreSQL, TimescaleDB and PostGIS manuals. It is also served through a public MCP server that other AI coding agents can use.",
+      "summary": "Gives Claude Code PostgreSQL skills and semantic search over the PostgreSQL, TimescaleDB and PostGIS manuals, so generated Postgres code follows current patterns and constraints.",
       "agents": [
         "claude-code"
       ],
-      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover."
+      "fitReason": "It shares only the plugin mechanism of loading guidance into sessions, and adds PostgreSQL reference knowledge and search that none of these capabilities provide."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.analyze-codebase",
@@ -178,14 +178,14 @@
         "python",
         "skiils"
       ],
-      "summary": "Runs five specialized analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API analysis documents into an ai docs folder for AI tools to read. These also feed the documentation generator skills.",
+      "summary": "Runs five analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API documents to a folder for AI readers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle."
+      "fitReason": "It adds deep multi-agent architecture analysis documents that the setup, audit and review capabilities do not produce, so it fits beside them rather than duplicating them."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.generate-ai-rules",
@@ -215,14 +215,14 @@
         "python",
         "skiils"
       ],
-      "summary": "Generates agent instruction files, Claude Code project instructions and Cursor scoped rules for a repository from codebase analysis. Updates existing files on request and keeps manually added sections.",
+      "summary": "Generates AI assistant configuration for a repository, covering the AGENTS file, the CLAUDE file and Cursor MDC rules, all built from one analysis of the codebase. It keeps the three targets consistent and updates existing files while preserving hand-written sections.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity."
+      "fitReason": "Shares the setup of agent instructions for a repository with CedarLoom's setup capability, though it writes only instruction files and Cursor rules rather than checks, release files and labels."
     },
     {
       "id": "gh.kerryhatcher.rusty-dev.skills.rust-dev",
@@ -235,7 +235,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-11T18:52:39Z",
+      "pushedAt": "2026-12-18T03:24:54Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -250,14 +250,14 @@
         "static-analysis",
         "supply-chain-security"
       ],
-      "summary": "Guides Rust crate and workspace setup, lints, tests, MSRV policy, supply-chain checks, CI and release automation, and maturity measurement with the bessemer CLI for Rust Edition 2024 projects.",
+      "summary": "Guides production Rust crate setup, lints, testing, MSRV policy, dependency supply chain hardening, CI and release automation for Rust Edition 2024, and maturity measurement with the bessemer CLI.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares repository setup, checks and audits with the Directory's setup and audit capabilities, while adding Rust-specific lint, MSRV, testing and supply-chain rules."
+      "fitReason": "It shares repository setup with checks and release files, and the maturity review, but it is a Rust reference guide rather than a running watcher or session tool."
     },
     {
       "id": "gh.oh-my-mermaid.oh-my-mermaid.skills.omm-push",
@@ -266,7 +266,7 @@
       "owner": "oh-my-mermaid",
       "repo": "oh-my-mermaid",
       "score": 74,
-      "stars": 3505,
+      "stars": 3508,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -285,14 +285,14 @@
         "documentation",
         "mermaid"
       ],
-      "summary": "Pushes omm architecture docs to the oh-my-mermaid cloud service after checking login and project link, then reports the result. Use it when asked to push or share architecture docs.",
+      "summary": "Pushes architecture docs from the omm folder to the oh-my-mermaid cloud service, checking login and project link first and explaining common push errors.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a cloud publishing workflow for architecture docs that sits beside the plugin's rules, review and repository setup features."
+      "fitReason": "It adds a cloud sharing step for architecture docs, which none of the Directory capabilities cover, and it runs beside the repository setup and maintenance tools."
     },
     {
       "id": "gh.oh-my-mermaid.oh-my-mermaid.skills.omm-scan",
@@ -301,7 +301,7 @@
       "owner": "oh-my-mermaid",
       "repo": "oh-my-mermaid",
       "score": 81.42,
-      "stars": 3505,
+      "stars": 3508,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -320,14 +320,14 @@
         "documentation",
         "mermaid"
       ],
-      "summary": "Scans a codebase and writes architecture diagrams and element notes into an omm documentation folder, recursing into subcomponents that have their own structure.",
+      "summary": "Scans a codebase and writes or updates architecture documentation as diagrams organized by perspective, drilling deeper into each component until it reaches leaves.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Generates architecture diagrams and nested element docs, a capability CedarLoom does not cover, beside its audit and repository setup features."
+      "fitReason": "Generates architecture diagrams and docs that none of the listed capabilities cover, beside the audit of docs and code."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgis-tables",
@@ -361,14 +361,14 @@
         "postgresql",
         "skills"
       ],
-      "summary": "Reference skill for designing PostGIS spatial tables. It covers geometry and geography types, coordinate systems, spatial indexing and performance patterns for location-based applications.",
+      "summary": "Skill that guides the design of PostGIS spatial tables, covering geometry types, SRID choice, GiST indexing and performance patterns for location data in PostgreSQL 15 or later.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide."
+      "fitReason": "Adds PostGIS schema guidance that none of CedarLoom's capabilities cover, beside its repository setup, review and watcher flows."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgres-tables",
@@ -402,14 +402,14 @@
         "postgresql",
         "skills"
       ],
-      "summary": "Offers general PostgreSQL table design guidance covering data types, constraints, indexes, JSONB, partitioning and row-level security. It applies when creating or changing tables and choosing indexes.",
+      "summary": "Reference guide for PostgreSQL table design covering data types, constraints, indexes, JSONB patterns, partitioning and row-level security.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository."
+      "fitReason": "It adds PostgreSQL table design guidance, while the plugin's capabilities cover workflow, risk checks, repository setup and maintenance rather than database schema rules."
     },
     {
       "id": "gh.yusufkaraaslan.skill_5fseekers.skills.skill-seekers",
@@ -418,7 +418,7 @@
       "owner": "yusufkaraaslan",
       "repo": "Skill_Seekers",
       "score": 83,
-      "stars": 15521,
+      "stars": 15527,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -445,14 +445,14 @@
         "python",
         "web-scraping"
       ],
-      "summary": "Turns documentation sites, repositories, PDFs and local code into reusable agent skills, and looks up facts in local Markdown guides with a search index.",
+      "summary": "Builds reusable agent skills from local docs, websites, repositories or PDFs, with commands to look up facts, install a skill for Codex and reindex edited references.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It builds reusable skills from external sources, while CedarLoom focuses on session rules, change review, pull request flow and repository upkeep."
+      "fitReason": "It shares the skill building and Codex installation idea with the setup capability, but adds document lookup and MCP scraping tools that CedarLoom does not provide."
     }
   ]
 }

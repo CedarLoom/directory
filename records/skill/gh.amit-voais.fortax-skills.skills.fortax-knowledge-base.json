@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Covers Indian compliance fact lookup, a domain that none of the CedarLoom capabilities touch."
+    "reason": "Adds Indian tax and compliance fact lookups that the plugin's session, repository and watcher capabilities do not cover, though it shares the plugin's sourced, checkable approach."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 73.89,
     "parts": [
@@ -218,13 +218,13 @@
     "github"
   ],
   "summary": {
-    "text": "Looks up Indian compliance facts such as due dates, rates, thresholds and late fees in a sourced knowledge base before answering, then lays out the answer as verdict, workings, rule and source with the capture date.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Looks up Indian compliance facts such as GST, income tax, TDS, MCA and PF due dates, rates and late fees in a sourced knowledge base, then sets out the answer with the verdict first and the capture date.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "782d4ffbdd9cd1f1f30679a81440e80395089e2b0e57d2ec73e8dc0d12895eec",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "3cc35231c79fff0061c31e3c1a6337d05c9f7441",
   "instructionHash": "99449febde8b521e877474b464718053fa3963c0e3be0a032d025fadcacabfe0",
   "kind": "skill",
@@ -330,28 +330,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "A section says to use it before any time-sensitive fact, even when the answer seems known."
+        "reason": "The skill states clearly that it applies before answering any time-sensitive compliance fact, even when the answer seems known."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It sets an order of lookup, how to run the search, how to read facts, check age and shape the answer."
+        "reason": "It gives a numbered lookup order, the search commands, how to read the returned facts and how to answer."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It shows sample search commands, the reply format and a worked answer to a due date question."
+        "reason": "It includes sample search commands, a sample reply format and a worked example answer."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says to mark a fact unconfirmed when the knowledge base is weak, and to state the age of old facts."
+        "reason": "It names limits such as weak or empty matches, stale captures, unverified marking and conflicting facts that need the CA's review."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs a bundled script that needs internet and may open a browser, and declares no tool list."
+        "reason": "It needs Python 3, internet and a browser for portal reads, and sends the user's file to an outside engine, which goes beyond a plain lookup."
       }
     }
   },

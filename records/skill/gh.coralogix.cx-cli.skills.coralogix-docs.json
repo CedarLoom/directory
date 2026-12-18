@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-11-03",
@@ -56,7 +56,7 @@
     "stepCount": 4,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 7000,
+    "installs": 7200,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -79,18 +79,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds product documentation lookup beside the telemetry, alert and dashboard querying, since it reads the docs rather than tenant data."
+    "reason": "It adds product documentation lookup, which none of the listed capabilities cover, while the other tools work on repositories, issues and tenant items."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.58,
+        "points": 5.62,
         "max": 10
       },
       {
@@ -194,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Searches and reads Coralogix product documentation with the cx docs search and cx docs fetch commands, explaining how features and integrations work without querying live tenant data.",
+    "text": "Lets an agent search and read Coralogix product documentation with the cx docs search and fetch commands, to answer how features, integrations and API key setup work without querying live tenant data.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "8c221b728930ae4f051d75f6f260a604c73252b4743a9b4173c21e3d60b1cee2",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "instructionHash": "d7bc1f7c5dfdc25dc21255de78019cbcda7e3f9ccbdc330228792f3e940ab656",
   "kind": "skill",
   "frontmatterFields": [
@@ -266,32 +266,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/coralogix-docs",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the questions it fits, such as UI workflows, integrations, API keys and alert setup, and says when to use live query commands instead."
+        "reason": "It lists the user needs it fits, such as UI workflows and integration setup, and names the live-data tasks that belong to other tools."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow of search, pick a suffix, fetch the page and answer from it."
+        "reason": "It gives a numbered standard workflow that runs from search to fetch and then to answering from the page."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete search and fetch commands and a worked user question with its steps."
+        "reason": "It includes concrete cx docs command lines and a worked user question with its steps."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that it does not read tenant logs, spans, metrics or alerts, and that full URLs are rejected by fetch."
+        "reason": "It states that it cannot query tenant logs, spans, metrics or alerts, and it fetches one page at a time by suffix."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only two read-only docs commands and no API key, which fits its task."
+        "reason": "It needs only the cx docs commands and no Coralogix API key, which fits its documentation task."
       }
     }
   }

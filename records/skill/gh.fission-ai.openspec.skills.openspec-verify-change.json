@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:05:42Z",
+    "pushedAt": "2026-12-18T17:03:59Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.4.1",
@@ -56,7 +56,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 4600,
+    "installs": 4700,
     "testsShipped": false,
     "readMinutes": 15,
     "toolClasses": 1
@@ -75,20 +75,20 @@
     "specification"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds a spec-driven check of completeness, correctness and coherence against change artifacts, which CedarLoom's fresh-subagent diff review does not cover."
+    "reason": "Overlaps with the branch diff review and audit passes, since it checks code against a written spec before merge, but it runs in the current session rather than a fresh subagent."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 84.62,
+    "total": 84.65,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.03,
+        "points": 5.06,
         "max": 10
       },
       {
@@ -218,13 +218,13 @@
     "github"
   ],
   "summary": {
-    "text": "Verifies that an OpenSpec change's implementation matches its specs, tasks and design before the change is archived.",
+    "text": "Checks that an implementation matches its OpenSpec change artifacts, covering specs, tasks and design, and reports gaps in completeness, correctness and coherence before archiving.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "fa40b62f5fc95495ca9baec55ee4e50289caa474e7010f69d119d6b05cdc8b1b",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0",
   "sinceLastRating": {
     "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
@@ -309,6 +309,32 @@
     "commit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names its trigger situations, including before archiving and the phrases openspec verify and opsx verify."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered procedure covering change selection, status checks, artifact loading and a three-dimension report."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command lines and flags for status and instructions, but it gives no worked example of a finished report."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that verification is advisory, that intentionally omitted artifacts are not required, and that archive keeps its own checks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The allowed tools are limited to openspec commands, which is what the verification steps need."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

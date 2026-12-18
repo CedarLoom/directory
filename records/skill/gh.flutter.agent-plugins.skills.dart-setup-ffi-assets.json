@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T19:39:05Z",
+    "pushedAt": "2026-12-18T00:20:23Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "dart_skills_lint-v0.4.0",
       "date": "2026-06-18"
     },
     "archived": false,
-    "headSha": "0ffe36981289c0c551426036efe4b0c72cd8717d"
+    "headSha": "e5558ea6eab37fb384e5a562633f1acd0da1fb25"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14101776?v=4",
   "itemLastCommit": "2026-07-14",
@@ -43,7 +43,7 @@
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 200,
-    "sentiment": 0.65,
+    "sentiment": 0.55,
     "release": true,
     "nameValid": true,
     "descriptionLength": 649,
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Dart native code build guidance that none of the plugin's capabilities cover, while its workflow steps and checks sit beside the plugin's own build and review flow."
+    "reason": "It adds a Dart native build workflow that none of the listed capabilities covers, so it sits beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 83.3,
     "parts": [
@@ -179,18 +179,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Guides agents in compiling and packaging C and C plus plus source code into Dart Code Assets through build and link hooks in the Native Assets system. It covers local compilation with linker tree-shaking and downloading precompiled libraries with hash checks.",
+    "text": "Guides agents in compiling C or C plus plus source into Dart Code Assets through build and link hooks, with optional download of prebuilt libraries checked against hash tables.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "252f3ebc990d3e570a965ad877a436b89e433dbbc083fbd70ff057954878cd89",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "0ffe36981289c0c551426036efe4b0c72cd8717d",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "e5558ea6eab37fb384e5a562633f1acd0da1fb25",
   "instructionHash": "dacf1d0f77a9cd2814a8dfe560c4e39889a29f98e65ff35946b8cf56e9f9c343",
   "kind": "skill",
   "frontmatterFields": [
@@ -265,32 +264,32 @@
   "copyFrom": {
     "repository": "flutter/agent-plugins",
     "path": "skills/dart-setup-ffi-assets",
-    "commit": "0ffe36981289c0c551426036efe4b0c72cd8717d"
+    "commit": "e5558ea6eab37fb384e5a562633f1acd0da1fb25"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists trigger phrases such as setup native assets, compile C code and implement build or link hooks, so the moment of use is clear."
+        "reason": "It lists the trigger phrases, such as setting up native assets or building C code, so the moment of use is clear."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered step-by-step workflow from adding dependencies through running the hook cycle."
+        "reason": "A numbered step-by-step workflow runs from adding dependencies to running the hook cycle."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows a dependency add command and a pubspec snippet, but the visible text has no complete worked example of a build hook."
+        "reason": "It includes a shell command and pubspec snippets, but no complete worked example of a hook."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It has a constraints section with rules on file locations and hash checks, plus a table of host compiler requirements and offline tradeoffs."
+        "answer": "partly",
+        "reason": "A constraints section names required rules and offline fallbacks, but it does not state the risks of wrong hook code."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs shell commands for dependency and test runs and writes hook files, and it forbids invoking raw compilers directly, so its access stays within the task."
+        "answer": "partly",
+        "reason": "It runs dart commands and edits package files, which fits the task, but it also fetches binaries over the network."
       }
     }
   }

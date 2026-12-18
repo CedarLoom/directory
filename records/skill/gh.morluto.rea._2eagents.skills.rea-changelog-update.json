@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:05:00Z",
+    "pushedAt": "2026-12-18T18:38:54Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.2.0",
       "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "4c552f6070fa80aff053c34ff0b1f6c48c967581"
+    "headSha": "f8a9e6800fa51e23892a9f3616076d3a04334510"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "itemLastCommit": "2026-12-09",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 500000,
-    "starTrend": 0.05,
+    "starTrend": 0.06,
     "starsGained30d": 0,
     "adoption": 120000,
     "sentiment": 0.95,
@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a release notes workflow with contributor credit rules that the listed capabilities do not cover, while they cover reading upstream changelogs and setting up release files."
+    "reason": "It adds release note drafting and contributor credit that no listed capability covers, though it works on the same release pull requests the watcher handles."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 82.11,
     "parts": [
@@ -229,14 +229,14 @@
     "github"
   ],
   "summary": {
-    "text": "Prepares REA release changelogs and GitHub release notes from Git history, crediting contributors and syncing the notes with a Release Please pull request.",
+    "text": "Prepares REA release changelogs and GitHub release notes from pinned Git history, crediting contributors and syncing the Release Please pull request body. It drafts notes but does not merge, tag or publish.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "247ce43723f6b277beb9cfbdbb5c4eb13ef28c358f9230f44b6420963f2de68d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "4c552f6070fa80aff053c34ff0b1f6c48c967581",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "f8a9e6800fa51e23892a9f3616076d3a04334510",
   "instructionHash": "e2de5bf98175ea05e75dd0097220b7b8651b83aaa570076ef25816a85dacd7ed",
   "kind": "skill",
   "frontmatterFields": [
@@ -295,32 +295,32 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/rea-changelog-update",
-    "commit": "4c552f6070fa80aff053c34ff0b1f6c48c967581"
+    "commit": "f8a9e6800fa51e23892a9f3616076d3a04334510"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It opens by stating it is for release-note preparation and contributor attribution."
+        "reason": "The description and opening lines state that it is for release-note preparation and contributor attribution."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered procedure for inventory, rewriting the newest section, and finalizing the Release Please PR."
+        "reason": "It gives an ordered inventory, record, write, check, render and finalize procedure with commands."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes command examples for the inventory, record, check and render subcommands."
+        "answer": "partly",
+        "reason": "It shows command invocations, but it has no worked example of a finished changelog entry."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states it does not authorize merging, tagging or publishing and lists guards such as never retagging or republishing a package."
+        "reason": "It states it does not authorize merging, tagging or publishing, and it names the label, guard and no-retag rules."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs an authenticated GitHub CLI and edits to live PR bodies and labels, which the release task requires but are write actions on GitHub."
+        "answer": "yes",
+        "reason": "It needs an authenticated GitHub CLI and PR edits, which its release task requires, and it asks for no further access."
       }
     }
   },

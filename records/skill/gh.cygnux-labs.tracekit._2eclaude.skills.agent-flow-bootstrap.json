@@ -90,12 +90,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write."
+    "reason": "It shares the repository setup capability that writes agent instructions, checks and risk settings, and adds read-only scanning with per-claim confidence markers."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74.32,
     "parts": [
@@ -231,13 +231,13 @@
     "github"
   ],
   "summary": {
-    "text": "Interactive setup skill that scans a repository read-only and proposes agent context files with a confidence marker on each claim. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
+    "text": "Interactive setup skill that scans a repository read-only and proposes agent instruction, docs index and context manifest files, each claim marked with a confidence level. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "a77eddecedfe21e8b8e4561372d21d65a184374b80db69812e6ec053549d62c9",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "6aee805b50ac01ecbfbf7ee959ad44cde5c55856",
   "instructionHash": "7e5a0c192c30113504e693e4bc494975aae7d124dfc50a4a8407e2be0443df04",
   "kind": "skill",
@@ -300,27 +300,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists the situations to invoke it, such as setting up agent-flow, missing context files, or onboarding a repo for AI agents."
+        "reason": "The description and body name the trigger situations, such as setting up agent-flow, missing context files or a request to onboard a repository."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It defines numbered phases for reconnaissance, proposal, risk calibration and the writes that follow approval."
+        "reason": "Phases one to three give ordered steps for reconnaissance, proposal and risk calibration, with a clear approval gate before any write."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes one sample repository map with confidence markers and a short list of commands, but no full worked session."
+        "reason": "A sample proposal block shows the marker format, but there are no complete worked examples of questions and answers."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It sets a secrets gate, forbids replacing existing rules, caps file length and requires human answers for risk boundaries."
+        "reason": "It sets a secrets gate, never replaces existing agent rules, forbids inventing protected path lists and bounds file length."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The scan is read-only and file writes happen only after the user approves each one, though it does run the agent-flow command line tool."
+        "reason": "It reads the repository and writes only files the owner approves, though it relies on running a package through npx and on git."
       }
     }
   },

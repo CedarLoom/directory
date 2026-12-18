@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -78,14 +78,14 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "adds lane setup for separate implementer CLIs, a delegation configuration step that CedarLoom's own worker and watcher flows do not cover."
+    "reason": "It shares with the Directory's user config editing capability the job of writing config files, but it covers only delegation lanes and no watcher control."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 85.71,
     "parts": [
@@ -221,13 +221,13 @@
     "github"
   ],
   "summary": {
-    "text": "Configures which installed coding agent CLI handles each kind of work, with optional model and effort dials. It discovers the CLIs, proposes a lane map, and writes global or project config only after the owner gives an explicit yes.",
+    "text": "Sets up delegation lanes that map each kind of coding work to an installed implementer CLI, with optional model and effort settings. It proposes a lane map and writes global or project config only after the user explicitly approves it.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "cdccd0db3a64f7b7d0024cbc4f2dd4ea65aefc6aa320a5e680ec593f04a82d22",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "267ac504f98237082514b0f7587ec2d358b670a5463a21a195e1694d809e0da3",
   "kind": "skill",
@@ -350,27 +350,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states when to use it and when not to, such as dispatching a coding task instead."
+        "reason": "The description and the when-to-use text name setup and reconfiguration requests and say when not to use the skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a fixed flow from discovery through proposal, approval and writing the config."
+        "reason": "The skill gives a numbered flow of discover, load, propose, scope, approve and write, with commands for each step."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it shows an example lane that maps feature work to one CLI with a model and variant."
+        "reason": "It gives an example lane mapping the feature work to the opencode implementer with a model and variant."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it lists hard rules such as writing only after explicit approval and never running delegate relays."
+        "reason": "It lists hard rules, including no dispatch of coding tasks, no invented model names and no writes without an explicit yes."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it runs local discovery and config scripts and can read session folders for usage counts, but only when the user picks that scan."
+        "reason": "It runs local scripts and writes config files, and its optional usage scan reads local session folders, which goes beyond pure configuration."
       }
     }
   },

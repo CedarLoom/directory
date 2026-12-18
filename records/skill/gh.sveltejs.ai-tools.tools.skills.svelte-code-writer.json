@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T00:56:07Z",
+    "pushedAt": "2026-12-17T23:55:10Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "32e081d9b0e5f444bbdfda1cdad6a67a57275692"
@@ -62,12 +62,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Svelte documentation lookup and code analysis that the plugin does not provide, though its validation step fits within the review flow."
+    "reason": "It adds Svelte-specific documentation lookup and a code checker beside the review and audit capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.75,
     "parts": [
@@ -203,13 +203,13 @@
     "github"
   ],
   "summary": {
-    "text": "Gives Claude Code a CLI route to Svelte 5 and SvelteKit documentation lookup, plus an analyzer that flags common problems in Svelte components and modules.",
+    "text": "Command line tools for looking up Svelte 5 and SvelteKit documentation and for checking Svelte components and modules for common issues before they are finalized.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "41ddf588de3f1828f1cff444e592d257194328ab561101e8dda977928b9817c6",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "32e081d9b0e5f444bbdfda1cdad6a67a57275692",
   "instructionHash": "c0bd764fc4514eed2ec9b4800e23fb36f2650595d1e78da33e74e595355506e2",
   "kind": "skill",
@@ -304,27 +304,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it must be used whenever a Svelte component or Svelte module is created, edited or analyzed."
+        "reason": "The description states it must be used whenever creating, editing or analyzing a Svelte component or module."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow covering lookup, debugging with the analyzer and validation before finalizing."
+        "reason": "A workflow lists numbered steps for looking up syntax, reviewing code and validating before finalizing."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes bash examples for listing sections, fetching documentation and running the analyzer on inline code and files."
+        "reason": "Bash examples show inline code, file analysis and targeting Svelte 4."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes the escaping of dollar signs and the version options, but it does not name any limits on the accuracy or coverage of its output."
+        "reason": "It explains the dollar sign escape and version options but does not name failure cases or scope limits."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It asks only to run the Svelte CLI through npx, which matches its task of documentation lookup and code analysis."
+        "answer": "partly",
+        "reason": "It needs shell access and npx, which downloads a package from the network, a wider reach than local analysis alone."
       }
     }
   },

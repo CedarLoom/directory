@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T12:46:36Z",
+    "pushedAt": "2026-12-17T12:16:03Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.1.0",
-      "date": "2026-12-03"
+      "tag": "v3.1.1",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "c4caf861f34bb53a6ee427b3722775e9a6122334"
+    "headSha": "fa71569952a20445cf2b46a35812e593fe7da8f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
   "itemLastCommit": "2026-09-10",
@@ -43,7 +43,7 @@
     "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 1700,
-    "sentiment": 0.85,
+    "sentiment": 0.8,
     "release": true,
     "nameValid": true,
     "descriptionLength": 381,
@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a source-grounded research workflow with draft-only dossiers, which none of the listed capabilities cover, while reusing the reviewed transaction style of vault filing."
+    "reason": "It adds a source-grounded research loop with cited dossiers, which CedarLoom does not offer, while its review-before-write flow echoes CedarLoom's owner-controlled steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 83.85,
     "parts": [
@@ -229,14 +229,14 @@
     "github"
   ],
   "summary": {
-    "text": "Runs a bounded research loop on a topic with optional public web access, drafts a cited dossier from gathered sources, and files it into an Obsidian vault only after the owner reviews a proposed transaction.",
+    "text": "Runs a bounded research loop on a topic within set limits, drafts a cited dossier from sources, and files it into an Obsidian vault only after the user reviews a proposed transaction. Public web access needs consent.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "483200ab1047b3b2bcf93d9121d349a1d20c1c3654ead3daa8421765a34c1cec",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "c4caf861f34bb53a6ee427b3722775e9a6122334",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "fa71569952a20445cf2b46a35812e593fe7da8f8",
   "instructionHash": "193cb57fb52ac3a6d02ca929aa0d28c0ccdcd6d058bb6e808d235b9dcca4b19e",
   "kind": "skill",
   "frontmatterFields": [
@@ -305,32 +305,32 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-obsidian",
     "path": "skills/autoresearch",
-    "commit": "c4caf861f34bb53a6ee427b3722775e9a6122334"
+    "commit": "fa71569952a20445cf2b46a35812e593fe7da8f8"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill names its trigger phrases and states it is for autonomous or deep research that may access the public web."
+        "reason": "The frontmatter and the trigger list state clearly when the skill applies, such as deep research or research and file requests."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered six-step research loop plus a defined sequence for inspecting and applying the dossier bundle."
+        "reason": "It gives a numbered research loop, an evidence assessment step and a filing procedure with inspect and apply commands."
       },
       "examples": {
-        "answer": "no",
-        "reason": "It lists trigger phrases but includes no worked example of a research run, a source record or a filed dossier."
+        "answer": "partly",
+        "reason": "It shows command templates and trigger phrases, but no worked example of a research topic from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It sets round, fetch and page budgets, requires egress consent, forbids fabricated answers and states stop conditions for incomplete coverage."
+        "reason": "It sets round, fetch and page budgets, stop conditions, a refusal rule for unsupported claims and no egress without consent."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "Shell and network use are gated by consent and vault writes must go through the transaction tool rather than host write or edit tools."
+        "answer": "partly",
+        "reason": "It needs shell commands for the core script and vault writes through transactions, plus optional web access that is gated by user consent."
       }
     }
   },

@@ -33,7 +33,7 @@
     }
   ],
   "signals": {
-    "stars": 6900,
+    "stars": 7000,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 340,
@@ -68,16 +68,16 @@
     "ux-design"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds motion-specific tuning rules beside the plugin's audit and maintenance passes, covering only animation values rather than instructions, docs or code."
+    "reason": "It scans project code and suggests replacements for animation values, much like the review and fix passes of the maintenance flow, though limited to motion."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 80.09,
+    "total": 80.11,
     "parts": [
       {
         "signal": "installs",
@@ -86,7 +86,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.46,
+        "points": 9.48,
         "max": 10
       },
       {
@@ -185,13 +185,13 @@
     "github"
   ],
   "summary": {
-    "text": "Polishes existing motion by checking durations, distances, scales, blur and easings against a shared motion token scale, plus rules for when each value fits, such as open and close timing, hover and stagger.",
+    "text": "Polishes existing motion in a project by matching its durations, distances, scales, blur and easing to a shared token scale and to rules for when each value applies. An add-on to the transitions-dev skill, focused on tuning animations rather than adding new ones.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "3416ed946484bdd239bf351ba8b1427640c96b14fea737b9b456113c27979b2a",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "cb28b017e304859116f47d4758e429fe27b69ba7",
   "instructionHash": "7384917d7e70d134535adbce8bdca98100567c97bf1fd65e0060ff70652e97ac",
   "kind": "skill",
@@ -242,19 +242,19 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists many explicit trigger phrases such as polish my transitions, tune the timing and tokenize my animations."
+        "reason": "The description lists many concrete trigger phrases and states the situations clearly."
       },
       "steps": {
         "answer": "partly",
-        "reason": "The visible text gives a core doctrine and rules for matching usage to tokens, but no numbered procedure appears before the cutoff."
+        "reason": "The visible text gives a doctrine and token rules but no explicit numbered procedure, and the rest of the file is cut off."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It gives concrete cases, such as a 300ms modal close mapping to the quick duration token because both are modal close."
+        "answer": "partly",
+        "reason": "Inline examples such as mapping a modal close to the quick token show the rules, but no fuller worked examples appear in the visible text."
       },
       "limits": {
         "answer": "yes",
@@ -262,7 +262,7 @@
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks only to copy one CSS file into the project and audit values, but it does not state what tools it needs."
+        "reason": "The visible text names no tool list, though scanning and editing project files fits the task."
       }
     }
   }

@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T09:24:16Z",
+    "pushedAt": "2026-12-18T12:36:39Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "8a32a12164573d44d67eac4d999b9b5592303c3e"
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 990,
+    "installs": 1000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 3
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Metabase CLI command knowledge for data tasks, which CedarLoom's coding workflow, reviews and repository watching do not cover."
+    "reason": "It drives a separate Metabase data tool rather than the repository, issue and session workflow, so it adds new capabilities beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 69.49,
+    "total": 69.5,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.01,
+        "points": 3.02,
         "max": 10
       },
       {
@@ -179,13 +179,13 @@
     "github"
   ],
   "summary": {
-    "text": "Drives a Metabase instance from the terminal through the mb CLI, covering auth profiles, databases, cards, dashboards, collections, transforms, settings, search and git sync.",
+    "text": "Lets an agent operate a Metabase instance from the terminal through the mb command line tool, covering auth profiles, databases, cards, dashboards, collections, transforms, settings, search and git sync.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "502ebb7cc6042210c89860082585ff723fc10f3d2f3d0871abe718f36005c5b4",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8a32a12164573d44d67eac4d999b9b5592303c3e",
   "instructionHash": "c659b33043ec9df976bf9f7276df7589641a5f2cd60781d23bf78919fec8a696",
   "kind": "skill",
@@ -265,27 +265,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists the kinds of requests that trigger it and states that whole data jobs belong to the separate metabase-rde skill."
+        "reason": "The description lists clear trigger phrases and says to use it for any Metabase operation from the terminal."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It shows how to load the CLI's workflow content with mb skills get, but it gives no step-by-step procedure for the individual operations."
+        "reason": "It gives commands for loading the workflow content and lists command groups, but no step-by-step procedure for a typical task."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes sample requests such as list cards, run card 42 as CSV and rescan field values, along with the exact mb command patterns."
+        "reason": "It includes sample requests such as running a card as CSV and creating a transform, plus concrete mb commands."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It says not to call the API with curl and points whole jobs to another skill, but it does not spell out risks such as changes to live data."
+        "answer": "yes",
+        "reason": "It states that whole data jobs belong to the metabase-rde skill and that direct API calls should be avoided."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "Shell access is limited to mb commands, and the file tools are only needed for the CLI's supporting work, so the grant stays close to the task."
+        "answer": "partly",
+        "reason": "Bash is limited to mb commands, but Read, Write and Edit are broader than a CLI task strictly needs."
       }
     }
   }

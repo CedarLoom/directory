@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 4700,
     "sentiment": 0.85,
@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a separate SEO analysis toolkit beside the plugin's own audit and maintenance work, sharing only the idea of structured audit reports."
+    "reason": "It analyses websites for search visibility, which none of the listed capabilities cover, though its subagent-based audit delegation resembles the branch review and audit capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 79.63,
     "parts": [
@@ -216,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "SEO hub skill that runs full site audits, single-page analysis, technical SEO, schema markup, content quality, image, sitemap and AI search checks, and routes work to specialist SEO sub-skills and sub-agents.",
+    "text": "Universal SEO skill that runs full website audits and single-page analysis across technical SEO, schema, content quality, sitemaps, images and AI search visibility. It routes narrower requests to specific seo sub-skills through a bundled Python runtime.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "b87ae357f7eb2db8a8eff949ddedbd4f51462ad043d03b76852e6e0371dae264",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
   "sinceLastRating": {
     "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
@@ -302,27 +302,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says when to use the hub and when to pick a specific sub-skill instead."
+        "reason": "the description says to use the hub only when the SEO domain is clear and the workflow is not, and otherwise to use a specific skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill lays out a numbered orchestration sequence and a command table with defined stages."
+        "reason": "it gives a command table and staged orchestration steps for audits."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The quick reference table gives a concrete command for each workflow, such as a full audit or a single-page check."
+        "reason": "the command table lists an example invocation for each workflow."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It limits setup to explicit requests, forbids bare interpreter calls, protects header values and keeps paid data within cost guardrails."
+        "reason": "it runs setup only on explicit request, forbids global package installs and never repeats a header value."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell launcher runs, subagent spawning, Chromium setup and optional external data tools, which is broad for an analysis task."
+        "reason": "it runs bundled scripts, spawns many subagents and can use paid data tools and credentials beyond what a plain page analysis needs."
       }
     }
   },

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:57:26Z",
+    "pushedAt": "2026-12-18T18:37:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.10.46",
-      "date": "2026-12-15"
+      "tag": "v0.10.49",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "27d1534c38097060f09236afddf4a3f678ab6220"
+    "headSha": "50b68f96080420eff68e7c076d7392adad21a4b3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/65394575?v=4",
   "itemLastCommit": "2026-09-19",
@@ -43,7 +43,7 @@
     "starTrend": 0.24,
     "starsGained30d": 0,
     "adoption": 10000,
-    "sentiment": 0.8,
+    "sentiment": 0.85,
     "release": true,
     "nameValid": true,
     "descriptionLength": 557,
@@ -91,12 +91,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a caption-only skill for existing footage that the plugin's build, review and release flow does not cover, with its own identity catalog and render steps."
+    "reason": "It adds a caption workflow for finished video, which none of the listed session, review, pull request or watcher capabilities provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 84.45,
     "parts": [
@@ -235,13 +235,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Adds captions or subtitles to an existing talking-head video without changing the footage, using a verbatim lower-third rail with optional cinematic text placed behind the subject. Runs locally, including transcription and subject matting.",
+    "text": "Adds verbatim subtitles and cinematic or VFX captions behind the subject of an existing talking-head video, leaving the footage untouched. Transcription and subject matting run locally, and multi-shot footage must be split first.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "8f271a3cf2edf881a5277c47b694b9b1547254fd7cc6ec6ded3230107d50302c",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8d2b6e7bdc1c2c26d1abf64ef075c00a1bb230a2",
   "instructionHash": "77b01ae0d043158ba9b54df2e310a752a84579b269dd3a10f621fcbbcda24391",
   "kind": "skill",
@@ -717,27 +717,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states the trigger cases, such as plain captions, cinematic captions, VFX captions and the named identity catalog."
+        "reason": "It states plainly when to pick plain, cinematic, VFX or named-identity captions and when embedding is appropriate."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives a numbered pipeline from decision gate through preparation, authoring, visual QA and render."
+        "reason": "It gives a numbered pipeline from decision gate through preview, rendering and final checks."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It names sample requests and identity types, but the visible text gives no worked example of input and output."
+        "reason": "It names trigger phrases and identity choices, but the visible part shows no worked example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says the footage is delivered untouched, split multi-shot footage first, and embed only the peak words."
+        "reason": "It states the footage stays untouched, embeds should be rare, and multi-shot clips must be split first."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs an npx update, shell scripts and renders, which goes beyond reading the clip, though all of it serves the captioning task."
+        "reason": "It runs shell scripts and an npx update that fetches from the network, more than captioning alone would need."
       }
     }
   },

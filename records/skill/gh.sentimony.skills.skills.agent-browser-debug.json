@@ -57,7 +57,7 @@
     "stepCount": 27,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 930,
+    "installs": 960,
     "testsShipped": false,
     "readMinutes": 16,
     "toolClasses": 0
@@ -74,18 +74,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds browser-based evidence gathering for web apps, which the plugin lacks, and hands results back to the debug method rather than replacing the plugin's review and build flow."
+    "reason": "It drives a browser to gather page evidence, while CedarLoom has no browser automation and only shares its debugging and review flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 72.49,
+    "total": 72.53,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.93,
+        "points": 2.97,
         "max": 10
       },
       {
@@ -189,13 +189,13 @@
     "github"
   ],
   "summary": {
-    "text": "Experimental skill that drives a local web app through the agent-browser CLI, using private sessions, mocked routes and element refs, and returns console, error, network and screenshot evidence. It runs only when the user invokes it by name.",
+    "text": "Drives a local web app through the agent-browser CLI and collects browser evidence such as accessibility snapshots, console output, page errors, network requests and screenshots. Deployed apps are read-only and used only on the owner's word.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "dadf6930c62fa3592ae77dfff55970f8ba483bb39a46bbf89eecb20d37e0cc74",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "cf77895ccbe4074710d6071c53a2488af0ea52ef8a29a0c4c60629bfb5dd61c7",
   "kind": "skill",
@@ -260,5 +260,31 @@
     "path": "skills/agent-browser-debug",
     "commit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states it runs only when the user invokes the command, and it limits deployed apps to the owner's explicit word."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered workflow steps with exact commands for finding the app, opening a private session, mocking, acting and collecting evidence."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete command examples for network routes, waits, snapshots, login handling and clipboard capture."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, including local-first use, no attachment to the user's Chrome without consent, and handoff to playwright-debug for responses it cannot mock."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell, browser and process commands such as lsof, and it may install packages, though installs wait for the user's authorization."
+      }
+    }
+  }
 }

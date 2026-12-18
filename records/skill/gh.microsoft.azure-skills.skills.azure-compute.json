@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-07-28",
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Azure virtual machine and scale set workflows for sizing, pricing, creation and capacity reservation, which the plugin's own capabilities do not cover."
+    "reason": "It adds Azure VM and scale set provisioning, which none of the directory's capabilities cover, and works beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.68,
     "parts": [
@@ -211,14 +211,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Routes Azure virtual machine and scale set requests to the matching workflow for sizing, pricing, creation, capacity reservation and machine enrollment.",
+    "text": "Routes Azure VM and VMSS requests to workflows for choosing sizes and pricing, creating bare VMs or scale sets, capacity reservation groups, and Essential Machine Management.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "810d3bed7872fff31ea12dc3ac0841f8637450571de216ab537cbd8dae9fb1fd",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "6a7871fd2958332f5b10cd57e54d5eec3fd8f0ebf9521b3ec8b76adbd2d13b91",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,32 +264,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-compute",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text lists clear trigger phrases and states when to use the skill and when another skill applies instead."
+        "reason": "The skill has a clear section listing when to use it and tells apart the app deployment case that belongs to another skill."
       },
       "steps": {
         "answer": "partly",
-        "reason": "The skill gives a mandatory routing order and a workflow table, but the detailed procedure sits in the linked workflow files."
+        "reason": "The routing table gives the workflow to open for each intent, but the actual steps sit in files this text does not include."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text includes no worked examples or sample requests."
+        "reason": "The text gives no example requests or sample outputs."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It says vm-creator covers bare infrastructure only and defers application deployments to another skill, but it names no other risks or limits."
+        "reason": "It names the boundary with the app deployment skill and says it covers bare infrastructure only, but it states no other risks."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It names only compute tools for listing sizes, images and quota, which fit a VM routing task."
+        "answer": "partly",
+        "reason": "It names VM listing, image and quota tools that fit its task, yet it declares no explicit tool scope."
       }
     }
   },

@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:54:08Z",
+    "pushedAt": "2026-12-18T15:28:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.5.18",
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds device driving and test runs on a cloud simulator beside the build, review and pull request flow, which it does not replace."
+    "reason": "It adds cloud simulator driving and app testing, which none of the plugin's listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -220,13 +220,13 @@
     "github"
   ],
   "summary": {
-    "text": "Drives an app on a Limrun cloud iOS simulator, covering taps, typing, screenshots, video, logs, memory checks, network routing, camera mocks and permission grants after a build.",
+    "text": "Drives an app on a Limrun cloud iOS simulator by launching it, tapping, typing, reading the screen tree, taking screenshots and logs, and setting network and device state. A separate build skill must build the app first.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "2ee38b8a7b1de3edb7fd308b80423a25e71a2285942faa8738485f8e779fe81b",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757",
   "sinceLastRating": {
     "commit": "dd6586e5ca8464d65082b776a78050e901f96195",
@@ -694,27 +694,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists concrete trigger phrases and states to use it after a build when the user wants to see or interact with the app."
+        "reason": "It names the trigger phrases and says to use it after a build when the user wants to see or test the app."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It gives commands for creating, attaching, installing and syncing, but no single ordered procedure for a full test run."
+        "answer": "yes",
+        "reason": "It gives ordered commands for creating a simulator, attaching it, installing a build and driving the UI."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes bash examples for creating a simulator, installing by asset name and listing instances."
+        "reason": "It includes bash examples for create, install, sync and detach commands."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It names its build-agnostic scope and says never to use local Xcode, but it lists no explicit risks or failure limits."
+        "answer": "yes",
+        "reason": "It states it is build-agnostic, forbids local Xcode and local simulators, and says to check help output rather than guess flags."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell access to the lim CLI and broad device actions such as keychain wipes and asset grants, which is wide for a driving task."
+        "reason": "It uses the lim CLI, shell and an optional feedback tool, and can request broad read access to assets beyond the simulator task."
       }
     }
   },

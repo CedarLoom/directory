@@ -87,12 +87,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide."
+    "reason": "It adds semantic code search and cross-file navigation, which none of the listed capabilities cover, though its watcher and server settings touch on the watcher controls."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 67.91,
     "parts": [
@@ -228,13 +228,13 @@
     "github"
   ],
   "summary": {
-    "text": "The skill teaches an agent to find code by meaning with the cix index, preferring cheap lookups such as definitions and references when a symbol name is known. It also covers symbol and file search, indexing and named servers.",
+    "text": "Teaches an agent when and how to use the cix self-hosted semantic index for searching code by meaning, jumping to definitions and references, and managing indexing and servers.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "fec11ffa24eef57f6e55df300152ae1819221382b50ee83949f79f405a1b2c21",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "87b6bfff8bca24cb29d9b4439f9ada92188e539f",
   "instructionHash": "8ce6941b32bb618c8e3b74cc526aeef02ee8ee9ee72bab9ecd5d930e92517c65",
   "kind": "skill",
@@ -625,27 +625,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text names clear cases for reaching for cix first and for skipping it in favour of Read, Grep or Glob."
+        "reason": "It clearly separates when to reach for cix first from when to skip it and use Read, Grep or Glob."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It lists commands and a rule of thumb for choosing between them, but gives no step-by-step procedure for a task."
+        "reason": "It gives a rule of thumb and a command reference, but no step by step procedure for a task."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes many bash examples for search, definitions, references, symbols, files, indexing and workspaces."
+        "reason": "It includes many concrete command examples for search, definitions, references, symbols, files and indexing."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names what cix should not be used for, such as dependencies, non-code files and exact literals, and says to fall back to grep after one failed query."
+        "reason": "It names fallback to grep when cix returns nothing useful, excludes dependency folders from the index and limits file reading to external repos."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Running cix needs a shell, but the skill also documents setting server keys and workspace admin, which go beyond what search requires."
+        "reason": "Its task needs only shell calls to cix, but the config commands it documents write server URLs and bearer tokens to a config file, which goes beyond search."
       }
     }
   },

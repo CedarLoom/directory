@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the delegate-then-review-the-diff pattern with the capability that reviews a branch's diff in a fresh subagent, but hands the work to Aider instead of a subagent."
+    "reason": "It shares the delegate, review and commit loop with the subagent review and one-worker-per-issue capabilities, and adds routing to Aider and local model endpoints."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "Delegates a coding task to the Aider CLI as a background implementer, then reviews its diff and commits the result yourself.",
+    "text": "Delegates a bounded coding task to the Aider CLI as a background implementer, then has the orchestrating agent review the resulting diff and commit it, with Aider's auto-commits turned off.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "da86e4b23087d83e88f29f3eed580cd0e967fa0a56fd114bceed8c5013295f9d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "462ef39f02c4f7c4af3dc949d90faa91ccbc7d44815db26ea497387a9bd21a30",
   "kind": "skill",
@@ -371,27 +371,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the phrasings and cases that call for it and lists cases where it should not be used."
+        "reason": "The description and body name the phrasings that trigger it and list cases where it should not be used."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a five-step loop from writing the brief through dispatch, waiting, reviewing and committing."
+        "reason": "The five-step loop covers writing the brief, dispatching, waiting, reviewing the diff and landing the commit."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes shell command examples for dispatch with a brief, a model choice and a local endpoint."
+        "reason": "It includes concrete shell command examples for dispatch, model choice and local endpoints."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, including Aider's commit defaults it turns off, the offline boundaries and the brief can still trigger installs."
+        "reason": "It names when not to use the skill, the offline limits and the risk that a brief can still trigger installs or API calls."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs a shell to run the Aider CLI and git and file reading to review the diff, which its task requires."
+        "answer": "partly",
+        "reason": "It needs shell and file access, plus an external CLI that edits files and runs repository lint, which is broader than reading a diff alone."
       }
     }
   },

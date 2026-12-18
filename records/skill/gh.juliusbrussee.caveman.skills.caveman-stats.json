@@ -42,7 +42,7 @@
     "stars": 130000,
     "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 7400,
+    "adoption": 7500,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
@@ -76,14 +76,14 @@
     "tokens"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Reports token usage and session statistics, which overlaps with the session monitoring and the usage tracking that the Directory's watcher and mishap log provide."
+    "reason": "It adds session token usage and savings reporting, which none of the listed capabilities covers, though it measures the per-turn cost of the rules that the session start capability injects."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74.5,
     "parts": [
@@ -221,13 +221,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "caveman-stats shows real token usage and estimated savings for the current session, read from the Claude Code session log rather than estimated by the model. It also reports the rule overhead and net savings, and flags when caveman costs more than it saves.",
+    "text": "Shows token usage and estimated savings for the current session, read from the Claude Code session log, with rule overhead and net figures added when a turn count is known.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "3dd2f46f3153931f7695156055ed71d6ab3df7216259f3b1b4fa60efed212bdd",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "309834233183478e6fd7800d26e1fbaa6210274e",
   "instructionHash": "48be0b6600919ef813cd18fa7d7232228d6ea4a9420dcd070fcee5ea5e78116d",
   "kind": "skill",
@@ -269,6 +269,32 @@
     "commit": "309834233183478e6fd7800d26e1fbaa6210274e"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It triggers on the command caveman-stats and states clearly what it shows."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It explains how the hook returns the formatted stats, but gives the model no steps to follow."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It includes no sample output or example numbers."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its limits, including the default overhead figure and that a negative net means turning caveman off for that workload."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs no tool access of its own, since the hook produces the output and the model computes nothing."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

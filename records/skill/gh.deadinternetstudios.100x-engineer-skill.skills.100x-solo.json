@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T13:10:51Z",
+    "pushedAt": "2026-12-18T15:02:50Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.1.8",
-      "date": "2026-12-09"
+      "tag": "v0.1.9",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "b0a22784465d96e3d5548e0da5ad5b31af48edea"
+    "headSha": "69939cc8455c2474b6df0d66a1779a5d7e9cda85"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
-  "itemLastCommit": "2026-12-09",
+  "itemLastCommit": "2026-12-17",
   "popularity": [
     {
       "signal": "stars",
@@ -39,10 +39,10 @@
     }
   ],
   "signals": {
-    "stars": 7600,
-    "starTrend": 0.36,
+    "stars": 7800,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 540,
+    "adoption": 550,
     "sentiment": 0.65,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 940,
+    "installs": 970,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -88,23 +88,23 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the build, review and finish flow of the 100x suite and adds a rule that bars any helper or second model from the run."
+    "reason": "It runs the same build, review and fix flow as the built-in pipeline, but in one chat with self-review in place of a fresh subagent, so it shares the review and fix steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 79.42,
+    "total": 79.5,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.94,
+        "points": 2.98,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.6,
+        "points": 9.64,
         "max": 10
       },
       {
@@ -197,47 +197,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "The skill runs the full 100x pipeline in one chat with no subagents or other models, so the model that builds the work also judges it through written challenge files. Its report and final message state that no other model looked at the work.",
+    "text": "Runs the full 100x build pipeline in one model and one chat with no subagents or second model, having that model challenge its own work in written files at each step and state in the report that no other model reviewed it.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "b97dc35bbf421d907a59fec5791b73715595f71f2a2763275d47148691b31668",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "promptVersion": 9,
+    "sourceHash": "ef19e5ad504af4800e766fefa0da1065f6dfddd3a50706ca31a39068c79bea3f",
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "b0a22784465d96e3d5548e0da5ad5b31af48edea",
-  "instructionHash": "ae8cdae76901ba83582b0b0ddb074aa29a0f18298284d9ef47f771f4c686578a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "69939cc8455c2474b6df0d66a1779a5d7e9cda85",
+  "sinceLastRating": {
+    "commit": "b0a22784465d96e3d5548e0da5ad5b31af48edea",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "c3a4fd779804af27201a1c7fb928e3bfe081cee56b926ccc70e035d47267c5bb",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -298,55 +284,32 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-solo",
-    "commit": "b0a22784465d96e3d5548e0da5ad5b31af48edea"
+    "commit": "69939cc8455c2474b6df0d66a1779a5d7e9cda85"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the opening section name the triggers and the one-chat, no-helpers condition for using it."
+        "reason": "It names the trigger phrases and the owner requests under which a solo run applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Numbered steps cover setup, the plan challenge, each stage, the judging rounds and the closing message."
+        "reason": "It gives a numbered procedure across stages, with commands for each step."
       },
       "examples": {
         "answer": "no",
-        "reason": "It lists trigger phrases and command names but gives no worked example of a complete run."
+        "reason": "It gives phrases and commands but no worked example of a run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that solo judging is weaker than a second model, names the refused commands, and says a short clock cannot skip a look."
+        "reason": "It states that solo review is weaker than a second model and lists what the run cannot prove."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only the 100x command line tool, git and browser checks, and it bars subagents and other model calls, which fits the task."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.541Z",
-    "answers": {
-      "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written for current models but leans on heavy emphasis with repeated Never and No ever rules and a Be brutal framing. Forceful absolutes like these add noise that current models do not need."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "The steps, rules and description agree on no other model and on the closing line. No step conflicts with another as far as the text shows."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Much of the body repeats the no helper rule and the challenge idea across steps, rules and reply. The compatibility and metadata blocks add bulk that the agent reads on every load."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names the trigger words and the solo request in plain terms a task would match. The steps add a challenge procedure and file checks that an agent would not apply on its own."
+        "reason": "It needs the 100x command line tool and many commands, though it forbids starting other models or helpers."
       }
     }
   }

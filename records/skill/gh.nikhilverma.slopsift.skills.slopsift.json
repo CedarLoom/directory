@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the docs audit capability by reviewing prose and applying fixes, but adds a dedicated writing style linter with its own rulepacks."
+    "reason": "Like the audit capability, it reviews docs and prose and guides edits to the findings, but it targets writing tells rather than instructions or code."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 58.5,
     "parts": [
@@ -179,13 +179,13 @@
     "github"
   ],
   "summary": {
-    "text": "Agent skill that runs the SlopSift linter on prose files and helps interpret its writing findings, such as AI style tells and hard to follow sentences, without claiming who wrote the text.",
+    "text": "Lints prose with the SlopSift CLI for AI writing tells and hard-to-follow sentences, then guides editing of the findings without judging authorship.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "806011473dc50995a360efe344a9006c0878071afb73fa959436b7bcf602154f",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "e7175fdfe4e7670a60f20ab07f53f33dd0ea7e99",
   "instructionHash": "3a0f79bcdfa7f4655dcc785ed6e1b41804a8c74040afd3e430566a0fe5a5ba74",
   "kind": "skill",
@@ -273,27 +273,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names the file types and the writing tells it covers, and the body restates when to lint and when to only review."
+        "reason": "It names the file types and the review or editing tasks where it applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives numbered editing steps, lint commands for each runtime, and a rerun step to report what remains."
+        "reason": "It gives numbered editing steps and a run procedure for the linter with both rulepacks."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete bash commands for Bun, Node and JSON output runs."
+        "reason": "It includes bash command examples for each runtime with its flags."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says findings are writing signals rather than proof of authorship, and warns against optimizing for zero findings."
+        "reason": "It warns that findings are writing signals rather than proof of authorship and that info findings are weak."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs shell access only to run the public linter and to create and remove a temporary file for short text."
+        "answer": "partly",
+        "reason": "It runs an external package and may create and remove temporary files, which fits the task but is broader than reading text alone."
       }
     }
   }

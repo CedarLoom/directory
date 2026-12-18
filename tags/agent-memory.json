@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.eugeniughelbur.obsidian-second-brain._.obsidian-second-brain",
@@ -8,7 +8,7 @@
       "owner": "eugeniughelbur",
       "repo": "obsidian-second-brain",
       "score": 51.03,
-      "stars": 5715,
+      "stars": 5726,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -37,7 +37,7 @@
         "pkm",
         "second-brain"
       ],
-      "summary": "A Claude Code plugin that gives agents persistent memory as plain Markdown notes in your Obsidian vault. Chats are saved as linked notes, sources update existing pages, and later sessions can search that knowledge.",
+      "summary": "Persistent memory for Claude Code and other agents, saving chats, files and links as linked plain Markdown notes in an Obsidian vault, then answering from them in later sessions.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -53,7 +53,7 @@
       "score": 50.02,
       "stars": 21,
       "licenseClass": "none",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-09-29T10:24:16Z",
       "archived": true,
@@ -70,14 +70,14 @@
         "context-engineering",
         "token-optimization"
       ],
-      "summary": "Diagnoses a Catalyst local install and fixes what it can, covering tools, database, config, OTel, direnv and the cloud replica mirror. The repository is marked as deprecated in favour of two newer repositories.",
+      "summary": "Diagnoses a local Catalyst install with a health check, then automatically fixes directories, database setup, config drift and similar issues before re-running the check. This repository is deprecated, and its description points to newer repositories for the same work.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds environment diagnosis and automatic repair for Catalyst installs, which the repository setup and audit capabilities do not cover."
+      "fitReason": "It diagnoses and repairs a repository's environment, which overlaps with the capability that sets up a repository's checks and config and the one that audits and maintains them."
     },
     {
       "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-meta-validate-frontmatter",
@@ -105,14 +105,14 @@
         "context-engineering",
         "token-optimization"
       ],
-      "summary": "Checks the frontmatter of plugin skill and agent files against a project standard, covering required fields, invocation settings, tool field names and fields that must not appear. It reports drift and proposes fixes.",
+      "summary": "Checks the frontmatter of skill and agent files in plugin folders against the repository's standard, reporting missing fields, wrong invocation flags and leaked skill-only fields, and proposing mechanical fixes that apply after confirmation.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It checks instruction files for drift, much as CedarLoom's audit pass does, but only for plugin frontmatter."
+      "fitReason": "Shares the audit of agent instruction files and their metadata with the audit capability, adding a field-level check that the audit capability does not describe."
     },
     {
       "id": "gh.nevamind-ai.memu",
@@ -121,11 +121,11 @@
       "owner": "NevaMind-AI",
       "repo": "memU",
       "score": 70.3,
-      "stars": 14681,
+      "stars": 14682,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T02:27:31Z",
+      "pushedAt": "2026-12-18T08:45:37Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -140,14 +140,14 @@
         "sandbox",
         "skills"
       ],
-      "summary": "Installs or removes the memU long-term memory service for the agent running the skill, by adding a helper package and following the host guide it ships with. The guide wires memory recording and retrieval into that agent.",
+      "summary": "Installs or removes memU for the agent running it by printing the host's packaged guide and following it to connect recording and retrieval. Keeps one shared memory backend across agents on the same machine.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds cross-session personal memory, which CedarLoom does not provide, and it routes the install through a host-specific guide."
+      "fitReason": "Adds cross-agent personal memory beside the plugin's own working rules, sharing only the goal of setting up agent integrations on a machine."
     }
   ]
 }

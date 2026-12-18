@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-12-02",
@@ -56,7 +56,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6900,
+    "installs": 7000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -79,18 +79,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Coralogix CLI usage rules and update notices beside the plugin's session, GitHub and repository workflows rather than repeating them."
+    "reason": "Covers the cx CLI itself, including its update notices, which resemble the plugin's release tracking but apply to a different tool and do not repeat its session, review or repository workflows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.56,
+        "points": 5.58,
         "max": 10
       },
       {
@@ -194,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Adds cross-cutting rules for the Coralogix cx command line tool, covering update notices after each command, multi-profile options, and profile setup that stores credentials in a file inside agent sandboxes.",
+    "text": "Gives agents the rules for the cx command line tool from Coralogix, covering update notices, output format, multi-profile runs and storing profile credentials in a file inside agent sandboxes.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "9815561646fcbc8b8d0106923d2dba60a7d04701a93697ffeac97b810b91a20a",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "instructionHash": "11c15676c5ae3d7bdd8db49e852883a53a4ee4b16978fd895598da8340d8754e",
   "kind": "skill",
   "frontmatterFields": [
@@ -266,32 +266,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-cli",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states clearly that it applies whenever a cx command, the cx CLI or Coralogix observability is mentioned."
+        "reason": "The description states it applies whenever a cx command or the Coralogix CLI is used."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "it gives an ordered procedure for checking update notices and a response template to follow."
+        "answer": "partly",
+        "reason": "It lists guidelines and a notice handling order, but gives no step by step workflow for a task."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes sample JSON update lines, text notices and concrete cx commands for profile setup."
+        "reason": "It includes sample notice output, a JSON notice line and shell commands for profile setup."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it names limits such as Keychain prompts, rejected ambiguous API-key overrides and profiles that must not be changed from the sandbox."
+        "answer": "partly",
+        "reason": "It names constraints such as rejected API key use with several profiles and no Keychain prompts, but has no dedicated limits section."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it directs the agent to run profile setup, refresh and skills install commands, which goes beyond the read-only checks a notice handler needs."
+        "reason": "It needs shell access to run cx commands, including profile setup that writes credential files, which is a little more than read-only checks need."
       }
     }
   }

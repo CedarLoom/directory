@@ -12,10 +12,10 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:25:28Z",
+    "pushedAt": "2026-12-18T17:19:47Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "headSha": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/332268629?v=4",
   "itemLastCommit": "2026-03-29",
@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 89000,
-    "starTrend": 0.06,
+    "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 12000,
     "sentiment": 0.5,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3300,
+    "installs": 3400,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -82,18 +82,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares only the general use of command line tools, since video editing falls outside the plugin's repository and session work."
+    "reason": "Adds local video editing with ffmpeg, a task the CedarLoom plugin does not cover beside its session rules, repository checks and watcher tooling."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 76.59,
+    "total": 76.63,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.59,
+        "points": 4.63,
         "max": 10
       },
       {
@@ -194,18 +194,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Edits local video files with ffmpeg and ffprobe, covering trimming, joining, resizing for social platforms, speed changes, audio extraction and replacement, compression, format conversion, logo overlays and video info queries.",
+    "text": "Edits video files locally by running ffmpeg and ffprobe directly, covering trimming, joining clips, resizing for social platforms, speed changes, audio extraction, compression and format conversion.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "cc27d5262ed8341f409e806539d207c630cf48c5be4e1c5cde8ba7abbee7ddbe",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "4daa0566053be270ee6109dee0b0c940bcce7301",
   "instructionHash": "1af2c8518772e83b457eb19fb7f9656a23a404b93ae05d238d78d9070421eec0",
   "kind": "skill",
   "frontmatterFields": [
@@ -324,32 +323,32 @@
   "copyFrom": {
     "repository": "openmontageinc/openmontage",
     "path": ".agents/skills/video-edit",
-    "commit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "commit": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The frontmatter lists seven explicit use cases, such as trimming, concatenating and compressing video."
+        "reason": "the description lists seven numbered situations in a Use when section."
       },
       "steps": {
         "answer": "partly",
-        "reason": "Each operation gives a runnable command, and only concatenation has numbered steps, so the procedure is mostly per-task recipes."
+        "reason": "each operation has commands and the concat and install sections give numbered steps, but there is no general workflow."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Nearly every operation includes a concrete command with sample file names and flag values."
+        "reason": "each operation has a runnable ffmpeg or ffprobe command with sample file names."
       },
       "limits": {
         "answer": "partly",
-        "reason": "Tips cover the CRF range and stream copy, but the skill does not name risks such as overwriting outputs with the -y flag."
+        "reason": "the tips note that the overwrite flag replaces output and explain the quality tradeoff of CRF, but no limits of the skill are named."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only a shell to run ffmpeg and ffprobe on local files, which matches the task."
+        "reason": "it needs only shell access to run ffmpeg and ffprobe, which matches the task."
       }
     }
   }

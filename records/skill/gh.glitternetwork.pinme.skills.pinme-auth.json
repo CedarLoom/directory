@@ -84,12 +84,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds an authentication API integration guide for one platform beside CedarLoom, which has no app-building features."
+    "reason": "It shares no capability with the listed items and adds a reference for calling PinMe user authentication endpoints from a Worker."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -225,13 +225,13 @@
     "github"
   ],
   "summary": {
-    "text": "Shows how to call the PinMe auth proxy from a TypeScript Worker to create email and password users, verify id tokens, look up a user and list users, with error tables and code samples. The text is mostly in Chinese.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Guides a PinMe Worker in TypeScript through the Identity Platform auth proxy APIs for creating email and password users, checking id tokens, fetching one user and listing users with paging.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "2550ab05363cd93d168cd40b1cb72eeecec75470127fd84e21880ba0fcce9cbd",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "7822b0501607786958ecb458f3bd02a061933efa",
   "instructionHash": "a87a68151737693594c0ab52fa3633a7a7056bf84d024f5e6fce9a9bd09814f7",
   "kind": "skill",
@@ -300,28 +300,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "Its description says to use it when a PinMe Worker needs user authentication."
+        "reason": "the description names the situations, such as integrating user authentication into a PinMe Worker project."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It documents four API calls one by one but gives no overall ordered procedure."
+        "answer": "yes",
+        "reason": "each API section gives its endpoint, parameters, error cases and a call procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Each API section has a TypeScript sample and the request bodies are shown."
+        "reason": "every API has a TypeScript function showing the request and response handling."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It lists error cases and an unverified email rule, but names no wider risks."
+        "reason": "it documents error responses and the unverified email case but does not state scope limits or risks of handling keys."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks for no tools beyond writing Worker code."
+        "reason": "it only calls the auth HTTP endpoints using the project API key and name, which matches its task."
       }
     }
   },

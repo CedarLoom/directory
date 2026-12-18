@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:25:29Z",
+    "pushedAt": "2026-12-18T15:01:35Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.0.202",
-      "date": "2026-12-17"
+      "tag": "v1.0.219",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "1612b4041a19157142149f67932adcfccb099a7c"
+    "headSha": "ea8008fcb9029d06b54cfc4c6240ce618e155464"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/686?u=0dcd46bd74c64512b0329b336000c6c59070d585&v=4",
   "itemLastCommit": "2026-11-29",
@@ -56,7 +56,7 @@
     "stepCount": 15,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1200,
+    "installs": 1300,
     "testsShipped": false,
     "readMinutes": 15,
     "toolClasses": 0
@@ -77,13 +77,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 70.03,
+    "total": 70.14,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.26,
+        "points": 3.37,
         "max": 10
       },
       {
@@ -184,18 +184,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill screens an external GitHub pull request for malicious code, supply chain and licensing problems before anything runs, then fixes CI, makes only minor edits and merges it, or hands it back or closes it if it fails.",
+    "text": "Accepts an unowned GitHub pull request after an intent and security screen, makes only superficial fixes, drives CI to green, then merges it or hands it back to its author.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "0983998e2aedc640aa8699bdaf9eca13ad931997eff32aa97826f4e8e827fcd9",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "1612b4041a19157142149f67932adcfccb099a7c",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "ea8008fcb9029d06b54cfc4c6240ce618e155464",
   "instructionHash": "8d7d6bd05f37a38d766b2fbd57839044be5874a85bb07a50f062b84179e55c56",
   "kind": "skill",
   "frontmatterFields": [
@@ -233,7 +232,33 @@
   "copyFrom": {
     "repository": "lsegal/aviary",
     "path": ".agents/skills/gh-safe-merge",
-    "commit": "1612b4041a19157142149f67932adcfccb099a7c"
+    "commit": "ea8008fcb9029d06b54cfc4c6240ce618e155464"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the body list the invocation forms and the request to merge an external pull request."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered steps for validation, the screening check, marking a draft ready, CI handling, and handling failures."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "The invocation forms serve as usage patterns, but the text gives no worked example of a full run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names firm rules, such as no CI unblocking before the screen passes, no review comments, and no merge against a hold."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs write access to merge, close and comment, plus git clones; that fits its merge task but the scope is broad."
+      }
+    }
+  }
 }

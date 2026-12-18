@@ -38,8 +38,8 @@
     }
   ],
   "signals": {
-    "stars": 81,
-    "starTrend": 0,
+    "stars": 82,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 10,
     "sentiment": 0.5,
@@ -56,7 +56,7 @@
     "stepCount": 10,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 6700,
+    "installs": 6800,
     "testsShipped": false,
     "readMinutes": 12,
     "toolClasses": 0
@@ -66,25 +66,25 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the research and retrieval focus of the Agent API and monitor workflows, but adds no session, repository or GitHub automation of its own."
+    "reason": "It adds Exa API build guidance that the plugin's review, issue and watcher workflow does not provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.53,
+        "points": 5.55,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.95,
+        "points": 2.97,
         "max": 10
       },
       {
@@ -206,17 +206,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Build with Exa is a skill that guides developers in building applications and agents on the Exa API, covering search, contents, answer, Agent API, monitors, Websets and SDK usage. It explains which endpoint fits each task and how to shape requests.",
+    "text": "Guides developers building apps and agents on the Exa search API, covering endpoint choice, request shapes, structured output, the Agent API, monitors, websets and the Python and TypeScript SDKs.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "8211cff7c6ff4b6dbf2468c2217a840d58369ef18556f207cdb1a90cf0e791a7",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "0b6a56fc341be13f2f90949f27517eceae661319",
   "instructionHash": "2bdb4f2f86ca5d0df09ee666be7729844d98e56b5758c718ee2426638e0554d2",
   "kind": "skill",
@@ -360,6 +359,32 @@
     "commit": "0b6a56fc341be13f2f90949f27517eceae661319"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the decision workflow state when to choose each Exa endpoint and when to debug request shapes."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A numbered decision list picks the endpoint, and install and authentication steps follow in order."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a JSON search request, a shell install command and an environment variable setup example."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes zero data retention limits and that Websets is legacy, but it gives no general caveats about cost, rate or misuse."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only an API key and a package install into the project, with no broader tool or system access requested."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

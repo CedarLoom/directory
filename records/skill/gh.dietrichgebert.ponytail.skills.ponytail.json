@@ -57,7 +57,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 170000,
+    "installs": 180000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the minimal-change and reply-style rules with the CedarLoom session rules, and adds a standing lazy-developer mode with lite, full and ultra levels."
+    "reason": "Both set working rules for coding changes, but Ponytail focuses on minimal code and terse replies, while CedarLoom adds risk classes, a review flow and session rules."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 86.79,
+    "total": 86.86,
     "parts": [
       {
         "signal": "installs",
-        "points": 9.79,
+        "points": 9.86,
         "max": 10
       },
       {
@@ -221,13 +221,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Ponytail is a skill that makes the agent write the smallest change that fully solves a coding task, reusing existing code and dependencies before adding new ones. It keeps replies short and ends each one with a note of what was skipped and what risk remains.",
+    "text": "Ponytail is a skill that pushes an agent toward the smallest complete change and a short reply, with lite, full and ultra levels. It ends each reply with a note on what was skipped and any risk.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "681eb09239fc9e45a6de57b1481ed398b0eddc76b5285769de8f9e639432c476",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
   "instructionHash": "e35e81b32055911dc70c82f72e30cf13839a0da287d2e80f559ffd3fda27924b",
   "kind": "skill",
@@ -271,6 +271,32 @@
     "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names the task types, trigger phrases and the complaints that should activate it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered list of options to take before writing code, plus a procedure for bug fixes and tests."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It gives no sample inputs, outputs or before and after code."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It lists things that must never be cut and asks for a closing note on skipped checks, but it does not state the skill's own boundaries."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It requests no tools or permissions, and its rules only shape how the agent writes and replies."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

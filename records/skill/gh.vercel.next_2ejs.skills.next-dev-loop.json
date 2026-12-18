@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:59:07Z",
+    "pushedAt": "2026-12-18T18:36:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v16.5.2",
-      "date": "2026-12-15"
+      "tag": "v16.5.3",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "f0efc31e164cd41737740eaeb962ab1e4e62b61a"
+    "headSha": "86df940dd96bdf5a70666a81e85001663db55302"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14985020?v=4",
   "itemLastCommit": "2026-12-09",
@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a runtime check after an edit, which the working rules and build flow do not cover, by driving the live app rather than reviewing the diff."
+    "reason": "Adds live runtime checks in a running app, which the review and build flow does not cover, and shares no capability with the listed items."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 84.42,
     "parts": [
@@ -219,17 +219,18 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Verifies a running Next app after an edit by checking compile status, server errors, browser behavior and React component state through two live views. Requires a running dev server, Turbopack and minimum tool versions.",
+    "text": "Checks a Next app change at runtime by pairing the Next development endpoint with a headless browser driver, covering compile errors, server errors, page behavior and component state. Needs a running dev server, Turbopack and recent tool versions.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "840f685fc30dab9dcacadc33e5f2cc8e85a1008ac3b9aff4f2f9b3fa0d3cfb04",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "f0efc31e164cd41737740eaeb962ab1e4e62b61a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "86df940dd96bdf5a70666a81e85001663db55302",
   "instructionHash": "9e869cfbd3d00dfdc2bad04545020082f29a9795d5f1377ec71dc731712ecef1",
   "kind": "skill",
   "frontmatterFields": [
@@ -323,32 +324,32 @@
   "copyFrom": {
     "repository": "vercel/next.js",
     "path": "skills/next-dev-loop",
-    "commit": "f0efc31e164cd41737740eaeb962ab1e4e62b61a"
+    "commit": "86df940dd96bdf5a70666a81e85001663db55302"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it should run after editing app code to confirm the change works at runtime, not only that it compiles."
+        "reason": "it says to use the skill after an edit to confirm the change works in a running app, not just compiles."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a preflight sequence and a loop with ordered checks for compile, errors, behavior and React level results."
+        "reason": "it gives a preflight sequence and a loop that narrows scope, then verifies across four failure modes."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes concrete shell commands and tool names, but few worked examples of a full check run."
+        "reason": "it shows commands and snippets for opening the browser and reading routes but no full worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names hard version floors, refuses webpack and missing servers, and restricts browser navigation to the local origin."
+        "reason": "it sets hard version floors, refuses webpack and names gotchas about session state and foreign origins."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It drives a headless browser and may install a global npm package after asking, which goes beyond reading the code."
+        "reason": "it asks for a global npm install and saved browser login state, wider than read only but tied to the task."
       }
     }
   },

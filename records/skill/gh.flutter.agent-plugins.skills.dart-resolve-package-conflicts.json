@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T19:39:05Z",
+    "pushedAt": "2026-12-18T00:20:23Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "dart_skills_lint-v0.4.0",
       "date": "2026-06-18"
     },
     "archived": false,
-    "headSha": "0ffe36981289c0c551426036efe4b0c72cd8717d"
+    "headSha": "e5558ea6eab37fb384e5a562633f1acd0da1fb25"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14101776?v=4",
   "itemLastCommit": "2026-07-14",
@@ -43,7 +43,7 @@
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 200,
-    "sentiment": 0.65,
+    "sentiment": 0.55,
     "release": true,
     "nameValid": true,
     "descriptionLength": 114,
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Dart-specific pub steps beside CedarLoom's general reading of dependency changelogs and its maintenance passes."
+    "reason": "Covers Dart dependency version management, which none of the listed capabilities addresses, though it sits near the audit and maintenance passes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.84,
     "parts": [
@@ -179,18 +179,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Guides Dart projects through pub version conflicts, auditing outdated packages, upgrading dependencies and removing only one conflicting package from the lockfile instead of regenerating it all.",
+    "text": "Guides an agent through fixing Dart package version conflicts when pub get fails, covering outdated package audits, constraint upgrades and removing only one conflicting entry from the lockfile. It warns against deleting the whole lockfile.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "11a97b3d6fc066b262b89fc378218899226b03655535d2a50f760867680c6484",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "0ffe36981289c0c551426036efe4b0c72cd8717d",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "e5558ea6eab37fb384e5a562633f1acd0da1fb25",
   "instructionHash": "7f768793df3f05a8a4ea04565c4c7eec5a052fc9298c38b70ba717873d8594e5",
   "kind": "skill",
   "frontmatterFields": [
@@ -245,32 +244,32 @@
   "copyFrom": {
     "repository": "flutter/agent-plugins",
     "path": "skills/dart-resolve-package-conflicts",
-    "commit": "0ffe36981289c0c551426036efe4b0c72cd8717d"
+    "commit": "e5558ea6eab37fb384e5a562633f1acd0da1fb25"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says to use it when pub get fails because package versions are incompatible."
+        "reason": "it states that the skill applies when pub get fails due to incompatible package versions."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives task checklists for auditing, upgrading and resolving conflicts, each with a feedback loop of analyze and test runs."
+        "reason": "it gives task checklists and ordered commands for auditing, upgrading and resolving conflicts."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a tightening example with before and after constraint values and a surgical lockfile removal example."
+        "reason": "it includes a constraint tightening example and a surgical lockfile removal example with before and after text."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It warns never to delete the whole lockfile, but it does not name other limits, such as cases where a single-package removal fails."
+        "reason": "it warns against deleting the whole lockfile but does not name other limits or risks of the upgrade commands."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only runs Dart pub, analyze and test commands and edits dependency files, which matches the task without extra access."
+        "reason": "it needs only Dart pub, analyze and test commands plus edits to the dependency files, which fits the task."
       }
     }
   }

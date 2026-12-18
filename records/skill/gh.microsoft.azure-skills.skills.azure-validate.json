@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-11-09",
@@ -57,7 +57,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 910000,
+    "installs": 920000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -69,14 +69,14 @@
     "agent-skills"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the staged check-and-fix flow of pre-deployment review, while adding Azure-specific checks on infrastructure templates, role assignments and managed identities."
+    "reason": "Adds Azure deployment readiness checks beside the plugin's own build, review and fix flow, which does not cover Azure infrastructure or role assignments."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -213,14 +213,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Runs pre-deployment checks on an Azure app's configuration, Bicep or Terraform infrastructure, role assignments and managed identity permissions, guided one step at a time by a script that records progress.",
+    "text": "Runs a guided pre-deployment check of an Azure app, covering configuration, Bicep or Terraform infrastructure, role assignments, managed identity permissions and prerequisites, and records progress step by step before any deployment.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "1e4244896e016a5bb3398d7757dca04d9cb04fa6a8a71ea93efe27bc61404ae1",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "15216afe09c0b25291927e17aae867d38dd730df4d75b135fe4384bdffcbe34d",
   "kind": "skill",
   "frontmatterFields": [
@@ -266,32 +266,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-validate",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists explicit trigger phrases and states that it runs after preparation and before deployment."
+        "reason": "The skill lists clear trigger phrases and states it runs after azure-prepare and before azure-deploy."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered workflow driven by a script, with commands to start and to resume each step."
+        "reason": "It gives a numbered workflow driven by a script, with the exact commands and the value to pass on each re-run."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows invocation commands for Windows and macOS or Linux but no worked example of the output or a full run."
+        "reason": "It shows command invocations for PowerShell and bash but no sample output or worked validation run."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It states its prerequisite, its rule against deploying with failures and its requirement to ask before destructive actions, but it does not name other boundaries."
+        "reason": "It states rules such as stopping without a prepared plan and asking before destructive actions, but it does not describe what the checks cannot detect."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "Running the validation script, reading the recipe and role references and writing progress records fits the validation task, and deployment is left to a separate skill."
+        "reason": "It runs the workflow scripts and writes a status file, which the validation itself needs, and it keeps destructive steps behind a question to the user."
       }
     }
   },

@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 1100,
-    "starTrend": 0.02,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 95,
     "sentiment": 0.8,
@@ -70,14 +70,14 @@
     "linearapp"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds Linear issue access, which the Directory's own capabilities do not cover, so it works beside them."
+    "reason": "Both handle Linear issues, which CedarLoom watches and starts one worker per issue, but this skill only finds and edits them and adds no pull request flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70.91,
     "parts": [
@@ -210,17 +210,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Gives the agent a guide to Linear through the linear command line tool, covering issues, comments, projects, cycles, documents, labels and the GraphQL API. It first loads the guide that the installed CLI prints.",
+    "text": "Teaches an agent to use the linear command line tool to find, create and update Linear issues, comments, projects, cycles and labels, or call its API. It is a stub that loads the guide from the installed tool.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "6ac1fa78201b692d1a1b5ec23773fc6717a72f661da47188a5d497a045f24bf9",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "407c669d7fb405868f1b77d8effc7274d1f09c9d",
   "instructionHash": "e0ab7b36221dc9607bc09c83cc42a32cabd82400c71fd6e26d0012e92be45d9a",
   "kind": "skill",
@@ -271,27 +270,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states that it applies whenever a task involves Linear or an issue ID such as ENG-123."
+        "reason": "the text says to use it whenever a task involves Linear or an issue identifier."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It gives a clear sequence of running the show command first, following the guide and falling back to help output if the command fails."
+        "answer": "partly",
+        "reason": "it gives a first step and a fallback, but the full procedure sits in the guide the command prints."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill includes no usage examples beyond the issue ID format named in its description."
+        "reason": "the text includes no example commands or outputs."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It covers the case where the CLI is missing or too old, but it names no risks of changing Linear data."
+        "reason": "it covers a missing or outdated tool, but names no risks of changing issues or data."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only to run the linear command line tool, which matches the task of working with Linear."
+        "answer": "partly",
+        "reason": "it needs shell access to a tool that can also write to Linear, with no narrower scope stated."
       }
     }
   },

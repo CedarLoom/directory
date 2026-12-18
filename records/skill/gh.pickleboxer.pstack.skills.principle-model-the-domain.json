@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 57,
+    "stars": 62,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 6,
@@ -53,7 +53,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 32,
+    "installs": 38,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -83,14 +83,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a design guideline for modelling data that the audit and maintenance passes could apply when reviewing code shape, without doing any of those jobs itself."
+    "reason": "it adds a code design rule that the audit and maintenance passes could apply, while the plugin's workflow and risk classes stay separate."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 53.44,
+    "total": 53.56,
     "parts": [
       {
         "signal": "installs",
@@ -99,7 +99,7 @@
       },
       {
         "signal": "stars",
-        "points": 2.44,
+        "points": 2.56,
         "max": 10
       },
       {
@@ -198,13 +198,13 @@
     "github"
   ],
   "summary": {
-    "text": "Teaches the agent to encode a domain in a fitting data structure, such as a state machine, typed model or lookup table, instead of scattering conditionals, while warning against forced abstractions.",
+    "text": "Guides the agent to encode a domain in a fitting data structure, such as a state machine, typed model or lookup table, instead of scattered conditionals. It also warns against adding abstractions where plain code already works.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "5716ecb5ec454a68c9ceb963d7a008f24cb4344afb213d875538bf5cf96e8496",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "01a302959b3b1645687ed8692d24945daf7b031a",
   "instructionHash": "0e9edc06bd60e08ac2c98215d63dd6f299c722f2ab2fbd052ebe6fb25b548409",
   "kind": "skill",
@@ -245,5 +245,31 @@
     "path": "skills/principle-model-the-domain",
     "commit": "01a302959b3b1645687ed8692d24945daf7b031a"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "The text lists structures to reach for and warning signs of skipping the rule, but gives no explicit invocation criteria."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives a fallback question to ask when no structure fits, but no ordered procedure for applying the rule."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "No worked example appears, only lists of structure types and short descriptions."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It warns against forced abstractions and skeptical of indirection that removes no branches or rules."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The skill asks for no tools and needs only design judgment over code the agent already reads."
+      }
+    }
+  }
 }

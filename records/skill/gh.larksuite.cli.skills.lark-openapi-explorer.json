@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Looks up raw Lark or Feishu endpoints in the documentation and calls them through lark-cli, a task outside the listed capabilities."
+    "reason": "It shares the idea of reading online documentation to learn a tool's interface, but adds Lark API discovery and raw endpoint calls beside CedarLoom's own workflow, without covering its session, review or repository duties."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 90,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Finds native Lark or Feishu OpenAPI endpoints that the CLI does not wrap, by walking the documentation index layer by layer, then calls them through the lark-cli api command. It applies when no existing skill or command covers a need.",
+    "text": "Finds native Feishu or Lark OpenAPI endpoints that the lark-cli tool does not wrap, by walking the online markdown docs index and then calling the endpoint through the lark-cli api command. Write and delete calls need the owner's confirmation first.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "7a15296b3884db184ef4be6b8be73ac7663a33f5452231e7afc0e69334b02c56",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "c83e6538c21a28904888d90289a0b0351978bdb9c29f485035348e965ab8a6dc",
   "kind": "skill",
@@ -356,6 +356,32 @@
     "commit": "ed1250820a5838b150a94488a8ecde50a0bdf009"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it applies when existing skills or registered CLI commands cannot meet the need."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives five ordered steps, from checking the CLI through indexes and API specs to the final call."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Two worked scenarios show the commands for adding group members and setting a group announcement."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets rules for confirming write and delete calls and warns about sensitive actions, but it does not state rate limits or what the documents do not cover."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs web fetching and a CLI that can send any HTTP method, including delete, which goes beyond read-only discovery though the task calls for it."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

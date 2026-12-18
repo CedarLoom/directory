@@ -32,7 +32,7 @@
     }
   ],
   "signals": {
-    "stars": 100,
+    "stars": 110,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 3,
@@ -50,7 +50,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 360,
+    "installs": 400,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -60,23 +60,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a planning dialogue before coding, while CedarLoom's capabilities focus on running, reviewing and merging changes once the work has started."
+    "reason": "It shares no listed capability and adds a pre-change alignment step that the plugin's build, review and watcher flows do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 58.93,
+    "total": 59.21,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.68,
+        "points": 1.82,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 3.25,
+        "points": 3.39,
         "max": 10
       },
       {
@@ -201,13 +201,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent to align with the user on a task before any code changes by presenting numbered proposals, each paired with a collapsible background section listing rationale and lettered alternatives.",
+    "text": "Guides an agent and user to agree on an approach before any code changes, using numbered proposals, each with a collapsible background section listing lettered alternatives.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "f5c62145248b36bb1130fc22bff5528071b4855ab4559e3cb540afbbcff2e433",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "fef030e782c9acc4304d5bbbf185610fb03f0bd9",
   "instructionHash": "9ba53c658f1e50a4901bc2f26bb108f2c3aced9f938274b961a913caf3591ea5",
   "kind": "skill",
@@ -251,27 +251,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it applies when the user asks for an lplan, a named trigger."
+        "reason": "It states plainly that it applies when the user asks for an lplan."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a clear sequence covering research, writing proposals, reading feedback, tallying open items and presenting the results."
+        "reason": "It gives a clear procedure of researching the codebase, writing numbered proposals, taking feedback and running further rounds."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows the reply forms the user can send, but it includes no worked example of a proposal round."
+        "reason": "It includes a reply table with sample replies such as accept and 3b, but no worked example of a proposal."
       },
       "limits": {
-        "answer": "no",
-        "reason": "It sets counts such as 4 to 10 proposals per round, but it names no risks or boundaries for its use."
+        "answer": "partly",
+        "reason": "It sets a round size of about four to ten proposals and fallback rules, but names no risks or boundaries of the approach."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs to read the codebase and write a temporary HTML file, which goes beyond pure dialogue but fits the planning task."
+        "answer": "yes",
+        "reason": "It names no specific tools and writes a temporary file only when the fallback presentation applies."
       }
     }
   },

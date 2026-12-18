@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:23:59Z",
+    "pushedAt": "2026-12-18T14:01:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "61703f8f71d668e40369940cc95e0d758d02e67b"
+    "headSha": "349eb107553f051004ac8fb48323ba4e0e804193"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "itemLastCommit": "2026-10-09",
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds guided scripts for steps only a human can perform, which the Directory's setup and GitHub watcher flows leave to the owner."
+    "reason": "It adds a guided path for steps only a human can perform, while the repository setup capability covers agent instructions, checks and labels rather than credential capture."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -213,13 +213,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Generates an interactive bash wizard that walks a human through manual steps such as credential setup or a migration, capturing values into the env file or GitHub secrets. The agent scopes the steps and writes the stages on top of a fixed template.",
+    "text": "Builds an interactive bash script that guides a person through manual setup steps such as dashboard clicks, credential capture and one-off migrations, then writes the captured values to env files or GitHub secrets.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "6b816e86d67b4b25cd14f2455ff3acda44f5dc4365fd30227b62a3f75ae0d08f",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "f9a61a156a6455a44fbb4545e4732ef30e732529dfba303fbac3fdfb9451d6f2",
   "kind": "skill",
@@ -263,27 +263,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and the opening rules name the setup, dashboard, secrets and cutover cases and also say when not to use it."
+        "reason": "The description and body state when to use the skill and when not to, such as for steps the agent can perform itself."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the process has four numbered sections, each with a clear done condition."
+        "reason": "Four ordered stages scope the procedure, map each stage's journey, author the script and verify and hand off."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it gives a concrete dashboard path and an example of the stage layout to copy."
+        "answer": "partly",
+        "reason": "One sample click path appears in step 2, but no complete example wizard is included."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it says not to run the script end to end, not to invent unknown UI steps, and not to touch the template library."
+        "answer": "partly",
+        "reason": "It says not to invent steps and not to run the script end to end, but it has no dedicated section on risks or limits."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "no tools are declared, and the work needs only file edits and shell syntax checks, though nothing restricts it."
+        "answer": "yes",
+        "reason": "It needs file writes, shell syntax checks and gh secret commands for the task, and it avoids running the script itself."
       }
     }
   },

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code",
@@ -8,11 +8,11 @@
       "owner": "mksglu",
       "repo": "context-mode",
       "score": 70.9,
-      "stars": 41936,
+      "stars": 42449,
       "licenseClass": "none",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T07:20:34Z",
+      "pushedAt": "2026-12-18T13:37:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,7 +37,7 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "Context Mode is a free, local plugin for coding agents such as Claude Code that runs commands in a sandbox and stores their full output in a local SQLite index, so only small replies enter the context window. It sends no usage telemetry.",
+      "summary": "Context Mode is a plugin for Claude Code and other coding agents that runs tool output in a local sandbox, indexes the full output in SQLite and passes only the requested parts into the context window.",
       "agents": [
         "claude-code",
         "codex",
@@ -51,12 +51,12 @@
       "name": "release",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 69.89,
-      "stars": 41936,
+      "score": 69.94,
+      "stars": 42449,
       "licenseClass": "source-available",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T07:20:34Z",
+      "pushedAt": "2026-12-18T13:37:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -81,14 +81,14 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "Release skill for context-mode v2 that runs the tests and a live check, previews the next version and notes, then starts the release workflow and watches it until it finishes. Starting it counts as approval, and it stops at the first failed step.",
+      "summary": "Releases the context-mode v2 plugin from the v2 branch after running unit, end to end and live tests, then starts the release workflow and watches it until the jobs finish.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It runs a build and check flow before a release, which overlaps with the Directory's routine change flow, but it adds a fixed release procedure for one repository. Its gate is the owner's start command, not a merge refusal."
+      "fitReason": "Shares the check, start and watch flow of the build and watcher capabilities, but adds a fixed release procedure for one repository."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-doctor",
@@ -96,12 +96,12 @@
       "name": "ctx-doctor",
       "owner": "mksglu",
       "repo": "context-mode",
-      "score": 65.43,
-      "stars": 41936,
+      "score": 65.5,
+      "stars": 42449,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T07:20:34Z",
+      "pushedAt": "2026-12-18T13:37:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -126,14 +126,14 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "Checks that context-mode is installed and working, showing its health table and listing the fixes for any failed row.",
+      "summary": "Runs the context-mode health check, shows its status table unchanged, and lists the fixes in order for any failed row.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover."
+      "fitReason": "It checks an outside tool, context-mode, and shares no capability with CedarLoom's rules, flows, reviews or watcher."
     },
     {
       "id": "gh.mksglu.context-mode.plugins.claude-code.skills.ctx-stats",
@@ -142,11 +142,11 @@
       "owner": "mksglu",
       "repo": "context-mode",
       "score": 65.56,
-      "stars": 41936,
+      "stars": 42449,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T07:20:34Z",
+      "pushedAt": "2026-12-18T13:37:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -171,14 +171,14 @@
         "skills",
         "zed-extension"
       ],
-      "summary": "Shows a detailed report of how much context the context-mode plugin saved, then names the largest saving. Run it on demand and it prints the tool's text block unchanged.",
+      "summary": "Shows a detailed report of how much context the context-mode plugin saved, by calling its stats tool and displaying the result in a code block, then names the largest saving.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Reports context savings from a separate plugin, which is not one of the CedarLoom capabilities listed here."
+      "fitReason": "It reports context savings from the separate context-mode plugin, which CedarLoom does not track, so it adds a usage view beside CedarLoom's own tool and skill reporting."
     }
   ]
 }

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:23:59Z",
+    "pushedAt": "2026-12-18T14:01:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "61703f8f71d668e40369940cc95e0d758d02e67b"
+    "headSha": "349eb107553f051004ac8fb48323ba4e0e804193"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "itemLastCommit": "2026-09-17",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 630000,
+    "installs": 640000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It rewrites an earlier reply for clarity and does not match the listed capabilities, though it could sit beside the audit and session features."
+    "reason": "It shares no capability with the plugin and adds a short prompt that asks the agent to restate a message more clearly."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.5,
     "parts": [
@@ -211,13 +211,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Restates the last message with added context, in controlled plain English, using the repository's glossary terms. It runs only when the owner invokes it.",
+    "text": "Asks the agent to restate its last message with more context, in Simplified Technical English and the terms of the repository glossary, following a glossary map when the repository has more than one.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "d9af322827beb784deb48b2becdb1e5aaf9109f65cf5363f9ab66904f1129c9f",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "1b429b27c40958f61d99d5529c186cd9c3297b6ceb5f501f6145caca7bca835d",
   "kind": "skill",
@@ -262,27 +262,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states plainly that it applies when the last message did not land."
+        "reason": "The description states the trigger, a message that did not land and needs to be re-pitched."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives one instruction to re-pitch with context, a controlled language and the glossary, but no numbered procedure."
+        "reason": "It gives one instruction to restate with context, not a numbered procedure."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no example of an input or a re-pitched reply."
+        "reason": "It includes no example of a restated message or of the glossary terms."
       },
       "limits": {
         "answer": "no",
-        "reason": "It names no limits or risks of its use."
+        "reason": "It names no limits, such as what to do when no glossary exists."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks for no tools, since its task is only to rewrite a reply."
+        "reason": "It needs only to read the glossary files and asks for no other tool access."
       }
     }
   },

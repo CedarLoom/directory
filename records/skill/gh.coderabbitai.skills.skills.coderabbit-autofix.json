@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:53:16Z",
+    "pushedAt": "2026-12-18T06:15:23Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.0",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1600,
+    "installs": 1700,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -67,19 +67,20 @@
     "orca-plugin"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "Shares the PR review thread handling and fix application work of the watcher and the review flow, adding a local procedure for applying existing CodeRabbit findings."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 70.23,
+    "total": 70.31,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.64,
+        "points": 3.72,
         "max": 10
       },
       {
@@ -209,13 +210,13 @@
     "github"
   ],
   "summary": {
-    "text": "Applies fixes from existing CodeRabbit pull request feedback or saved review findings in the local checkout, without starting a new review. Each finding is checked against the current code before editing, and the skill reports applied, skipped and remaining items.",
+    "text": "Applies fixes from existing CodeRabbit pull request feedback or saved review findings to the local checkout, validating each finding first and reporting applied, skipped and remaining items without starting a new review.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "ac573f4ee13dab31d4cede96d8386655b0745d24f28bc818c3ca80ca8a5a97ef",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "049134b886992864a8e398221b3d6a43df093698",
   "instructionHash": "8a7735f48ca9a5a7172862d6a68f1bd352caf56fa2cab0b79db4f3a153ec2f3b",
   "kind": "skill",
@@ -260,27 +261,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it states that it applies when the user asks to autofix CodeRabbit findings and points to coderabbit-review for new reviews."
+        "reason": "The skill states it applies when the user asks to autofix CodeRabbit findings and points new review requests to the review skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a numbered flow of selecting findings by source, validating them, applying fixes, running checks and reporting results."
+        "reason": "It gives a clear procedure of selecting findings from the named source, validating them against the checkout, applying fixes, running checks and reporting results."
       },
       "examples": {
         "answer": "no",
-        "reason": "the text contains no worked examples or sample requests."
+        "reason": "The text includes no worked examples or sample requests."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it says it starts no new review, enables no hosted watcher and does not show that the original review completed."
+        "reason": "It states that it does not enable a hosted watcher, start a paid review, or establish that the original review completed, and that previews stay report-only."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it reaches GitHub comments, MCP review retrieval and git actions, though commits, pushes and comments are limited to the requested scope."
+        "reason": "It needs GitHub comment retrieval, an MCP review tool and local edits, and commit, push or comment actions are allowed only when the user requests them."
       }
     }
   },

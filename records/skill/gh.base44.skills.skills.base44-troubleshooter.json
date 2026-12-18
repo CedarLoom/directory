@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T07:19:13Z",
+    "pushedAt": "2026-12-17T15:46:06Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "d16ced679424db316e397812b3bb6d6586456508"
+    "headSha": "cdaaf638c9562fa49fbeb63a6e94e01b130d1201"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/234699998?v=4",
   "itemLastCommit": "2026-08-31",
@@ -61,14 +61,14 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It diagnoses failing runs and reads logs, similar to the Directory's mishap log and maintenance passes, but targets Base44 apps rather than CedarLoom's own repository work."
+    "reason": "It reads Base44 app logs and workflow runs, which none of CedarLoom's capabilities cover, though it shares the goal of diagnosing failures."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.38,
     "parts": [
@@ -204,14 +204,14 @@
     "github"
   ],
   "summary": {
-    "text": "base44-troubleshooter is a skill for diagnosing production problems in Base44 apps. It reads backend function logs with live follow or one-shot fetches, and checks workflow run history to find failed scheduled jobs and automations.",
+    "text": "Troubleshoots Base44 app production problems by reading function logs, streaming live logs and checking workflow run history for failed scheduled jobs or automations.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "e03a3e43fa9401296395adddbeb13b6c5b7c861a61ba1b30d4704e04b3a239b7",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "d16ced679424db316e397812b3bb6d6586456508",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "cdaaf638c9562fa49fbeb63a6e94e01b130d1201",
   "instructionHash": "112320fa248bb18de30fbb3b97777f5416c923f38a0a2279974882b90431437e",
   "kind": "skill",
   "frontmatterFields": [
@@ -320,32 +320,32 @@
   "copyFrom": {
     "repository": "base44/skills",
     "path": "skills/base44-troubleshooter",
-    "commit": "d16ced679424db316e397812b3bb6d6586456508"
+    "commit": "cdaaf638c9562fa49fbeb63a6e94e01b130d1201"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it states clearly when to use the skill, naming app errors, function calls, failed scheduled jobs and automations."
+        "reason": "The description and the opening sections name clear triggers such as app errors, failed scheduled jobs and debugging function calls."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives an ordered troubleshooting flow from live follow through workflow runs to error filtering and time ranges."
+        "reason": "It gives a numbered troubleshooting flow, starting with live streaming, then workflow runs, recent errors, function drill-down and time ranges."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "it shows command lines for each step but gives no worked diagnosis from start to finish."
+        "answer": "yes",
+        "reason": "It includes concrete npx base44 commands for login checks, log filters, time ranges and workflow runs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names limits such as log ingestion lag, the rejected flag combinations with follow, and empty results being ambiguous."
+        "reason": "It names limits such as the 20 to 30 second ingestion lag, the rule that empty results are ambiguous, and stream termination behavior."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "it runs only the Base44 CLI for logs and workflows, though it asks for login and app-id resolution that go beyond reading logs."
+        "answer": "yes",
+        "reason": "It only runs read-only log and run queries through the CLI, though it needs shell access to do so."
       }
     }
   },

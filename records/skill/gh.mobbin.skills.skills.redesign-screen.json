@@ -53,7 +53,7 @@
     "stepCount": 30,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2100,
+    "installs": 2200,
     "testsShipped": false,
     "readMinutes": 21,
     "toolClasses": 0
@@ -72,18 +72,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "adds a Mobbin-backed screen redesign workflow beside the plugin's build, review and pull request flow, which covers code changes rather than design references."
+    "reason": "It shares the habit of checking a source before changing it, but adds design reference search through Mobbin and visual before and after renders."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 70.66,
+    "total": 70.72,
     "parts": [
       {
         "signal": "installs",
-        "points": 4,
+        "points": 4.06,
         "max": 10
       },
       {
@@ -187,13 +187,13 @@
     "github"
   ],
   "summary": {
-    "text": "Redesigns an existing screen using patterns from real apps on Mobbin, keeping the owner's design system and anything that already works. Returns a before and after image and a short report that ties each change to the screens behind it.",
+    "text": "Redesigns an existing screen using real app screens from Mobbin as evidence, keeping the user's own design system and whatever already works, then delivers a before and after image and a short report.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "ac8fefce73f05ccbb61d8f98508e13b7d2d116c57606caa96181b5b2dbd23e72",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "29833bd81a9d40dc35b95f5a591b4561787f040a",
   "instructionHash": "b0d8ee188404efa62425b36031d645c2ea8ef21a47b967eaf1eb151491b7ae84",
   "kind": "skill",
@@ -240,5 +240,31 @@
     "path": "skills/redesign-screen",
     "commit": "29833bd81a9d40dc35b95f5a591b4561787f040a"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names the triggers clearly, such as pointing at a screen, a Mobbin result or a collection and asking to redesign it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The workflow gives eight numbered steps from scoping the target through reporting the changes."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "The visible text gives no worked example, though the part of the file that was cut off may include some."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The ground rules bar unsupported claims, memory-based research and behavioural outcomes, and the skill stops when Mobbin is not connected."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The named tools are search and collection reads plus the user's source, which is what the redesign task requires."
+      }
+    }
+  }
 }

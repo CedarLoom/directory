@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Lark calendar and meeting room scheduling, which none of the Directory's session, repository or GitHub capabilities cover."
+    "reason": "It covers the Lark calendar and meeting rooms, a different domain from the repository and pull request work in CedarLoom, so it adds scheduling beside the plugin's own features."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 86.5,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Manages Lark calendar events and meeting rooms through the lark-cli tool, covering viewing and searching events, creating and updating them, managing attendees, checking free and busy times, suggesting time slots and booking rooms.",
+    "text": "Lark calendar skill for managing Feishu calendar events and meeting rooms through the lark-cli tool, including viewing and creating events, managing attendees, checking free and busy times, suggesting time slots and booking rooms.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "be7de52caa1790dab04b4624c6177adce89f4143e78da03e297ee38183d61e2a",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "0f39e8db1834d921a373b13177069d859196b527cbd76fa87f075d500488ae90",
   "kind": "skill",
@@ -393,27 +393,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text says to use it when the user needs to view schedules, create or change meetings, or query and book meeting rooms."
+        "reason": "The description names the situations to use it, such as viewing schedules, creating or changing meetings and querying or booking rooms."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It sets an order to follow, reading the shared guide and then a required reference file before running the shortcut commands."
+        "reason": "It gives a fixed order, starting with the shared guide, choosing the identity and then reading the matching reference before each action."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes bash command examples for viewing agendas, searching events, checking free and busy times and deleting events."
+        "reason": "Each shortcut has a bash example with the flags it accepts, and the attendee filter semantics are explained with a concrete case."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names what it does not cover, such as past meeting records and tasks, and notes that transfers are irreversible and recurring events need a scope flag."
+        "reason": "It names what it does not cover, such as past video meeting records and tasks, and warns that transfers are irreversible and recurring events need an apply-to option."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs the lark-cli binary and can act as the user or the bot, which is broader than read-only calendar lookups would need."
+        "answer": "yes",
+        "reason": "It needs only the lark-cli binary and calendar commands for the task, though it can act as the user or the bot identity."
       }
     }
   },

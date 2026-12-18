@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 530,
+    "installs": 550,
     "testsShipped": false,
     "readMinutes": 68,
     "toolClasses": 0
@@ -81,18 +81,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares CedarLoom's delegation of work to a separate worker and its diff review before landing, but it sends the work to MiniMax Code rather than CedarLoom's own workers."
+    "reason": "It hands coding work to a separate agent and reviews the resulting diff before landing it, which matches the per-issue worker and the fresh-subagent diff review."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.19,
+        "points": 2.24,
         "max": 10
       },
       {
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "Hands a bounded coding task to the MiniMax Code command line tool as a background implementer, then reviews its diff against the brief and commits the result yourself.",
+    "text": "Delegates a bounded coding task to the MiniMax Code CLI as a background implementer, then has the orchestrating agent review the diff, re-run the gates and commit the work itself.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "2f4ddb15999875ceef55e0acb6555d00da0cd9e2a45ef7431b77ca1e0c8f136a",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "56d3826dfa55e6902e832544ce6581b5e29c3c9bd84128151e13df6f2711879b",
   "kind": "skill",
@@ -346,27 +346,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states when to use it, names trigger phrasings and says when not to use it."
+        "reason": "The reason is that the description names clear phrasings for delegating to MiniMax Code and lists cases where not to use it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a five-step loop covering the brief, dispatch, waiting, review and landing."
+        "reason": "The reason is that it gives a five-step loop covering brief, dispatch, waiting, review and landing."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes a bash command example, flag options and sample phrasings for triggering the skill."
+        "answer": "partly",
+        "reason": "The reason is that it shows one command block with flags, but no worked brief example inside the file."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names the lack of a sandbox, the advisory read-only mode and the default write-capable permission policy."
+        "reason": "The reason is that it names the lack of a sandbox, the advisory read-only mode and the autonomy model of each permission setting."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell and file reads plus write access to the target repository by default, which is more than read-only work requires."
+        "reason": "The reason is that it needs shell and file reading, and its default run lets the implementer write the repository, which fits implementation but is broad for review tasks."
       }
     }
   },

@@ -53,7 +53,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5900,
+    "installs": 6000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -66,18 +66,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Apple App Store data lookups for research, which none of the CedarLoom capabilities provide, and sits beside them as an outside data source."
+    "reason": "It adds an App Store data source that none of the CedarLoom capabilities cover, such as app search and review lookup for app store optimization research."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 65.7,
+    "total": 65.72,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.36,
+        "points": 5.38,
         "max": 10
       },
       {
@@ -207,13 +207,13 @@
     "github"
   ],
   "summary": {
-    "text": "Looks up iOS apps and app bundles on the App Store through a paid HTTP API, covering keyword search, details, reviews, similar apps and developer catalogs across any country storefront. Calls are paid per use in USDC via x402 or with prepaid credits.",
+    "text": "Searches and fetches App Store apps, bundles, reviews, similar apps and developer catalogs for any country storefront over a paid HTTP API. Pay per call in USDC via x402 or with prepaid credits, with no Apple Developer membership needed.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "da7c0369817148e41a09a16ac0e27742510aca9983ea79b2b59994491ebb4391",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d7e88be6e1210bae14803dcb435e19d36cf8a17c",
   "instructionHash": "2bf67a4729caf43d72076a846300fe114bbcb166de3591d5c352e4aee33de52a",
   "kind": "skill",
@@ -389,27 +389,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names clear triggers such as searching iOS apps by keyword, fetching reviews and monitoring competitors."
+        "reason": "The description lists the specific tasks and the research contexts in which to use the skill."
       },
       "steps": {
         "answer": "partly",
-        "reason": "The skill lists endpoints and call patterns but gives no numbered procedure for combining them."
+        "reason": "It gives an endpoint table and curl calls, but no ordered procedure for a research task."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes curl examples for storefront search, app details, reviews, similar apps, bundles and developer catalogs."
+        "reason": "It includes several curl examples covering storefront search, app details, reviews, similar apps, bundles and developer catalogs."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names the error codes, the lack of refunds on upstream failures and the required parameters."
+        "answer": "partly",
+        "reason": "It lists error codes, no rate limits and no refunds on upstream failures, but says little about per-call cost risks or misuse."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only makes HTTP GET calls with an optional key header, which matches the lookup task."
+        "reason": "It needs only HTTP GET calls with an optional key, which matches its data lookup task."
       }
     }
   },

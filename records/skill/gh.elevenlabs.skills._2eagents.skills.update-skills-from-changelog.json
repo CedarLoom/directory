@@ -52,7 +52,7 @@
     "stepCount": 31,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 12000,
+    "installs": 13000,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -68,20 +68,19 @@
     "tts"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
-    "tags": [],
-    "reason": "Reads changelogs and opens pull requests with edits, as CedarLoom does, but limits the edits to a fixed set of ElevenLabs skill files."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 75.99,
+    "total": 76.1,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.29,
+        "points": 6.4,
         "max": 10
       },
       {
@@ -182,16 +181,17 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Updates ElevenLabs agent skills from a merged weekly changelog by checking each change against canonical source docs and editing only the affected skill files. It then opens a pull request in the skills repository when files change, or stops if nothing is relevant.",
+    "text": "Updates ElevenLabs agent skills from a merged weekly changelog, verifying changes against source docs and opening a pull request in the skills repository with the edits. It filters changelog items to affected skills and skips the run when none apply.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "4dafc5b4db245dbec0b7bf7255ac2f0dd63e316c978320edbf605013e4fc50e3",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
   "instructionHash": "a24447ab3bd80d9cc667ec62094015ad492ae29e4408e9a9bc150ae7331c5581",
   "kind": "skill",
@@ -323,31 +323,5 @@
     "path": ".agents/skills/update-skills-from-changelog",
     "commit": "0b96c4747da23706eb3dcd1a305f3424417d3c10"
   },
-  "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "It names its triggers, a merged changelog on elevenlabs-dx or a request to update skills from a given date."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It gives an eight-step workflow with a fetch command and a relevance filter table."
-      },
-      "examples": {
-        "answer": "partly",
-        "reason": "It includes a shell command and a mapping table, but the visible text shows no worked example of an edit."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It forbids reading issues and unrelated skills, requires evergreen wording, and stops when no changelog or no relevant change exists."
-      },
-      "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs GitHub API access, git push and pull request creation for its task, but the visible text does not narrow those permissions."
-      }
-    }
-  }
+  "flagLines": []
 }

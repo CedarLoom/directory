@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.boshu2.agentops.plugin",
@@ -28,7 +28,7 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "Claude Code plugin bundling AgentOps skills, subagents and a policy hook dispatcher for DevOps style work with AI coding agents. Its folders are generated copies, so changes belong in the canonical source folders.",
+      "summary": "AgentOps is a Claude Code plugin with skills, agents and a policy hook dispatcher for DevOps style work by AI coding agents. It shapes work, tracks it as a graph and has each change reviewed by a separate context.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -62,14 +62,14 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "Runs a supplied task in headless AGY (Antigravity, Gemini) only when the caller names that runtime, then reports the run's evidence and whether the turn finished.",
+      "summary": "Runs a supplied task in headless AGY (Antigravity, Gemini) only when the caller names that runtime, with a time limit, disclosed permissions and a report of whether the turn finished.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a headless AGY runtime adapter with explicit timeouts and permission disclosure, which the plugin's own subagent dispatch and review do not provide."
+      "fitReason": "It shares the fresh-context idea of the subagent review but adds a headless AGY runtime adapter that the other capabilities do not provide."
     },
     {
       "id": "gh.boshu2.agentops.plugin.skills.architecture",
@@ -98,14 +98,14 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "Compares interface designs and locates structural friction in a codebase, then proposes ranked module boundary changes with call-site sketches and migration paths. It only analyses and edits no files.",
+      "summary": "Compares interface designs and locates structural friction in a codebase, then proposes ranked module and boundary changes with migration steps. It edits no files and returns an honest no-proposal result when structure is not the cause.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds read-only structural design analysis that CedarLoom does not list, sitting beside its code audits and its review of diffs."
+      "fitReason": "It adds read-only analysis of module depth and seams, which none of the listed capabilities performs, though it hands chosen changes on to planning and refactoring."
     },
     {
       "id": "gh.coldteadotai.abide.skills.abide-compile",
@@ -113,10 +113,10 @@
       "name": "abide-compile",
       "owner": "coldteadotai",
       "repo": "abide",
-      "score": 69.73,
+      "score": 68.23,
       "stars": 638,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-10-10T17:30:21Z",
       "archived": false,
@@ -134,14 +134,14 @@
         "opencode-plugin",
         "opencode-skills"
       ],
-      "summary": "Compiles a repository's agent instruction files into a rubric of checkable rules, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
+      "summary": "Compiles a repository's agent instruction files into a rubric of checkable rules for an outside judge, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input."
+      "fitReason": "It shares with the instruction audit and repository setup capabilities, since it reads the same agent instruction files and turns their rules into enforceable checks."
     }
   ]
 }

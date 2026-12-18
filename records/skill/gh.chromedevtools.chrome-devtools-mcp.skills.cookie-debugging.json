@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:35:19Z",
+    "pushedAt": "2026-12-18T13:00:55Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "chrome-devtools-mcp-v1.16.0",
-      "date": "2026-12-09"
+      "tag": "chrome-devtools-mcp-v1.17.0",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "0116ba240d85927f6ae3e571a4b2b368f2b6b4eb"
+    "headSha": "a14ac44b81cbfbdd98be13913bcfa86859a15a2c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11260967?v=4",
   "itemLastCommit": "2026-10-15",
@@ -57,7 +57,7 @@
     "stepCount": 21,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 2200,
+    "installs": 2300,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds live browser inspection of cookies and network traffic, which CedarLoom does not offer, beside its repository audits and maintenance passes."
+    "reason": "It adds browser based cookie and session debugging with Chrome DevTools, which none of the listed capabilities cover, though it shares the aim of checking results."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.06,
+        "points": 4.12,
         "max": 10
       },
       {
@@ -192,16 +192,17 @@
   "provenance": [
     "official-marketplace",
     "community-marketplace",
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Uses Chrome DevTools to inspect cookies, session state and login redirects, and to test cookie consent banners in clean isolated browser contexts.",
+    "text": "Guides a coding agent through inspecting cookies, session state and authentication failures with Chrome DevTools, including cookie banner consent tests and SameSite and Partitioned cookie audits.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "7b962ab1455d8012dc62907db52399d882750ec4ae7fb6961918976ed53c6b4f",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a878bcad39584337e055778353246820deafa7c0",
   "instructionHash": "4937a69579af9b5881e4929af7508a5fb2d87bfebb1195691e2d2ac06f671871",
   "kind": "skill",
@@ -261,27 +262,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and the opening section list the exact symptoms and cases that trigger it."
+        "reason": "The skill names clear triggers such as 401 or 403 errors, authentication redirects and consent banner checks."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the authentication and consent workflows give numbered steps in a set order."
+        "reason": "It gives numbered workflows for authentication failures, consent testing and cookie security audits."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes JSON call examples and concrete cookie names and header checks."
+        "reason": "It includes JSON examples for opening an isolated page and listing console issues."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it explains HttpOnly and JavaScript restrictions but does not state a clear scope or what it does not cover."
+        "reason": "It warns that HttpOnly cookies cannot be changed from script, but it names no clear scope limits and the text is cut off."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs browser control and arbitrary script evaluation, which goes beyond read-only inspection for some steps."
+        "reason": "It needs page, network and console tools, but script evaluation and page navigation reach beyond inspection alone."
       }
     }
   }

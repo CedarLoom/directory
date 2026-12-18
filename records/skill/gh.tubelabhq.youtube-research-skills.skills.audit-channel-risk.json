@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 1500,
+    "stars": 1600,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 190,
@@ -53,7 +53,7 @@
     "stepCount": 8,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 380,
+    "installs": 410,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -76,25 +76,25 @@
     "youtube-strategy"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It covers YouTube channel policy risk, which the plugin's rules, change flow, pull request handling and repository audits do not touch, so it adds a separate domain beside them."
+    "reason": "Like the plugin's audit capability, it checks content against a set of rules and reports findings, but it targets YouTube channels rather than repository code."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 81.89,
+    "total": 82.08,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.75,
+        "points": 1.85,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 7.22,
+        "points": 7.31,
         "max": 10
       },
       {
@@ -193,13 +193,13 @@
     "github"
   ],
   "summary": {
-    "text": "Scores a YouTube channel's demonetization and termination risk by checking its videos against the monetization policy and comparing it with similar channels, using the TubeLab MCP. It lists what to fix first.",
+    "text": "Scores a YouTube channel's risk of demonetization and termination from 0 to 100 each, with proof from similar channels and policy sections, and says what to fix first. It requires the TubeLab tool server to check terminated channels.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "bfe1a3a75a9d805e3dfa1afa92c5e2d24669bb44dfff771658ea346828821b72",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "9573e36cdaa06bb0cf9c2a53aa473d214f992c8f",
   "instructionHash": "1c11fa115d694e888ac305318eece6f8a0f004aa7caa94fed77f7c0d29ae85cd",
   "kind": "skill",
@@ -256,27 +256,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states the exact question the skill answers and what it returns."
+        "reason": "It states that it applies when the user wants to know whether a channel is at risk of demonetization or termination."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The workflow gives numbered steps from reading the policy to scoring and comparing channels."
+        "reason": "It gives a numbered workflow from reading the policy page through scoring and comparing channels."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It gives two search query snippets, but no worked example of a full audit or user request."
+        "answer": "yes",
+        "reason": "It includes two JSON search queries and a full HTML output template for the report."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that termination cannot be scored without TubeLab and that a low score does not mean a channel is clear."
+        "reason": "It says termination cannot be scored without TubeLab and that ad status is not public, so results depend on live checks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs the TubeLab MCP and reads public channel pages and thumbnails, which goes beyond the search queries alone but stays within the audit task."
+        "reason": "It needs the TubeLab server plus page, thumbnail and transcript reads, which is broader than a single lookup but fits the audit task."
       }
     }
   }

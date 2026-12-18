@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.leonardomso.rust-skills",
@@ -7,8 +7,8 @@
       "name": "rust-skills",
       "owner": "leonardomso",
       "repo": "rust-skills",
-      "score": 78.01,
-      "stars": 863,
+      "score": 78.03,
+      "stars": 866,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -30,14 +30,14 @@
         "rust-lang",
         "rust-language"
       ],
-      "summary": "Rule set of 268 Rust guidelines for writing, reviewing and refactoring Rust code, covering ownership, errors, memory, unsafe code, async and performance.",
+      "summary": "Rust coding rules in many categories that agents can open while writing, reviewing or refactoring Rust code, aimed at idiomatic, fast and robust results.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Rust-specific coding rules and review checks, which the session rules and reviews of CedarLoom do not cover by language."
+      "fitReason": "It supplies a body of Rust coding rules for the review and fix flow, which the plugin does not provide on its own."
     },
     {
       "id": "gh.pickleboxer.pstack.skills.figure-it-out",
@@ -45,10 +45,10 @@
       "name": "figure-it-out",
       "owner": "pickleboxer",
       "repo": "pstack",
-      "score": 61.44,
-      "stars": 57,
+      "score": 61.56,
+      "stars": 62,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-10-08T06:38:05Z",
       "archived": false,
@@ -74,14 +74,14 @@
         "subagents",
         "verification"
       ],
-      "summary": "Designs a custom multi-phase playbook for large or open-ended tasks that no narrower playbook covers, scaling rigor to the task, running a hypothesis loop and logging decisions for later human review.",
+      "summary": "Designs an auditable playbook for large or ambitious tasks that no narrower playbook covers, scaling rigor to the task and logging each decision as the work proceeds.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It overlaps with the risk classing and build, review and fix flow, and adds the design of a new playbook for tasks that no narrower flow handles."
+      "fitReason": "Shares risk-scaled rigor and staged build review with the change classification and flow, but adds a hypothesis loop and designed phase plans for work no narrower playbook covers."
     },
     {
       "id": "gh.pickleboxer.pstack.skills.principle-guard-the-context-window",
@@ -89,8 +89,8 @@
       "name": "principle-guard-the-context-window",
       "owner": "pickleboxer",
       "repo": "pstack",
-      "score": 53.44,
-      "stars": 57,
+      "score": 53.56,
+      "stars": 62,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -118,14 +118,14 @@
         "subagents",
         "verification"
       ],
-      "summary": "Guides agents to keep the context window lean by routing large outputs to subagents, keeping frequently used templates inline, and limiting files and turn budgets per phase, since context overflow degrades reasoning.",
+      "summary": "Guides agents to keep the context window lean by routing large outputs to subagents, keeping common templates inline and limiting files and turns per phase.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a context budget principle beside the plugin's session rules, and it has no counterpart among the plugin's routing, review or repository setup capabilities."
+      "fitReason": "It shares subagent isolation with the branch review flow but adds context budgeting rules that none of the listed capabilities cover."
     },
     {
       "id": "gh.pickleboxer.pstack.skills.principle-model-the-domain",
@@ -133,8 +133,8 @@
       "name": "principle-model-the-domain",
       "owner": "pickleboxer",
       "repo": "pstack",
-      "score": 53.44,
-      "stars": 57,
+      "score": 53.56,
+      "stars": 62,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -162,14 +162,14 @@
         "subagents",
         "verification"
       ],
-      "summary": "Teaches the agent to encode a domain in a fitting data structure, such as a state machine, typed model or lookup table, instead of scattering conditionals, while warning against forced abstractions.",
+      "summary": "Guides the agent to encode a domain in a fitting data structure, such as a state machine, typed model or lookup table, instead of scattered conditionals. It also warns against adding abstractions where plain code already works.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a design guideline for modelling data that the audit and maintenance passes could apply when reviewing code shape, without doing any of those jobs itself."
+      "fitReason": "it adds a code design rule that the audit and maintenance passes could apply, while the plugin's workflow and risk classes stay separate."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.ai-development-guide",
@@ -178,9 +178,9 @@
       "owner": "shinpr",
       "repo": "claude-code-workflows",
       "score": 81.92,
-      "stars": 727,
+      "stars": 728,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-17T05:51:33Z",
       "archived": false,
@@ -202,14 +202,14 @@
         "productivity",
         "subagents"
       ],
-      "summary": "ai-development-guide is a skill that gives technical decision criteria, anti-pattern detection, debugging guidance and quality gates for backend and frontend code. It covers fail-fast error handling, deciding when code duplication should be merged, and common failure patterns.",
+      "summary": "ai-development-guide is a skill that gives decision criteria for code design, including fail-fast error handling, when to consolidate duplicated code, and common failure patterns such as symptom fixes and unverified premises, for implementing, reviewing or debugging backend and frontend code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the code review and quality focus of CedarLoom's audit and maintenance passes, but is a reference guide rather than a workflow that runs reviews or fixes."
+      "fitReason": "It adds coding-level review criteria beside CedarLoom's risk classes and review flow, and shares only the goal of checking code before a change lands."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.coding-principles",
@@ -218,9 +218,9 @@
       "owner": "shinpr",
       "repo": "claude-code-workflows",
       "score": 73.04,
-      "stars": 727,
+      "stars": 728,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-17T05:51:33Z",
       "archived": false,
@@ -242,14 +242,14 @@
         "productivity",
         "subagents"
       ],
-      "summary": "Language-agnostic coding principles covering final state, local structure, naming, function design, error handling, comments, performance and file organization, for use when implementing, refactoring or reviewing code.",
+      "summary": "Language-agnostic coding principles covering final-state simplicity, local structure, readability, function design, error handling, comments and performance, for writing and reviewing code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares with the audit capability its focus on code quality, and with the working rules its guidance on final state and design convergence."
+      "fitReason": "It shares the working-rules idea with the session context capability but offers only general coding principles, not a build, review or repository workflow."
     },
     {
       "id": "gh.usestrix.strix.skills.api-security-testing",
@@ -258,11 +258,11 @@
       "owner": "usestrix",
       "repo": "strix",
       "score": 74,
-      "stars": 80800,
+      "stars": 80998,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T16:19:53Z",
+      "pushedAt": "2026-12-18T16:41:40Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -287,14 +287,14 @@
         "security",
         "security-automation"
       ],
-      "summary": "API security testing with Strix agents, starting from the API schema and test tokens to check OWASP API Top 10 flaws such as broken authorization. Each finding comes with a proof request you can replay.",
+      "summary": "Guides an agent through security testing a REST, GraphQL or gRPC API with Strix, using schemas and two sets of tokens to exploit authorization, data exposure, resource limit, SSRF, injection and token flaws, with each finding backed by a proof request.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds API penetration testing through Strix, which CedarLoom does not do, while its audit and fix flow could take the findings alongside its own checks."
+      "fitReason": "It runs an external Strix penetration test of an API, which none of the listed capabilities do, though its fix step resembles the risk-based build and fix flow."
     },
     {
       "id": "gh.usestrix.strix.skills.ci-security-scanning-with-strix",
@@ -303,11 +303,11 @@
       "owner": "usestrix",
       "repo": "strix",
       "score": 79.96,
-      "stars": 80800,
+      "stars": 80998,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T16:19:53Z",
+      "pushedAt": "2026-12-18T16:41:40Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -332,14 +332,14 @@
         "security",
         "security-automation"
       ],
-      "summary": "Adds Strix AI penetration testing to CI pipelines so each pull request gets a diff-scoped security scan that fails the build on validated findings. Covers self-hosted CLI and managed platform setups.",
+      "summary": "Explains how to add Strix security scanning to CI pipelines, either as a self-hosted CLI step that scans pull request diffs and fails builds on findings, or as a managed platform app.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds diff-scoped AI penetration testing in CI, which CedarLoom lacks, and only shares the pull request gating idea with its PR flow."
+      "fitReason": "It adds Strix pentest scanning to pipelines, which CedarLoom does not do, though it shares pull request gating and the setup of repository checks."
     },
     {
       "id": "gh.usestrix.strix.skills.find-security-vulnerabilities-in-code",
@@ -348,11 +348,11 @@
       "owner": "usestrix",
       "repo": "strix",
       "score": 74,
-      "stars": 80800,
+      "stars": 80998,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T16:19:53Z",
+      "pushedAt": "2026-12-18T16:41:40Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -377,14 +377,14 @@
         "security",
         "security-automation"
       ],
-      "summary": "Guides a white-box security review of a codebase with the Strix tool, which reads the source and tries live exploits so each reported issue has a proof-of-concept. It covers injection, access control, secrets and logic flaws.",
+      "summary": "Runs the Strix AI penetration tester on a codebase to read its source, exploit suspected flaws in a sandbox and report only issues with a working proof-of-concept, covering injection, access control and secrets.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the code audit capability, but adds exploit-validated findings from the separate Strix tool beside it."
+      "fitReason": "Adds exploit-validated security scanning of whole repositories, which the diff review and pull request follow-up capabilities do not perform."
     },
     {
       "id": "gh.usestrix.strix.skills.managed-pentesting-with-strix",
@@ -393,11 +393,11 @@
       "owner": "usestrix",
       "repo": "strix",
       "score": 76.47,
-      "stars": 80800,
+      "stars": 80998,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T16:19:53Z",
+      "pushedAt": "2026-12-18T16:41:40Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -422,14 +422,14 @@
         "security",
         "security-automation"
       ],
-      "summary": "Runs a managed penetration test of a web app, API, repository or local workspace on the Strix cloud platform via the strix cloud CLI or REST API, needing no local Docker or LLM key. It also triages findings, exports SARIF, starts PR reviews and sets up schedules.",
+      "summary": "Runs managed penetration tests on the Strix cloud platform through the strix cloud CLI or REST API, with no local Docker or LLM key needed. Covers scans, uploads, findings triage, SARIF export, reports and schedules.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds hosted penetration testing with findings triage and scheduled scans, which the plugin does not do, though its PR review and repository watching flows share some ground."
+      "fitReason": "It adds hosted security testing on a remote platform, which none of the plugin's repository watching, session or issue-worker capabilities provide."
     },
     {
       "id": "gh.usestrix.strix.skills.penetration-testing-with-strix",
@@ -438,11 +438,11 @@
       "owner": "usestrix",
       "repo": "strix",
       "score": 74,
-      "stars": 80800,
+      "stars": 80998,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T16:19:53Z",
+      "pushedAt": "2026-12-18T16:41:40Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -467,14 +467,14 @@
         "security",
         "security-automation"
       ],
-      "summary": "Guides an agent through running the Strix autonomous pentesting tool, choosing between the self-hosted CLI and the managed cloud, and reading validated findings with proof-of-concept exploits.",
+      "summary": "Guides an agent through autonomous AI penetration tests of apps, APIs, repositories and domains, proving findings with working exploits. It covers the self-hosted command line tool and the managed cloud, with reports in several formats.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the security scanning and findings reports of the audit capability, while adding a how-to for running an external pentest tool in its local or cloud mode."
+      "fitReason": "It shares the security scanning and findings report idea with the audit capability, but adds exploit-driven penetration testing beside the plugin's other workflows."
     }
   ]
 }

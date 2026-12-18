@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-12-16",
@@ -56,7 +56,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3300,
+    "installs": 3400,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -79,18 +79,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a Coralogix RUM onboarding flow that none of the listed repository, GitHub or session capabilities cover, though its key creation step is a write that needs owner sign-off, as the admin rules do."
+    "reason": "It adds RUM monitoring to an app, which the plugin's repository setup and API key handling do not cover, though both prepare apps and use the same CLI key commands."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.59,
+        "points": 4.63,
         "max": 10
       },
       {
@@ -194,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through adding Coralogix Real User Monitoring to a browser or mobile app, from creating a RUM API key to installing the SDK and checking that events arrive.",
+    "text": "Guides an app through Coralogix Real User Monitoring setup by creating a public RUM key with the Coralogix CLI, installing the platform SDK, adding the init code and checking that events arrive.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "4527afc0ccd615415b78bef01ac4a746d3bb197772758afdb0f2d16054a0521b",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "sinceLastRating": {
     "commit": "5bd0bb2c8159cf2ca9044b0d11b487b160bbc368",
     "files": [
@@ -357,32 +357,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-rum-setup",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists many specific trigger phrases and states the end-to-end scope clearly."
+        "reason": "The description lists many specific trigger phrases and a clear end-to-end scope for adding RUM to a browser or mobile app."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a numbered workflow from platform detection through key creation, SDK install and init, and data verification."
+        "reason": "The skill gives a numbered workflow covering platform detection, profile choice, key reuse or creation, doc fetching, and install and init."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes a shell install command, a TypeScript init snippet and a JSON key payload with the CLI call."
+        "reason": "It includes CLI commands, a key creation JSON file and a browser init code sample with setup gotchas."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "it names gotchas such as public key handling, Next js client-only init and reuse rules, but the rest of the file is cut off so its full limits are unseen."
+        "answer": "yes",
+        "reason": "It names approval rules for key writes, the need for the right permissions, reuse limits for hashed or inactive keys and server component init restrictions."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it runs the cx CLI and can create keys and read key values, which is broader than read-only, though the write step is gated on owner sign-off."
+        "reason": "It runs CLI reads and gated key creation plus reads local profile files, which is wider than a pure SDK setup task needs."
       }
     }
   }

@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a Lark attendance lookup skill beside the GitHub, session and repository tooling that CedarLoom provides."
+    "reason": "It adds Lark attendance record lookup beside the capabilities, sharing only the general idea of calling an external work service through a command line tool."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 77,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Queries a user's own Lark attendance check-in records through the lark-cli tool.",
+    "text": "Queries a user's own clock-in records from the Lark or Feishu attendance system through the lark-cli tool, filling in fixed default parameters automatically.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "b5daa24f694d31b5466bdeac4f0ae72c195c8618189679726bcc92ec7867482e",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "d0e34e8321097416b5864133cb8b8995911670261e18e08e4302bad563c62c4a",
   "kind": "skill",
@@ -283,27 +283,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "The skill says it queries the user's own check-in records but gives no explicit trigger situations for using it."
+        "reason": "It states the purpose of querying a user's own clock-in records but gives no explicit list of triggers."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It lists the schema and call commands and says to run schema before calling the API, but gives no full procedure."
+        "reason": "It tells the agent to read the shared file, run the schema command and then call the API, but gives no full procedure."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes filling examples showing how the employee type and user ids fields are added to the params and data."
+        "answer": "partly",
+        "reason": "It shows how default parameters are filled in, though it has no complete command and output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It requires reading the shared auth file first and warns against guessing fields, but it names no explicit risks."
+        "reason": "It notes the required schema check and the fixed empty user list, but names no risks or failure cases."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only the lark-cli binary and the read-only attendance scope for a single query, which fits its task."
+        "reason": "It needs only the lark-cli binary and a read-only scope for querying attendance records."
       }
     }
   },

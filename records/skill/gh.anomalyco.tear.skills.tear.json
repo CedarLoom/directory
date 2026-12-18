@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:24:59Z",
+    "pushedAt": "2026-12-18T18:19:45Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.4.0",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "974a6a72904368a886b8c4140e9c131edb335712"
+    "headSha": "c610851ddef4559dc6ba12e03c07a7c79e22442f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/66570915?v=4",
   "itemLastCommit": "2026-12-16",
@@ -39,10 +39,10 @@
   ],
   "signals": {
     "stars": 2000,
-    "starTrend": 0.44,
+    "starTrend": 0.47,
     "starsGained30d": 0,
-    "adoption": 61,
-    "sentiment": 0.55,
+    "adoption": 63,
+    "sentiment": 0.6,
     "release": true,
     "nameValid": true,
     "descriptionLength": 662,
@@ -56,7 +56,7 @@
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 90,
+    "installs": 96,
     "testsShipped": false,
     "readMinutes": 16,
     "toolClasses": 0
@@ -66,12 +66,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds test writing and failure replay that CedarLoom's review and maintenance flows do not cover, while its setup capability can wire the test scripts into a repository."
+    "reason": "tear adds deterministic property and model testing of code behaviour, which CedarLoom's risk-based build, review and fix flow does not provide on its own."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 76.9,
     "parts": [
@@ -181,14 +181,14 @@
     "github"
   ],
   "summary": {
-    "text": "Writes property tests and model tests for real code, shrinks failures to minimal cases and prints replay tokens that reproduce them exactly.",
+    "text": "Adds property and model tests to a project that feed generated inputs or seeded action sequences to real code, then shrinks any failure to a minimal case with a replay token for exact reproduction.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "0075ad46a2eda955e47ac799e9db9989003e595f019a56c65d7286b8919a4da7",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "974a6a72904368a886b8c4140e9c131edb335712",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c610851ddef4559dc6ba12e03c07a7c79e22442f",
   "sinceLastRating": {
     "commit": "71e8f7bdd7740605d296c2a7a355fd64ba7bfe52",
     "files": [
@@ -388,32 +388,32 @@
   "copyFrom": {
     "repository": "anomalyco/tear",
     "path": "skills/tear",
-    "commit": "974a6a72904368a886b8c4140e9c131edb335712"
+    "commit": "c610851ddef4559dc6ba12e03c07a7c79e22442f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it applies when asked to write a property or model test, test parsers or concurrent code, or replay a token."
+        "reason": "The description names clear triggers such as writing a property or model test, testing parsers or concurrent code, and replaying a token."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered loop of reading the project, picking a target, installing, writing, running, planting a bug and reporting."
+        "reason": "It gives a numbered loop with passes, install, writing, running, planting a bug, reading failures and wiring into test commands."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a TypeScript property test example and sample commands for model tests and replay."
+        "reason": "It includes a complete TypeScript property test example with a generator, a rule and a runner adapter."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names requirements and cautions, such as Bun on PATH for TypeScript model tests and not running tear init inside an existing project."
+        "reason": "It states limits such as Bun being needed for model tests, stopping after the first pass, and never re-implementing the logic under test."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs shell access to install packages and run test commands, which matches the testing task."
+        "reason": "It needs package installs and test runs, which the task requires, and it forbids running tear init inside existing projects."
       }
     }
   }

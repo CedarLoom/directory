@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T19:39:05Z",
+    "pushedAt": "2026-12-18T00:20:23Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "dart_skills_lint-v0.4.0",
       "date": "2026-06-18"
     },
     "archived": false,
-    "headSha": "0ffe36981289c0c551426036efe4b0c72cd8717d"
+    "headSha": "e5558ea6eab37fb384e5a562633f1acd0da1fb25"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14101776?v=4",
   "itemLastCommit": "2026-07-14",
@@ -43,7 +43,7 @@
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 200,
-    "sentiment": 0.65,
+    "sentiment": 0.55,
     "release": true,
     "nameValid": true,
     "descriptionLength": 197,
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Dart test and mock generation guidance that none of the plugin's capabilities cover."
+    "reason": "The skill covers Dart mock generation and testing, which none of the plugin's capabilities provide, so it adds a language specific testing aid beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -181,18 +181,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Guides writing Dart unit tests that inject external dependencies such as HTTP clients and generate mock objects with mockito and build runner for stubbing and verification.",
+    "text": "Teaches agents to write Dart unit tests with mockito and build-runner, injecting external clients such as HTTP into classes and generating mock classes for stubbing and verifying calls, with a worked example.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "b2cfa9bfb5e04ae059925bd66a1aba00071d0b791ca998e3407990274fb59242",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "0ffe36981289c0c551426036efe4b0c72cd8717d",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "e5558ea6eab37fb384e5a562633f1acd0da1fb25",
   "instructionHash": "07f793786903850c7161aa04cbcc787453123614660e72dae973c0d1322f9da9",
   "kind": "skill",
   "frontmatterFields": [
@@ -252,7 +251,33 @@
   "copyFrom": {
     "repository": "flutter/agent-plugins",
     "path": "skills/dart-generate-test-mocks",
-    "commit": "0ffe36981289c0c551426036efe4b0c72cd8717d"
+    "commit": "e5558ea6eab37fb384e5a562633f1acd0da1fb25"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the testability section state that it applies when unit testing classes that depend on external services such as APIs or databases."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A numbered task checklist and a feedback loop walk through setup, generation, stubbing, verification and fixing failures."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "A full system under test and matching test file show stubbing, verification and an error case."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It gives fixes for common build and stub failures but never names explicit limits or risks of the approach."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only asks for Dart pub, build-runner and test commands, which the mocking task itself requires."
+      }
+    }
+  }
 }

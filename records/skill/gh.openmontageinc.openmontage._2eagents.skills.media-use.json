@@ -12,10 +12,10 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:25:28Z",
+    "pushedAt": "2026-12-18T17:19:47Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "headSha": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/332268629?v=4",
   "itemLastCommit": "2026-06-27",
@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 89000,
-    "starTrend": 0.06,
+    "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 12000,
     "sentiment": 0.5,
@@ -52,7 +52,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2100,
+    "installs": 2200,
     "testsShipped": false,
     "readMinutes": 42,
     "toolClasses": 0
@@ -85,18 +85,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds media sourcing and asset caching for video compositions, which none of the listed capabilities cover."
+    "reason": "It adds media sourcing and asset caching, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 71.5,
+    "total": 71.56,
     "parts": [
       {
         "signal": "installs",
-        "points": 4,
+        "points": 4.06,
         "max": 10
       },
       {
@@ -197,18 +197,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Resolves a media need such as background music, sound effects, an image or an icon into a frozen local file and ledger record, searching the HeyGen catalog only when no cached match exists. The agent receives one line while search results stay on disk.",
+    "text": "Resolves background music, sound effects, images and icons for a video project into frozen local files, records each in a manifest and reuses a cross-project cache, so the agent receives only a file path.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "65acf3558d007e530751e14107b8cd62b7cc13d41b3e9f3a935c22361f66fa49",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "4daa0566053be270ee6109dee0b0c940bcce7301",
   "instructionHash": "f0f9af558b1986e1a709fb69d48344ad88d28e42b9598c07b082b6004c49ba9a",
   "kind": "skill",
   "frontmatterFields": [
@@ -422,32 +421,32 @@
   "copyFrom": {
     "repository": "openmontageinc/openmontage",
     "path": ".agents/skills/media-use",
-    "commit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "commit": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states clear triggers, namely a composition that needs background music, sound effects, images or icons."
+        "reason": "It states clearly that it applies whenever a composition needs background music, sound effects, images or icons."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a five-step resolution procedure plus install and adopt steps for existing projects."
+        "reason": "It gives a command syntax, a flag table and a numbered sequence describing how resolution works."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It shows a command and its one-line result for each of the four media types."
+        "reason": "It includes one command example per media type, each with its expected one-line output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes the required heygen version and the fallback message, but names no licensing or output quality limits."
+        "reason": "It names required tools and a fallback on failure but says little about licensing or the risks of downloaded files."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs ffprobe and the heygen CLI with an API key, which reaches beyond local file work, though the task plausibly requires it."
+        "reason": "It runs local scripts and a provider CLI, but it suggests piping a remote install script into a shell, which goes beyond resolving media."
       }
     }
   }

@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T05:22:15Z",
+    "pushedAt": "2026-12-18T14:27:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "headSha": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 8000,
-    "starTrend": 0.37,
+    "stars": 8300,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 22000,
+    "installs": 23000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares the subagent delegation idea with the review step, but adds a focused rule for managing context size during long tasks."
+    "reason": "Adds context budget guidance beside the subagent review and per issue worker fan out, which it does not itself run."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 75.76,
+    "total": 75.88,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.09,
+        "points": 7.15,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.73,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides an agent to keep its context window from overflowing by sending bulk output and long file reads to subagents, keeping only summaries in the main thread, and capping each phase's file count and turn budget.",
+    "text": "Guides an agent to keep its context window from filling up by sending bulk work such as large outputs and long files to subagents, keeping only summaries in the main thread, and sizing phases with capped scope.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "42ac8c793d266db30c29aef2d7356a2c963a07f310071b24394b5b197b5faf1a",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "51534cf6ba81c69ebb734fb66478adc4409b9a31",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "9e96163f882f3d9450a116ad7567c189a986ac3a",
   "instructionHash": "e806c5e184afafc7e4115102ae64532b172e9f343100eded9cd46c7cd8f19dde",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,32 +264,32 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-guard-the-context-window",
-    "commit": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "commit": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states clearly that it applies when context is filling up, such as large outputs, long files, repeated reads or fan-out planning."
+        "reason": "The description states it applies when context is filling up, with specific triggers listed."
       },
       "steps": {
         "answer": "partly",
-        "reason": "The pattern gives two guidance points about sizing phases and capping scope, but it does not lay out a full step-by-step procedure."
+        "reason": "It gives a pattern with sizing and scope caps, but only one bullet without a full procedure."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill includes no examples of splitting work, sizing a phase or routing output to a subagent."
+        "reason": "The skill includes no examples."
       },
       "limits": {
         "answer": "no",
-        "reason": "The text explains why context overflow matters but does not name limits, risks or cases where the approach does not apply."
+        "reason": "It names no limits or risks, only a general note about mechanism costs."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill names no tools and asks for no access beyond what its guidance on managing context needs."
+        "reason": "It requests no tools and is guidance text only, which fits its task."
       }
     }
   },

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T19:39:05Z",
+    "pushedAt": "2026-12-18T00:20:23Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "dart_skills_lint-v0.4.0",
       "date": "2026-06-18"
     },
     "archived": false,
-    "headSha": "0ffe36981289c0c551426036efe4b0c72cd8717d"
+    "headSha": "e5558ea6eab37fb384e5a562633f1acd0da1fb25"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14101776?v=4",
   "itemLastCommit": "2026-07-14",
@@ -43,7 +43,7 @@
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 200,
-    "sentiment": 0.65,
+    "sentiment": 0.55,
     "release": true,
     "nameValid": true,
     "descriptionLength": 139,
@@ -65,13 +65,14 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It adds Dart-specific fix rules beside the plugin's generic build, review and fix flow, and does not repeat its agent, watcher or repository-management parts."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 75.84,
     "parts": [
@@ -178,16 +179,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Guides fixing Dart static analysis errors by running the analyzer and dart fix, then making manual fixes for nullable values, type mismatches and invalid overrides, checked by analyze and test.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
-    "sourceHash": "6fec9d6831924fbb7a79f5f05cc521279feaa804ccb9e8dd4033919c79fa3c43"
+    "promptVersion": 9,
+    "sourceHash": "6fec9d6831924fbb7a79f5f05cc521279feaa804ccb9e8dd4033919c79fa3c43",
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "0ffe36981289c0c551426036efe4b0c72cd8717d",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "e5558ea6eab37fb384e5a562633f1acd0da1fb25",
   "instructionHash": "8438e6336ce1e52c5c24346288b135ec29500d600ac4f753355995815edfab6c",
   "kind": "skill",
   "frontmatterFields": [
@@ -252,7 +254,33 @@
   "copyFrom": {
     "repository": "flutter/agent-plugins",
     "path": "skills/dart-fix-runtime-errors",
-    "commit": "0ffe36981289c0c551426036efe4b0c72cd8717d"
+    "commit": "e5558ea6eab37fb384e5a562633f1acd0da1fb25"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "The description names runtime stack traces and hot reload, but the body only covers static analysis errors and never says when to pick the skill."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow with a checklist and exact dart analyze, dart fix and dart test commands."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Three input and output pairs show fixes for dynamic lists, method overrides and late initialization."
+      },
+      "limits": {
+        "answer": "no",
+        "reason": "It states no limits or risks, and it does not note that its runtime-error scope in the description is absent from the body."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs only shell commands for the Dart toolchain, yet its description names other tools, such as runtime error lookup and hot reload, that the body never uses."
+      }
+    }
+  }
 }

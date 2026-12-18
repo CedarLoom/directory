@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-12-01",
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds an Azure deployment readiness check that none of the listed capabilities covers, while the Directory audits code and sets up repositories."
+    "reason": "It assesses Azure deployment readiness of code, which none of the listed capabilities cover, though its repository scan resembles the code audit capability."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -213,14 +213,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Assesses whether a code repository is ready to deploy to Azure before infrastructure work begins, rating build health, app completeness, dependencies, stack compatibility and deployment blockers as pass, warn or fail.",
+    "text": "Evaluates a code repository for readiness to deploy to Azure, checking build health, dependencies, stack compatibility and deployment blockers before any infrastructure work, then reporting per-component pass, warn or fail verdicts.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "2956b2d2f2361f9c35d1d1d998ddd5f64533e570138828261a735aa513575965",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "6c96f03e142a3d7723c1fa62e7fb36db92896846618380c6de7adb554bca3b1c",
   "kind": "skill",
   "frontmatterFields": [
@@ -271,9 +271,35 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-app-onboard-prereq",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and trigger phrases clearly list when to use it, such as asking whether an app is ready to deploy."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow from session check through evaluation, artifacts, remediation and routing."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It lists trigger phrases as sample questions but includes no worked example of inputs and outputs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names a prohibition on install and build commands, a list of redirect cases and consent gates before changes."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs file reads, git, Azure CLI checks and session writes, which is wider than a read-only evaluation would need."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:53:47Z",
+    "pushedAt": "2026-12-17T20:28:41Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "2b37ae267308d9d608b61ee04de775442c6e6560"
+    "headSha": "6bacac67107360520b53232f54c1cd44e373a813"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1335026?v=4",
   "itemLastCommit": "2026-12-02",
@@ -64,14 +64,14 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the CLI login, project selection and config download steps with the setup and repository configuration parts, but it adds Firebase-specific command guidance."
+    "reason": "It adds Firebase-specific setup steps that the Directory's repository setup and session rules do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.66,
     "parts": [
@@ -208,14 +208,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "firebase-basics is a skill for Firebase CLI setup, including version checks, login, project creation and switching, and downloading Android or iOS app config files. It does not cover Hosting, Firestore, Auth or other specific products.",
+    "text": "Guides an agent through Firebase command line setup, including checking the installed tool, logging in, creating or switching projects, and downloading Android and iOS app config files. It excludes Firebase hosting, databases, authentication and other products.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "ea2514967ab6e8c32b9f171fa7f9a33882d4cb3f38ac38e903840316ea2bf885",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "2b37ae267308d9d608b61ee04de775442c6e6560",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "6bacac67107360520b53232f54c1cd44e373a813",
   "instructionHash": "3db5ac36ee98b02d5a324da48b588d473f26f7c3beb5b303da92adff3ad17ad9",
   "kind": "skill",
   "frontmatterFields": [
@@ -280,7 +280,7 @@
   "copyFrom": {
     "repository": "firebase/agent-skills",
     "path": "skills/firebase-basics",
-    "commit": "2b37ae267308d9d608b61ee04de775442c6e6560"
+    "commit": "6bacac67107360520b53232f54c1cd44e373a813"
   },
   "flagLines": [
     {
@@ -291,27 +291,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states it is for CLI login, project creation or switching, and downloading app config files, and names products it does not cover."
+        "reason": "it states it applies only to login, project switching and config file downloads, and lists the products to avoid."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered setup steps with exact commands for checking the CLI, logging in, choosing a project and fetching config files."
+        "reason": "it gives numbered prerequisite steps with the commands to run in order."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes concrete command examples for version checks, login, project use, project creation and apps sdkconfig."
+        "answer": "partly",
+        "reason": "it shows command lines for each task but no complete worked session."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It names excluded products and warns against the naked firebase command, but it does not state risks of the login or project commands."
+        "answer": "yes",
+        "reason": "it names the products it does not cover and the tasks it is limited to."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It relies on shell commands and MCP and web fetching for docs, which goes beyond the basic CLI task, though those tools are mostly optional fallbacks."
+        "reason": "its commands are mostly setup, but it also asks the agent to fetch web documentation and update plugins, which goes beyond the task."
       }
     }
   },

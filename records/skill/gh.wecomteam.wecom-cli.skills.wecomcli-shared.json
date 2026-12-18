@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 3500,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 240,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 195,
@@ -62,12 +62,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a pre-command install, version and login check for WeCom CLI tools, plus a rule hiding internal IDs in replies, which CedarLoom does not cover."
+    "reason": "It adds a WeCom CLI setup and authorization check that CedarLoom does not cover, and it shares only the general idea of checking a tool before use."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.46,
     "parts": [
@@ -203,13 +203,13 @@
     "github"
   ],
   "summary": {
-    "text": "Shared prerequisite skill for WeCom CLI business skills that checks the wecom-cli install and version, starts a QR login when needed, and bars internal ID fields from replies. It does not handle business requests itself.",
+    "text": "Shared prerequisite skill for the WeCom command line tool that checks the CLI is installed and up to date, confirms the WeCom credentials are authorized, and hides internal ID fields from final replies.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "200161799e2832847b77a2bc4886bca55c1d79f2a74ba8bcc91327db3aa3d02d",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "e65c6a09421a5c24d6d539f104c5ea08c229d44f",
   "instructionHash": "8ba2e36cea15f2ecba0c4ab61506317b532e680bc3b1e5219bb1c19880157467",
   "kind": "skill",
@@ -279,27 +279,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it must be read before any wecom-cli command runs and names the trigger conditions."
+        "reason": "The text says every WeCom business skill must read it before first running a wecom-cli command."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives three numbered steps covering version check, authorization status and credential initialization, each with its command."
+        "reason": "It gives three numbered steps covering the version check, the authorization status check and credential initialization."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows exact shell commands and expected outputs but no worked end-to-end example of a conversation or task."
+        "reason": "It shows the exact commands to run but gives no worked example of inputs and outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states it cannot replace the business skills and stops business operations when install, upgrade or login fails."
+        "reason": "It states that it does not handle business requests and cannot replace the business skills."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs a global npm install and starts a login flow, which goes beyond a read-only check and may need owner consent."
+        "reason": "It installs software globally and starts an authorization flow, which goes beyond the status check its task mainly needs."
       }
     }
   },

@@ -39,10 +39,10 @@
     }
   ],
   "signals": {
-    "stars": 6600,
-    "starTrend": 0.39,
+    "stars": 6700,
+    "starTrend": 0.41,
     "starsGained30d": 0,
-    "adoption": 590,
+    "adoption": 600,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2800,
+    "installs": 2900,
     "testsShipped": false,
     "readMinutes": 57,
     "toolClasses": 0
@@ -87,23 +87,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Blender-specific material and texturing know-how that the plugin's general build, review and repository workflow does not cover."
+    "reason": "It adds Blender material texturing know-how that none of the listed repository workflow capabilities cover, though its build and wear steps could run inside the review flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 74.77,
+    "total": 74.83,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.38,
+        "points": 4.42,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.39,
+        "points": 9.41,
         "max": 10
       },
       {
@@ -202,13 +202,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides building Blender PBR materials from texture maps or presets, with correct color spaces, normal and roughness wiring, edge wear, grime, decals, trim sheets and tileable surfaces.",
+    "text": "Builds and textures Blender PBR materials, wiring texture maps with correct color spaces, adding edge wear, grime, rust or dust, placing decals, painting vertex colors and making trim sheets and tileable surfaces.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "83c1138a045041103f9bf2a135086ddfde1252ecb0712ab9511f8082c1358853",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "164b01d081a3a45920402b527c0dddb4b02a3b14",
   "sinceLastRating": {
     "commit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
@@ -293,27 +293,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states when to apply it, such as building a material from maps, adding wear or placing a decal, and when to skip a rebuild of an existing shader."
+        "reason": "The opening and the note about existing base shaders say when to use it and when to skip rebuilding."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered procedure covering channel interpretation, light response, finish, and target verification, with commands to run."
+        "reason": "It gives ordered steps from identifying channels through building, tuning, finishing and checking the target."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes two build commands and a smart-material wear example with the expected returned fields to inspect."
+        "reason": "It includes two build commands and one wear command with their options."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names risks such as disconnecting an artist's setup, first-match texture selection, engine-specific alpha cutoffs and pipeline-specific channel expectations."
+        "answer": "partly",
+        "reason": "It warns about disconnecting artist setups and uncertain engine cutoffs but has no dedicated limits section."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It runs Blender scripts that read and save blend files, which fits the task, but the run tool is broad and can write files."
+        "answer": "yes",
+        "reason": "Its commands only run the Blender helper with build and wear tools and save files, which fits the texturing task."
       }
     }
   }

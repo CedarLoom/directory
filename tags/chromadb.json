@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.thedotmack.claude-mem",
@@ -8,11 +8,11 @@
       "owner": "thedotmack",
       "repo": "claude-mem",
       "score": 64,
-      "stars": 123185,
+      "stars": 123329,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:40:47Z",
+      "pushedAt": "2026-12-18T16:49:01Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,13 +37,13 @@
         "sqlite",
         "supermemory"
       ],
-      "summary": "claude-mem is a persistent memory plugin that captures what an agent does in each session, compresses it with AI and injects relevant context into later sessions across several coding agents. It also offers search tools and a web viewer for past observations.",
+      "summary": "Claude-Mem captures what an agent does in each session, compresses it with AI, and injects relevant context back into later sessions for Claude Code and other agents.",
       "agents": [
         "claude-code",
         "codex",
         "copilot-cli"
       ],
-      "fitReason": "Adds session-start context injection and memory search, which overlaps with the plugin's session rule injection, though claude-mem stores and compresses past tool activity rather than working rules."
+      "fitReason": "It adds cross-session memory of past tool use and observations, which CedarLoom does not provide, beside its session rules and mishap log."
     },
     {
       "id": "gh.mempalace.mempalace.skills.mempalace-recall",
@@ -51,12 +51,12 @@
       "name": "mempalace-recall",
       "owner": "mempalace",
       "repo": "mempalace",
-      "score": 87.15,
-      "stars": 60972,
+      "score": 87.21,
+      "stars": 61013,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T11:04:11Z",
+      "pushedAt": "2026-12-18T14:17:09Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -67,14 +67,14 @@
         "memory",
         "python"
       ],
-      "summary": "Recall protocol for the MemPalace memory system that has the agent search the user's palace before answering about past work, people or decisions. It quotes stored text verbatim and needs the MemPalace server connected.",
+      "summary": "Tells the agent to search the MemPalace memory store before answering questions about past work, people, projects or earlier decisions, and to quote stored text word for word instead of guessing.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds memory search and recall of past decisions, which the CedarLoom session rules and workflow do not cover."
+      "fitReason": "Covers recall from an external memory palace, which the plugin's capability list does not include, and adds lookup rules beside its session context handling."
     },
     {
       "id": "gh.thedotmack.claude-mem._2eclaude.skills.community-sweep",
@@ -82,12 +82,12 @@
       "name": "community-sweep",
       "owner": "thedotmack",
       "repo": "claude-mem",
-      "score": 83.83,
-      "stars": 123185,
+      "score": 83.89,
+      "stars": 123329,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:40:47Z",
+      "pushedAt": "2026-12-18T16:49:01Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -112,14 +112,14 @@
         "sqlite",
         "supermemory"
       ],
-      "summary": "Sweeps the open pull requests and issues of the claude-mem project, finishing and squash-merging community contributions under each contributor's own authorship, thanking them by name, closing fixed issues and keeping a private ledger of decisions.",
+      "summary": "Lands community pull requests under the contributor's name, finishing partly right ones on their branch, and answers or closes community issues. It keeps a private ledger and roster and reports each decision it makes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares pull request merging and issue triage with the watcher, and adds contributor credit, a private ledger and a written merge protocol beside them."
+      "fitReason": "It shares pull request and issue triage, merging and tracking of follow-ups with the watcher and the repository setup capabilities."
     }
   ]
 }

@@ -42,7 +42,7 @@
     "stars": 130000,
     "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 7400,
+    "adoption": 7500,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
@@ -80,14 +80,14 @@
     "tokens"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the instruction-file upkeep that the audit and maintenance capabilities cover, but adds token-saving compression of memory files beside them."
+    "reason": "It adds token-saving compression of agent memory files, which none of the plugin's capabilities perform, though it touches the same instruction files."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 66.5,
     "parts": [
@@ -225,13 +225,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "caveman-compress rewrites natural language memory files such as the CLAUDE file, todos and preferences into terse caveman-style prose to cut input tokens. Code, commands, URLs, paths and structure stay intact, and the original is backed up outside the project tree.",
+    "text": "Compresses natural language memory files such as the CLAUDE file, todos and preferences into terse caveman style to cut input tokens. Code, URLs, paths and structure stay unchanged, and the original is kept in a backup data folder.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "0fca813dbecb4daa3ade257c744ea5c33e4f887a6c10aa4b83ea006df7f4fa15",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "309834233183478e6fd7800d26e1fbaa6210274e",
   "instructionHash": "3440c691ebe6708c94b5c3854908d4e8b1dd01db08419b3473f2f0903e448a4c",
   "kind": "skill",
@@ -315,6 +315,32 @@
       "line": 46
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states its trigger command and the request to compress a memory file, so the use case is clear."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps for running the script, validating output, retrying targeted fixes and reporting failures."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "The Pattern section shows original and compressed pairs for a short rule and a structure paragraph."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists file types it will never modify, handles mixed prose and code, and keeps a backup before overwriting."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs a Python command and overwrites the chosen memory file, which fits the task but permits writes to any memory file the user names."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

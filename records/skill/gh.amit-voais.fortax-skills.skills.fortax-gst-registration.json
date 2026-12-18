@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a tax filing workflow for Indian accountants, which has no overlap with the CedarLoom flows for code changes, reviews and pull requests."
+    "reason": "It adds GST registration filing for accountants, which none of the coding workflow capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 58.91,
     "parts": [
@@ -218,13 +218,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides a new GST registration on the Indian portal, from an intake sheet and document checklist through Part A and every tab of Part B. It stops only for captcha, OTP and the final authentication, then tracks queries and the registration letter.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Walks an agent through a new GST registration for an Indian business, from intake sheet and document checklist through Part A, Part B tabs and follow-up query and reply steps, stopping only for captcha and OTPs.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "319b146c5861fc9f2386d7b84fd05dfeaa67cd6558bd8d63ae62ca41ea715ee5",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "3cc35231c79fff0061c31e3c1a6337d05c9f7441",
   "instructionHash": "ddcac07870a78cbbf1de7175bacd6a305330b1bfb02769109e1f09848af03c29",
   "kind": "skill",
@@ -305,28 +305,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names new GST registration and sample requests that start the skill."
+        "reason": "The skill names its typical requests and its scope from the first document read to the application number."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It lays out steps from the intake sheet through Part A and Part B to verification and tracking."
+        "reason": "It gives six ordered steps from the intake sheet through Part A, Part B, Verification and the follow-up stage."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows a sample intake table and checklist shape but few worked examples of full runs."
+        "reason": "It lists typical user requests, but it gives no worked example of a filled intake sheet or tab entries."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names the captcha and authentication points left to the accountant and says never to invent values."
+        "reason": "It stops for captcha, OTPs and verification, flags a missing rent agreement and forbids quoting fees or windows from memory."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs a browser tool, a Python script and internet access, which suits the task but is broad."
+        "reason": "It needs browser control, file uploads limited to the client folder, internet access and a local Python script to run."
       }
     }
   },

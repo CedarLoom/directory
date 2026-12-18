@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack",
@@ -8,11 +8,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 62.37,
-      "stars": 5693,
+      "stars": 5719,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T01:04:05Z",
+      "pushedAt": "2026-12-17T16:36:10Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -37,7 +37,7 @@
         "opencode",
         "pstack"
       ],
-      "summary": "pstack is a Claude Code plugin that ports a set of agent skills for bug reproduction, design sketches, comparing candidate solutions, reviewing diffs and trimming prose. A session start hook routes each goal to a fitting workflow, and the agent reports what it checked.",
+      "summary": "Claude Code port of an opinionated skill stack for agent workflows, with skills for root-causing bugs, sketching designs, reviewing diffs and cutting prose. It also adds a session hook and local scripts for watching and shipping pull requests.",
       "agents": [
         "claude-code",
         "codex",
@@ -53,11 +53,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 74.63,
-      "stars": 5693,
+      "stars": 5719,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T01:04:05Z",
+      "pushedAt": "2026-12-17T16:36:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -82,14 +82,14 @@
         "opencode",
         "pstack"
       ],
-      "summary": "Sketches types, signatures and module boundaries before code is written, comparing two shapes and choosing one, then checks later implementation deviations against the saved sketch.",
+      "summary": "Sketches types, signatures and module boundaries before any code is written, comparing two shapes and picking the one with clear state ownership. Keeps the saved sketch current as accepted deviations arrive during implementation.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow."
+      "fitReason": "Adds up front design sketching of types and module boundaries, a step none of the listed capabilities cover, though it points to an arena skill for contested designs."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.arena",
@@ -98,11 +98,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 79.73,
-      "stars": 5693,
+      "stars": 5719,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T01:04:05Z",
+      "pushedAt": "2026-12-17T16:36:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -127,14 +127,14 @@
         "opencode",
         "pstack"
       ],
-      "summary": "Runs several parallel candidate attempts at the same task, has a separate judge score them against a rubric, then picks the strongest as a base and grafts useful parts of the others into it.",
+      "summary": "Spawns several parallel candidate attempts at the same task, picks one as a base, grafts the strongest parts of the others into it, then verifies the result. Candidates are scored against a rubric derived from the task itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover."
+      "fitReason": "it shares fresh subagent review and per candidate git worktree isolation with the review and worker capabilities, while adding parallel candidate fan out and grafting."
     }
   ]
 }

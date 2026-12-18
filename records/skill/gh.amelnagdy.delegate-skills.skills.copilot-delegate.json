@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the handoff of coding work to a separate implementer and the independent diff review that CedarLoom runs with fresh subagents and per-issue workers."
+    "reason": "Like the plugin's worker and review flow, it hands a bounded coding task to a separate implementer and reviews the diff before anything is committed."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "Delegates a bounded coding task to the GitHub Copilot CLI as a background implementer, then reviews its diff against the brief and commits the result yourself. Works through queues of tasks while the orchestrator stays the reviewer.",
+    "text": "Delegates a coding task to the GitHub Copilot CLI as a background implementer, then reviews its diff and commits the result yourself.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "49dabf1a0663ffe22e9e198c07383284fdbf3579616c9a5e485a3972d18b4fba",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "226593c7ee5e418461120b8af11f71bbcfde147360747fe22bb06aee3e5fb2bc",
   "kind": "skill",
@@ -351,27 +351,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text names trigger phrasings and says when not to delegate, such as small inline tasks."
+        "reason": "It states when to use the skill, with trigger phrasings, and a clear DO NOT USE clause for small or inline tasks."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text gives a five-step loop covering brief, dispatch, wait, review and landing."
+        "reason": "It gives a five-step loop covering the brief, dispatch, waiting, review and landing."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows relay command lines for flags and options, but no worked brief or full run."
+        "reason": "It shows command-line flag examples and a brief pointer, but no complete worked run from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names prerequisites, the Node versions, the missing hard sandbox and the limits of read-only mode."
+        "reason": "It names prerequisites, sandbox limits, read-only limits and a rule to stop and ask before credential or production work."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs a shell and file reads for its task, and it treats full tool autonomy as an optional flag."
+        "answer": "partly",
+        "reason": "It needs shell and file access, and the optional allow-all-tools flag gives the implementer full tool autonomy, so the owner must opt in."
       }
     }
   },

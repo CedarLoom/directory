@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -82,12 +82,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds delegation to an external Command Code CLI, while its diff review step resembles the fresh subagent review that CedarLoom already runs on branches."
+    "reason": "Adds delegation to an outside coding CLI, which no capability covers, and shares only the diff review step with the CedarLoom review flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.71,
     "parts": [
@@ -223,13 +223,13 @@
     "github"
   ],
   "summary": {
-    "text": "Hands a coding task to the Command Code CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the result itself.",
+    "text": "Hands a bounded coding task to the Command Code CLI as a background implementer, then has the orchestrator review the diff and commit the result. A helper script runs each task and records the outcome in a structured result file.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "057f2177c440826752f4f26495136bc1558b918b070fe712c873ea73d5aae3f6",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "4df71ee770e631da96305f42d5d73b3226bd4a3eafcb8cd662cc60eabfde0946",
   "kind": "skill",
@@ -340,6 +340,32 @@
     "commit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description lists trigger phrases and states when not to use the skill."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a five-step loop covering the brief, dispatch, waiting, review and commit."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes bash command examples for dispatch with its common flags."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names its limits; writes are unrestricted with no sandbox, and native Windows is not well supported."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it needs shell execution and unrestricted write access to the repository, which goes beyond reading files."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

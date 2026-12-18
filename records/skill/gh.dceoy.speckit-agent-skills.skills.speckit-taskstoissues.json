@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 180,
-    "starTrend": 0.03,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 28,
     "sentiment": 0.45,
@@ -80,12 +80,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Creates GitHub issues from Spec Kit task lists with deduplication, a task the Directory's listed capabilities do not cover, and it runs only inside Spec Kit projects."
+    "reason": "It handles GitHub issues for planned tasks, while the watcher starts and tracks issues and pull requests, so they share only the issue host."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 69.67,
     "parts": [
@@ -221,13 +221,13 @@
     "github"
   ],
   "summary": {
-    "text": "Deprecated skill that turns each task in the feature task list into a GitHub issue, skipping tasks that already have one, and points users to the bundled github extension instead.",
+    "text": "Deprecated skill that turns a feature's tasks file into dependency-ordered GitHub issues, skipping tasks that already have one, and points users to the bundled github extension instead.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "6c401a9604534433b087651d73cd38992c4cc01e14cc84697f0faa051e992a1f",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ca4cb5b21b44e633ac90fb4793c056bf0db2651f",
   "instructionHash": "89fe82f80667dbe9cce2dc6949a0cd3683b6488016bb86a5646e25ce02e76e2a",
   "kind": "skill",
@@ -282,27 +282,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "It names the replacement github extension but does not describe a clear situation where this skill should be chosen."
+        "reason": "The text says it is deprecated and names its replacement, but gives no explicit condition for when to run it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The outline gives numbered steps for checking the remote, listing existing issues, and creating one issue per task."
+        "reason": "It gives a numbered outline covering prerequisite checks, remote validation, deduplication and issue creation."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The visible text contains no usage examples or sample inputs and outputs."
+        "answer": "partly",
+        "reason": "It shows one title format and one skip message, but no full worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, including the GitHub remote check, the refusal to create issues in other repositories, and the pagination bounds."
+        "reason": "It restricts issue creation to the matching remote, bounds pagination and checks for existing issues to avoid duplicates."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell and GitHub issue tools for its task, but it also runs hooks listed in the extensions file, which reaches beyond issue creation."
+        "reason": "It uses the GitHub issue tool, git config and a script, and runs mandatory hooks, which reaches beyond issue creation."
       }
     }
   },

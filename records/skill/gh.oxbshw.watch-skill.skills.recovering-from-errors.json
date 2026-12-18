@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 680,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 100,
     "sentiment": 0.6,
@@ -91,12 +91,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds error recovery for a video watching tool, while CedarLoom covers its own workflow, mishap log and maintenance rather than this tool's failures."
+    "reason": "It adds error recovery for a video tool, which CedarLoom's mishap log and watcher do not cover, with a diagnose and retry routine."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 63.49,
     "parts": [
@@ -232,13 +232,13 @@
     "github"
   ],
   "summary": {
-    "text": "Diagnoses and recovers from Watch Skill failures by running its doctor check, applying the stated fixes, and retrying the original operation once. It keeps security and cost limits in place during recovery.",
+    "text": "Diagnoses failed Watch Skill commands by running its doctor check, applies the stated fixes for video download, ffmpeg, yt-dlp and local vision errors, then retries the operation once.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "be1f0913f46720ae970de1b816aabca8d48c1a1a077b3d267d89667b5713dafc",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "3dc5ea03033d693ef8ee586d11c75435b5e5d1decc2510d1a516d4699b15b366",
   "kind": "skill",
@@ -300,27 +300,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists clear triggers such as a failed command, missing ffmpeg or yt-dlp, provider errors and user requests to repair the setup."
+        "reason": "the description names specific failure triggers and user phrases that tell the agent when to apply it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered route of running doctor, applying only the stated fixes, re-running doctor once and then retrying the failed command."
+        "reason": "the skill gives a clear sequence of running doctor, applying its fixes, re-running doctor and retrying the original command once."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows the doctor command and a list of common error routes, but gives no full worked example of a recovery."
+        "reason": "it lists common error routes with the matching commands, but it has no full worked example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It forbids endless retries, silent provider switching, enabling cloud speech-to-text, reprocessing indexed videos and raising cost ceilings."
+        "reason": "it forbids endless retries, silent provider switches, cloud speech enablement, reprocessing and raising the cost ceiling."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks only for Bash to run the doctor and retry commands and Read to inspect the results, which matches its task."
+        "reason": "it requests only Bash and Read, which are needed to run the watch-skill commands and read their output."
       }
     }
   },

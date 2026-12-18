@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-09T17:01:01Z",
+    "pushedAt": "2026-12-18T18:28:43Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.18.0",
-      "date": "2026-12-09"
+      "tag": "v1.18.1",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "0a7dacd87a6785c8b842f3edf3110af2bccf256c"
+    "headSha": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1342004?v=4",
-  "itemLastCommit": "2026-12-09",
+  "itemLastCommit": "2026-12-18",
   "popularity": [
     {
       "signal": "stars",
@@ -57,7 +57,7 @@
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 640000,
+    "installs": 650000,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It gives step-by-step guidance for observing agents, including telemetry setup, content retention and quality review, which the plugin's own capabilities do not cover."
+    "reason": "It adds agent telemetry, monitoring and quality review for deployed apps, which the Directory's build, review, watch and maintenance capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 76.29,
     "parts": [
@@ -188,48 +188,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "Traces and monitors AI agents and OpenTelemetry apps locally or on Google Cloud, covering logs, token and cost tracking, alerts, dashboards, transcript retention and turning production failures into eval cases. It also covers third-party tools such as AgentOps and Phoenix.",
+    "text": "Traces and monitors agents on Google Cloud or locally, covering logs, token and cost tracking, alerts, dashboards, transcript retention, single-conversation debugging and export to third-party tools.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "9f2dc9119a9562016adee07a2ac8da45c547172407df981fdbd335615c3d154a",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "promptVersion": 9,
+    "sourceHash": "bf6969fd4d3042e096c487aa77df83e891aca3fdfe3ff95f12f758fd6f02f540",
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
-  "instructionHash": "c9910a59d54f0394b5884513f6e34e23048e53d40064c4bcc3029ff137a22471",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+  "sinceLastRating": {
+    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "f27b2951546041737a500182d8cd9e92e1cabaa01bb69dae40387298423879d4",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -267,7 +252,7 @@
   "copyFrom": {
     "repository": "google/agents-cli",
     "path": "skills/google-agents-cli-observability",
-    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c"
+    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
   },
   "flagLines": [
     {
@@ -278,50 +263,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the opening sections list the concrete tasks that trigger the skill, such as traces, cost tracking, alerts and debugging one conversation."
+        "reason": "the description lists specific triggers such as traces, alerts, transcript retention and debugging one conversation."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Numbered setup and verification steps, plus a task table with a done-when condition for each task, guide the work."
+        "reason": "it gives numbered setup steps, a marked-request verification procedure and a task table with completion criteria."
       },
       "examples": {
         "answer": "partly",
-        "reason": "Command lines and table entries show what to run, but there are few full worked examples of a session."
+        "reason": "it shows a marker message, a query target and sample commands, but it has few complete worked examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It warns about personal data, retention, empty results from a name mismatch, silent exporter failures and the need for explicit approval before changing retention."
+        "reason": "it names silent exporter failures, the retention caution, labeled cost estimates and the rule to wait for an explicit yes before applying changes."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs commands, queries telemetry and can run a Terraform apply, but it gates that apply behind an explicit yes from the user."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.542Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "Written for current models with plain instructions and no capitalised rules or role-play preamble. Only HTML maintenance comments hint at temporary workarounds, which are not model-era habits."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Mostly coherent, but advising a 30 day transcript retention sits oddly beside the claim that templates keep data forever by default. Otherwise the steps and the description match."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Much of the body is a dense index of cross references and tables, and some setup detail could move to the reference files. Several caveats about exporters and Terraform are repeated across sections."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete tasks such as traces, token cost, alerts and transcript retention in words a user would say. It supplies agents-cli specific steps and approval gates that a generic agent would not follow unaided."
+        "reason": "it may run Terraform apply and grant IAM roles, though it requires the user's explicit yes first."
       }
     }
   }

@@ -87,12 +87,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It holds the repository's design rules, invariants and known weak points for judging a change, while gating and review stay with the change classification and review capabilities."
+    "reason": "It records design rules and their evidence rather than running audits, reviews or merges, though it touches the audit and version-bump areas the capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 77.88,
     "parts": [
@@ -228,13 +228,13 @@
     "github"
   ],
   "summary": {
-    "text": "Records the load-bearing design decisions, enforced invariants and accepted weak points of the claude-night-market plugin repository, to read before proposing a design change. Gating questions are sent to a separate change control skill.",
+    "text": "Records the load-bearing design decisions, enforced invariants and accepted weak points of a multi-plugin Claude Code repository, so that a proposed design change can be judged against them. Gating questions are left to a separate change-control skill.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "d98b7a034a0a8a22d10205031928bf44bd2f799c790c7c2731522958896eddc1",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "43ac7a87f2fa0dc4fac8621c6465899bb587cba4",
   "sinceLastRating": {
     "commit": "4393b011612f216fffba90f53d5bac871d78ca63",
@@ -355,27 +355,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states it applies when judging a design change and names the skill to use for gating instead."
+        "reason": "The description and opening text say when to read it, namely before a change that crosses a plugin boundary, touches a hook, adds a skill or bumps a version."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a citation check and a practical extraction test, but no full step-by-step procedure for judging a change."
+        "reason": "It gives a verification routine and a practical extraction test, but no ordered procedure for judging a design change."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It cites concrete commits, ADRs and commands from the repository's history, but shows no worked example of applying the contract to a change."
+        "reason": "It gives concrete commands and real commit and file evidence, but no worked example of judging a proposed change."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its accepted weak points, such as a stale validator figure and gates that cover only some plugins, so readers know what is known to be incomplete."
+        "reason": "It names its accepted weak points and defers gating to another skill, though the provided text is cut off after 8000 bytes."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It asks for read-only git and rg checks, but also points to a version bumper script that rewrites many files, which goes beyond verification."
+        "answer": "yes",
+        "reason": "It needs only read-level git log and rg checks to verify its citations, which fits its task."
       }
     }
   },

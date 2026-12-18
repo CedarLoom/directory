@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 740,
+    "installs": 750,
     "testsShipped": false,
     "readMinutes": 12,
     "toolClasses": 0
@@ -86,18 +86,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository."
+    "reason": "It adds PostgreSQL table design guidance, while the plugin's capabilities cover workflow, risk checks, repository setup and maintenance rather than database schema rules."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.63,
+        "points": 2.64,
         "max": 10
       },
       {
@@ -227,13 +227,13 @@
     "github"
   ],
   "summary": {
-    "text": "Offers general PostgreSQL table design guidance covering data types, constraints, indexes, JSONB, partitioning and row-level security. It applies when creating or changing tables and choosing indexes.",
+    "text": "Reference guide for PostgreSQL table design covering data types, constraints, indexes, JSONB patterns, partitioning and row-level security.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "8ca7fd871cd8b7a386fba1777bdf2f7b3e527c9530df30b1c3b774279e583bd5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "973ba41773a676669857252c3d84e650e66fcf4b",
   "instructionHash": "997c9c1465be1757c57aaaad99947fabd5f6652e0b8668ffd380ac594ff4b36f",
   "kind": "skill",
@@ -279,27 +279,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists explicit trigger cases for designing tables, choosing types and constraints, and building indexes."
+        "reason": "It lists clear trigger cases such as designing new tables, choosing data types and indexes, and modifying existing tables."
       },
       "steps": {
         "answer": "partly",
-        "reason": "The text gives rules and a reference list rather than an ordered procedure."
+        "reason": "It gives rules and a preferred order for choices, but no step by step procedure."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes inline examples such as a numeric overflow case, a row-level policy and a domain definition."
+        "answer": "partly",
+        "reason": "It includes short inline examples such as a policy, an identity column and a numeric overflow case."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It has some caveats, such as avoiding arrays for relations and avoiding premature denormalization, but no dedicated limits section."
+        "answer": "no",
+        "reason": "It names technical gotchas but no limits of its own, such as when its rules do not apply."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The visible text and metadata request no tool access, which fits a reference skill."
+        "reason": "The text asks for no tools and covers only reference rules for table design."
       }
     }
   },

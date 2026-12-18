@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 160,
-    "starTrend": 0.06,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 27,
     "sentiment": 0.6,
@@ -56,7 +56,7 @@
     "stepCount": 25,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3800,
+    "installs": 3900,
     "testsShipped": false,
     "readMinutes": 184,
     "toolClasses": 3
@@ -77,20 +77,20 @@
     "youtube-transcript"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the report and summary handling of the Directory's capabilities, and adds YouTube transcript fetching and local Whisper transcription that the listed capabilities do not cover."
+    "reason": "It shares no capability with the listed plugin features and adds video summary and report publishing beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 63.46,
+    "total": 63.49,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.78,
+        "points": 4.81,
         "max": 10
       },
       {
@@ -220,13 +220,13 @@
     "github"
   ],
   "summary": {
-    "text": "video-lens fetches a YouTube transcript and writes an executive summary, key points and a timestamped outline as an HTML report. It can fall back to local Whisper transcription and create an unlisted share link on request.",
+    "text": "Summarises a YouTube video from its transcript into an HTML report with an executive summary, key points and a timestamped topic list, with optional unlisted sharing links and local transcription when captions are missing.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "6044578d2041b5b4469007b1986cb3ff72bc22a661d3488d288d28b9d563ee94",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d89286fb2d7db49b307d2ab3b015f4f1054370d4",
   "instructionHash": "a7a4b1f46d4737002586fff48f906ee62f26fca3e6e87f5915c3728cbc2af459",
   "kind": "skill",
@@ -540,27 +540,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists trigger phrases and YouTube URL cases, so the situations of use are stated clearly."
+        "reason": "The description lists trigger phrases and YouTube URL cases that make clear when the skill applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The body gives a numbered pipeline with preflight, fetch, write, render, serve and index steps."
+        "reason": "The body gives a numbered pipeline covering preflight, transcript fetch, writing, rendering and serving the report."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows sample commands and input forms, but no complete worked example of a finished report."
+        "reason": "Sample user requests and an input format are shown, but no sample output or worked run appears in the visible text."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names fallback conditions, platform support, Apple Silicon only transcription and the cap on transcript length."
+        "reason": "It names its requirements, Apple Silicon only for local transcription, limited Windows support and possible partial coverage of very long transcripts."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It asks for Bash, Read and Write, which the pipeline needs, though Bash is broad for installing packages."
+        "answer": "yes",
+        "reason": "It requests Bash, Read and Write, which its scripts and report files need, and nothing beyond that."
       }
     }
   },

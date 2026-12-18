@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T08:08:11Z",
+    "pushedAt": "2026-12-18T17:44:24Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.33.0",
-      "date": "2026-12-17"
+      "tag": "v0.33.1",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "d9d5fb4fa06228d9e81669c664381499279c17a8"
+    "headSha": "321ccf886e989cabfd81fbd776a164c1cbab6b36"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/13131?v=4",
   "itemLastCommit": "2026-12-08",
@@ -42,7 +42,7 @@
     "stars": 310,
     "starTrend": 0,
     "starsGained30d": 0,
-    "adoption": 23,
+    "adoption": 24,
     "sentiment": 0.7,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 9,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 320,
+    "installs": 370,
     "testsShipped": false,
     "readMinutes": 13,
     "toolClasses": 0
@@ -72,18 +72,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Basecamp access is a separate tool that the working rules could call, adding task tracker reads and writes that none of the listed capabilities cover."
+    "reason": "It adds Basecamp task and project handling that none of the listed capabilities cover, though its check-before-writing rule loosely echoes the repository setup flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 79.11,
+    "total": 79.3,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.52,
+        "points": 1.71,
         "max": 10
       },
       {
@@ -184,18 +184,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Lets an agent work with Basecamp through its CLI for projects, todos, cards, messages, files, schedules, pings, search and account settings, following rules on discovery, output modes and keeping credentials private.",
+    "text": "Guides an agent through Basecamp work via its CLI, covering projects, todos, cards, messages, files, schedules, pings and settings. It sets rules for finding commands, choosing output modes and handling URLs and replies.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "1372e3ab14cf9f05ffff4519d2892b4e8095ca71df95eb012634a6796bcf0a4b",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "d9d5fb4fa06228d9e81669c664381499279c17a8",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "321ccf886e989cabfd81fbd776a164c1cbab6b36",
   "instructionHash": "4d3ad9e324395af02bbedd6e38b262923aa7fd45aa5092645003e4436684af32",
   "kind": "skill",
   "frontmatterFields": [
@@ -502,32 +501,32 @@
   "copyFrom": {
     "repository": "basecamp/basecamp-cli",
     "path": "skills/basecamp",
-    "commit": "d9d5fb4fa06228d9e81669c664381499279c17a8"
+    "commit": "321ccf886e989cabfd81fbd776a164c1cbab6b36"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and trigger list state clearly which Basecamp requests call for this skill."
+        "reason": "The description and a long trigger list state clearly which Basecamp requests call for the skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered discovery-first workflow tells the agent how to find and run the right leaf command."
+        "reason": "It gives a numbered discovery-first workflow and a sequence for reading structured errors before acting."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Bash examples show URL parsing, comment threads and ping commands."
+        "reason": "It includes bash examples for parsing URLs, fetching comment threads and posting to pings."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "Non-negotiable rules set boundaries on credentials, pagination and copies, but the text is cut off before its end."
+        "answer": "yes",
+        "reason": "It sets non-negotiable rules, such as never opening credential files, never piping JSON to an external tool and never repeating a copy."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It runs the Basecamp CLI and is told not to open credential files or pipe JSON to an external tool."
+        "answer": "partly",
+        "reason": "It runs the Basecamp CLI through a shell, which is broad, but the text stays focused on Basecamp tasks."
       }
     }
   }

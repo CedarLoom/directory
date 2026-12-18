@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 680,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 100,
     "sentiment": 0.6,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1200,
+    "installs": 1300,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 2
@@ -91,18 +91,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a searchable cross-video memory of past watched videos, which none of the listed capabilities cover."
+    "reason": "Adds a searchable memory of past video analyses, while CedarLoom covers agent working rules, change risk, pull requests and repository upkeep rather than video content."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 66.49,
+    "total": 66.6,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.26,
+        "points": 3.37,
         "max": 10
       },
       {
@@ -232,13 +232,13 @@
     "github"
   ],
   "summary": {
-    "text": "Searches and answers from a persistent index of every video watched on the machine, covering single-video lookups and questions that span several videos. It is meant to be used before claiming no memory of a video.",
+    "text": "Lets an agent search and answer from a persistent index of every video watched on the machine, including across sessions and questions that span several videos.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "1681dcf2183d412e8fb8e8ca7ea86517f544e641f7c6e10aff828b5ca1a25a5e",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "3e8974b3a32b48c9b92688ece95b94803dbfff51895e10ef909bfa61fddcfae9",
   "kind": "skill",
@@ -338,6 +338,32 @@
     "commit": "f1317c8fe64744a606c31867b05fbbe3144268c6"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names clear triggers, such as asking which video showed an error or what a meeting decided."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered sequence of commands to list, search, ask and query across the library."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes example questions and command lines with placeholders for the video id and query."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes that the library synthesizer may say the library does not answer, but names few other limits or risks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks only for Bash and Read, which the search and reading steps need and nothing more."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

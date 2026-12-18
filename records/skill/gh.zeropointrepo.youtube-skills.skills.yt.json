@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds YouTube lookup and transcripts, which no CedarLoom capability covers."
+    "reason": "Adds YouTube transcript, search and channel lookups, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74.8,
     "parts": [
@@ -212,13 +212,13 @@
     "github"
   ],
   "summary": {
-    "text": "Looks up YouTube content through a transcript API, fetching video transcripts, searching videos or channels and listing a channel's latest uploads. It needs an API key and internet access.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Looks up YouTube transcripts, topic searches, channel latest uploads and handle resolution through the TranscriptAPI service, using an API key from the environment. It covers video links, IDs and handles, but not uploads or account management.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "67db232ce3d7012219459b6856a3883032c7d2083116074f093b45b38ba3b87e",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "4f7994b94e7d5e250c3b51102d609992e04d5d0d",
   "instructionHash": "4d6afce04dc9121498375e0b2943c5278c2593ede8ae8b1fdfd0c8eb8f7847af",
   "kind": "skill",
@@ -307,28 +307,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists triggers such as pasted video links, handles and topic searches, and excludes uploads and account management."
+        "reason": "It names clear triggers such as pasted video links, handles, summaries and channel uploads."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It gives a setup step and a request format per task but no overall procedure."
+        "answer": "yes",
+        "reason": "It gives a setup step for the key and a request format for each lookup, plus an error table."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes sample requests for each endpoint and links to ready-to-run examples."
+        "reason": "It includes request examples inline and links to ready-to-run one-liners."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It gives credit costs, a free tier and an error table with actions."
+        "reason": "It states the free tier credit limit, credit costs per request, the error codes and what the skill does not cover."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks only for network access and one API key."
+        "reason": "It needs only network access and the one API key variable, which matches its lookup task."
       }
     }
   },

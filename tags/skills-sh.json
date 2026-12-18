@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.ivuorinen.skills._.ivuorinen-skills",
@@ -12,7 +12,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T01:52:43Z",
+      "pushedAt": "2026-12-18T02:02:56Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -24,12 +24,12 @@
         "ivuorinen-skills",
         "skills-sh"
       ],
-      "summary": "Nitpicker is a skill that audits code, tests, docs and config from a hostile stance, filing each finding with evidence and a concrete fix.",
+      "summary": "Nitpicker is a plugin with many audit commands that review code, tests, docs, security, performance and structure. Each command files findings with evidence and a concrete fix, starting from the assumption that the code is wrong until shown otherwise.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "shares the diff review and audit work of the plugin, but adds many specialized audit commands for security, performance, planning and learning."
+      "fitReason": "It overlaps with the capability that audits instructions, docs and code, and with the review of a branch's diff, while adding security, runtime and dependency audit commands beside them."
     },
     {
       "id": "gh.manavarya09.design-extract._.designlang",
@@ -37,8 +37,8 @@
       "name": "designlang",
       "owner": "Manavarya09",
       "repo": "design-extract",
-      "score": 85.54,
-      "stars": 5345,
+      "score": 85.57,
+      "stars": 5351,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -67,12 +67,12 @@
         "tailwind",
         "web-scraping"
       ],
-      "summary": "designlang is a command line tool that reads a live website's design system and turns it into design tokens, Tailwind and shadcn themes, Figma variables and an MCP server so AI coding agents can build on-brand UI.",
+      "summary": "Extracts the design system of any live website, such as colours, type, spacing and components, into design tokens, Tailwind, shadcn, Figma and CSS files, plus an MCP server so AI coding agents can build matching UI.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "It shares little with CedarLoom, since it extracts design tokens from websites rather than managing agent rules, branches, pull requests or watcher tasks."
+      "fitReason": "It adds design token extraction from live sites and a design system server, a function none of the CedarLoom capabilities provide."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.agy-delegate",
@@ -80,8 +80,8 @@
       "name": "agy-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 72.66,
-      "stars": 2854,
+      "score": 72.68,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -105,14 +105,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a bounded coding task to the Google Antigravity CLI as a background implementer, then has the orchestrator review the diff and make the commit itself.",
+      "summary": "Hands a bounded coding task to the Google Antigravity CLI as a background implementer, then has the orchestrator review the diff and commit the result itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the idea of handing work to a separate worker and reviewing its diff, but targets the Antigravity CLI and leaves pull requests, checks and merges out of scope."
+      "fitReason": "It adds delegation to an outside Antigravity implementer, while sharing the diff review and commit steps with CedarLoom's review and worker flows."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.aider-delegate",
@@ -121,7 +121,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -145,14 +145,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a coding task to the Aider CLI as a background implementer, then reviews its diff and commits the result yourself.",
+      "summary": "Delegates a bounded coding task to the Aider CLI as a background implementer, then has the orchestrating agent review the resulting diff and commit it, with Aider's auto-commits turned off.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the delegate-then-review-the-diff pattern with the capability that reviews a branch's diff in a fresh subagent, but hands the work to Aider instead of a subagent."
+      "fitReason": "It shares the delegate, review and commit loop with the subagent review and one-worker-per-issue capabilities, and adds routing to Aider and local model endpoints."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.commandcode-delegate",
@@ -161,7 +161,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 71.71,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -185,14 +185,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Hands a coding task to the Command Code CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the result itself.",
+      "summary": "Hands a bounded coding task to the Command Code CLI as a background implementer, then has the orchestrator review the diff and commit the result. A helper script runs each task and records the outcome in a structured result file.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds delegation to an external Command Code CLI, while its diff review step resembles the fresh subagent review that CedarLoom already runs on branches."
+      "fitReason": "Adds delegation to an outside coding CLI, which no capability covers, and shares only the diff review step with the CedarLoom review flow."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.copilot-delegate",
@@ -201,7 +201,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -225,14 +225,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a bounded coding task to the GitHub Copilot CLI as a background implementer, then reviews its diff against the brief and commits the result yourself. Works through queues of tasks while the orchestrator stays the reviewer.",
+      "summary": "Delegates a coding task to the GitHub Copilot CLI as a background implementer, then reviews its diff and commits the result yourself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the handoff of coding work to a separate implementer and the independent diff review that CedarLoom runs with fresh subagents and per-issue workers."
+      "fitReason": "Like the plugin's worker and review flow, it hands a bounded coding task to a separate implementer and reviews the diff before anything is committed."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.cursor-delegate",
@@ -240,8 +240,8 @@
       "name": "cursor-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 72.15,
-      "stars": 2854,
+      "score": 72.18,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -265,14 +265,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a coding task to the Cursor Agent CLI as a background implementer, then has the orchestrator review the diff and commit it. Covers writing the brief, dispatch, polling, review gates and read-only second opinions.",
+      "summary": "Hands a bounded coding task to the Cursor Agent CLI as a background implementer, then reviews its diff, reruns the project checks and commits the result itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the delegate, review and commit flow with the plugin's worker and fresh subagent review, and adds dispatch to the Cursor Agent CLI."
+      "fitReason": "It shares delegated implementation and diff review before landing with the branch review and per-issue worker capabilities."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.delegate-setup",
@@ -281,9 +281,9 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 85.71,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T16:46:42Z",
       "archived": false,
@@ -305,14 +305,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Configures which installed coding agent CLI handles each kind of work, with optional model and effort dials. It discovers the CLIs, proposes a lane map, and writes global or project config only after the owner gives an explicit yes.",
+      "summary": "Sets up delegation lanes that map each kind of coding work to an installed implementer CLI, with optional model and effort settings. It proposes a lane map and writes global or project config only after the user explicitly approves it.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "adds lane setup for separate implementer CLIs, a delegation configuration step that CedarLoom's own worker and watcher flows do not cover."
+      "fitReason": "It shares with the Directory's user config editing capability the job of writing config files, but it covers only delegation lanes and no watcher control."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.devin-delegate",
@@ -320,10 +320,10 @@
       "name": "devin-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 67.51,
-      "stars": 2854,
+      "score": 67.76,
+      "stars": 2882,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T16:46:42Z",
       "archived": false,
@@ -345,14 +345,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Hands a bounded coding task to the Devin CLI as a background implementer, then has the orchestrating agent review the diff and make the commit itself. Includes a helper script that runs Devin and writes a structured result file.",
+      "summary": "Delegates a bounded coding task to the Devin CLI as a background implementer, then reviews its diff and commits the result itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the one-implementer-per-task idea with the per-issue worker, but adds delegation to the external Devin CLI with its own permission modes and relay script."
+      "fitReason": "It shares CedarLoom's diff review and per-task worker delegation, but hands the implementation to Devin instead of a git worktree worker."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.grok-delegate",
@@ -361,7 +361,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -401,7 +401,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -425,14 +425,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Hands a bounded coding task to the Kimi Code CLI as a background implementer, then reviews its diff, reruns the gates and commits the work itself.",
+      "summary": "Hands a bounded coding task to the Kimi Code CLI as a background implementer, then reviews its diff and commits the result itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the delegate, review and commit flow with the per-issue worker and fresh diff review, but adds a headless Kimi relay with session resume for rework."
+      "fitReason": "Shares CedarLoom's diff review and one-worker-per-task delegation, but sends the implementation to an external Kimi CLI session instead."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.mcode-delegate",
@@ -441,7 +441,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -465,14 +465,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Hands a bounded coding task to the MiniMax Code command line tool as a background implementer, then reviews its diff against the brief and commits the result yourself.",
+      "summary": "Delegates a bounded coding task to the MiniMax Code CLI as a background implementer, then has the orchestrating agent review the diff, re-run the gates and commit the work itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares CedarLoom's delegation of work to a separate worker and its diff review before landing, but it sends the work to MiniMax Code rather than CedarLoom's own workers."
+      "fitReason": "It hands coding work to a separate agent and reviews the resulting diff before landing it, which matches the per-issue worker and the fresh-subagent diff review."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.muse-delegate",
@@ -481,7 +481,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 64.96,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -505,14 +505,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a bounded coding task to the Muse Code CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the work itself. Not for tasks small enough to do inline.",
+      "summary": "Hands a bounded coding task to the separate Muse Code CLI as a background implementer, then has the orchestrating agent review the diff and make the commit itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the build, review and land flow with the plugin's review and fix steps, but hands the implementation to an external Muse CLI run rather than a subagent."
+      "fitReason": "Shares delegating coding work and reviewing the diff before landing it, since CedarLoom runs fresh subagent reviews and per-issue workers that track to pull requests."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.omp-delegate",
@@ -521,7 +521,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -545,14 +545,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Hands a bounded coding task to the Oh My Pi omp CLI as a background implementer, then reviews its diff against the brief and commits the result yourself.",
+      "summary": "Hands a bounded coding task to the Oh My Pi CLI as a background implementer, then reviews its diff and commits the result. Covers writing the brief, dispatching it through a relay and choosing a model.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares CedarLoom's delegate, review and land flow for per-issue workers and fresh-subagent diff review, but drives the omp CLI instead of Claude Code subagents."
+      "fitReason": "It shares delegating coding work to a separate implementer and reviewing its diff before committing, like the worker and fresh subagent review capabilities."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.opencode-delegate",
@@ -561,7 +561,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -585,14 +585,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Hands a coding task to the OpenCode CLI as a background implementer, then has the orchestrating agent review the diff and commit the result itself. Includes a helper script that runs OpenCode and writes a structured result file.",
+      "summary": "Hands a bounded coding task to the OpenCode CLI as a background implementer, then has the orchestrating agent re-run the gates, read the diff and commit the result itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the delegate, diff review and commit-by-owner flow of the plugin's implementer loop, but targets the OpenCode CLI rather than Claude Code's own workers."
+      "fitReason": "It shares the idea of handing a coding task to a separate worker and reviewing its diff before landing it, like the branch diff review and per-issue workers."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.pi-delegate",
@@ -601,7 +601,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -625,14 +625,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a coding task to the Pi coding agent CLI as a background implementer, then has the orchestrator review the diff and commit the result itself. It covers writing the brief, dispatching it through a bundled relay script and checking the gates.",
+      "summary": "Delegates a bounded coding task to the Pi coding agent CLI as a background implementer, then reviews its diff and commits the change once the project checks pass.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the build, review and fix flow and diff review, but the implementer here is the external Pi CLI and the orchestrator commits directly instead of opening pull requests."
+      "fitReason": "Both hand coding work to a separate implementer and review its diff before anything lands, much like the fresh subagent review and the per-issue workers."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.qoder-delegate",
@@ -641,7 +641,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -665,14 +665,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a bounded coding task to the Qoder CLI as a background implementer, then has the orchestrator review the diff, re-run the gates and make the commit itself. Suited to queued coding tasks where the orchestrator keeps the review.",
+      "summary": "Delegates a bounded coding task to the Qoder command line tool as a background implementer, then reviews its diff against the brief and commits the result itself. Used when the owner asks for delegated implementation while the orchestrator stays the reviewer.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the diff review before commit and the one-task-per-worker split, but adds dispatch to an external Qoder CLI as the implementer."
+      "fitReason": "Shares the diff review and one-task-per-worker pattern with CedarLoom's fresh subagent review and per-issue workers, but hands the coding itself to an external CLI."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.trae-delegate",
@@ -681,7 +681,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -721,7 +721,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -745,14 +745,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "vibe-delegate hands a bounded coding task to the Mistral Vibe CLI as a background implementer, then reviews its diff and commits the result itself. It covers the brief, dispatch, polling, review and landing steps for each task.",
+      "summary": "Hands a bounded coding task to the Mistral Vibe command line agent as a background implementer, then reviews its diff and commits the result itself. The orchestrator writes the brief, reruns the project checks and decides what lands.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It delegates coding work to a separate agent and reviews the diff before committing, which shares ground with the worker-per-issue and pull request flow."
+      "fitReason": "Shares the build, review and fix flow and the fresh-diff review of a branch, and adds delegation to the Mistral Vibe CLI as the implementer."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.warp-delegate",
@@ -761,7 +761,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -785,14 +785,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a bounded coding task to the Warp Agent CLI as a headless background implementer, then reviews its diff, re-runs the project gates and commits the result yourself.",
+      "summary": "Delegates a coding task to the Warp Agent CLI as a background implementer, then has the orchestrating agent review the diff against the brief and commit the change itself. Requires the oz CLI installed and logged in with AI quota.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Like the plugin's per-issue workers, it hands a task to a separate implementer and reviews the diff before committing, but it drives the external Warp Agent CLI instead of local subagents."
+      "fitReason": "Shares the per-task worker and diff review steps with the plugin's fresh-subagent diff review and one-worker-per-issue flow, but adds a separate external implementer CLI."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.zcode-delegate",
@@ -800,8 +800,8 @@
       "name": "zcode-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 69.79,
-      "stars": 2854,
+      "score": 69.82,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -825,14 +825,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a bounded coding task to the ZCode command line agent as a background implementer, then has the orchestrating agent review the diff and make the commit itself. It covers writing the brief, dispatch, waiting and a review checklist.",
+      "summary": "Delegates a bounded coding task to the ZCode command line tool as a background implementer, then has the orchestrating agent review the diff and make the commit itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Like the one-worker-per-issue capability, it hands implementation to a separate worker, but it leaves review and commits to the orchestrating agent rather than a fresh subagent."
+      "fitReason": "It shares the plugin's build, review and land flow and its fresh-subagent diff review, but hands the coding itself to an external tool."
     },
     {
       "id": "gh.arvindrk.extract-design-system.skills.extract-design-system",
@@ -841,7 +841,7 @@
       "owner": "arvindrk",
       "repo": "extract-design-system",
       "score": 78.71,
-      "stars": 403,
+      "stars": 404,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -870,15 +870,15 @@
         "token-extractor",
         "ui-audit"
       ],
-      "summary": "Extracts colors, fonts, spacing and shadow scales from a public website into starter token files for a local project. Output is a starting point for review, not a complete design system.",
-      "installs": 133294,
+      "summary": "Extracts design tokens such as colors, fonts, spacing, radius and shadows from a public website and writes starter JSON and CSS token files for a local project.",
+      "installs": 133381,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds website design token extraction, which none of the listed capabilities covers, and it runs beside the rules and change flow."
+      "fitReason": "It adds website token extraction, which none of the listed capabilities cover, though it shares the rule of asking the owner before changing existing project files."
     },
     {
       "id": "gh.dembrandt.dembrandt-skills.skills.modal-and-overlay-patterns",
@@ -891,7 +891,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-15T20:23:21Z",
+      "pushedAt": "2026-12-17T19:34:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -915,14 +915,14 @@
         "ux",
         "wcag"
       ],
-      "summary": "Explains how to choose and build overlays such as tooltips, popovers, drawers, bottom sheets and modals, covering blocking levels, one shared shell, focus and ARIA roles.",
+      "summary": "Guides choosing and building modals, drawers, bottom sheets, popovers and tooltips, covering their blocking level, shared styling, focus handling and mobile behaviour.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds UI design guidance for overlays that the plugin's session rules and build flows can draw on, and shares no capability with them."
+      "fitReason": "It adds interface design knowledge for overlays, which the workflow capabilities do not cover, and does not repeat any of them."
     },
     {
       "id": "gh.dembrandt.dembrandt-skills.skills.operational-expert-tool-ui",
@@ -935,7 +935,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-15T20:23:21Z",
+      "pushedAt": "2026-12-17T19:34:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -959,14 +959,14 @@
         "ux",
         "wcag"
       ],
-      "summary": "Design guidance for dense, linear, status-at-a-glance interfaces that trained specialists use all day, such as dispatch, warehouse, logistics and scheduling tools.",
+      "summary": "Guides an AI agent in designing dense UI for specialists who use a tool all day, such as dispatch, warehouse or scheduling tools. It covers compact rows, accordion tables, persistent filters and keyboard navigation.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds interface design rules for expert B2B tools, a different area from the plugin's session rules, review flow and GitHub workflow."
+      "fitReason": "It adds expert-user interface design guidance, which none of the listed workflow, review, setup or maintenance capabilities provides."
     },
     {
       "id": "gh.dembrandt.dembrandt-skills.skills.performance-and-web-vitals",
@@ -974,12 +974,12 @@
       "name": "performance-and-web-vitals",
       "owner": "dembrandt",
       "repo": "dembrandt-skills",
-      "score": 70.07,
+      "score": 70.03,
       "stars": 264,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-15T20:23:21Z",
+      "pushedAt": "2026-12-17T19:34:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1003,14 +1003,14 @@
         "ux",
         "wcag"
       ],
-      "summary": "Guides page speed work with Lighthouse audits and Core Web Vitals (LCP, CLS, INP), covering images, fonts, scripts and render-blocking resources. Applies when a page loads or responds slowly.",
+      "summary": "Gives agents guidance for running Lighthouse audits and improving Core Web Vitals such as LCP, CLS and INP, covering images, fonts, scripts and render-blocking resources.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds page performance guidance, while CedarLoom's audit capability covers instructions, docs and code in general rather than web speed metrics."
+      "fitReason": "It adds page speed know-how for front-end code, which the audit and maintenance capabilities could apply but do not supply on their own."
     },
     {
       "id": "gh.dembrandt.dembrandt-skills.skills.sticky-and-fixed-elements",
@@ -1023,7 +1023,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-15T20:23:21Z",
+      "pushedAt": "2026-12-17T19:34:12Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1047,14 +1047,14 @@
         "ux",
         "wcag"
       ],
-      "summary": "Explains when to use position fixed versus sticky for headers, bottom toolbars, floating buttons and table headers, with z-index tokens and layer limits.",
+      "summary": "Guides choosing between sticky and fixed positioning for headers, bottom toolbars, floating buttons and pinned table headers, with layout, z-index and layer-count rules.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds UX layout guidance for sticky and fixed elements, a different domain from the CedarLoom session rules, change risk flow and GitHub automation it shares no capability with."
+      "fitReason": "Adds UX design guidance for on-screen page elements, which none of the plugin's workflow, review or repository capabilities cover."
     },
     {
       "id": "gh.hktitan.skills.skills.khe-auto",
@@ -1062,12 +1062,12 @@
       "name": "khe-auto",
       "owner": "HKTITAN",
       "repo": "skills",
-      "score": 67.16,
-      "stars": 49,
+      "score": 67.19,
+      "stars": 50,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T07:38:26Z",
+      "pushedAt": "2026-12-18T15:14:13Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1092,14 +1092,14 @@
         "svg",
         "ui"
       ],
-      "summary": "The khe-auto skill routes a request to the one or two skills in this collection that own it, runs them in order, and reports what could not be checked. It covers UI, design tokens, SVG, diagrams, sound, launch films and linked engineering skills.",
+      "summary": "Routes a design or engineering request to the one or two skills that own it, runs them in order, and reports what could not be checked.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the ordered build and review idea with CedarLoom, but routes design and craft skills rather than managing repository changes, risk classes or GitHub pull requests."
+      "fitReason": "It shares task routing and fresh-eye review with the plugin's workflow, but it picks design and writing skills rather than running pull requests or watchers."
     },
     {
       "id": "gh.hktitan.skills.skills.khe-brain-benji",
@@ -1107,12 +1107,12 @@
       "name": "khe-brain-benji",
       "owner": "HKTITAN",
       "repo": "skills",
-      "score": 67.77,
-      "stars": 49,
+      "score": 67.8,
+      "stars": 50,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T07:38:26Z",
+      "pushedAt": "2026-12-18T15:14:13Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1137,14 +1137,14 @@
         "svg",
         "ui"
       ],
-      "summary": "Answers design and product questions from Benji Taylor's published writing and public skills, naming each cited piece and saying when he has not written about a topic.",
+      "summary": "Answers design and product questions from the published writing of Benji Taylor, citing each piece by title and link and saying when he has not written about a topic. It pressure-tests designs against his stated positions without building anything.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Sits beside the repository's citation and brain skills by giving source-bound answers and pressure-tests against one writer's published positions, without building any interface."
+      "fitReason": "It shares no capability with CedarLoom, which builds, reviews and ships code, while this skill only reads and cites published writing."
     },
     {
       "id": "gh.kevinjkc.siee",
@@ -1174,14 +1174,14 @@
         "python",
         "skills-sh"
       ],
-      "summary": "SIEE plans which installed agent skills a task needs, scores and routes them, records run outcomes and audits capability gaps and overlaps. It uses the Python 3 standard library only and needs no network.",
+      "summary": "SIEE plans, scores and tracks which installed skills a task needs, using a local registry, a routing graph and run telemetry, with no network access.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares skill routing, gap checks, run logging and workflow reuse with several capabilities, but works on the skill catalog rather than the working rules or the review flow."
+      "fitReason": "The skill shares skill routing, usage reports and capability gap audits with the Directory's own capabilities, but it focuses on choosing skills rather than watching repositories or reviewing diffs."
     },
     {
       "id": "gh.manavarya09.design-extract.skills.extract-design",
@@ -1189,8 +1189,8 @@
       "name": "extract-design",
       "owner": "Manavarya09",
       "repo": "design-extract",
-      "score": 86.01,
-      "stars": 5345,
+      "score": 86.04,
+      "stars": 5351,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1219,14 +1219,14 @@
         "tailwind",
         "web-scraping"
       ],
-      "summary": "Extracts the design language of any website URL into eight output files, including design tokens, Tailwind and shadcn themes, and a Figma variables file, plus a WCAG accessibility score.",
+      "summary": "Extracts a website's design language into eight files covering colors, type, spacing, shadows and components, plus an accessibility score for the site.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds design token extraction from live websites, which none of the plugin's session, workflow, review or repository capabilities cover."
+      "fitReason": "It shares the idea of reporting findings but adds design token extraction from external websites beside the working rules and review flows."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario",
@@ -1235,11 +1235,11 @@
       "owner": "scenario-labs",
       "repo": "skills",
       "score": 74,
-      "stars": 5137,
+      "stars": 5154,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:17:04Z",
+      "pushedAt": "2026-12-18T14:06:25Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1263,14 +1263,14 @@
         "video-generation",
         "zbrush"
       ],
-      "summary": "Connects an AI agent to the Scenario generation service to create images, video, 3D, audio and game assets, covering model discovery, cost checks, LoRA runs, prompt refinement, job waiting and credit checks.",
+      "summary": "Connects an agent to the Scenario MCP service to generate images, video, audio, 3D and game assets, choosing models, pricing jobs, and reusing LoRAs and reference images.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds an external asset generation service with model discovery and cost pricing, which none of the repository workflow capabilities cover."
+      "fitReason": "Adds asset generation through an external image, video and 3D service, which none of the plugin's own capabilities provide."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-formats",
@@ -1278,12 +1278,12 @@
       "name": "scenario-formats",
       "owner": "scenario-labs",
       "repo": "skills",
-      "score": 82.56,
-      "stars": 5137,
+      "score": 82.59,
+      "stars": 5154,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:17:04Z",
+      "pushedAt": "2026-12-18T14:06:25Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1307,14 +1307,14 @@
         "video-generation",
         "zbrush"
       ],
-      "summary": "Guides adapting one chosen master image or video into many sizes and placements through the Scenario MCP, with a decision ladder from resize to generative reframe and an order for deriving, checking and lettering each format.",
+      "summary": "Guides an agent in deriving many sizes and placements of one master image or video through Scenario, choosing among crop, resize, expand, generative reframe and full recomposition, then checking dimensions and subjects and re-adding lettering per format.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds media format adaptation, which no CedarLoom capability covers."
+      "fitReason": "Shares the agent workflow and verification habits of the listed capabilities but adds media format derivation for images and video."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-image",
@@ -1322,12 +1322,12 @@
       "name": "scenario-image",
       "owner": "scenario-labs",
       "repo": "skills",
-      "score": 82.68,
-      "stars": 5137,
+      "score": 82.71,
+      "stars": 5154,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:17:04Z",
+      "pushedAt": "2026-12-18T14:06:25Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1351,14 +1351,14 @@
         "video-generation",
         "zbrush"
       ],
-      "summary": "Guides image generation and editing through the Scenario MCP, covering text-to-image, image-to-image, mask-based inpainting, sizing, reference images and checking each model's schema before every run.",
+      "summary": "Guides an agent through generating or editing images with the Scenario MCP, covering text-to-image, image-to-image, masks, sizing, reference images and choosing among Scenario image models.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds per-model image contracts and sizing rules for Scenario, sharing only the habit of reading schemas before a run, and nothing from the session, watcher or review flows."
+      "fitReason": "adds image generation through Scenario, which CedarLoom does not cover, and shares only the general habit of reading tool schemas before each run."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-image-editing",
@@ -1366,12 +1366,12 @@
       "name": "scenario-image-editing",
       "owner": "scenario-labs",
       "repo": "skills",
-      "score": 82.51,
-      "stars": 5137,
+      "score": 82.62,
+      "stars": 5154,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:17:04Z",
+      "pushedAt": "2026-12-18T14:06:25Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1395,14 +1395,14 @@
         "video-generation",
         "zbrush"
       ],
-      "summary": "Edits an existing image through the Scenario MCP using tool models for upscaling, color grading, film grain, vignette, reframing, background removal and similar effects, with a dry run to price each job before spending.",
+      "summary": "Edits an existing image through Scenario MCP tool models, covering upscaling, color grades, film effects, reframing, resizing and cutouts. Prices runs with a dry run first.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds image editing effects through the Scenario MCP, a domain CedarLoom's workflow capabilities do not cover, while sharing the habit of checking costs before a run."
+      "fitReason": "It adds image editing on existing files, which none of the plugin's session, review, release and watcher capabilities cover."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-multi-reference",
@@ -1410,12 +1410,12 @@
       "name": "scenario-multi-reference",
       "owner": "scenario-labs",
       "repo": "skills",
-      "score": 85.22,
-      "stars": 5137,
+      "score": 85.25,
+      "stars": 5154,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:17:04Z",
+      "pushedAt": "2026-12-18T14:06:25Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1439,14 +1439,14 @@
         "video-generation",
         "zbrush"
       ],
-      "summary": "Guides an agent through composing one image from several reference pictures with the Scenario MCP server, giving each picture a single job such as subject, place, pose or style, and stating what to leave out of each. It also covers conflicts between jobs and a dry run before paid generation.",
+      "summary": "Composes one image from several reference pictures through the Scenario MCP server, giving each picture one job such as subject, place, pose, style or palette and naming what each must not carry over.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds image composition know-how for the Scenario MCP server, a separate domain from the CedarLoom development workflow, sharing only its habit of pricing and checking before acting."
+      "fitReason": "It adds image composition guidance through the Scenario MCP server, a domain the plugin's workflow, review and watcher capabilities do not cover."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-text-overlay",
@@ -1454,12 +1454,12 @@
       "name": "scenario-text-overlay",
       "owner": "scenario-labs",
       "repo": "skills",
-      "score": 84.65,
-      "stars": 5137,
+      "score": 84.68,
+      "stars": 5154,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:17:04Z",
+      "pushedAt": "2026-12-18T14:06:25Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1483,14 +1483,14 @@
         "video-generation",
         "zbrush"
       ],
-      "summary": "Renders text payloads into transparent PNG overlays for generated images and video, so taglines, prices, CTAs and legal supers stay letter-perfect, then composites them on the Scenario platform.",
+      "summary": "Renders exact text such as taglines, CTAs and legal supers to a transparent PNG, then composites it over Scenario images or video on the platform.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds deterministic text overlays to Scenario media, a step none of the listed capabilities covers, and it composites through the same platform compose tools that other skills use."
+      "fitReason": "It adds deterministic text rendering for generated media, a job the plugin's repository and review tooling does not cover."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-thumbnails",
@@ -1498,12 +1498,12 @@
       "name": "scenario-thumbnails",
       "owner": "scenario-labs",
       "repo": "skills",
-      "score": 82.3,
-      "stars": 5137,
+      "score": 82.33,
+      "stars": 5154,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:17:04Z",
+      "pushedAt": "2026-12-18T14:06:25Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1527,14 +1527,14 @@
         "video-generation",
         "zbrush"
       ],
-      "summary": "Creates finished video thumbnails and cover images with Scenario, covering composition, exact headline copy, preserved character identity, a price check before generation and delivery at the requested size.",
+      "summary": "Creates finished video thumbnails and cover images with Scenario at the requested dimensions, keeping exact headline text and consistent characters. It plans the composition, prices generation before spending and places supplied copy with a deterministic compositor.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds image generation for video covers beside the plugin's session rules and review flow, and relies on sibling Scenario skills for connection and text overlays."
+      "fitReason": "Adds image generation for covers beside the working rules and build flow, sharing only the idea of checking output before delivery."
     },
     {
       "id": "gh.scenario-labs.skills.skills.scenario-video-assembly",
@@ -1542,12 +1542,12 @@
       "name": "scenario-video-assembly",
       "owner": "scenario-labs",
       "repo": "skills",
-      "score": 82.45,
-      "stars": 5137,
+      "score": 82.56,
+      "stars": 5154,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:17:04Z",
+      "pushedAt": "2026-12-18T14:06:25Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1571,14 +1571,14 @@
         "video-generation",
         "zbrush"
       ],
-      "summary": "Assembles clips generated on Scenario into one finished video, covering concatenation with transitions, layered logo and title overlays, music beds, timed captions, trims and vertical or square variants. The skill tells the agent which Scenario model to run for each step and how to check the output.",
+      "summary": "Assembles generated clips on Scenario into one finished video by cutting a shot list, joining clips with transitions, layering a logo, music bed and titles, and adding captions and vertical or square variants.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "The item does not match any listed capability; it adds Scenario video editing beside the directory's repository setup, review and maintenance work."
+      "fitReason": "It shares only general agent skill use with the listed capabilities and adds media video assembly on the Scenario MCP beside the repository workflow ones."
     },
     {
       "id": "gh.solana-foundation.solana-dev-skill.skills.solana-dev",
@@ -1589,7 +1589,7 @@
       "score": 74,
       "stars": 603,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-06T21:50:05Z",
       "archived": false,
@@ -1600,15 +1600,15 @@
         "skills-sh",
         "solana"
       ],
-      "summary": "solana-dev is a Solana Foundation skill for building Solana dapps, Anchor and Pinocchio programs, wallet flows, v1 transactions, tests with Surfpool and LiteSVM, and gasless or server-side signing with Kora and Keychain.",
-      "installs": 129069,
+      "summary": "Gives agents Solana guidance for dApps, wallets, Anchor and Pinocchio programs, Kit clients, transaction v1, Surfpool testing and security review, with defaults and reference files for each area.",
+      "installs": 129593,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the program, wallet and testing workflow with CedarLoom's build and review flow but adds deep Solana domain guidance that CedarLoom does not provide."
+      "fitReason": "It supplies Solana domain knowledge and tool references, while CedarLoom supplies the risk-classed build, review and pull request workflow that applies around any such change."
     }
   ]
 }

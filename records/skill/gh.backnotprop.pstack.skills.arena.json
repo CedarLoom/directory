@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T05:22:15Z",
+    "pushedAt": "2026-12-18T14:27:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "headSha": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 8000,
-    "starTrend": 0.37,
+    "stars": 8300,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 23000,
+    "installs": 24000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Its fan-out of parallel candidates and cross-review by a fresh reviewer resembles the branch diff review and per-issue worker capabilities, though it targets design choices rather than merging work."
+    "reason": "Shares parallel subagents in separate git worktrees and a fresh-subagent review with CedarLoom, but arena fans out competing attempts to pick one base rather than tracking issues or pull requests."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 80.82,
+    "total": 80.94,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.15,
+        "points": 7.21,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.73,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "arena; Runs several parallel candidate attempts at the same task across different models, has a separate model judge them against a rubric, then picks the strongest as a base and grafts in useful parts of the others. Meant for non-trivial artifacts where one attempt could lock in the wrong design.",
+    "text": "Runs several parallel attempts at one task, has a judge from another model vendor score them against a rubric, then picks a base and grafts in useful parts of the rest. Suited to non-trivial artifacts where one attempt could lock in the wrong shape.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "b0fe6b3aec6869ab1c57de7aee03711c3b0f50e0a112ac970fe43514c610e3ca",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "51534cf6ba81c69ebb734fb66478adc4409b9a31",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "9e96163f882f3d9450a116ad7567c189a986ac3a",
   "instructionHash": "66e5056fe40018a3a0c755205fb21b0e5f7037eb6f765df59b345c5dd8ac446b",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,9 +264,35 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/arena",
-    "commit": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "commit": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states the trigger phrases and when one attempt at a non-trivial artifact would lock in the wrong shape."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives six ordered phases, from framing and fanning out through judging, picking, grafting and verifying."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It lists trigger phrases and output contents but gives no worked example of a full run."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It covers dropouts, missing judge models and re-running on divergence, but does not state cost, time or scope limits."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It spawns background subagents, creates git worktrees and reads settings files, which fits the task but is broad."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

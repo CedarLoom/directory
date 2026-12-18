@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 680,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 100,
     "sentiment": 0.6,
@@ -91,12 +91,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Logs video answer corrections as lessons, a narrower record than a mishap log, and adds video question answering with a savings meter."
+    "reason": "The skill shares only the idea of logging mistakes with the mishap log, but it works on video answer corrections rather than tool and session failures."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 66.49,
     "parts": [
@@ -232,13 +232,13 @@
     "github"
   ],
   "summary": {
-    "text": "Records a user's correction of a video answer as a local lesson so similar future answers improve, and shows the saved lessons and a token savings meter.",
+    "text": "Records a user's correction of a video answer as a local lesson, then uses it to improve similar future answers, shows what was learned, and reports token savings.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "879111daa763b82d310ab6fd26f9e323766f46e870992ad3f4fe92ce03016ba3",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "cef238a715c274815268169234c98e4cc08990ec8682b9b32464a560b9678fa7",
   "kind": "skill",
@@ -313,6 +313,32 @@
     "commit": "f1317c8fe64744a606c31867b05fbbe3144268c6"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description clearly states the triggers, such as a user correcting a video answer or asking why one was wrong."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives the commands to record, list and check savings, but no full procedure for handling a correction."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It shows command patterns with placeholders but no worked example of a correction and its output."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It says nothing is uploaded and lessons stay local, but it does not name limits on how well a lesson generalizes."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Bash is needed to run the CLI, but Read is broad and the text never uses it."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

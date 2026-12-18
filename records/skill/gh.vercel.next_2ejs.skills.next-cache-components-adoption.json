@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:59:07Z",
+    "pushedAt": "2026-12-18T18:36:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v16.5.2",
-      "date": "2026-12-15"
+      "tag": "v16.5.3",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "f0efc31e164cd41737740eaeb962ab1e4e62b61a"
+    "headSha": "86df940dd96bdf5a70666a81e85001663db55302"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14985020?v=4",
   "itemLastCommit": "2026-12-09",
@@ -56,7 +56,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 41000,
+    "installs": 43000,
     "testsShipped": false,
     "readMinutes": 26,
     "toolClasses": 0
@@ -84,18 +84,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a guided migration workflow for one framework feature, which sits beside the general build, review and fix flow."
+    "reason": "It adds a framework-specific migration workflow for Next apps, which none of the plugin's general repository, review or workflow capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 74.59,
+    "total": 74.66,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.91,
+        "points": 7.98,
         "max": 10
       },
       {
@@ -222,17 +222,18 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Guides adoption of Cache Components in a Next app, sequencing the work and clearing the routes that block the build. It covers the codemod, the choice to opt routes out or fix them in place, and a dev loop checked in a browser.",
+    "text": "Guides turning on Cache Components in a Next app and working through the blocking routes that its build and dev checks report, one feature at a time.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "398083ddc0f6ace5d8437714a1f9c792341beace46df635dddd2315d419a371d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "f0efc31e164cd41737740eaeb962ab1e4e62b61a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "86df940dd96bdf5a70666a81e85001663db55302",
   "instructionHash": "42778498884ff65e9bb7408dec8065f50b2a8383b4ffa9c29eb395032cf7ff5a",
   "kind": "skill",
   "frontmatterFields": [
@@ -371,7 +372,7 @@
   "copyFrom": {
     "repository": "vercel/next.js",
     "path": "skills/next-cache-components-adoption",
-    "commit": "f0efc31e164cd41737740eaeb962ab1e4e62b61a"
+    "commit": "86df940dd96bdf5a70666a81e85001663db55302"
   },
   "flagLines": [
     {
@@ -382,27 +383,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the requires section state the situations where the skill applies and when to stop."
+        "reason": "The description lists clear triggers such as enabling or migrating to Cache Components, flipping the flag, and running the codemod."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered loop with an incremental and a direct path, each with numbered checks and a clear success bar."
+        "reason": "It gives a sequenced procedure with an incremental and a direct path, a per-route success bar, and a confirm-before-commit rule."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It names commands, error types and code keys, but it gives no complete worked example of a fix."
+        "reason": "It names concrete code patterns, flags and error messages, but the visible text contains no worked before and after examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The requires section lists prerequisites, version floors, pages-only apps, dual directory conflicts and config keys that must be removed first."
+        "reason": "It lists prerequisites, a minimum version, fatal config keys, and cases where existing caches should stay unchanged."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "Running the codemod, the dev server and the build with browser checks needs shell and file access, which matches the migration task."
+        "answer": "partly",
+        "reason": "Running the codemods, upgrade commands and a dev server fits the task, but the upgrade and agents-md commands write to the repository, so they need the owner's confirmation."
       }
     }
   },

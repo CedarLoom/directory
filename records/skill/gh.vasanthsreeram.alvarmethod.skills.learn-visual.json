@@ -62,12 +62,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds teaching diagram creation, which no CedarLoom capability covers."
+    "reason": "CedarLoom has no diagram step, but its review and fix loops share the habit of checking a result and correcting it before it is accepted."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 65.56,
     "parts": [
@@ -203,13 +203,13 @@
     "github"
   ],
   "summary": {
-    "text": "Makes one teaching diagram, usually an SVG, for a single idea, then views the file and fixes labels, overlap and arrows until it shows the claim. It saves the image in a visuals folder of the project.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Creates a teaching diagram, usually SVG, for one idea, then views the file and fixes labels, arrows and mismatches until the picture shows the claim.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "130de169f3d33ed495c34def6b9084675538768fb2d446d2c2946828a163faa0",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "5d3905613ae660e2f261c7d4ac4b107032a51a26",
   "instructionHash": "407f98e5dbb1810799a53d8d259526bd2fc12b40f5966db8482112ed49cc969c",
   "kind": "skill",
@@ -260,28 +260,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It says to use it on the slash command or when the user asks for a figure, diagram or sketch of a concept."
+        "reason": "The skill names its triggers, including the learn-visual command and requests for a figure, diagram, SVG or picture of a concept."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a five step loop of stating the claim, drawing, looking, fixing and looking again."
+        "reason": "It gives a five-step loop of stating the claim, drawing the smallest picture, viewing the file, fixing problems and viewing again."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It lists failures to catch but shows no sample diagram or output."
+        "answer": "no",
+        "reason": "It includes no worked example, sample figure or sample output to follow."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It lists failures to catch and a fallback when the file cannot be viewed."
+        "reason": "It lists design rules and look-pass failures and says what to do if the file cannot be viewed, but it sets no wider boundaries on scope."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only file writing and an image viewing tool."
+        "reason": "It needs only file writing and an image or read tool to view the result, which matches the task."
       }
     }
   },

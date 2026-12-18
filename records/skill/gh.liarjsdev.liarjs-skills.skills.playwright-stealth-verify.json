@@ -82,12 +82,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a fingerprint measurement skill for test harnesses, which sits beside the plugin's audit and review flows without duplicating them."
+    "reason": "It adds browser fingerprint scoring for test harnesses, a domain the plugin does not cover, beside its audit, CI and release capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 69.41,
     "parts": [
@@ -224,13 +224,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Measures whether an automated Playwright, Puppeteer, Selenium or CDP driven browser shows a consistent fingerprint, using liarjs against the live page without modifying the browser. Covers webdriver flags, headless tokens, worker identity and GPU naming.",
+    "text": "Measures whether a Playwright, Puppeteer, Selenium or CDP driven browser looks coherent, using the liarjs library or CLI against the harness itself. Flags tells such as a leftover webdriver flag or a HeadlessChrome user agent token.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "5c7be3234372b8db205b3822581e99c0b0f90317442dcd934f47c12e336b3df7",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "4068c79209753c74f895a4a5a6d117fcde8d94d1",
   "instructionHash": "7e59b982e581783141373c7bfb3902498a896d88a48293486da5947631534ff7",
   "kind": "skill",
@@ -324,6 +324,32 @@
     "commit": "4068c79209753c74f895a4a5a6d117fcde8d94d1"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and body state when to use it, such as checking whether an automated browser looks normal or testing a stealth plugin's effect."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a clear procedure; install the package, call checkPage on a page, or run the CLI against an attached browser, then read the failing check ids."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a TypeScript test assertion example, CLI commands and a build-and-attach example."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names the offline flag, the outbound request and endpoint option, the about blank default, and that stock headless Chrome scores low by design."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs Bash to run the scanner, but Edit and Write go beyond what measuring a browser requires."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

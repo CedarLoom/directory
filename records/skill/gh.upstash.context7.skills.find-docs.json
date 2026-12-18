@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T07:45:52Z",
+    "pushedAt": "2026-12-18T15:43:42Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "42c2d124ccb62d32d3b7dd8af480dedc4dcec46f"
+    "headSha": "c06841ef69327d3007203e249266ce7597d96f79"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/74989412?v=4",
   "itemLastCommit": "2026-11-20",
@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds library documentation lookup, which none of the listed capabilities provide, though it sits beside the changelog reading for the dependencies a repository builds on."
+    "reason": "It fetches external library documentation, which none of the listed capabilities covers, so it adds a lookup step beside the working rules and pull request flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -185,14 +185,14 @@
     "github"
   ],
   "summary": {
-    "text": "Looks up current documentation and code examples for libraries, frameworks and CLI tools by running the Context7 command line tool in two steps, first resolving a library ID and then querying its docs.",
+    "text": "Looks up current documentation, API references and code examples for libraries, frameworks and cloud services through the Context7 CLI, resolving a library name first and then querying its docs.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "73b26f1cd059cf5220a0bf853d295f5c225479a65de08f243ed64a63cebc7ac1",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "42c2d124ccb62d32d3b7dd8af480dedc4dcec46f",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c06841ef69327d3007203e249266ce7597d96f79",
   "instructionHash": "a5e6f91a33432ef4617eb4bc283d7a00b8404407d2a0aa654b6680ed93659271",
   "kind": "skill",
   "frontmatterFields": [
@@ -331,7 +331,7 @@
   "copyFrom": {
     "repository": "upstash/context7",
     "path": "skills/find-docs",
-    "commit": "42c2d124ccb62d32d3b7dd8af480dedc4dcec46f"
+    "commit": "c06841ef69327d3007203e249266ce7597d96f79"
   },
   "flagLines": [
     {
@@ -342,27 +342,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly when to use it, for questions about a named library, framework, SDK, CLI tool or cloud service."
+        "reason": "It names clear triggers such as library questions, API syntax, version migration and setup instructions."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a two-step procedure, resolving the library ID first and then querying the docs with that ID."
+        "reason": "It gives a two-step procedure of resolving the library ID and then querying the docs with that ID."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes several command examples with real library names and query strings."
+        "reason": "It includes many command examples for resolving libraries, querying docs and passing version and language flags."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It notes a cap of three runs per question and how to handle quota errors, but says little about the risk of outdated or wrong results."
+        "answer": "yes",
+        "reason": "It caps each question at three command runs, bars sensitive data in queries, and explains quota errors and the fallback behaviour."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only shell access to run the Context7 command line tool, with login and global install offered as optional steps."
+        "answer": "partly",
+        "reason": "It needs shell and network access to run the npx CLI, with an optional global install and login, which goes beyond a simple lookup."
       }
     }
   }

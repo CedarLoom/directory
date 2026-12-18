@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-12-16",
@@ -56,7 +56,7 @@
     "stepCount": 15,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6300,
+    "installs": 6400,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -79,18 +79,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It covers Coralogix account access, a domain the plugin does not handle, so it adds to the existing capabilities."
+    "reason": "It covers Coralogix account access administration, which the plugin's repository, issue and review capabilities do not, though both require owner confirmation before writes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.45,
+        "points": 5.47,
         "max": 10
       },
       {
@@ -194,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Manages Coralogix account access through the CLI, covering API keys, roles and scopes, users, team groups and IP access rules, with an access audit and key rotation workflow. Write actions need user confirmation first.",
+    "text": "Explains how to manage Coralogix account access with the cx command line tool, covering API keys, roles and scopes, users and groups, and IP access rules. It includes an access audit, a key rotation procedure and rules that gate write operations behind user confirmation.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "66a274343e9a75978119592c70b57c864aff683d73191536b82c515c5311e9c7",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "sinceLastRating": {
     "commit": "5bd0bb2c8159cf2ca9044b0d11b487b160bbc368",
     "files": [
@@ -307,32 +307,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-platform-admin",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists many explicit trigger phrases and the situations where the skill applies."
+        "reason": "Lists trigger phrases such as audit permissions and rotate API keys, and states the scope of account access control work."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives numbered audit steps and a key rotation procedure with the commands for each step."
+        "reason": "Gives a numbered access audit workflow and a step by step API key rotation procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes concrete CLI commands for listing users, groups, keys and IP rules."
+        "reason": "Includes concrete cx command lines for listing users, groups, keys and IP rules."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it warns that deleting keys, deactivating users and removing IP rules take effect immediately and requires confirmation before writes."
+        "reason": "Names confirmation before writes, read-only mode, agent mode and warnings about deleting keys or IP rules."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs shell access to a CLI that can change IAM settings, though read-only mode and confirmation gates limit this."
+        "reason": "Runs cx commands that include deletes and status changes, more than a read-only audit alone needs, though writes need user confirmation."
       }
     }
   }

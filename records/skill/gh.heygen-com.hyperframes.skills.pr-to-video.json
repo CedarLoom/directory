@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:57:26Z",
+    "pushedAt": "2026-12-18T18:37:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.10.46",
-      "date": "2026-12-15"
+      "tag": "v0.10.49",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "27d1534c38097060f09236afddf4a3f678ab6220"
+    "headSha": "50b68f96080420eff68e7c076d7392adad21a4b3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/65394575?v=4",
   "itemLastCommit": "2026-09-22",
@@ -43,7 +43,7 @@
     "starTrend": 0.24,
     "starsGained30d": 0,
     "adoption": 10000,
-    "sentiment": 0.8,
+    "sentiment": 0.85,
     "release": true,
     "nameValid": true,
     "descriptionLength": 382,
@@ -91,12 +91,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It reads pull requests with gh much as the PR flow does, but its output is a rendered video, not a review, merge or issue work."
+    "reason": "It reads a pull request's diff and commits, which the review and watcher capabilities also touch, but it makes a video rather than reviewing, opening or merging anything."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 80.59,
     "parts": [
@@ -235,13 +235,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Turns a GitHub pull request into a code-change explainer video, built from its diff, commits and files, with a gated plan, frame workers and a final render in HyperFrames. Not for product promos or topic explainers.",
+    "text": "Turns a GitHub pull request into a short code-change explainer video built from its diff, commits and files, using the HyperFrames workflow with contributor avatars and no website capture.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "885621f442b60e3cbe28a49a2c32467d9660ab5e2cf7e72ad5c23c012e3be559",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8d2b6e7bdc1c2c26d1abf64ef075c00a1bb230a2",
   "instructionHash": "e7166314522101fdf2924cedd052b679c7b45da78202e5da76da3a651c4645f6",
   "kind": "skill",
@@ -719,6 +719,32 @@
     "commit": "8d2b6e7bdc1c2c26d1abf64ef075c00a1bb230a2"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the PR inputs it accepts and says which intents belong elsewhere, such as product promos and topic explainers."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It lays out an ordered workflow with setup, ingest, design, storyboard, audio, frames and render steps, each with a gate."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows the PR reference forms and command snippets, but no complete worked example appears in the text shown."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names user-gated steps, the lack of website capture and the expectation that the run stops at each failed gate."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs gh, npx and node and writes an external project folder, which suits the task, but also reaches sign-in and render tooling beyond reading a pull request."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -55,7 +55,7 @@
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6200,
+    "installs": 6500,
     "testsShipped": false,
     "readMinutes": 10,
     "toolClasses": 0
@@ -63,20 +63,20 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the staged review and CI workflow of the other capabilities, but adds scored behavioral evaluation with held-out probes and a CI plan for the agent."
+    "reason": "It shares CI plan setup with the repository setup capability but adds scored behavioral evaluation of agents, gap repair and held-out trials beside the plugin's review flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 73.36,
+    "total": 73.43,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.42,
+        "points": 5.49,
         "max": 10
       },
       {
@@ -177,17 +177,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Runs scored behavioral evaluations of an agent through development and held-out stages, names the gaps it finds, applies repairs and ends with a CI plan that enforces the evaluation.",
+    "text": "Runs scored behavioral evaluations of an agent through development and held-out trials, names gaps, repairs them, and writes the CI plan that enforces the results.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "866fe4d0c35c3fb314dfea15ff45e136870376e09e6cfea8785a5ff9ed70efc7",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "bd8a25f701103bd2e4804068477f20ce35aa2599",
   "instructionHash": "bad1097b5898fb900fff660ff2f663c1b2fa27033bea4862c7fcb2fb843c8351",
   "kind": "skill",
@@ -237,27 +236,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names trigger phrases such as evaluate this agent and I want proof this behaves correctly."
+        "reason": "It names its trigger phrases, such as 'evaluate this agent' and 'I want proof this behaves correctly'."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It sets out twelve ordered stages, each loading its own reference guide for the work."
+        "reason": "It lays out activation steps and twelve ordered stages, each with a guide to load when that stage is reached."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The visible part of the text includes no worked example of an evaluation run."
+        "answer": "partly",
+        "reason": "It gives trigger phrases as examples of use, but no worked example of an evaluation run."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It states rules such as never computing verdicts outside the eval-quality CLI, but the rest of its limits is cut off."
+        "reason": "It sets routing rules, hook suppression and a refusal to compute verdicts outside the CLI, but the text is cut off before its full limits."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It calls scripts, npx and subagents, which is broad for an evaluation skill, though the visible text ties each to a stage."
+        "reason": "It runs uv scripts, model and judge calls and subagents for its task, but the shown text does not fully bound these grants."
       }
     }
   }

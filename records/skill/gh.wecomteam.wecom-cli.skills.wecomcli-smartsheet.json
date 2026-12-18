@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 3500,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 240,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 399,
@@ -60,14 +60,14 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares record and field editing with the WeCom doc and sheet capabilities, but adds smart sheet reads, attachment downloads, styling and a webhook fallback for refused writes."
+    "reason": "It works on WeCom smart sheet data and styling, which none of the plugin's development and repository workflow capabilities cover, so it adds spreadsheet operations beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 73.75,
     "parts": [
@@ -203,13 +203,13 @@
     "github"
   ],
   "summary": {
-    "text": "Manages WeCom smart sheet content through wecom-cli, covering reading tables and records, downloading attachments, editing sub-sheets, fields, records, views and charts, and cell or row colour styling.",
+    "text": "Manages WeCom smart sheets, covering reading tables and records, downloading attachments, editing fields and views, and changing cell colors. When a record write is refused for lack of authority, it falls back to a webhook.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "5be3e1a28bffc6ff254ed2ef0b129b06869bcc3d00e1b6ee58d5bace4f7280d8",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "e65c6a09421a5c24d6d539f104c5ea08c229d44f",
   "instructionHash": "9a6854ee0e4870cf2e7512edf8eeceea10bbf0e1ed480f03815d4d652a1a0a0a",
   "kind": "skill",
@@ -265,27 +265,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists trigger phrases, links and the in-scope and out-of-scope tasks in clear terms."
+        "reason": "It names trigger phrases and a link pattern for smart sheet requests and says when the online sheet type applies instead."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a routing table that maps each intent to reference files, but the procedure for each intent sits in those separate files."
+        "reason": "It routes each intent to reference files and gives a reading order, but the shown text has no full step-by-step procedure for each task."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It gives lists of allowed and refused request examples for the reporting and statistics rules."
+        "reason": "It lists allowed and refused request examples in Chinese with clear markers."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names refused requests, out-of-scope tasks and features the skill cannot provide, such as history and export."
+        "reason": "It names refused requests, unsupported features such as deletion and history, and a rule against explaining causes or predicting trends."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs wecom-cli and may write through a webhook or save files locally, which goes beyond reading the sheet alone."
+        "reason": "It relies on the wecom-cli command and reads many reference files, and its scope covers reads, writes and style changes across a whole spreadsheet file."
       }
     }
   },

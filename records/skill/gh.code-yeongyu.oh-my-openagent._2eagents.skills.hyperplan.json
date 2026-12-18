@@ -11,14 +11,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:59:09Z",
+    "pushedAt": "2026-12-18T18:39:06Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v5.1.139",
-      "date": "2026-12-17"
+      "tag": "v5.1.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "d932d291a35ee3c0317f9860225f9cf369bd99b0"
+    "headSha": "b63b593cf7ad0cb94c18099b180379008dc3add0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11153873?u=568c08de254b942a8ec466fcba17f2a02cb68802&v=4",
   "itemLastCommit": "2026-12-12",
@@ -55,7 +55,7 @@
     "stepCount": 18,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 640,
+    "installs": 650,
     "testsShipped": false,
     "readMinutes": 19,
     "toolClasses": 0
@@ -81,18 +81,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a multi-agent debate stage for planning that CedarLoom does not offer, and it passes its output to a separate plan agent."
+    "reason": "It adds an adversarial multi-agent planning debate that CedarLoom does not offer, and its plan handoff sits beside the build and review flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 82.04,
+    "total": 82.06,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.43,
+        "points": 2.45,
         "max": 10
       },
       {
@@ -222,14 +222,14 @@
     "github"
   ],
   "summary": {
-    "text": "Adversarial planning skill that has five hostile team members critique each other's findings, keeps only the insights that survive, and hands them to a plan agent to produce an executable plan.",
+    "text": "Five hostile team members critique each other's planning findings in a team-mode debate, then the surviving insights are handed to a plan agent that produces an executable plan.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "20bb1577facf5a9f366eb67faa9dfa96f70a55f7a0bb771c3dc6328f4de6b2cf",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "d932d291a35ee3c0317f9860225f9cf369bd99b0",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "b63b593cf7ad0cb94c18099b180379008dc3add0",
   "sinceLastRating": {
     "commit": "720268a551170384c3bf55f1914de52fcf0edb93",
     "files": [
@@ -278,32 +278,32 @@
   "copyFrom": {
     "repository": "code-yeongyu/oh-my-openagent",
     "path": ".agents/skills/hyperplan",
-    "commit": "d932d291a35ee3c0317f9860225f9cf369bd99b0"
+    "commit": "b63b593cf7ad0cb94c18099b180379008dc3add0"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names clear triggers and states that it suits planning that needs maximum rigor and surfacing of weak assumptions."
+        "reason": "The description and body state when to use it, that planning needs maximum rigor, and list trigger phrases."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a procedure with a mandatory opening action, named team members with roles, and a final handoff to the plan agent."
+        "reason": "The text gives a procedure; check preconditions, assemble the five members, run the debate, distill insights and hand them to the plan agent."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows sample attack phrases and a member table, but gives no worked planning example from start to finish."
+        "reason": "It lists trigger phrases, but the shown text has no worked example of a planning session or its output."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It lists hard preconditions, a degraded roster when a category is unavailable, and refusal when run as the wrong agent."
+        "answer": "partly",
+        "reason": "It names preconditions and a degraded roster fallback, but it does not state cost, time or failure risks of the multi-model debate."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs team tools and asks the user to edit a configuration file, which goes beyond pure planning but fits its orchestration task."
+        "reason": "It needs team tools and several model categories, which is more than planning alone may need, though orchestration requires it."
       }
     }
   },

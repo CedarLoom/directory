@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-08-12",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 7900,
+    "installs": 8000,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds home network VPN setup guidance beside the repository's workflow, review and setup capabilities, which do not cover WireGuard configuration itself."
+    "reason": "It adds home network VPN setup guidance that none of the listed plugin capabilities cover, beside the harness rules."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 82.12,
+    "total": 82.14,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.74,
+        "points": 5.76,
         "max": 10
       },
       {
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "Sets up a WireGuard VPN server and client peers for remote access to a home network, covering key generation, split or full tunnel routing, firewall rules and dynamic DNS endpoints.",
+    "text": "Guides setting up a WireGuard VPN server for remote access to a home network, covering peer keys, client configs, split versus full tunnel routing and dynamic DNS for phone and laptop clients.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "aab59a04e2f5eb49929b4595517f4423243eb19994641eca6c54adaceaa7eeae",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
   "instructionHash": "32d2f1f50984bac454617be94072f598710b38af968b3edeb58efe97d6c2e019",
   "kind": "skill",
   "frontmatterFields": [
@@ -569,32 +569,32 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/homelab-wireguard-vpn",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening section state clearly when to use the skill, such as setting up WireGuard or choosing split or full tunnel routing."
+        "reason": "It states clearly that it applies when setting up WireGuard for remote access or choosing between split and full tunnel routing."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered commands for server install, keypair generation, config files, forwarding and client configuration."
+        "reason": "It gives ordered procedures for installing the server, generating keys, writing configs and enabling forwarding."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete config files, shell commands, a Python key generation helper and pfSense menu steps."
+        "reason": "It includes server and client config files, shell commands and Python helper functions for key and peer generation."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It warns to review forwarding rules and key permissions and to change in a maintenance window, but it has no dedicated limits section."
+        "reason": "It warns to review commands and use a maintenance window, but it does not name its scope or known failure cases."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "The skill only supplies instructions and examples and does not request any tool access of its own."
+        "answer": "partly",
+        "reason": "Its steps need root shell access for system files, firewall rules and services, which the setup task requires, but it names no tool limits."
       }
     }
   },

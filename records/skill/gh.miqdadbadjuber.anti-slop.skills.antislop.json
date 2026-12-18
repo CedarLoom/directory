@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 12000,
-    "starTrend": 0.06,
+    "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 760,
     "sentiment": 0.75,
@@ -57,7 +57,7 @@
     "stepCount": 11,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 16000,
+    "installs": 17000,
     "testsShipped": false,
     "readMinutes": 46,
     "toolClasses": 2
@@ -80,18 +80,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the during or after audit choice and the session mode switch with the audit and session capabilities, but adds design rules for UI and copy."
+    "reason": "Its after mode audits existing work into a findings list, which the audit capability also does, and its ask-first mode matches the owner question switch."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.67,
+        "points": 6.75,
         "max": 10
       },
       {
@@ -218,17 +218,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Antislop gives an AI coding agent design rules for UI, web pages, user-facing copy and code comments, so generated work looks crafted rather than generic. It asks or reads a saved preference for whether to apply the rules during the project or audit after it.",
+    "text": "Rules that steer an AI coding agent away from generic AI-looking UI, web pages, user-facing copy and code comments, asking which usage mode to use first.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "4c5ff58a17d0949799142011952cee68947132b777e3cf16c7594846a9b2f2e1",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "823aa67efe896817bc6699769dd778f0dea04059",
   "sinceLastRating": {
     "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
@@ -313,27 +312,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill names the UI, web, copy and comment tasks it applies to and the backend, data and test-only work it excludes."
+        "reason": "It states clearly that it applies to UI, web, copy and comment work and not to backend, data, infrastructure or test-only work."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It lays out a strict order for resolving the usage mode and separate routes for updating an existing install."
+        "reason": "It gives a numbered mode-resolution order and a numbered update procedure for each install route."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows a sample settings file and mode commands, but gives no sample of finished design output."
+        "reason": "It includes example commands and a sample settings object, but few worked examples of the design rules themselves."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names the work it skips and states that it never updates itself or announces new releases."
+        "reason": "It names its limits, such as skipping backend, data, infrastructure and test-only work unless the task is cleaning code comments."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "Read, Write, Edit, Glob and Grep cover the files it touches, but it tells users to run npx commands these tools cannot run."
+        "answer": "yes",
+        "reason": "It requests only file read, write, edit, search and find tools, which fit reading and saving the mode setting."
       }
     }
   },

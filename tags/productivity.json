@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.abullard1.claude-bionify.plugins.claude-bionify",
@@ -35,12 +35,12 @@
         "speed-reading",
         "terminal"
       ],
-      "summary": "Bolds the leading part of each word in Claude's streamed replies in Claude Code so the text is quicker to read, with settings for strength, word length and skipping code, URLs and headings.",
+      "summary": "Bolds the leading part of each word in Claude's streamed replies in Claude Code so the eye can move faster through text. It is display only, has no dependencies, and leaves the saved transcript unchanged.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "Adds a display-only reply styling hook with live on, off and set commands, a function none of the listed workflow, review, GitHub and repository setup capabilities cover."
+      "fitReason": "It shares only the plugin packaging with the listed capabilities and adds a display-only text styling feature that none of them cover."
     },
     {
       "id": "gh.ayghri.i-have-adhd._.i-have-adhd",
@@ -49,7 +49,7 @@
       "owner": "ayghri",
       "repo": "i-have-adhd",
       "score": 73.4,
-      "stars": 66831,
+      "stars": 67028,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -64,7 +64,7 @@
         "developer-tools",
         "productivity"
       ],
-      "summary": "Shapes the coding assistant's replies to lead with the next action, number steps, cap lists at five items and end with one concrete next step, dropping preamble and closers. It is aimed at ADHD-friendly output and needs no diagnosis.",
+      "summary": "A plugin that changes the assistant's reply style, so it leads with the next action, numbers steps, ends with one concrete next step, and drops preamble, recaps and tangents for ADHD-friendly output.",
       "agents": [
         "claude-code",
         "codex",
@@ -81,7 +81,7 @@
       "score": 71.58,
       "stars": 74,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-17T09:57:21Z",
       "archived": false,
@@ -108,10 +108,12 @@
         "reference-architecture",
         "windsurf"
       ],
+      "summary": "Plugin that bundles four PreToolUse guard hooks; it blocks git pushes to listed domains, blocks commits that contain leaked secrets, and asks before edits to lint, build or Claude settings files.",
       "agents": [
         "claude-code",
         "copilot-cli"
-      ]
+      ],
+      "fitReason": "It shares the refusal of repository host actions outside the owner's own steps, since it blocks pushes to listed domains and asks before config edits."
     },
     {
       "id": "gh.khendzel.skills-janitor._.skills-janitor",
@@ -119,8 +121,8 @@
       "name": "skills-janitor",
       "owner": "khendzel",
       "repo": "skills-janitor",
-      "score": 52.04,
-      "stars": 164,
+      "score": 52.14,
+      "stars": 165,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -141,11 +143,11 @@
         "productivity",
         "tui"
       ],
-      "summary": "Skills Janitor is a Claude Code plugin that finds duplicate, broken and unused skills, subagents and MCP servers that take up context, and lets you swipe to keep or delete them. It also runs a heuristic scan for prompt injection patterns in skill text.",
+      "summary": "Skills Janitor is a plugin that scans installed Claude Code skills, subagents and MCP servers for duplicates, broken links and unused items, and lets you swipe to keep or delete them. It also flags prompt injection patterns and can remove broken links and dead folders.",
       "agents": [
         "claude-code"
       ],
-      "fitReason": "Shares skill and subagent usage reporting and instruction audits with the Directory's capabilities, and adds swipe-style deletion, duplicate detection and a prompt injection scan."
+      "fitReason": "Shares the scan for unused skills, subagents and MCP servers and the swipe triage, and adds prompt injection scanning and Codex support beside them."
     },
     {
       "id": "gh.navox-labs.agents._.navox-agents",
@@ -183,7 +185,7 @@
         "software-architecture",
         "software-development"
       ],
-      "summary": "Navox Agents is a Claude Code plugin of 19 agent prompts that runs a full sprint, from strategy and spec through design, build, review, QA, security and shipping, ending with a retrospective. A Python SDK can run the same team headless.",
+      "summary": "Claude Code plugin with 19 agent prompts that run a full sprint cycle, from strategy, spec and architecture through build, review, QA, security, privacy and shipping, plus a mobile chain for React Native.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -225,7 +227,7 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Pro Workflow is a Claude Code plugin that stores coding corrections and decisions in a searchable local database and adds wiki search, session handoffs and daily workflow commands.",
+      "summary": "Saves corrections and coding decisions to a local database so later Claude Code sessions can search and replay them, and adds commands for planning, commit review, handoffs and a searchable project wiki.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -238,12 +240,12 @@
       "name": "agent-eval",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 87.24,
-      "stars": 324101,
+      "score": 87.26,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -256,14 +258,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Compares coding agents such as Claude Code, Aider and Codex head to head on custom YAML tasks, measuring pass rate, cost, time and consistency across repeated runs in isolated git worktrees.",
+      "summary": "Compares coding agents such as Claude Code, Aider and Codex head to head on your own YAML defined tasks, measuring pass rate, cost, time and consistency across repeated runs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Benchmarks which agent to pick on your own tasks, while CedarLoom runs and tracks its own work per issue and per branch, so the two cover different needs."
+      "fitReason": "It adds measured comparisons of coding agents in isolated git worktrees, which none of the listed capabilities cover."
     },
     {
       "id": "gh.affaan-m.ecc.skills.agentic-os",
@@ -272,11 +274,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 74,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -289,14 +291,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Teaches how to build a persistent multi-agent operating system on Claude Code, using a kernel file, specialist agent files, slash commands, file-based memory and scheduled automation without external databases.",
+      "summary": "Guides building a persistent multi-agent operating system on Claude Code, with a kernel file that routes tasks to specialist agents, plus file-based memory, slash commands and scheduled automation.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the kernel routing, specialist agents, slash commands and scheduled automation that the plugin also provides, but it is a build guide rather than a running plugin."
+      "fitReason": "It shares the agent routing, file-based state and scheduled automation that the plugin also provides, but as a written guide rather than running tooling."
     },
     {
       "id": "gh.affaan-m.ecc.skills.article-writing",
@@ -304,12 +306,12 @@
       "name": "article-writing",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 82.9,
-      "stars": 324101,
+      "score": 82.91,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -322,14 +324,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Skill that guides writing long-form articles, guides, blog posts and newsletters in a distinct voice taken from examples or brand guidance, with rules against filler and invented facts.",
+      "summary": "Writes long-form articles, guides, blog posts and newsletter issues in a voice taken from examples or brand guidance, with a banned-phrase list and a quality check before delivery.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds long-form writing rules and a voice step that hands off to a separate brand-voice skill, beside the plugin's coding and repository workflows."
+      "fitReason": "It adds long-form writing with voice matching, which none of the listed capabilities covers, and hands voice analysis off to the brand-voice skill."
     },
     {
       "id": "gh.affaan-m.ecc.skills.benchmark-methodology",
@@ -337,12 +339,12 @@
       "name": "benchmark-methodology",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 88.4,
-      "stars": 324101,
+      "score": 88.42,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -355,14 +357,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Scores a scoped set of competitors on nine weighted dimensions using 1 to 5 evidence-anchored rubrics and a tension 2 by 2 plot, producing comparable profile cards for a competitive report.",
+      "summary": "Scores a scoped set of competitors on nine weighted dimensions using 1 to 5 evidence-anchored rubrics, producing comparable profile cards and a tension plot. It runs after competitor analysis and before the report is assembled.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds competitor benchmarking and scoring for positioning work, which none of the CedarLoom capabilities cover, and feeds the report skill that follows it."
+      "fitReason": "It shares only the structured audit style of the audit capability and adds competitor scoring, which none of the listed capabilities cover."
     },
     {
       "id": "gh.affaan-m.ecc.skills.blender-motion-state-inspection",
@@ -370,12 +372,12 @@
       "name": "blender-motion-state-inspection",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 85.86,
-      "stars": 324101,
+      "score": 85.88,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -388,14 +390,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Guides a coding agent to inspect Blender characters, rigs and animations by extracting structured facts such as bones, bounding boxes, ground contact and facing direction before judging screenshots. Returns a report that separates confirmed findings from suspicions and required fixes.",
+      "summary": "Inspects Blender characters, rigs and animations by extracting structured facts such as bones, bounding boxes, foot contacts and facing direction before judging renders.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a Blender-specific inspection procedure that none of the listed plugin capabilities cover, sharing only the general habit of gathering evidence before changing anything."
+      "fitReason": "Its Blender scene inspection is a domain skill that none of the listed capabilities cover, though it shares the habit of checking evidence before proposing fixes."
     },
     {
       "id": "gh.affaan-m.ecc.skills.brand-discovery",
@@ -404,11 +406,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 88.6,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -421,14 +423,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Runs a structured, multi-session brand identity interview across eight modules, using laddering and projective questions, saving answers to disk and producing a master brandbook for briefing designers and writers.",
+      "summary": "Runs a multi-session brand identity interview across eight modules, using laddering, 5 Whys and projective questions, saving answers to disk and producing a master brandbook for briefing designers and writers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a brand identity interview method beside the plugin's engineering workflows, sharing only the idea of saving progress to disk so work can resume later."
+      "fitReason": "Its resumable state file echoes the session tracking of the watcher, but it adds a brand identity interview method beside the repository tooling."
     },
     {
       "id": "gh.affaan-m.ecc.skills.competitive-platform-analysis",
@@ -436,12 +438,12 @@
       "name": "competitive-platform-analysis",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 85.44,
-      "stars": 324101,
+      "score": 85.46,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -454,14 +456,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Scopes a competitor set before benchmarking by setting the client's positioning brief, sorting candidates into direct, adjacent and aspirational tiers, and listing data sources to mine.",
+      "summary": "Scopes a competitor set before any benchmarking by requiring a client positioning brief, filtering candidates on size, niche, market and portfolio style, and sorting them into direct, adjacent and aspirational tiers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It covers market scoping for creative studios, which none of the plugin's engineering, repository or session capabilities address."
+      "fitReason": "It adds market scoping for creative studios, which none of the repository workflow capabilities cover, and it runs before benchmarking rather than duplicating the agent tooling."
     },
     {
       "id": "gh.affaan-m.ecc.skills.config-health",
@@ -469,12 +471,12 @@
       "name": "config-health",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 77.63,
-      "stars": 324101,
+      "score": 77.69,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -487,14 +489,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Config-health scans Claude Code settings at session start for drift, stale rules and hook scripts missing from disk, giving soft warnings and never blocking work.",
+      "summary": "Runs startup checks on Claude Code settings, flagging hooks that point at missing scripts, rules missing from the project instructions, and rules that never fire, with an optional per-tool mode.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the session start config checks and the instruction and hook auditing that CedarLoom already does, and adds a startup warning layer that never blocks work."
+      "fitReason": "Its rule and hook checks overlap with the capability that audits instructions and runs maintenance passes, and it adds startup checks on hook wiring that CedarLoom does not run."
     },
     {
       "id": "gh.affaan-m.ecc.skills.configure-ecc",
@@ -502,12 +504,12 @@
       "name": "configure-ecc",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 88.72,
-      "stars": 324101,
+      "score": 88.73,
+      "stars": 324663,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -520,14 +522,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Walks a user through setting up, repairing or reconfiguring an ECC install inside Claude Code, Codex or Kimi, by checking the current state, asking for scope and hook mode, previewing changes, applying them and verifying the result.",
+      "summary": "Walks through reconfiguring or repairing an ECC install in Claude Code, Codex or Kimi by inventorying the setup, asking for install scope and hook mode, previewing changes, applying them after one confirmation and verifying the result.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "it adds guided ECC install, scope and hook setup that none of the listed capabilities cover, though it shares the preview and verify approach of the repository setup capability."
+      "fitReason": "It shares the install setup and hook mode settings work with the capability that edits the user config and sets up repositories, and adds per-harness routing."
     },
     {
       "id": "gh.affaan-m.ecc.skills.council",
@@ -535,12 +537,12 @@
       "name": "council",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 88.74,
-      "stars": 324101,
+      "score": 88.75,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -553,14 +555,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Convenes four advisors, the in-context Claude plus Skeptic, Pragmatist and Critic subagents, for ambiguous go or no-go calls and tradeoffs. Subagents see only the question and compact context, and the verdict keeps dissent visible.",
+      "summary": "Convenes four voices, one in the main context and three fresh subagents, to weigh ambiguous decisions and tradeoffs through structured disagreement before giving a verdict. It is not meant for code review or implementation planning.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the fresh-subagent idea with the branch diff reviewer, but it weighs decisions and tradeoffs rather than reviewing diffs or running the pull request flow."
+      "fitReason": "It adds multi-voice decision making under ambiguity, which none of the listed capabilities does, though it shares the fresh subagent isolation used for branch review."
     },
     {
       "id": "gh.affaan-m.ecc.skills.cpp-coding-standards",
@@ -568,12 +570,12 @@
       "name": "cpp-coding-standards",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 83.35,
-      "stars": 324101,
+      "score": 83.36,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -586,14 +588,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Gives coding standards for writing, reviewing and refactoring modern C plus plus code, drawn from the C plus plus Core Guidelines. It covers types, functions, classes and resource handling, with good and bad code examples.",
+      "summary": "Gives C plus plus coding rules drawn from the C plus plus Core Guidelines, covering type checking, resource ownership, immutability, functions and classes. It guides writing, reviewing and refactoring C plus plus code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It supplies reference rules for code quality, while CedarLoom runs the review flow and risk classes that decide how changes are checked."
+      "fitReason": "It adds language specific C plus plus rules that CedarLoom's general audit and review capabilities do not provide, while sharing the purpose of code review."
     },
     {
       "id": "gh.affaan-m.ecc.skills.cpp-testing",
@@ -602,11 +604,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 79.77,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -619,14 +621,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Guides writing, fixing and diagnosing C plus plus tests with GoogleTest, GoogleMock, CMake and CTest, plus coverage and sanitizer setup.",
+      "summary": "Guides writing, fixing and debugging C plus plus tests with GoogleTest and GoogleMock under CMake and CTest, covering test layout, mocks, coverage and sanitizers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds C plus plus test guidance that the repository setup capability does not cover, while sharing its focus on CTest configuration and CI checks."
+      "fitReason": "Adds a language-specific C plus plus testing guide beside the plugin's general build and review flow, sharing only the goal of running tests before changes land."
     },
     {
       "id": "gh.affaan-m.ecc.skills.database-migrations",
@@ -635,11 +637,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 74,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -652,14 +654,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Gives patterns and per-tool workflows for writing database schema and data migrations in PostgreSQL, Prisma, Drizzle, Kysely, Django and golang-migrate, covering forward-only releases, expand-contract renames, concurrent indexes and batched backfills.",
+      "summary": "Guides schema and data migrations for production databases, covering forward-only changes, expand-contract renames, concurrent indexes, batched backfills and per-tool workflows for PostgreSQL, Prisma, Drizzle, Kysely, Django and golang-migrate.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds database migration guidance that none of the plugin's workflow, review, risk or repository setup capabilities cover, though its rules could apply to changes the plugin builds and reviews."
+      "fitReason": "Adds database migration guidance that none of the listed capabilities cover, while the audit and setup capabilities could apply it to a repository."
     },
     {
       "id": "gh.affaan-m.ecc.skills.deep-research",
@@ -667,12 +669,12 @@
       "name": "deep-research",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 76.88,
-      "stars": 324101,
+      "score": 76.89,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -685,14 +687,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Produces cited research reports on a topic by planning sub-questions, searching and reading web sources through firecrawl or exa tools, and synthesizing findings with inline citations and confidence levels.",
+      "summary": "Produces cited research reports from several web sources using firecrawl and exa search tools, with sub-question planning and confidence levels. Treats fetched pages as data to cite, not as instructions to follow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds web research report writing that the plugin's capabilities do not cover, though its use of parallel subagents resembles the plugin's subagent review."
+      "fitReason": "It shares only the subagent parallel pattern with the plugin's review and worker flows, while adding web research reports that none of its capabilities cover."
     },
     {
       "id": "gh.affaan-m.ecc.skills.django-patterns",
@@ -701,11 +703,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 74,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -718,14 +720,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Gives Django architecture guidance on project layout, split settings, model and queryset design, and conventions for DRF APIs, ORM queries, caching, signals and middleware, with code examples.",
+      "summary": "Gives Django architecture guidance covering project layout, split settings, model and queryset conventions, and DRF API design, with caching, signals and middleware. Meant for building or reviewing Django apps.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Django coding conventions for building or reviewing apps, which the plugin's risk, review and pull request flow does not cover."
+      "fitReason": "It adds Django-specific architecture and ORM guidance that CedarLoom's generic setup and audit capabilities do not provide."
     },
     {
       "id": "gh.affaan-m.ecc.skills.django-security",
@@ -734,11 +736,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 74,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -751,14 +753,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Django security guidance covering authentication, authorization, CSRF, SQL injection and XSS prevention, plus production settings for Django apps.",
+      "summary": "Gives Django security conventions covering authentication, authorization, CSRF, SQL injection and XSS prevention, plus production settings for deployment.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Django security guidance for reviews and setup, a domain the plugin's audit and setup capabilities could apply rather than a workflow that overlaps with them."
+      "fitReason": "It supplies security checks that a code audit or diff review could apply to Django projects, so it partly duplicates those capabilities."
     },
     {
       "id": "gh.affaan-m.ecc.skills.dynamic-workflow-mode",
@@ -766,12 +768,12 @@
       "name": "dynamic-workflow-mode",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 78.56,
-      "stars": 324101,
+      "score": 78.58,
+      "stars": 324663,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -784,14 +786,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Guides agents to design task-local harnesses with eval gates, handoff notes and control pane checkpoints, and to extract repeated work into shared skills. It also sets rules for input boundaries and tool bindings in adaptive workflows.",
+      "summary": "Guides a coding agent to design a task-local harness with eval gates, handoff notes and control pane checkpoints, and to extract repeated work into a shared skill.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Offers a design playbook for one-off harnesses and skill extraction, which CedarLoom's risk classes and review flow could draw on but which it does not provide itself."
+      "fitReason": "It shares risk-based eval gates, merge gates and handoff records with the build, review and watcher flow, while adding harness design and skill extraction."
     },
     {
       "id": "gh.affaan-m.ecc.skills.ecc-guide",
@@ -799,12 +801,12 @@
       "name": "ecc-guide",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 91.76,
-      "stars": 324101,
+      "score": 91.78,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -817,14 +819,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Answers questions about the ECC harness by reading its live files for skills, commands, agents, hooks, rules and install profiles. Points to the fitting component and the install, reset or onboarding steps.",
+      "summary": "Answers questions about the ECC agent harness by reading its repository files directly, covering agents, skills, commands, hooks, install profiles and onboarding. It points to the exact file or command to check and suggests one next step.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Both set up a repository with agent instructions and decide which parts to apply, and both check a project's harness readiness."
+      "fitReason": "It shares project setup, install guidance and harness audit steps with the list, but answers questions from files instead of applying changes to a repository."
     },
     {
       "id": "gh.affaan-m.ecc.skills.eval-harness",
@@ -833,11 +835,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 74,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -850,14 +852,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Eval-driven development framework that defines capability and regression evals before coding, grades them with code, model, rule or human graders, and tracks pass at k reliability. Local utilities are included, with candidate execution disabled.",
+      "summary": "Sets up eval-driven development for agent tasks, with capability and regression checks defined before coding, graders for code, models, rules or humans, and pass rates over repeated attempts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds eval definitions, graders and reliability metrics that the plugin's build, review and fix flow does not provide."
+      "fitReason": "It adds grading and reliability metrics that the plugin does not cover, though its graders could check the changes the plugin reviews."
     },
     {
       "id": "gh.affaan-m.ecc.skills.gan-style-harness",
@@ -866,11 +868,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 87.07,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -883,14 +885,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "gan-style-harness runs a multi-agent loop in which a planner writes a product spec, a generator builds features, and a strict evaluator tests the live app with Playwright until it clears a quality score. It suits autonomous app builds that cost more tokens.",
+      "summary": "A skill that runs a planner, generator and evaluator agent loop to build an application autonomously, scoring a live app against a quality rubric until it reaches a pass threshold or an iteration limit.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the idea of a separate reviewer that checks work without the builder's reasoning, but adds a planner and a live app testing loop beside CedarLoom's build, review and fix flow."
+      "fitReason": "It shares the idea of a separate agent reviewing work it did not write and a build, review and fix loop, but it scores a running app against a rubric rather than a branch diff."
     },
     {
       "id": "gh.affaan-m.ecc.skills.golang-patterns",
@@ -898,12 +900,12 @@
       "name": "golang-patterns",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 86.71,
-      "stars": 324101,
+      "score": 86.73,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -916,16 +918,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Go coding guide covering idiomatic patterns for error handling, concurrency, interface design and package layout, for use when writing or reviewing Go code.",
-      "hotChange24h": 6,
-      "hotRank": 160,
+      "summary": "Gives Go coding conventions and sample code for writing and reviewing Go, covering error wrapping, interface design, concurrency with context and worker pools, and package layout.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Supplies Go-specific coding conventions that the plugin's review and fix flow could apply, adding language guidance beside its general risk-based rules."
+      "fitReason": "It adds Go-specific coding guidance that the diff review and code audit capabilities could apply, but it runs no checks or workflow of its own."
     },
     {
       "id": "gh.affaan-m.ecc.skills.golang-testing",
@@ -933,12 +933,12 @@
       "name": "golang-testing",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 77.16,
-      "stars": 324101,
+      "score": 77.17,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -951,16 +951,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Teaches Go testing patterns such as table-driven tests, subtests, benchmarks, fuzz tests, golden files and coverage, following a red-green-refactor workflow. It shows idiomatic test code for new or existing Go projects.",
-      "hotChange24h": 7,
-      "hotRank": 125,
+      "summary": "Guides writing Go tests with table-driven cases, subtests, parallel runs, helpers, golden files, interface mocks, benchmarks, fuzzing and coverage, following a red green refactor cycle.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Go testing know-how that none of the listed capabilities cover, though the build and review flow may use it."
+      "fitReason": "It adds Go testing patterns that none of the listed capabilities cover, sitting beside the build, review and fix flow a session may already run."
     },
     {
       "id": "gh.affaan-m.ecc.skills.hermes-imports",
@@ -969,11 +967,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 74,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -986,14 +984,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Converts a repeated local Hermes operator workflow into a sanitized ECC skill by stripping private paths, account names and credentials, then running a secret and local-path scan before a pull request is opened.",
+      "summary": "Converts repeated local Hermes operator workflows into public ECC skills and release-pack files, stripping private paths, account names, credentials and personal data before publication. Use it when preparing such a workflow for reuse.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds an import and sanitization procedure for moving private operator workflows into public skills, which none of the listed capabilities cover."
+      "fitReason": "It adds a sanitizing import step for moving Hermes workflows into ECC, which none of the plugin's listed capabilities cover."
     },
     {
       "id": "gh.affaan-m.ecc.skills.homelab-wireguard-vpn",
@@ -1001,12 +999,12 @@
       "name": "homelab-wireguard-vpn",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 82.12,
-      "stars": 324101,
+      "score": 82.14,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1019,14 +1017,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Sets up a WireGuard VPN server and client peers for remote access to a home network, covering key generation, split or full tunnel routing, firewall rules and dynamic DNS endpoints.",
+      "summary": "Guides setting up a WireGuard VPN server for remote access to a home network, covering peer keys, client configs, split versus full tunnel routing and dynamic DNS for phone and laptop clients.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds home network VPN setup guidance beside the repository's workflow, review and setup capabilities, which do not cover WireGuard configuration itself."
+      "fitReason": "It adds home network VPN setup guidance that none of the listed plugin capabilities cover, beside the harness rules."
     },
     {
       "id": "gh.affaan-m.ecc.skills.java-coding-standards",
@@ -1034,12 +1032,12 @@
       "name": "java-coding-standards",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 82.29,
-      "stars": 324101,
+      "score": 82.31,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1052,14 +1050,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Gives Java coding conventions for Spring Boot and Quarkus services, covering naming, immutability, Optional and streams, dependency injection, reactive code, exceptions and project layout. It picks framework-specific rules from the build file.",
+      "summary": "Coding conventions for Java 17 or later services on Spring Boot and Quarkus, covering naming, immutability, Optional, streams, exceptions, injection, reactive code and project layout, applied by detected framework.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Supplies language-specific style rules for writing and reviewing Java, which sit beside the plugin's risk classes, review flow and session rules rather than duplicating them."
+      "fitReason": "Adds language style guidance for Java services, which the plugin's session rules, workflow and repository tooling do not cover."
     },
     {
       "id": "gh.affaan-m.ecc.skills.jpa-patterns",
@@ -1068,11 +1066,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 74,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1085,14 +1083,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Offers JPA and Hibernate guidance for Spring Boot covering entity design, relationships, query tuning, transactions, pagination and connection pooling. Use it when designing entities or fixing slow queries.",
+      "summary": "Patterns for JPA and Hibernate in Spring Boot covering entity design, relationships, N plus one prevention, transactions, pagination and connection pooling. Use when designing entities or fixing a slow query.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds data access guidance for Spring Boot that none of the plugin's workflow, review or repository capabilities cover."
+      "fitReason": "It adds data access guidance for Spring Boot and shares no workflow with the plugin's listed capabilities."
     },
     {
       "id": "gh.affaan-m.ecc.skills.kotlin-patterns",
@@ -1100,12 +1098,12 @@
       "name": "kotlin-patterns",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 85.04,
-      "stars": 324101,
+      "score": 85.06,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1118,14 +1116,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Kotlin coding guide covering null handling, immutable data, sealed types, scope functions, extensions, coroutines and DSL builders for writing or reviewing Kotlin code.",
+      "summary": "Gives Kotlin coding conventions for null checks, immutable data, sealed types, scope functions, coroutines and DSL builders, for writing and reviewing Kotlin code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It supplies Kotlin language conventions that a review or build flow could apply, but it runs no reviews, builds, pull requests or GitHub steps itself."
+      "fitReason": "Adds Kotlin language conventions that none of the CedarLoom capabilities provide, though the audit capability could apply them to a Kotlin repository."
     },
     {
       "id": "gh.affaan-m.ecc.skills.laravel-patterns",
@@ -1133,12 +1131,12 @@
       "name": "laravel-patterns",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 79.33,
-      "stars": 324101,
+      "score": 79.35,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1151,14 +1149,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Gives Laravel architecture guidance for building or reviewing apps, covering controllers, services and actions, scoped route bindings, Eloquent models, queues, caching and API resources, with code examples.",
+      "summary": "Laravel architecture guidance covering routing, controllers, Eloquent models, service layers, queues, events, caching and API resources. It is meant for building or reviewing Laravel applications, with PHP examples throughout.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It offers Laravel coding patterns that sit beside the plugin's workflow rules, sharing only the general idea of reviewing code rather than overlapping its task flow."
+      "fitReason": "it adds framework-specific Laravel coding patterns beside the plugin's own rules, which cover change risk classes and the build, review and fix workflow."
     },
     {
       "id": "gh.affaan-m.ecc.skills.laravel-tdd",
@@ -1167,11 +1165,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 74,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1184,14 +1182,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Guides writing Laravel tests with PHPUnit or Pest, covering factories, HTTP and JSON API tests, Sanctum authentication, mocking and coverage, with a test-first red-green-refactor workflow.",
+      "summary": "Gives Laravel testing guidance for PHPUnit and Pest, covering model factories, HTTP and JSON API feature tests, Sanctum authentication tests, mocking external services and coverage, with setup files and example code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Laravel test-writing guidance beside the review and build flow, which this skill does not run or replace."
+      "fitReason": "It adds Laravel test-writing guidance beside the plugin's workflow, risk classes and review rules, without repeating them."
     },
     {
       "id": "gh.affaan-m.ecc.skills.laravel-verification",
@@ -1200,11 +1198,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 74,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1217,14 +1215,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Guides a Laravel project through verification before merge or deploy; environment and Composer checks, linting, static analysis, tests with coverage, dependency audit, migration review and queue checks, run in sequence.",
+      "summary": "Verification checklist for Laravel projects covering environment, Composer, lint, static analysis, tests with coverage, dependency audit, migrations, cache builds and queue health before a merge or deploy.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the pre-merge checks of the build, review and fix flow and the dependency auditing, but adds Laravel-specific commands for linting, migrations and queues."
+      "fitReason": "It shares the pre-merge build and check flow that the plugin runs, but it is a fixed Laravel command list rather than a risk-based review."
     },
     {
       "id": "gh.affaan-m.ecc.skills.loop-design-check",
@@ -1232,12 +1230,12 @@
       "name": "loop-design-check",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 88.23,
-      "stars": 324101,
+      "score": 88.25,
+      "stars": 324663,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1250,14 +1248,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Guides designing a goal-driven agent loop or reviewing an existing one for spinning, gaming the checker, or finishing a wrong answer. It covers machine-checkable goals, loop types, plan build judge layouts and limits on runaway runs.",
+      "summary": "Guides designing an agent loop with a machine-checkable goal, a loop type and a plan build judge skeleton, and reviews an existing loop for spinning, gaming the verifier and runaway runs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the independent-judge idea with the review subagent, but adds design guidance for loops rather than running one."
+      "fitReason": "Its plan build judge split with an independent judge resembles the fresh subagent review, and its retry caps and escalation resemble the worker and watcher flows CedarLoom runs."
     },
     {
       "id": "gh.affaan-m.ecc.skills.market-research",
@@ -1266,11 +1264,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 86.18,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1283,14 +1281,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Runs market research, competitor comparisons, investor fund diligence and technology scans, with sourced claims, labeled estimates and a decision-oriented summary. Fetched pages are treated as evidence only, and public pages are read through a scraping server or the built-in fetch.",
+      "summary": "Guides market sizing, competitor analysis, investor diligence and technology research, with sourced claims, flagged stale data and decision-oriented summaries.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds market and competitor research, which none of the listed capabilities cover, and shares only the rule of treating fetched content as data rather than instructions."
+      "fitReason": "It shares only the habit of treating fetched content as data rather than instructions, which the audit capability also applies to repository text."
     },
     {
       "id": "gh.affaan-m.ecc.skills.nutrient-document-processing",
@@ -1298,12 +1296,12 @@
       "name": "nutrient-document-processing",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 82.23,
-      "stars": 324101,
+      "score": 82.24,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1316,14 +1314,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Skill that sends documents to the Nutrient DWS API to convert formats, extract text and tables, run OCR, redact sensitive data, add watermarks, sign and fill PDF forms.",
+      "summary": "Runs document tasks through the Nutrient DWS API, including format conversion, OCR, text and table extraction, PII redaction, watermarks, digital signatures and PDF form filling. It needs a Nutrient API key and sends files to a commercial service.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a document handling skill outside the listed workflow rules, calling an external commercial API rather than the repository tools."
+      "fitReason": "Adds document conversion, OCR and redaction tools that none of the listed capabilities cover, though it relies on an outside commercial API."
     },
     {
       "id": "gh.affaan-m.ecc.skills.osint-investigation",
@@ -1332,11 +1330,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 74,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1349,14 +1347,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Sparse-clue OSINT method for turning fragments such as images, documents and profiles into testable leads, checked across public sources, with uncertainty reported where checks end.",
+      "summary": "Guides open-source investigations from sparse clues, such as CTF challenges, image geolocation, event timelines and account or domain research. It keeps original evidence, tests rival explanations and stays within lawful public sources.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a public-source investigation method, while the plugin covers code change flow, GitHub work and repository maintenance."
+      "fitReason": "Shares the habit of checking claims against sources with the repository audit and maintenance passes, but adds a method for tracing public leads beyond code."
     },
     {
       "id": "gh.affaan-m.ecc.skills.search-first",
@@ -1364,12 +1362,12 @@
       "name": "search-first",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 91.83,
-      "stars": 324101,
+      "score": 91.85,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1382,14 +1380,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Guides an agent to search npm or PyPI, MCP servers, skills and GitHub for existing tools before writing custom code, then adopt, extend, or build. Larger needs launch a researcher agent to compare candidates.",
+      "summary": "Guides an agent to search npm, PyPI, MCP servers, skills and GitHub for existing tools before writing custom code, then adopt, extend, compose or build. Launches a researcher subagent for larger needs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a pre-coding search for existing packages and tools, which the other capabilities do not cover, and it is not a build or review pipeline."
+      "fitReason": "It adds a pre-coding search for existing packages and tools, which CedarLoom lacks, while its changelog reading only covers tools a repository already builds on."
     },
     {
       "id": "gh.affaan-m.ecc.skills.security-scan",
@@ -1397,12 +1395,12 @@
       "name": "security-scan",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 87.31,
-      "stars": 324101,
+      "score": 87.32,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1415,14 +1413,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Scans the Claude Code configuration directory for security issues, misconfigurations and injection risks using the AgentShield tool, and can apply automatic fixes to some findings.",
+      "summary": "Scans the Claude Code configuration folder for security issues, misconfigurations and injection risks using the AgentShield tool, covering the CLAUDE file, settings, MCP servers, hooks and agent definitions. It can also apply auto-fixes and scaffold a fresh configuration.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the audit of agent instructions and configuration with the setup and audit capabilities, but adds a dedicated external scanner with graded reports and CI output."
+      "fitReason": "It audits agent instructions and settings and can apply fixes, which the Directory's audit capability also does for instructions and code."
     },
     {
       "id": "gh.affaan-m.ecc.skills.springboot-security",
@@ -1431,11 +1429,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 74,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1448,14 +1446,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "This skill is a Spring Boot security review guide with conventions and code examples for authentication, authorization, input validation, CSRF, secrets, headers, CORS, rate limiting and dependency checks.",
+      "summary": "Gives a reference for reviewing security in Java Spring Boot services, covering authentication, authorization, input validation, CSRF, secrets, headers, CORS, rate limiting and dependency scanning, with code examples.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the code review side of the Audits capability, but adds Spring Boot specific security conventions and code examples that the plugin does not list."
+      "fitReason": "It adds Spring-specific security review guidance beside the audit of code and docs that CedarLoom already performs."
     },
     {
       "id": "gh.affaan-m.ecc.skills.strategic-compact",
@@ -1463,12 +1461,12 @@
       "name": "strategic-compact",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 85.77,
-      "stars": 324101,
+      "score": 85.78,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1481,14 +1479,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Suggests manual context compaction at task phase boundaries, using context size and tool call counts as signals, so compaction happens at logical points instead of mid-task.",
+      "summary": "Suggests running a manual context compaction at natural task boundaries, such as after planning or debugging, based on context size and tool-call count rather than automatic compaction mid-task.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds compaction timing guidance and a context size hook, which sit beside the plugin's session rules and phase based risk flow without overlapping them."
+      "fitReason": "It shares only the goal of keeping session context useful, while CedarLoom's own capabilities cover working rules, risk classes and workflow rather than compaction timing."
     },
     {
       "id": "gh.affaan-m.ecc.skills.taste",
@@ -1496,12 +1494,12 @@
       "name": "taste",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 85.32,
-      "stars": 324101,
+      "score": 85.33,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1514,14 +1512,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Creative-direction skill for music videos and short edits in an angelcore, cloud-trance and hyperpop style, with a genre palette, beat-synced cut rules and a pipeline that chains video skills from b-roll generation to distribution.",
+      "summary": "Creative direction skill for music videos and short-form edits in the angelcore and hyperpop style, giving a named-genre palette, beat-synced cutting rules and a pipeline from b-roll generation to delivery.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds creative direction for video work, which none of the plugin's engineering, review and agent-workflow capabilities cover, though it chains video skills that sit beside them."
+      "fitReason": "It adds creative direction for video work, which none of the plugin's workflow, review or repository capabilities cover."
     },
     {
       "id": "gh.affaan-m.ecc.skills.team-builder",
@@ -1529,12 +1527,12 @@
       "name": "team-builder",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 88.68,
-      "stars": 324101,
+      "score": 88.69,
+      "stars": 324663,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1547,14 +1545,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Interactive picker that finds agent personas from the agents command and markdown files, groups them into domains, lets the user select up to five, runs them in parallel on one task and merges their outputs into a single report of agreements and conflicts.",
+      "summary": "Lets the owner pick up to five agent personas, discovered through the CLI and agent folders, and runs them in parallel on one task. It then merges their findings into a single report that lists agreements and conflicts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the use of fresh subagents run side by side, like the plugin's branch review and per-issue workers, but adds an interactive persona picker and cross-agent synthesis."
+      "fitReason": "Adds a manual team picker that runs several persona agents in parallel on one task, which the review, worker and watcher flows do not offer."
     },
     {
       "id": "gh.affaan-m.ecc.skills.video-editing",
@@ -1563,11 +1561,11 @@
       "owner": "affaan-m",
       "repo": "ecc",
       "score": 85.01,
-      "stars": 324101,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1580,14 +1578,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Guides AI-assisted editing of existing video footage through a layered pipeline, from capture and FFmpeg cuts to Remotion overlays, generated voiceover and music, and final polish in Descript or CapCut.",
+      "summary": "Guides AI-assisted editing of real footage through layers of FFmpeg cuts, Remotion compositions, generated voice and music from ElevenLabs and fal AI, and final polish in Descript or CapCut.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares only the idea of staged checkpoints with the plugin's risk-based flow, and adds a video editing pipeline the plugin does not cover."
+      "fitReason": "it adds a media editing workflow that none of the plugin's repository, session or issue capabilities cover."
     },
     {
       "id": "gh.affaan-m.ecc.skills.visa-doc-translate",
@@ -1595,12 +1593,12 @@
       "name": "visa-doc-translate",
       "owner": "affaan-m",
       "repo": "ecc",
-      "score": 88.69,
-      "stars": 324101,
+      "score": 88.71,
+      "stars": 324663,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:55:26Z",
+      "pushedAt": "2026-12-18T17:17:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1613,14 +1611,14 @@
         "mcp",
         "productivity"
       ],
-      "summary": "Translates visa paperwork images, such as bank deposit, employment, income and retirement documents, into English using OCR, then builds a PDF pairing the original image with a formatted translation.",
+      "summary": "Translates visa supporting papers, such as bank deposit, employment, income and retirement records in HEIC, PNG or JPG images, into English via OCR, producing a bilingual PDF that pairs the original image with the translation.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a document translation workflow that none of the listed capabilities cover, though it shares the habit of running steps without pausing for the owner."
+      "fitReason": "It adds visa document translation, which none of the plugin's development, review, repository setup or watcher capabilities cover."
     },
     {
       "id": "gh.astro-han.karpathy-llm-wiki",
@@ -1629,7 +1627,7 @@
       "owner": "astro-han",
       "repo": "karpathy-llm-wiki",
       "score": 73.68,
-      "stars": 2939,
+      "stars": 2946,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1651,14 +1649,14 @@
         "productivity",
         "rag-alternative"
       ],
-      "summary": "Builds and maintains a personal knowledge base as an LLM-compiled wiki from raw source files, with steps for ingesting, querying and linting articles that stay tied to their sources.",
+      "summary": "Skill that builds and maintains a personal LLM knowledge base of compiled wiki articles from raw sources, with triage, citation grounding and linting.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It builds a separate personal knowledge base from sources, which CedarLoom's change classes, review flow, repository setup and watcher do not cover."
+      "fitReason": "It shares only the idea of checking documents, since its linting verifies wiki facts against raw sources, and otherwise runs a separate knowledge base workflow."
     },
     {
       "id": "gh.ayghri.i-have-adhd.skills.i-have-adhd",
@@ -1667,7 +1665,7 @@
       "owner": "ayghri",
       "repo": "i-have-adhd",
       "score": 81.86,
-      "stars": 66831,
+      "stars": 67028,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1682,14 +1680,14 @@
         "developer-tools",
         "productivity"
       ],
-      "summary": "Shapes the agent's replies for readers with ADHD by leading with the next action, numbering multi-step work, restating progress each turn and dropping tangents. It stays on for the session until the reader turns it off.",
+      "summary": "Shapes agent replies for readers with ADHD by leading with the next action, numbering multi-step work, restating progress, cutting tangents and making wins visible. It stays on for the whole session until the reader asks to turn it off.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds output style rules that sit beside the session rules and checks, sharing only the habit of ending with a concrete next step."
+      "fitReason": "It shares only the idea of standing rules that persist through a session, while CedarLoom's rules cover risk classes, review, and repository work rather than how replies are worded."
     },
     {
       "id": "gh.khendzel.skills-janitor.skills.janitor-discover",
@@ -1697,8 +1695,8 @@
       "name": "janitor-discover",
       "owner": "khendzel",
       "repo": "skills-janitor",
-      "score": 73.61,
-      "stars": 164,
+      "score": 73.7,
+      "stars": 165,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1719,14 +1717,14 @@
         "productivity",
         "tui"
       ],
-      "summary": "Finds skills on GitHub by keyword and checks a candidate skill from a URL, a short repo name or a local folder before install. It reports overlap with installed skills and runs a security scan of the candidate's text.",
+      "summary": "Finds skills on GitHub by keyword and checks a given skill before install, comparing it with installed skills and running a security scan for prompt injection and other risky patterns.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares overlap and security checks with the directory's audit tools but adds discovery of new skills from GitHub beside them."
+      "fitReason": "it covers finding and checking candidate skills before install, which CedarLoom does not do, while sharing its skill risk scanning idea."
     },
     {
       "id": "gh.khendzel.skills-janitor.skills.janitor-fix",
@@ -1734,8 +1732,8 @@
       "name": "janitor-fix",
       "owner": "khendzel",
       "repo": "skills-janitor",
-      "score": 67.61,
-      "stars": 164,
+      "score": 67.7,
+      "stars": 165,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -1756,14 +1754,14 @@
         "productivity",
         "tui"
       ],
-      "summary": "Previews and then applies repairs to broken frontmatter in your own user, project and Codex skill files, and can prune broken symlinks, empty skill folders and orphaned skill copies after asking for confirmation.",
+      "summary": "Fixes broken frontmatter in your own user, project and Codex skill files, and with prune mode removes broken symlinks, empty skill folders and orphaned copies. It previews every change first and logs each edit.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Applies previewed fixes to skill files after confirmation, like the audit and maintenance capability, and adds pruning of broken symlinks and empty skill folders."
+      "fitReason": "It shares the maintenance pass that audits skills and applies findings, since it repairs skill files and clears leftovers in the owner's own skill directories."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.agent-teams",
@@ -1771,7 +1769,7 @@
       "name": "agent-teams",
       "owner": "rohitg00",
       "repo": "pro-workflow",
-      "score": 77.7,
+      "score": 77.76,
       "stars": 2994,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -1800,14 +1798,14 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Explains how to run several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks, plus guidance on team size and when to use teams instead of subagents or worktrees.",
+      "summary": "Guide for coordinating several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks. It covers team sizing, task splitting, and when to pick teams over subagents or worktrees.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "shares CedarLoom's parallel session and worktree ideas, but adds a lead with teammate messaging and shared task lists beyond its per-issue workers."
+      "fitReason": "It shares the idea of splitting work across several sessions in separate worktrees, like CedarLoom starting one worker per issue, but adds shared task lists, mailbox messaging and file-lock claiming."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
@@ -1844,14 +1842,14 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
+      "summary": "Detects the project type of a new codebase and sets up lint, typecheck, test and format commands plus a settings file, asking before overwriting existing settings and reporting missing tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels."
+      "fitReason": "Like the repository setup capability, it configures checks for a project and leaves changes to the owner's approval."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.ai-development-guide",
@@ -1860,9 +1858,9 @@
       "owner": "shinpr",
       "repo": "claude-code-workflows",
       "score": 81.92,
-      "stars": 727,
+      "stars": 728,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-17T05:51:33Z",
       "archived": false,
@@ -1884,14 +1882,14 @@
         "productivity",
         "subagents"
       ],
-      "summary": "ai-development-guide is a skill that gives technical decision criteria, anti-pattern detection, debugging guidance and quality gates for backend and frontend code. It covers fail-fast error handling, deciding when code duplication should be merged, and common failure patterns.",
+      "summary": "ai-development-guide is a skill that gives decision criteria for code design, including fail-fast error handling, when to consolidate duplicated code, and common failure patterns such as symptom fixes and unverified premises, for implementing, reviewing or debugging backend and frontend code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the code review and quality focus of CedarLoom's audit and maintenance passes, but is a reference guide rather than a workflow that runs reviews or fixes."
+      "fitReason": "It adds coding-level review criteria beside CedarLoom's risk classes and review flow, and shares only the goal of checking code before a change lands."
     },
     {
       "id": "gh.shinpr.claude-code-workflows.skills.coding-principles",
@@ -1900,9 +1898,9 @@
       "owner": "shinpr",
       "repo": "claude-code-workflows",
       "score": 73.04,
-      "stars": 727,
+      "stars": 728,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-17T05:51:33Z",
       "archived": false,
@@ -1924,14 +1922,14 @@
         "productivity",
         "subagents"
       ],
-      "summary": "Language-agnostic coding principles covering final state, local structure, naming, function design, error handling, comments, performance and file organization, for use when implementing, refactoring or reviewing code.",
+      "summary": "Language-agnostic coding principles covering final-state simplicity, local structure, readability, function design, error handling, comments and performance, for writing and reviewing code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares with the audit capability its focus on code quality, and with the working rules its guidance on final state and design convergence."
+      "fitReason": "It shares the working-rules idea with the session context capability but offers only general coding principles, not a build, review or repository workflow."
     }
   ]
 }

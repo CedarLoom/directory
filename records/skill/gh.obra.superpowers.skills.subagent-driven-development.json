@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:56:55Z",
+    "pushedAt": "2026-12-18T17:52:18Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v7.1.0",
@@ -78,12 +78,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the plan-execution, per-task subagent and review flow with the Directory's worker and review capabilities, while adding its own ledger, workspace and ruling procedure."
+    "reason": "Shares the build, fresh-subagent review and fix flow with CedarLoom's capabilities that run that flow and review a branch's diff in a fresh subagent."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 95,
     "parts": [
@@ -222,13 +222,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Executes implementation plans by dispatching a fresh subagent per task, reviewing each task for spec and quality, and running a final whole-branch review. Ends with the finish-branch step.",
+    "text": "Guides a coding agent through a plan with independent tasks by dispatching a fresh implementer subagent per task, reviewing each task, then running a final whole-branch review.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "33d83f5dfd0eb4da843c8994ae4d0b3bda555871551c15d33717c9dfe6aca066",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "cc707a3b8f80b7a4f6bd15ed237206e122d4bfc8a2a8e7bbfae056ebbc418c8c",
   "kind": "skill",
@@ -308,27 +308,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and a dedicated section state when to use it, versus executing plans inline or manual work."
+        "reason": "The skill opens with a decision diagram that says when to use it, including the plan, independence and inline-execution conditions."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered process with a diagram covering setup, per-task dispatch, review, fix loop and final review."
+        "reason": "It gives a numbered per-task process from setup through dispatch, review, fix loop and final review."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a dot diagram and comparison notes but no worked example of an actual run."
+        "reason": "It has flow diagrams and file references, but no worked example of a run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, such as tightly coupled tasks, the four stop conditions and the cost of fresh contexts."
+        "reason": "It names four stop conditions and the extra cost of a fresh context per task and per review."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It relies on subagents, worktrees and a bundled script, which fit the task, but the broad subagent dispatch is wide access."
+        "reason": "It needs subagent dispatch, git worktrees and a bash script, which fit the task but are broad."
       }
     }
   },

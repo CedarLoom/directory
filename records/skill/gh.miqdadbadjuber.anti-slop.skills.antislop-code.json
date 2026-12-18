@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 12000,
-    "starTrend": 0.06,
+    "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 760,
     "sentiment": 0.75,
@@ -76,14 +76,14 @@
     "ui-design"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "The skill's comment-cleanup work is a narrow code editing task, while CedarLoom's core rules, audits and maintenance passes cover broader code and instruction checks."
+    "reason": "it targets code comments only, while CedarLoom's capabilities cover session rules, change risk and review, and repository maintenance without any comment-cleanup focus."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 77.95,
     "parts": [
@@ -216,17 +216,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "antislop-code is a skill that trims generic AI-style code comments, such as decorative banners, restated code, step narration and empty labels, while keeping comments that explain reasons, constraints and non-obvious behavior. It never edits executable code.",
+    "text": "Removes generic AI-slop comments from code while keeping the useful ones, and never edits executable code. It is a comment-specific companion to the antislop core rules, with patterns for decorative banners, restated code, and vague TODOs.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "04a2ab6a9ebf816295325c89fa19d524459cb8985b11e337b777e5e74876d9d2",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "823aa67efe896817bc6699769dd778f0dea04059",
   "instructionHash": "8d9a1caebbddff9170875735345f2bb3d06149a00dc02f9fc6a13fda7c5461c7",
   "kind": "skill",
@@ -280,27 +279,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it should be loaded when a task writes or edits code comments, together with the antislop core."
+        "reason": "it states clearly that it loads when a task writes or edits code comments."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Each entry follows a Tell, Why, Fix procedure, and a checklist is referenced for running alongside the Delivery Gate."
+        "reason": "each entry gives a Tell, Why and Fix procedure, plus a checklist at the end."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It gives concrete examples of slop comments and a two-line Stripe webhook comment that must stay."
+        "reason": "it gives concrete comment examples and a required-to-keep code sample."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states a scope guardrail that only comments may change and that code, identifiers and formatting must stay untouched."
+        "reason": "it sets a scope guardrail that forbids changing code, identifiers or logic, and says when in doubt to leave code untouched."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It requests Write and Edit along with Read, Glob and Grep, which fit comment editing but are broader than reviewing alone would need."
+        "reason": "it asks for Write and Edit alongside Read, Glob and Grep, which is needed to edit comments but broader than read-only review."
       }
     }
   },

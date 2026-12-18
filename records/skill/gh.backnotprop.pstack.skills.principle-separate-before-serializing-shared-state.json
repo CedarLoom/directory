@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T05:22:15Z",
+    "pushedAt": "2026-12-18T14:27:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "headSha": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 8000,
-    "starTrend": 0.37,
+    "stars": 8300,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 22000,
+    "installs": 23000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a design principle for concurrent writes to shared state, which none of the listed capabilities covers, though it resembles the per-worktree workers."
+    "reason": "It repeats none of the listed capabilities; it offers design guidance on concurrent writes that could inform how the per-issue worker sessions share state."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 75.76,
+    "total": 75.88,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.09,
+        "points": 7.15,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.73,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides an agent to avoid shared write targets when concurrent actors might touch the same file, branch, key or state object. It favors giving each actor its own state, and adds a lock or single writer only when a shared write is a real invariant.",
+    "text": "A principles skill that advises giving each concurrent actor its own file, key, branch or state directory before adding locks or other structural serialization to shared state. It applies only when one shared writer is a real invariant.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "da55b98749dd8fab3e66ba082c13c56d63db31fefcfffa22e30f6bfffe013f82",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "51534cf6ba81c69ebb734fb66478adc4409b9a31",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "9e96163f882f3d9450a116ad7567c189a986ac3a",
   "instructionHash": "5e1ae41559594a467f3ae2bc63d97c2b912e066dbdc9e582fedbc417f997b7a5",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,32 +264,32 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-separate-before-serializing-shared-state",
-    "commit": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "commit": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body state clearly that it applies when concurrent actors might write the same target."
+        "reason": "The description states clearly that it applies when concurrent actors might write the same file, branch, key or state object."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a guiding question and a default choice, but no numbered procedure to follow."
+        "reason": "It gives a default order of questions and a list of serialization methods, but no step-by-step procedure."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill includes no examples of separated state or of serialization."
+        "reason": "The text includes no worked example or sample case."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It says serialization applies only to real invariants and that instructions are no concurrency control, but names no limits of its own."
+        "reason": "It says to serialize only when one shared writer is a real invariant and that instructions are not concurrency control, but it names no other limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requests no tools and is set to run only when the owner invokes it, so it asks for no extra access."
+        "reason": "The skill declares no tools and asks for no tool access beyond reading its own guidance."
       }
     }
   },

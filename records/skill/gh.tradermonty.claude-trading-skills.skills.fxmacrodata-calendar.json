@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:01:23Z",
+    "pushedAt": "2026-12-18T17:06:13Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "16f3dfdd3c6b00a3bed2fb048a05254358a532fd"
+    "headSha": "fa9ab28e120c30fc72fe82be16e2f287a3bc137b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/205491838?u=41df78f57486831de64c329f7b814e07202f0548&v=4",
   "itemLastCommit": "2026-12-07",
@@ -38,7 +38,7 @@
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 1600,
-    "sentiment": 0.65,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 206,
@@ -52,7 +52,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3400,
+    "installs": 3500,
     "testsShipped": false,
     "readMinutes": 16,
     "toolClasses": 0
@@ -63,20 +63,20 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the economic calendar capability by fetching release timing, and adds a data quality gate and a specific API source that the plugin does not name."
+    "reason": "It adds macro event timing for trade planning, which the listed repository capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.63,
+        "points": 4.67,
         "max": 10
       },
       {
@@ -180,14 +180,14 @@
     "github"
   ],
   "summary": {
-    "text": "Fetches macro release-calendar events from the FXMacroData API for USD and other currencies, with tier filters and data quality checks, so trade plans can account for timing of CPI, NFP and central-bank decisions.",
+    "text": "Fetches macro release-calendar events such as CPI and NFP from the FXMacroData service to time trades and filter high-impact event risk, treating failed data checks as an unresolved risk state.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "133723956e7e2c5e5ec081d7ac385d7afb6af7988e7ba9d8a679dd41d21da854",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "16f3dfdd3c6b00a3bed2fb048a05254358a532fd",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "fa9ab28e120c30fc72fe82be16e2f287a3bc137b",
   "instructionHash": "86718572522c94e9c76de51672da809310636f01ad83dd2bd1a0eb2b996e77b9",
   "kind": "skill",
   "frontmatterFields": [
@@ -246,7 +246,33 @@
   "copyFrom": {
     "repository": "tradermonty/claude-trading-skills",
     "path": "skills/fxmacrodata-calendar",
-    "commit": "16f3dfdd3c6b00a3bed2fb048a05254358a532fd"
+    "commit": "fa9ab28e120c30fc72fe82be16e2f287a3bc137b"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states it should run before CPI, NFP, GDP, PCE, PMI and central-bank decision windows."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow with a run command, result review and trade plan adjustments."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows one command line but no sample output or response."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It explains the key requirement, keyless warnings, exit codes and the rule that non-empty warnings mean timing review only."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs network access to one API, an optional key variable and its own script, which matches the task."
+      }
+    }
+  }
 }

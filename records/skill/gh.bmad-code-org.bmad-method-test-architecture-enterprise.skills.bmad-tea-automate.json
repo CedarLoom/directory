@@ -55,7 +55,7 @@
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6200,
+    "installs": 6500,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -63,20 +63,20 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds test generation that the plugin does not cover, though its run and repair step resembles the plugin's build and fix flow."
+    "reason": "Shares the run and fix flow for changes, since it executes new tests and repairs confirmed test defects, but adds test scaffold generation that CedarLoom does not describe."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 73.56,
+    "total": 73.63,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.42,
+        "points": 5.49,
         "max": 10
       },
       {
@@ -177,17 +177,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Generates acceptance test scaffolds before implementation in red mode or expands coverage of implemented code in expand mode, then runs the new tests and repairs confirmed test defects.",
+    "text": "Generates acceptance test scaffolds before implementation in red mode, or extra tests for implemented code in expand mode, then runs the new tests and repairs confirmed test defects. Triggered by requests to expand coverage or write acceptance tests.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "aedf939fbc67e317d539968ba319008180898e4781db1db0403aba78228280c0",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "bd8a25f701103bd2e4804068477f20ce35aa2599",
   "instructionHash": "1276b431086a91cec0177f7f0a82cb0c8ffd35de20a645adbf2318a27a7b33be",
   "kind": "skill",
@@ -247,27 +246,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and activation text list trigger phrases such as wanting expanded coverage or doing acceptance-first test work."
+        "reason": "The description lists trigger phrases for expanding coverage, automating tests, acceptance tests and ATDD."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it defines ordered step files for create, resume, validate and edit modes, each with a clear procedure."
+        "reason": "Activation, then create, validate and edit modes each follow an ordered sequence of step files."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "it lists trigger phrases but gives no worked example of a generated test or a run."
+        "answer": "no",
+        "reason": "The skill contains no worked examples, only trigger phrases and procedural steps."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it says validate never repairs and edit never auto repairs, but it does not name broader risks of generated tests."
+        "reason": "It states that validate never repairs and edit never auto-repairs, but gives no explicit list of risks or boundaries."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it runs scripts, may run an installer on approval and edits test files, which is more than reading alone would need."
+        "reason": "It runs uv scripts, may run an npx installer and repairs tests automatically, which goes beyond reading files for its task."
       }
     }
   }

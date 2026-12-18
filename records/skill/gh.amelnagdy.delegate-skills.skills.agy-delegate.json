@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 7200,
+    "installs": 7300,
     "testsShipped": false,
     "readMinutes": 56,
     "toolClasses": 0
@@ -82,18 +82,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Shares the idea of handing work to a separate worker and reviewing its diff, but targets the Antigravity CLI and leaves pull requests, checks and merges out of scope."
+    "reason": "It adds delegation to an outside Antigravity implementer, while sharing the diff review and commit steps with CedarLoom's review and worker flows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 72.66,
+    "total": 72.68,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.62,
+        "points": 5.64,
         "max": 10
       },
       {
@@ -223,13 +223,13 @@
     "github"
   ],
   "summary": {
-    "text": "Delegates a bounded coding task to the Google Antigravity CLI as a background implementer, then has the orchestrator review the diff and make the commit itself.",
+    "text": "Hands a bounded coding task to the Google Antigravity CLI as a background implementer, then has the orchestrator review the diff and commit the result itself.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "648ee1e03cbb98d4695f7c623c28339b6b77cc447876eb091c9a83f979b44292",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "95c946b594094910991c54775680afa224434c222e501450562fdc29d086ce80",
   "kind": "skill",
@@ -355,6 +355,32 @@
     "commit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The body says when to use it, names the phrasings that trigger it and lists when not to use it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives five numbered steps covering the brief, dispatch, waiting, review and landing."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command invocations with flags, but it has no complete worked example from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names prerequisites, the headless permission denial behaviour, the MCP limits and the cases where not to use it."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell and git access to run the helper and commit, and it can opt into broader permission flags, though the defaults stay narrower."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

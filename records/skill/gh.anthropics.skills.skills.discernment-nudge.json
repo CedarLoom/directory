@@ -14,7 +14,7 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T17:29:03Z",
+    "pushedAt": "2026-12-17T21:38:31Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "c82f95bc9d46711013adb11f692bcd915f559ce0"
@@ -37,10 +37,10 @@
   ],
   "signals": {
     "stars": 210000,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 24000,
-    "sentiment": 0.3,
+    "adoption": 25000,
+    "sentiment": 0.4,
     "release": false,
     "nameValid": true,
     "descriptionLength": 983,
@@ -54,7 +54,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 26000,
+    "installs": 27000,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -66,18 +66,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a reflection step to answers in general, which the Directory's CedarLoom capabilities do not cover, since they focus on change risk, review and GitHub workflow."
+    "reason": "It shares no capability with the plugin's session rules, review flows or watcher, and instead adds reflection questions to answers in ordinary chat."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 74.65,
+    "total": 74.7,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.31,
+        "points": 7.36,
         "max": 10
       },
       {
@@ -179,16 +179,17 @@
   },
   "provenance": [
     "anthropic-marketplaces",
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Adds two or three follow-up questions after substantive answers to help users check key facts, probe assumptions and notice missing context, skipping trivial lookups, code and creative work.",
+    "text": "Adds two or three short follow-up questions after a substantive answer the user may act on, to help them check facts, probe assumptions and notice missing context, at most once per conversation.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "c4cb67ddc46975b5446aaf1a3977461681c0e5af8e09820f5e94076c54ea10c7",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
   "instructionHash": "dc0a2bba6eee612acf503dc42088740b2896722c58f098737bdbb4c7b9ca2b57",
   "kind": "skill",
@@ -230,5 +231,31 @@
     "path": "skills/discernment-nudge",
     "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It clearly lists the kinds of answers that qualify, such as advice, drafted plans, estimates and factual claims, and names the cases where it should be skipped."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a clear procedure of invoking the skill before finalizing, appending two or three tied questions, and offering the nudge only once per conversation."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "The visible text gives examples such as a Friday deadline and a Roth IRA question, but the rest of the file is cut off, so more examples may exist."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its boundaries in detail, including creative writing, code the user will run, simple lookups and requests to verify or cite, plus the once per conversation rule."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The skill only shapes the wording of a reply and asks for no tools or outside access beyond what that task needs."
+      }
+    }
+  }
 }

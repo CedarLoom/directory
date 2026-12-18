@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T19:54:49Z",
+    "pushedAt": "2026-12-18T18:05:18Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v5.3.9",
@@ -76,12 +76,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares no capability with the listed ones and adds a framework-specific migration guide for Bootstrap upgrades beside them."
+    "reason": "It covers a framework migration that none of the plugin's workflow capabilities address, though it shares the plugin's stepwise, checklist-driven approach."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 82.86,
     "parts": [
@@ -217,13 +217,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides a project through a two-stage migration from Bootstrap 4 to Bootstrap 6, covering the v4 to v5 steps for dependencies, Sass, JavaScript data attributes and class names. The v5 to v6 stage is handed to a separate skill.",
+    "text": "Guides a project through the first of two Bootstrap upgrades, from Bootstrap 4 to Bootstrap 5, covering dependencies, Sass, JavaScript and class renames, then hands off to a separate skill for the Bootstrap 5 to 6 step.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "82cc84bd7f4ca3c48f7684482c644afea2a149d8e08e93332bed5ad7b3a69893",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "6258ed42f4e6cead9ab50631f35c8c5132552412",
   "instructionHash": "290748415f595ef58159f07d8783df012238ad25259e0362ed2dad3322bf8078",
   "kind": "skill",
@@ -279,27 +279,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening section state that it applies when upgrading from Bootstrap 4 or jumping two major versions."
+        "reason": "It states it applies when upgrading from Bootstrap 4 or jumping two major versions."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow with checklist stages and ordered procedures for dependencies, Sass, JavaScript and classes."
+        "reason": "It gives an ordered, numbered procedure with a checklist and a search step after each stage."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code snippets for npm commands and JavaScript constructors plus tables mapping old names to new ones."
+        "reason": "It includes npm commands, before and after code snippets and rename tables."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It warns that skipping the middle stage fails, that breakpoint changes apply silently and that browser support floors have changed."
+        "reason": "It names pitfalls such as the silent breakpoint shift, the lack of a direct v4 to v6 path and removed jQuery interfaces."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "The frontmatter sets no tool restriction, so it inherits every tool, although its searching and editing tasks need only file access."
+        "answer": "yes",
+        "reason": "It only calls for codebase searches and package install commands, which match the migration task."
       }
     }
   },

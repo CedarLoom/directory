@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-09T17:01:01Z",
+    "pushedAt": "2026-12-18T18:28:43Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.18.0",
-      "date": "2026-12-09"
+      "tag": "v1.18.1",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "0a7dacd87a6785c8b842f3edf3110af2bccf256c"
+    "headSha": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1342004?v=4",
-  "itemLastCommit": "2026-12-09",
+  "itemLastCommit": "2026-12-18",
   "popularity": [
     {
       "signal": "stars",
@@ -57,7 +57,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 640000,
+    "installs": 650000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -76,14 +76,14 @@
     "google-cloud"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Scaffolds agent projects from framework templates, a different job from repository setup, and it adds no working rules, review flow or watcher of its own."
+    "reason": "It shares the template-based project setup that the repository setup capability provides, but it is specific to agents-cli agent projects and their Google framework templates."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.39,
     "parts": [
@@ -187,48 +187,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 87.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "Scaffolds, enhances and upgrades agents-cli projects from framework templates for building AI agents on Google Cloud. It covers choosing a template, adding a manifest to existing agent code and merging newer template versions into a project.",
+    "text": "Creates, enhances and upgrades agents-cli projects from a framework template for AI agents on Google Cloud. It covers template choice, the project manifest, deployment wiring and handoffs to the related workflow and deploy skills.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "be5c57afdd986c59f01efb32eb4275ec0e04bffdd8c24c73d3f593ae7f8f13b7",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "promptVersion": 9,
+    "sourceHash": "4dc3bc353cf9df7c46b13c0157db64547b9639bebe3ec1d8076e5b093f85256e",
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
-  "instructionHash": "1c8169a17883e97a8adea1c689f07e418f3d79ee450871dc25f808081061a703",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+  "sinceLastRating": {
+    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "c4b0851240648e591dad769f115f70bfe0a89f079370dd4f63ed52fd23d7c3a8",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -272,7 +257,7 @@
   "copyFrom": {
     "repository": "google/agents-cli",
     "path": "skills/google-agents-cli-scaffold",
-    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c"
+    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
   },
   "flagLines": [
     {
@@ -280,54 +265,5 @@
       "file": "SKILL.md",
       "line": 35
     }
-  ],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "the skill states clearly that it applies when scaffolding a designed agent, bringing an agent under agents-cli or upgrading a template."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "it gives a numbered procedure for creating, enhancing and upgrading a project, with a done condition."
-      },
-      "examples": {
-        "answer": "partly",
-        "reason": "it shows exact commands and flags inline, but it gives no complete worked example from start to finish."
-      },
-      "limits": {
-        "answer": "partly",
-        "reason": "it names several caveats such as rejected flags and dependency gaps, but it has no dedicated limits section."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "it needs only the agents-cli binary, shell commands for scaffolding and the Skill tool for hand-offs, which matches its task."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.542Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "Written in plain imperative prose without shouting, role-play or threats. The one leftover developer comment marks a temporary workaround for a tool gap rather than a model limit."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "Steps, flags and the done condition agree with each other and with the description. Spec placement is described the same way in each place."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Most content is operational and needed, but step three packs many long flag and workaround details into one dense paragraph. Some of that could move to a reference file."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers such as scaffolding a project, bringing an existing agent under the tool and upgrading a template. It adds template choice and enhance procedures the agent would not know otherwise."
-      }
-    }
-  }
+  ]
 }

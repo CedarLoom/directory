@@ -57,7 +57,7 @@
     "stepCount": 17,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 5100,
+    "installs": 5200,
     "testsShipped": false,
     "readMinutes": 31,
     "toolClasses": 0
@@ -74,18 +74,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the pull request step with the capability that opens and tracks GitHub pull requests, and adds a one-shot commit of every current change with a generated message."
+    "reason": "It shares the pull request opening step with the plugin's flow for opening GitHub pull requests, and it adds a standalone commit of all changes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 67.56,
+    "total": 67.58,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.17,
+        "points": 5.19,
         "max": 10
       },
       {
@@ -189,13 +189,13 @@
     "github"
   ],
   "summary": {
-    "text": "Commits all current changes on the current branch in one commit with a generated message, and can optionally push and open or refresh a pull request.",
+    "text": "Commits all current changes on the branch in one commit with a generated message, and can push or open a pull request when asked. It runs only on the user's request, and it never merges, forces or rewrites history.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "c7af4f47a703d7ff5b1119adb72e3312c6276a1275515ace696f5037c6cfae2f",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "9d800cef5477b522a7647c18ad91cb7bb421f05c9455d16069dd4c7645c0fe06",
   "kind": "skill",
@@ -248,27 +248,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it runs only when the user asks, through the command or in words, to commit all current changes."
+        "reason": "It states that it runs only when the user asks through the slash command or in words to commit all current changes."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The workflow gives numbered steps from 0 to 8, covering scope, branch choice, checks, the commit and optional push and pull request."
+        "reason": "It gives numbered workflow steps, from finding the repositories in scope through committing, pushing and opening pull requests."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It lists argument forms and sample phrases such as commit everything, but shows no worked run with output."
+        "reason": "It lists argument forms such as dry-run, push and session, but the shown text includes no worked example of a full run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its stops, refuses history rewriting, forced pushes and merges to the default branch, and limits amend to one rule."
+        "reason": "It names limits such as stopping on interrupted git operations, refusing main with push options, and never merging or forcing."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs git and, with push or pr arguments, push and GitHub pull request actions, which goes beyond a plain commit though these are gated by arguments."
+        "reason": "It needs git and the GitHub command line for pull requests, which fits the task, but pushing and branch changes go beyond a pure commit."
       }
     }
   }

@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 680,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 100,
     "sentiment": 0.6,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1200,
+    "installs": 1300,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 2
@@ -91,18 +91,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares the check and repeat idea with the build and fix flow, but adds screen recording and visual judging that CedarLoom does not provide."
+    "reason": "It adds screen and video recording with visual pass criteria, which sits beside the plugin's review and monitoring capabilities rather than duplicating them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 66.49,
+    "total": 66.6,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.26,
+        "points": 3.37,
         "max": 10
       },
       {
@@ -232,13 +232,13 @@
     "github"
   ],
   "summary": {
-    "text": "Records a running UI, game, animation or generated video, judges the recording against plain-language pass criteria, and iterates with before and after proof. The loop only observes, and the agent applies the fixes between passes.",
+    "text": "Records a running UI, web page, desktop window, game or generated video, judges the recording against plain-language pass criteria, and renders before and after MP4 and GIF proof when it passes.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "d7aa5e6a9b385a6f5c125b2a82ea4be8afe95ce434334b6bf8572dc17d89bbde",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "2dd13c14527333960f5dae501d7289cb59958a8872438f773a0fcbb933fa661e",
   "kind": "skill",
@@ -348,6 +348,32 @@
     "commit": "f1317c8fe64744a606c31867b05fbbe3144268c6"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the opening section name the case of a visual change that needs checking."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a start, apply fixes, iterate cycle with a command for each step."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It shows sample pass criteria and a command for each loop type."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It explains that the loop only observes and that replays keep comparisons fair, but it does not list failure cases or what the recording misses."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Bash is broad, though the task only needs the watch-skill command and reading files."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

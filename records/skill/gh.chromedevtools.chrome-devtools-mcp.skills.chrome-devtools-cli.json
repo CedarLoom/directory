@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:35:19Z",
+    "pushedAt": "2026-12-18T13:00:55Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "chrome-devtools-mcp-v1.16.0",
-      "date": "2026-12-09"
+      "tag": "chrome-devtools-mcp-v1.17.0",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "0116ba240d85927f6ae3e571a4b2b368f2b6b4eb"
+    "headSha": "a14ac44b81cbfbdd98be13913bcfa86859a15a2c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11260967?v=4",
   "itemLastCommit": "2026-10-14",
@@ -74,14 +74,14 @@
     "puppeteer"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the browser automation and DevTools debugging ground of the Directory's capabilities, but it is a standalone CLI reference rather than a workflow or agent orchestration layer."
+    "reason": "It adds direct browser control from the terminal, which none of the listed capabilities provides, though it could support the build or watcher flows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 83.17,
     "parts": [
@@ -220,13 +220,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Chrome DevTools CLI skill for driving the browser from the terminal. It covers page listing, snapshots, clicks, form fills, navigation, emulation, performance traces, heap snapshots and network inspection.",
+    "text": "Teaches an agent to drive Chrome from the terminal with the chrome-devtools CLI, covering page navigation, clicks and form fills, snapshots, emulation, performance traces, network requests and heap snapshots.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "70b7efc267ce711cfda528ec02329853c2d4ce962301fa01ecac835f3b90b69d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a878bcad39584337e055778353246820deafa7c0",
   "instructionHash": "4c0c462208697cd24f63758a4f3ca405b6fd1b7cc18d0a9dd6bb3b263239ad50",
   "kind": "skill",
@@ -771,27 +771,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states it is for writing shell scripts or running commands to automate browser tasks via CLI."
+        "reason": "The description and opening section state plainly that the skill applies to browser automation through the CLI."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an AI workflow with execute, inspect and act steps and a command usage pattern."
+        "reason": "The AI Workflow section gives numbered steps for executing, inspecting and acting on a page."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes command examples and a snapshot example."
+        "reason": "It includes a snapshot example and many command examples for input, navigation, emulation and performance."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes file access defaults and a restriction flag, but does not name clear limits on risky actions."
+        "reason": "It notes that emulate calls reset earlier settings and explains the file access flag, but it names no wider risks or failure cases."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell and browser control, which fits its task, but the default of full filesystem access is broader than needed."
+        "reason": "Full filesystem access is on by default, so file saving and uploads can reach any path unless the owner turns the flag off."
       }
     }
   },

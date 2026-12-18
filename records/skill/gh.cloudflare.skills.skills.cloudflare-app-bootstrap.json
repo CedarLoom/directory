@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:44:01Z",
+    "pushedAt": "2026-12-17T18:34:58Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
+    "headSha": "632f781b4a1f889050af7dbf70e83375135ba1ad"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-11-06",
@@ -36,10 +36,10 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0.03,
+    "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 390,
-    "sentiment": 0.45,
+    "adoption": 400,
+    "sentiment": 0.5,
     "release": false,
     "nameValid": true,
     "descriptionLength": 331,
@@ -53,7 +53,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 35000,
+    "installs": 37000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -68,20 +68,20 @@
     "workers"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Sets up a project's agent instructions and checks, much like CedarLoom's repository setup, but focuses on Cloudflare bindings, secrets and local dev verification."
+    "reason": "Covers app-level Cloudflare setup, while the plugin's repository setup, review and watcher flows stay separate, sharing only project configuration work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.7,
+        "points": 7.78,
         "max": 10
       },
       {
@@ -212,14 +212,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Sets up a Cloudflare Workers app with its bindings, secrets and initial data, then checks a real local request works. It defers project creation to other skills and reports what stays unverified.",
+    "text": "Guides an agent through connecting a Cloudflare Workers app's bindings, secrets and initial data, then checking that a first local request really runs. Used after the project exists.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "0ee012e7b000f96249d14d56c97a60218de53475daa717bb03d5d80b6edc6015",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
   "instructionHash": "1bd3e9c46c9f446324d0f4191b2b21c4304c0097fa96c9debbef2414116b5622",
   "kind": "skill",
   "frontmatterFields": [
@@ -293,32 +293,32 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/cloudflare-app-bootstrap",
-    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
+    "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body state it is for app setup after the project exists and name the skills to use for other tasks."
+        "reason": "It states clearly that it applies after the project exists and names the skills to use for creating the project instead."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The body gives an ordered procedure from inspecting the project through connecting bindings, resolving secrets and verifying the first request."
+        "reason": "It gives an ordered procedure from inspecting the project through connecting resources and secrets to verifying a request."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It names concrete commands such as wrangler types and d1 migrations apply but gives no worked example run."
+        "reason": "It names exact commands such as wrangler types and d1 migrations apply but gives no worked example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It notes unverified parts when credentials or local services are missing and says to continue to deployment only when the task requires it."
+        "reason": "It names limits such as local secrets not reaching deployed Workers and requires reporting what remains unverified."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs shell and Wrangler or cf commands plus Git ignore edits, which fit the task, though the scope of remote commands is broad."
+        "answer": "yes",
+        "reason": "Running installs, type generation, dev servers and optional login needs shell access that the setup task requires."
       }
     }
   },

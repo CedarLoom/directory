@@ -41,7 +41,7 @@
     "stars": 33000,
     "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 2000,
+    "adoption": 2100,
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
@@ -83,12 +83,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Gmail forwarding to the Google Workspace CLI, a area CedarLoom does not cover, since CedarLoom handles GitHub repositories, pull requests and agent workflows."
+    "reason": "Adds a Gmail forwarding command from the Google Workspace tool, a mail action the listed agent, repository and session duties do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74.85,
     "parts": [
@@ -221,16 +221,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Forwards a Gmail message to new recipients through the gws command line tool, with options for CC, BCC, a note, extra attachments and saving as a draft.",
+    "text": "Forwards a Gmail message to new recipients through the gws command line tool, with options for a note, copies, extra files, HTML bodies and drafts.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "e74c4bae87a3c405b8f568337792251a3f5ab442825fe667eb1cc3f1aa69e2ea",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a03c82b813732736e64d62910fd98f48b01a40c7",
   "instructionHash": "b2c2907afa1ba302410a7d8e34208ae64cf243050e32bf8af1d3f7e1f0e5a9cd",
   "kind": "skill",
@@ -326,27 +327,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The description and usage section state that the skill forwards a message to new recipients, with the required flags shown."
+        "answer": "partly",
+        "reason": "The text gives a one-line description and a usage line but does not say when forwarding is the right choice over other mail commands."
       },
       "steps": {
         "answer": "partly",
-        "reason": "Usage and a flag table are given, but there is no step-by-step procedure beyond running the command."
+        "reason": "It lists the command and its flags but gives no ordered procedure for forwarding a message."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Seven command examples cover plain forwards, notes, HTML bodies, CC, attachments, dropped original attachments and drafts."
+        "reason": "It gives seven command examples covering notes, copies, attachments, HTML bodies and drafts."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The tips state the 25MB combined attachment limit and that inline images are dropped in plain-text mode."
+        "reason": "It names the 25MB limit on combined attachments and notes that inline images are dropped in plain-text mode."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs only the gws binary, but sending mail from the owner's account is a broad permission that the text does not scope further."
+        "answer": "yes",
+        "reason": "It needs only the gws binary and the send path, which matches the task of forwarding a message."
       }
     }
   },

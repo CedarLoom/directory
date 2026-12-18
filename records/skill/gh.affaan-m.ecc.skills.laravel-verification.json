@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-08-12",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 8100,
+    "installs": 8200,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the pre-merge checks of the build, review and fix flow and the dependency auditing, but adds Laravel-specific commands for linting, migrations and queues."
+    "reason": "It shares the pre-merge build and check flow that the plugin runs, but it is a fixed Laravel command list rather than a risk-based review."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.78,
+        "points": 5.79,
         "max": 10
       },
       {
@@ -193,14 +193,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides a Laravel project through verification before merge or deploy; environment and Composer checks, linting, static analysis, tests with coverage, dependency audit, migration review and queue checks, run in sequence.",
+    "text": "Verification checklist for Laravel projects covering environment, Composer, lint, static analysis, tests with coverage, dependency audit, migrations, cache builds and queue health before a merge or deploy.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "e4f079145c68eab5f77431a15ea7348051e70edea9eaf6ce7bc9a99321886b3e",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
   "instructionHash": "c472e0fad63143d5756dc08c93e101ec9e3431c7f27e9fb5bf0c1311cb9ba8c6",
   "kind": "skill",
   "frontmatterFields": [
@@ -495,32 +495,32 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/laravel-verification",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text opens with a clear list of moments to run it, such as before a pull request or a pre-deploy check."
+        "reason": "It says to run it before opening a pull request, after major refactors and before staging or production deploys."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives seven ordered phases, each with the exact commands to run and the outcome to check."
+        "reason": "It lists sequential phases from environment checks through queue health, each with commands."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a minimal flow and a CI-style pipeline that show the commands run in order."
+        "reason": "It gives a minimal flow and a CI-style pipeline as command sequences."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It warns that the queue test job must run only on non-production environments, but it does not name other limits of the checks."
+        "reason": "It notes Psalm as an alternative and restricts the job dispatch test to non-production, but names no other risks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Running the checks needs shell access, but the active queue step dispatches and processes a job on staging, which goes beyond read-only checks."
+        "reason": "It names no tool list, and its steps run shell commands, including dispatching a job and running a worker on staging."
       }
     }
   }

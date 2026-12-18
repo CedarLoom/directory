@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the delegate, review and commit flow with the per-issue worker and fresh diff review, but adds a headless Kimi relay with session resume for rework."
+    "reason": "Shares CedarLoom's diff review and one-worker-per-task delegation, but sends the implementation to an external Kimi CLI session instead."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "Hands a bounded coding task to the Kimi Code CLI as a background implementer, then reviews its diff, reruns the gates and commits the work itself.",
+    "text": "Hands a bounded coding task to the Kimi Code CLI as a background implementer, then reviews its diff and commits the result itself.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "fded3ee3aaef621b1eee37e276733bdbdb4363ee6e45d6094ac5491da6075d7d",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "2a42c9bf9e0d007f0a77424cfe566ac80127d9d4d7194df9d9d9274bc78f2f26",
   "kind": "skill",
@@ -343,32 +343,6 @@
     "commit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
   "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The description and body list trigger phrasings and also name the cases where delegation is not wanted."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "The loop has five numbered steps covering brief, dispatch, waiting, review and landing."
-      },
-      "examples": {
-        "answer": "partly",
-        "reason": "It gives shell command lines for dispatch and option choices but no full worked example run."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It names when not to use the skill, the need for an installed and authenticated CLI, and the lack of a read-only mode."
-      },
-      "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs shell and file access plus commit rights, which fit the task, but it also launches an external CLI with full write permission in auto mode."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

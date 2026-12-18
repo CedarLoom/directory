@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T16:19:53Z",
+    "pushedAt": "2026-12-18T16:41:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.8.1",
       "date": "2026-12-11"
     },
     "archived": false,
-    "headSha": "9ae36aca3a71f78928dac840468d507785d843b3"
+    "headSha": "352d8da049f565b261fb0d9c90e52542358e51be"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/187630752?v=4",
   "itemLastCommit": "2026-09-01",
@@ -87,14 +87,14 @@
     "security-automation"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It shares the code audit capability, but adds exploit-validated findings from the separate Strix tool beside it."
+    "reason": "Adds exploit-validated security scanning of whole repositories, which the diff review and pull request follow-up capabilities do not perform."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -204,14 +204,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides a white-box security review of a codebase with the Strix tool, which reads the source and tries live exploits so each reported issue has a proof-of-concept. It covers injection, access control, secrets and logic flaws.",
+    "text": "Runs the Strix AI penetration tester on a codebase to read its source, exploit suspected flaws in a sandbox and report only issues with a working proof-of-concept, covering injection, access control and secrets.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "c76a18e2b6ba74c0abd2ef6af4a674d3e0fbce555c4d8e5b38e54b8c13a4f3fb",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "9ae36aca3a71f78928dac840468d507785d843b3",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "352d8da049f565b261fb0d9c90e52542358e51be",
   "instructionHash": "c07944bcd22920b4d0471fb69fabbefb2c62b9e1eb2e8c673ff17f04a2386641",
   "kind": "skill",
   "frontmatterFields": [
@@ -292,32 +292,32 @@
   "copyFrom": {
     "repository": "usestrix/strix",
     "path": "skills/find-security-vulnerabilities-in-code",
-    "commit": "9ae36aca3a71f78928dac840468d507785d843b3"
+    "commit": "352d8da049f565b261fb0d9c90e52542358e51be"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text names trigger requests such as security-scan, security-review or audit of code, a repo or a pull request."
+        "reason": "The skill states it is for requests to security-scan, security-review or audit code, a repo or a pull request for vulnerabilities."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a run procedure, then how to read the output and how to fix and re-verify."
+        "reason": "It gives numbered run commands, a scoping approach and a sequence for reading results and handing off fixes."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes runnable command lines for a local tree, a GitHub repo, a monorepo and a diff-only scan."
+        "reason": "It includes several concrete command lines, including a scoped run with an instruction text."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It warns that exit 0 is not proof of a clean codebase, that static-only findings are unconfirmed and that a budget cap leaves paths unreviewed."
+        "reason": "It states that exit 0 does not mean the codebase is clean, that static-only findings are unconfirmed and that the scan is not exhaustive."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It mounts the local path writable and runs exploits in a sandbox, which is more than reading code needs but fits the task."
+        "reason": "It mounts local paths writable and needs Docker and an LLM key or managed cloud login, which goes beyond a read-only review."
       }
     }
   }

@@ -57,7 +57,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 330,
+    "installs": 350,
     "testsShipped": true,
     "readMinutes": 42,
     "toolClasses": 0
@@ -81,13 +81,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 67.56,
+    "total": 67.64,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.56,
+        "points": 1.64,
         "max": 10
       },
       {
@@ -191,13 +191,13 @@
     "github"
   ],
   "summary": {
-    "text": "Runs Codex and Claude Code on the same task in separate git worktrees, then has a third CLI, Antigravity, review both patches through a read-only profile. The owner then decides which changes, if any, to apply.",
+    "text": "Runs Codex and Claude Code on the same task in separate worktrees to produce competing patches, then has a read-only third CLI review both and suggest which changes to take.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "b1146e8e7c3749c2b0ec2f264326ef31444f5946650d61af83b8c6ca7d3b7433",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "2a02a209f485fb74c3f65a6ab64cd87f6bb9f14970a420a03fc1f4101071eb63",
   "kind": "skill",
@@ -383,5 +383,31 @@
     "path": "skills/reverse-cross-review",
     "commit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it states that it applies when the user wants competing patches and a suggestion on which changes to take."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a numbered procedure from pinning the task through collection, review, intake and verification."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "it includes no example runs, inputs or outputs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names cooperative containment limits, same-user drift risk, and the blockers that stop a run."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it needs local CLI launches, Git worktrees and host patch application, which exceeds the reviewer's read-only access."
+      }
+    }
+  }
 }

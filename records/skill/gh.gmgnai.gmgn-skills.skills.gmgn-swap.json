@@ -35,8 +35,8 @@
     }
   ],
   "signals": {
-    "stars": 780,
-    "starTrend": 0.02,
+    "stars": 790,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 160,
     "sentiment": 0.5,
@@ -73,12 +73,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds on-chain token trading and order management, which the Directory's session rules, change-risk classes and GitHub workflow capabilities do not cover."
+    "reason": "It shares no capability with the plugin's repository tooling, since it trades on-chain tokens through the GMGN CLI and adds a separate trading surface."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -89,7 +89,7 @@
       },
       {
         "signal": "stars",
-        "points": 6.26,
+        "points": 6.28,
         "max": 10
       },
       {
@@ -214,13 +214,13 @@
     "github"
   ],
   "summary": {
-    "text": "Submits real on-chain token swaps, multi-wallet batch trades, limit orders and stop loss or take profit orders on Solana, BSC, Base and Ethereum through the GMGN API. It holds a private key and is meant for trades whose contract has already been settled.",
+    "text": "Submits token swaps, batch trades, limit and stop orders on Solana, BSC, Base and Ethereum through the GMGN CLI, and checks order status and gas prices. It hands buys that still need a pre-trade check to a separate skill.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "87b7b6dd7fb09335ba3d65e86ddf4753b965aedbeac91dcae9b265295f633bba",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a7aa99cc826962d833114aaa4a109772a9f070e6",
   "instructionHash": "53b7fcf33d71575f54f52eb5c6220673b26b080d957a68d2a074020239235ab5",
   "kind": "skill",
@@ -670,6 +670,32 @@
     "commit": "a7aa99cc826962d833114aaa4a109772a9f070e6"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly when to use it, and sends unchecked buys to the separate token buy skill first."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a config check, command forms and a status polling procedure before reporting a swap as done."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "The argument hint shows command forms, but the examples in the visible part are limited and the rest of the file is cut off."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names irreversible transactions, the IPv6 requirement, the lack of anti-MEV on Base and the lack of name resolution for buys."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the private key and network access for trading, which fits its task, but holding a signing key is broad access."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

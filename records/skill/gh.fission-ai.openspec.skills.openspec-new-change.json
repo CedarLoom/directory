@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:05:42Z",
+    "pushedAt": "2026-12-18T17:03:59Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.4.1",
@@ -75,14 +75,14 @@
     "specification"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the change-planning and spec-driven flow with the CedarLoom planning and work-tracking capabilities, but works only as a scaffold and does not build, review or ship code."
+    "reason": "Adds spec-driven change planning for projects that use OpenSpec, which CedarLoom does not provide, and it works alongside CedarLoom's own session and risk rules."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 90.96,
     "parts": [
@@ -218,13 +218,13 @@
     "github"
   ],
   "summary": {
-    "text": "OpenSpec skill that starts a new change in its experimental artifact workflow, creating the change scaffold and showing the first artifact's template before waiting for the owner's direction. It also handles store selection and project checks.",
+    "text": "Starts a new OpenSpec change through its experimental artifact workflow; it checks the project root, scaffolds the change directory, shows the status and the first artifact template, then waits for the owner before drafting anything.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "900c78101a9b9ccd2628c65f3840120e38f89268f114b42e9b50b7e61c3cc318",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0",
   "sinceLastRating": {
     "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
@@ -319,6 +319,32 @@
     "commit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states clearly that it applies when a user wants a new feature, fix or modification with a structured step-by-step approach, or says the trigger phrases."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered procedure from asking for input through status, first-artifact instructions and a stop point."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command forms and a store flag example, but it has no complete worked run of a change."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "Guardrails stop artifact creation, block invalid names and duplicate changes, and require user answers before any project setup or lifecycle action."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The allowed tools are limited to openspec commands, which matches the task of creating and reading a change."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

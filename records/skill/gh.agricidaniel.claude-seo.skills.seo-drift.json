@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 4700,
     "sentiment": 0.85,
@@ -57,7 +57,7 @@
     "stepCount": 13,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 8200,
+    "installs": 8300,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -75,18 +75,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a separate SEO baseline and comparison tool that none of the listed capabilities cover, though its before and after checks could sit beside deployment and pull request work."
+    "reason": "Its only overlap is with the plugin's audit capability, since both inspect page elements, while it adds stored baseline snapshots and change tracking over time for web pages."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 85.75,
+    "total": 85.77,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.79,
+        "points": 5.81,
         "max": 10
       },
       {
@@ -216,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "SEO drift monitor skill that captures baselines of on-page SEO elements for a URL, including titles, canonicals, headings, schema, Open Graph tags and Core Web Vitals. It later compares the page against that baseline to flag regressions by severity and stores the results locally.",
+    "text": "Captures baseline snapshots of SEO-critical page elements such as title, meta description, canonical, headings, schema and Core Web Vitals, then compares later page states against them to flag changes by severity.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "b465eb3bd7f6288d85e1d6cc0a957cc2c5e026871cca068502e26007320c0749",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
   "sinceLastRating": {
     "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
@@ -382,27 +382,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill lists trigger phrases and clearly names the situations where it applies, such as before and after a deployment."
+        "reason": "It lists trigger phrases and clear use cases such as deployment checks and investigating a traffic drop."
       },
       "steps": {
         "answer": "yes",
-        "reason": "each command has numbered steps and a stated execution sequence from validation through storage and output."
+        "reason": "Each command has numbered steps and the exact execution commands to run."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it gives typical workflows for pre and post deployment checks, ongoing monitoring and investigating a traffic drop."
+        "reason": "It includes typical workflows for deployment checks and ongoing monitoring."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it lists error handling cases and notes that Core Web Vitals need an API key, but it does not state its scope limits in full."
+        "reason": "It describes error handling and security rules, but it does not state limits on rule coverage or how accurate the checks are."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it runs only the project's bundled scripts and fetch pipeline, and it forbids direct HTTP calls such as curl."
+        "reason": "It needs page fetching through its validated script and local SQLite storage, and both are needed for the task."
       }
     }
   },

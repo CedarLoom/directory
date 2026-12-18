@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:35:16Z",
+    "pushedAt": "2026-12-18T06:00:16Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "03ee161f621d745fa84a4b88e935cebdbf446fd3"
@@ -38,7 +38,7 @@
     "stars": 50000,
     "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 5300,
+    "adoption": 5400,
     "sentiment": 0.55,
     "release": false,
     "nameValid": true,
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Both look at a repository to propose agent setup, though this one only reports and CedarLoom setup also applies the parts the owner picks."
+    "reason": "It shares the setup capability's goal of tailoring hooks, skills and checks to a repository, but only suggests them and writes no files."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.47,
     "parts": [
@@ -211,13 +211,13 @@
     "github"
   ],
   "summary": {
-    "text": "Reads a codebase and suggests tailored Claude Code automations such as hooks, subagents, skills, plugins and MCP servers, then prints a short report without changing any file.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Analyzes a codebase and suggests Claude Code automations such as hooks, subagents, skills, plugins and MCP servers matched to its tools and frameworks. It is read-only and outputs suggestions without changing any files.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "d9e48e5d1158f8eda927c6d178d47819f50ca0642d3c5b32bdb1c9085ae56d0b",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "03ee161f621d745fa84a4b88e935cebdbf446fd3",
   "instructionHash": "467a0166d5c56e91454f2da2c2e13cda6ef95bdceac209dd67f52278eb5f872d",
   "kind": "skill",
@@ -292,28 +292,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says to use it for automation suggestions, setup tuning and questions about which features to use."
+        "reason": "The description and the body both state clear triggers, such as asking for automation ideas or wanting to optimize a Claude Code setup."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Three phases analyze the codebase, generate suggestions per category and output a formatted report."
+        "reason": "It sets out three phases, covering codebase analysis, generating suggestions and producing a report, with commands for each."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes shell commands for detecting the project and tables that map codebase signals to suggestions."
+        "answer": "partly",
+        "reason": "It includes a report template and category tables, but no full worked example of a finished report."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that it is read-only and limits output to one or two items per category."
+        "reason": "It states that it is read-only, limits suggestions to one or two per category and says when to offer more."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It lists Read, Glob, Grep and Bash only, and says it creates or changes no file."
+        "answer": "partly",
+        "reason": "It asks for Read, Glob, Grep and Bash, and Bash grants broad shell access beyond the read-only analysis the skill describes."
       }
     }
   },

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.jaypokale.chisle._.chisle",
@@ -8,7 +8,7 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 78.04,
-      "stars": 1371,
+      "stars": 1379,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -37,7 +37,7 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Chisle is a plugin that cuts token use for coding agents such as Claude Code through terse answers, YAGNI-first code and compressed tool output, with published benchmarks.",
+      "summary": "Chisle is a Claude Code plugin that cuts token use by making answers terse, favouring minimal code and compressing tool output. It publishes benchmarks against other rulesets.",
       "agents": [
         "claude-code",
         "codex",
@@ -52,7 +52,7 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 75.26,
-      "stars": 1371,
+      "stars": 1379,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -81,14 +81,14 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Terse working mode for coding agents that cuts prose and code down to the essentials, applies a YAGNI-first ladder to code changes and limits the tool output the agent rereads each turn.",
+      "summary": "Switches the agent into a terse, minimal-code mode that drops filler from prose, follows a YAGNI-first efficiency ladder and limits how much tool output it reads, started by phrases such as chisle mode.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds an output style and code discipline mode that the plugin does not provide, with its own rules for prose, code and tool output."
+      "fitReason": "It adds terse prose and tool-output reduction beside CedarLoom's rules and workflow, sharing only its minimal-code and reuse-first ideas."
     },
     {
       "id": "gh.jaypokale.chisle.skills.chisle-audit",
@@ -97,9 +97,9 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 74.24,
-      "stars": 1371,
+      "stars": 1379,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T13:26:46Z",
       "archived": false,
@@ -126,13 +126,14 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Read-only one-shot audit of a file, diff or repo that ranks over-engineered code and bloated comments or docs by how much each cut would save.",
+      "summary": "One-shot, read-only audit of a file, diff or repo that ranks over-engineered code and bloated prose findings, biggest saving first, without changing anything.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the bloat review of code and docs with the maintenance pass capability, but adds a ranked report that covers code and prose together in one read-only pass."
     }
   ]
 }

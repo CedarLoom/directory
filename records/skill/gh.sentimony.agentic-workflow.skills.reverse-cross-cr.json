@@ -57,7 +57,7 @@
     "stepCount": 10,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 350,
+    "installs": 380,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -67,18 +67,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "shares per-task git worktrees and independent review of a diff with the plugin's worker and review capabilities, but adds a side-by-side comparison of two competing fix proposals."
+    "reason": "It shares CedarLoom's review and fix flow and its fresh-reviewer idea, since CedarLoom also reviews changes in a fresh subagent and sets the build, review and fix steps by risk class."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 68.64,
+    "total": 68.75,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.64,
+        "points": 1.75,
         "max": 10
       },
       {
@@ -182,13 +182,13 @@
     "github"
   ],
   "summary": {
-    "text": "Two separate agent CLIs each propose a fix in its own git worktree, then a read-only external reviewer compares the two patches, and the host applies only the chosen one and reruns checks on the new tree.",
+    "text": "Compares two independently proposed fixes from separate agent CLIs with a read-only external reviewer, then applies the chosen patch and runs fresh verification on the host.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "1a635ed5a7b792fe401fb21b79fa4e1f52f71e5015fb8c805cf3ab98dbac3a5f",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "fec49e9e646cfa6085ecf1a676ad83c348d1fb92",
   "instructionHash": "7a0cf4d30a8563239e2007fa6a16408355a4ba8f4bc5d7cac55688b0263d719a",
   "kind": "skill",
@@ -236,27 +236,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the triggers, namely a user asking two agent CLIs to propose patches for a task, finding or failed claim."
+        "reason": "It says to use it when the user asks two agent CLIs to propose patches for a task, accepted finding or failed verification claim."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered prepare, propose, compare and decide stages with clear transitions between them."
+        "reason": "It gives ordered prepare, propose, compare and decide stages with clear gates between them."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no worked example, sample command or sample output."
+        "reason": "The text includes no worked examples or sample inputs and outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names containment limits, a preference for no-network operation, stop conditions and the launcher profiles that writers and the reviewer require."
+        "reason": "It names cooperative containment, required launcher features, stop conditions and what the reviewer and writers may not do."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs write access in linked worktrees and launches external CLIs, which is scoped to one task but broader than read-only review."
+        "reason": "It needs Git worktrees, a launcher and several CLIs, but writers stay in their own worktrees and the reviewer is read-only."
       }
     }
   }

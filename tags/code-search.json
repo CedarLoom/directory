@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.cocoindex-io.cocoindex-code._.cocoindex-code",
@@ -8,7 +8,7 @@
       "owner": "cocoindex-io",
       "repo": "cocoindex-code",
       "score": 86.88,
-      "stars": 3018,
+      "stars": 3020,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -37,7 +37,7 @@
         "rust",
         "tree-sitter"
       ],
-      "summary": "Provides AST-based semantic code search for coding agents through a ccc skill that indexes a repository and searches it on demand. The index is kept up to date as the agent works.",
+      "summary": "Provides AST-based semantic code search over an indexed codebase, usable from the command line or by coding agents through a skill or MCP server.",
       "agents": [
         "claude-code",
         "codex",
@@ -81,14 +81,14 @@
         "tree-sitter",
         "vector-search"
       ],
-      "summary": "The skill teaches an agent to find code by meaning with the cix index, preferring cheap lookups such as definitions and references when a symbol name is known. It also covers symbol and file search, indexing and named servers.",
+      "summary": "Teaches an agent when and how to use the cix self-hosted semantic index for searching code by meaning, jumping to definitions and references, and managing indexing and servers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide."
+      "fitReason": "It adds semantic code search and cross-file navigation, which none of the listed capabilities cover, though its watcher and server settings touch on the watcher controls."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix-workspace",
@@ -126,14 +126,14 @@
         "tree-sitter",
         "vector-search"
       ],
-      "summary": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
+      "summary": "Guides an agent through cross-project research across the repos of a cix workspace, finding which repos matter, which code is the entry point and what to change. It loads only on explicit request.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover."
+      "fitReason": "It adds multi-repo search guidance and a per-repo fan-out sub-agent, which none of the plugin's own capabilities provide, though it shares the idea of per-repo investigation with the watcher."
     }
   ]
 }

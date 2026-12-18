@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T05:22:15Z",
+    "pushedAt": "2026-12-18T14:27:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "headSha": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 8000,
-    "starTrend": 0.37,
+    "stars": 8300,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 22000,
+    "installs": 23000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -74,25 +74,25 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a method for ordering sweeps and commit stacks, which the risk-based build and review flow does not cover."
+    "reason": "It shares the check-before-advancing idea with CedarLoom's build, review and fix flow, but adds ordering rules for sweeps and commit stacks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 69.76,
+    "total": 69.88,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.09,
+        "points": 7.15,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.73,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill tells an agent to split multi-step work, such as sweeps, migrations and runs of similar edits, into small units that each end in a checkable state. It also says to order commits and pull requests so each step proves itself to a reviewer.",
+    "text": "Skill for multi-step work such as sweeps, migrations and runs of similar edits, splitting it into small units that each end in a checkable state and ordering commits so the sequence shows its own proof to a reviewer.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "404f08e3a474cf5e91b7140b3f666922c2a558ac3af0b40e9e14fcedd2e384df",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "51534cf6ba81c69ebb734fb66478adc4409b9a31",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "9e96163f882f3d9450a116ad7567c189a986ac3a",
   "instructionHash": "6a87b7a0defaa4f859fc171cff2a98df0cf4f16d286c96ef77f4768d9a88403a",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,32 +264,32 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-sequence-verifiable-units",
-    "commit": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "commit": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description says to apply it to multi-step work and to how commits and pull requests are stacked."
+        "reason": "the description names multi-step work, sweeps, migrations and commit or PR stacking as the triggers."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "it gives an ordered procedure of known-good state, one change, check, then proceed, plus a delivery order for commits."
+        "answer": "partly",
+        "reason": "it gives a per-unit bracket procedure and a delivery order, but no detailed numbered steps."
       },
       "examples": {
-        "answer": "no",
-        "reason": "the text gives only general ordering patterns and no worked example of a sweep or migration."
+        "answer": "partly",
+        "reason": "it gives short examples such as failing test before fix and baseline before treatment, but no worked example."
       },
       "limits": {
         "answer": "no",
-        "reason": "the text names no limits, such as work that cannot be split or cases where a check is missing."
+        "reason": "it names no limits, risks or cases where the approach does not fit."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it requests no tool access in its header and only describes how to order work."
+        "reason": "it asks for no tool access beyond what the task needs, and its only setting disables automatic model invocation."
       }
     }
   },

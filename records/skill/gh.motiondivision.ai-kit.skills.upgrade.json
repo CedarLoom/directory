@@ -33,9 +33,9 @@
   ],
   "signals": {
     "stars": 170,
-    "starTrend": 0.09,
+    "starTrend": 0.11,
     "starsGained30d": 0,
-    "adoption": 29,
+    "adoption": 30,
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
@@ -50,7 +50,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 190,
+    "installs": 200,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -60,18 +60,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds animation library migration guidance, beside CedarLoom's reading of dependency changelogs."
+    "reason": "It drives a library migration from its docs step by step, where the dependency changelog reader only reports what a dependency changed and applies nothing."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 63.87,
+    "total": 63.94,
     "parts": [
       {
         "signal": "installs",
-        "points": 0.84,
+        "points": 0.91,
         "max": 10
       },
       {
@@ -201,13 +201,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides upgrades to the Motion animation library, including moves from framer-motion and GSAP and between Motion versions. It checks the installed version, searches the docs for the matching guide and follows it in order.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Guides upgrading the Motion animation library between versions, or migrating from framer-motion or GSAP, by searching its docs and applying the upgrade steps in order.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "4a45bedc5761a393d2bfee231178024f7e34086a8eb11df5a5b71ea83e4de584",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "293de53a125d2f1626a5a315fe33d99b0b5349a6",
   "instructionHash": "f0f473f20f77adab0b233260eaf00741a2b49fd604f7cf9a57799754f3c907a9",
   "kind": "skill",
@@ -250,28 +250,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says to use it when asked to upgrade or migrate between animation library versions."
+        "reason": "The skill states it applies when the user asks to upgrade, migrate or move between animation library versions."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives four steps from reading the installed version to swapping imports and removing the old package."
+        "reason": "It gives four numbered steps, from reading the installed version to swapping imports and removing the old package."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It names guide pages and an import swap, but gives no full worked example."
+        "answer": "no",
+        "reason": "It names search queries and an import change but gives no worked example of a migration."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It warns not to summarize the guide and not to install both packages, but names few other risks."
+        "reason": "It warns against summarising the guide and against installing both packages, but names no other limits or risks such as breaking changes."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only reads the package file and searches the docs, which is enough for its task."
+        "reason": "It needs the docs search tool and edits to the project's own packages and imports, which fits the migration task."
       }
     }
   },

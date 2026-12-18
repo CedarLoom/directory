@@ -12,14 +12,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T07:20:34Z",
+    "pushedAt": "2026-12-18T13:37:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.21",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "a8e3eb4361268077faa012fc8a9ccd7dd789f2d9"
+    "headSha": "ba53c52c6ebfe6fc7aeabd384e1a24a9f76b9d07"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6067714?u=263fd8c4c1dda349256475eeeeda265ab95c2095&v=4",
   "itemLastCommit": "2026-11-14",
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2000,
+    "installs": 2100,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -87,18 +87,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Runs a health check for a separate context-mode tool, which none of the Directory's capabilities cover."
+    "reason": "It checks an outside tool, context-mode, and shares no capability with CedarLoom's rules, flows, reviews or watcher."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 65.43,
+    "total": 65.5,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.93,
+        "points": 4,
         "max": 10
       },
       {
@@ -228,14 +228,14 @@
     "github"
   ],
   "summary": {
-    "text": "Checks that context-mode is installed and working, showing its health table and listing the fixes for any failed row.",
+    "text": "Runs the context-mode health check, shows its status table unchanged, and lists the fixes in order for any failed row.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "fcddf5601d09c63f35bdd3a3a38ea99be6c2aae1dde200a753f85a1a625e141b",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a8e3eb4361268077faa012fc8a9ccd7dd789f2d9",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "ba53c52c6ebfe6fc7aeabd384e1a24a9f76b9d07",
   "instructionHash": "01394d389e805cb7ca71640bb1f3cf3a952c2e7de15ca0f7673584755d1a41a9",
   "kind": "skill",
   "frontmatterFields": [
@@ -280,32 +280,32 @@
   "copyFrom": {
     "repository": "mksglu/context-mode",
     "path": "plugins/claude-code/skills/ctx-doctor",
-    "commit": "a8e3eb4361268077faa012fc8a9ccd7dd789f2d9"
+    "commit": "ba53c52c6ebfe6fc7aeabd384e1a24a9f76b9d07"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "It states that it checks whether context-mode is installed and working."
+        "answer": "partly",
+        "reason": "The description names the purpose of checking context-mode but gives no trigger for when to run the check."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It calls the doctor tool, shows its table unchanged and then lists the fixes for failed rows in order."
+        "reason": "It gives a clear procedure of calling the health tool, showing its table and listing fixes in order."
       },
       "examples": {
         "answer": "no",
-        "reason": "It gives no sample inputs or outputs."
+        "reason": "It includes no example of a table, a failed row or a fix list."
       },
       "limits": {
         "answer": "no",
-        "reason": "It names no limits or risks of the check."
+        "reason": "It names no limits, such as what the check cannot detect or what a fix might change."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It calls only the single doctor tool that its task needs."
+        "reason": "It asks only for the one health-check tool call that its task needs."
       }
     }
   },

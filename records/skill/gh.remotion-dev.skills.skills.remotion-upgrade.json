@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9600,
-    "starTrend": 0.11,
+    "stars": 9700,
+    "starTrend": 0.13,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 570000,
+    "installs": 580000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -62,14 +62,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares only the dependency focus with the Directory's changelog reading and adds a Remotion-specific upgrade procedure beside the Directory's capabilities."
+    "reason": "It covers dependency upgrades for one video framework, which none of the listed capabilities do, though it shares the dependency manifest work of the maintenance passes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 76.94,
+    "total": 76.96,
     "parts": [
       {
         "signal": "installs",
@@ -78,7 +78,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.94,
+        "points": 9.96,
         "max": 10
       },
       {
@@ -204,13 +204,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Upgrades Remotion and its related packages in a project, using the Remotion CLI when it is available or manual version alignment otherwise, then updates the installed Remotion skills.",
+    "text": "Upgrades Remotion and its related packages in a project to one matching version, using the Remotion CLI when it is installed or a manual package update otherwise, then refreshes the installed Remotion skills.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "7d27afde61c668b69812e1f9c8a97b5ccdbfef44606bf30e35a630810e545663",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -282,27 +282,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "partly",
-        "reason": "The name and heading state the task of upgrading Remotion, but no explicit trigger conditions are given."
+        "answer": "yes",
+        "reason": "The name and description state that it upgrades Remotion and related packages, which is a clear trigger."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps covering manifest inspection, the CLI or manual path, skill updates and a final diff review."
+        "reason": "It gives a numbered procedure covering manifest inspection, the CLI or manual path, skills update and a final diff review."
       },
       "examples": {
-        "answer": "no",
-        "reason": "It shows shell commands for the CLI and skill update but no worked example of a project upgrade."
+        "answer": "partly",
+        "reason": "It shows shell commands for the CLI and skills update, but no worked example of a full upgrade run."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It asks to preserve unrelated changes and workspace conventions, but it does not name the risks of a version change or the forced skill update."
+        "answer": "no",
+        "reason": "It names no limits or risks, such as breaking changes or failed lockfile updates, beyond preserving unrelated changes."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs a package manager and skill updates, which fit the task, but the --yes flag applies skill updates without a confirmation step."
+        "reason": "It needs shell and package manager access, and the skills update uses the yes flag, which skips confirmation prompts and is broader than a review would need."
       }
     }
   },

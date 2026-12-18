@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:56:55Z",
+    "pushedAt": "2026-12-18T17:52:18Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v7.1.0",
@@ -76,12 +76,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the session-start context loading that CedarLoom does for its working rules, since both make the agent follow a fixed workflow before acting."
+    "reason": "Both load working rules at session start and steer how the agent approaches each task before acting."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 82,
     "parts": [
@@ -220,13 +220,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "using-superpowers is a skill that tells an agent to check for and invoke relevant skills before any response, including clarifying questions, and points to platform-specific reference files for various coding harnesses. It also sets how user instructions rank against skills.",
+    "text": "Establishes how an agent finds and invokes other skills before any response, including clarifying questions, and defers to user instructions and to a parent task when dispatched as a subagent. Its rule to invoke any skill that might apply overlaps with CedarLoom's session-start working rules.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "b6ec03eb4404b442c1dd5912aacf9071940b242f0be06d06fb2c834c52b78e99",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "a78f8daa5bc295e19399330df3f3c555c46a5704613e2559d9ce804578912b7c",
   "kind": "skill",
@@ -270,27 +270,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states clearly that it applies when starting any conversation and before any response."
+        "reason": "it states clearly that it applies when starting any conversation and before any response."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives ordered rules such as invoking skills first, announcing the skill, and creating todos, but no full procedure."
+        "reason": "it gives a rule and an announce-then-follow procedure, but no detailed steps for the skill lookup itself."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It includes a table of thoughts paired with realities, which illustrates the rule, though it has no worked examples."
+        "answer": "yes",
+        "reason": "it includes a table of rationalizations with replies and two priority examples."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names exceptions such as subagent dispatch and explicit owner instructions, but does not state risks of over-invoking skills."
+        "reason": "it notes that user instructions override skills and that subagents should ignore it, but names no risks of over-invoking."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks for no tool access of its own and only directs the agent to read reference files and invoke other skills."
+        "reason": "it asks for no tools beyond reading the skills it points to."
       }
     }
   },

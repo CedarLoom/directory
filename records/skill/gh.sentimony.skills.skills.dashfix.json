@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "it shares the document audit and cleanup work of the maintenance passes, but adds a narrow rule for dash characters that those passes do not cover."
+    "reason": "Shares the audit of docs and code with the audit and maintenance passes, and the agent-instruction and docs cleanup with repository setup."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 68.87,
     "parts": [
@@ -192,13 +192,13 @@
     "github"
   ],
   "summary": {
-    "text": "Dashfix keeps project text free of typographic dashes by allowing only the plain hyphen in any language, and it can audit, count and clean up dashes in the files it edits.",
+    "text": "Keeps project text free of typographic dashes by allowing only the plain hyphen in any language. It applies the rule to new text and, on request, audits existing files and suggests fixes for each dash found.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "3c5ffbf1705ea8d151795a87285fce205479fb0582a6acb8723dfb061ce4ecf1",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "1cfa7ebd7f74193eccff37ff2cbbafa39f0262f86b136e31f1a2167c00c5579b",
   "kind": "skill",
@@ -277,27 +277,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly when to use it, namely while writing or substantively editing project prose, or when asked to audit, count or clean up dashes."
+        "reason": "The description states clear triggers, namely writing or substantively editing project prose and requests to audit, count, score or clean up dashes."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a write mode rule, a single-file check command, a replacement order and a set of verdicts for each occurrence."
+        "reason": "It gives a single-file check command, a replacement table with fix rules and a verdict scheme for each occurrence."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It gives inline before and after examples and points to a separate file of replacement examples."
+        "answer": "partly",
+        "reason": "It includes one inline example of a spaced dash, while the fuller examples sit in a linked file that was not shown."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names exceptions for explicit user requests, conflicts with project documents, data characters that code reads and cases where the logic of a sentence must not be invented."
+        "reason": "It names exceptions for explicit user requests, conflicts with project rules, data verdicts that must not change silently and a preservation check after rewrites."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "Its only tool use is one ripgrep search on the file being checked, which matches what the task needs."
+        "answer": "partly",
+        "reason": "It runs a ripgrep search and edits files, which the task needs, but its header declares no tool permissions."
       }
     }
   }

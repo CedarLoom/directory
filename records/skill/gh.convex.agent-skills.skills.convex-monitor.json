@@ -52,7 +52,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -62,20 +62,20 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Like the watcher that acts on alerts and starts ready issues, this waits for incoming events and reacts to them, but only for Convex errors and Sentinel production rows."
+    "reason": "It shares event watching with the watcher but adds Convex runtime error and production error handling beside it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 60.54,
+    "total": 60.56,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Blocks until the next dev or prod error or feature request fires in a Convex app, then returns that typed event so the agent can fix it or build it, or a quiet heartbeat if nothing happens.",
+    "text": "Blocks until the next typed event in a Convex app fires, such as a dev or prod error or a feature request, then reacts to it.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "552baa78b509d7aace2fc8ccd9a3d66c0c081ec9c09e12f60b5686e2b980e0ca",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "71b240dacda1076e05a9e92dd1ecc87853694894396caecb053254806bf210f9",
   "kind": "skill",
@@ -261,27 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "It states it is for waiting on the next dev or prod error or feature request in a Convex app."
+        "answer": "partly",
+        "reason": "It says to block on the next event instead of polling but gives no explicit list of situations to use it in."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow that calls the wait tool and routes each returned event kind to a fix, a build or a loop."
+        "reason": "A numbered workflow calls the wait tool and branches on the returned event kind to fix, triage or build."
       },
       "examples": {
         "answer": "no",
-        "reason": "It names the event kinds but includes no worked example of a call or its result."
+        "reason": "The skill includes no worked examples of events or responses."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that prod events need a deployed cloud app plus Sentinel and gives a poll fallback, but names no other risks."
+        "reason": "Rules note that prod events need a deployed cloud app plus Sentinel and describe a poll loop fallback, but the risks are not spelled out."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only one blocking wait tool call, with a poll loop used only where blocking is not available."
+        "reason": "It only calls one blocking wait tool with a project directory, event kinds and a timeout."
       }
     }
   },

@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:59:07Z",
+    "pushedAt": "2026-12-18T18:36:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v16.5.2",
-      "date": "2026-12-15"
+      "tag": "v16.5.3",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "f0efc31e164cd41737740eaeb962ab1e4e62b61a"
+    "headSha": "86df940dd96bdf5a70666a81e85001663db55302"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14985020?v=4",
   "itemLastCommit": "2026-12-01",
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5300,
+    "installs": 5400,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -81,18 +81,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Shares the build and fix loop idea but adds framework-specific prefetch tuning for Next navigations that the plugin does not cover."
+    "reason": "Adds a Next prefetching workflow beside the plugin's own build, review and fix flow, sharing only the habit of verifying changes before they are kept."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 77.06,
+    "total": 77.08,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.22,
+        "points": 5.24,
         "max": 10
       },
       {
@@ -193,17 +193,18 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Optimizes which UI Next client navigations prefetch before a click under Partial Prefetching, writing a production browser test for each link and trigger, then verifying the change against a before and after comparison.",
+    "text": "Guides optimizing which parts of selected Next navigations load before a click, so chosen page regions appear instantly while other content streams in after the click, with a production browser test kept as regression coverage.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "279f2f95d0d1251f55f55cc16fc453d8d448a5fd843545f786b41e9d68a03de9",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "f0efc31e164cd41737740eaeb962ab1e4e62b61a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "86df940dd96bdf5a70666a81e85001663db55302",
   "instructionHash": "fcd88356117082fa8006478d71133516ae9c6833789ee585d41259ec583b1cc8",
   "kind": "skill",
   "frontmatterFields": [
@@ -322,32 +323,32 @@
   "copyFrom": {
     "repository": "vercel/next.js",
     "path": "skills/next-partial-prefetching-optimizer",
-    "commit": "f0efc31e164cd41737740eaeb962ab1e4e62b61a"
+    "commit": "86df940dd96bdf5a70666a81e85001663db55302"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it applies after Cache Components and Partial Prefetching are adopted, when selected UI should be instant or reusable content should wait for navigation."
+        "reason": "The description and opening section state when to use it, such as after Cache Components and Partial Prefetching are adopted and the user wants instant selected UI."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow covering contract definition, rig reuse, RED test, smallest optimization, verification and reporting."
+        "reason": "It gives a numbered workflow covering contract definition, rig reuse, current behavior proof, a smallest optimization and a differential check."
       },
       "examples": {
         "answer": "no",
-        "reason": "The visible text includes no worked examples, though the rest of the file is cut off and was not shown."
+        "reason": "The text gives no worked examples, only links to outside guides and a reporting format for the user."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says it is not an adoption skill, warns against manufacturing a RED with prefetch false and says the scaffold must not ship."
+        "reason": "It names prerequisites, says it is not an adoption skill, stops only for genuine product forks and forbids adding prefetch false to manufacture failures."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It asks for file edits, builds and browser tests that fit the task, but the remainder of the file is not shown, so the full access needs are unclear."
+        "answer": "yes",
+        "reason": "Running builds, browser tests and edits to test files and configuration fits the optimization task it describes."
       }
     }
   }

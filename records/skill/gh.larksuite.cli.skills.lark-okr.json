@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Lark OKR management commands beside the plugin's own session, review and GitHub workflow capabilities, with no overlap in what it does."
+    "reason": "It manages OKRs on Lark, a service the listed capabilities do not touch, so it adds a separate planning area beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 88,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Lark OKR skill for viewing and editing OKR cycles, objectives, key results, alignments, indicators and progress records in Feishu or Lark.",
+    "text": "Manages Lark OKR cycles, objectives, key results, alignments, indicators and progress records through the Lark command line tool, with a draft workflow for changes.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "e9190e475ad4f45b2790c3caa38ec7117ce56ef406f6eb61e8630907c98a1b46",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "778d3a79bf5549f91aead97f519f31c0f670a9215163d37cc88d4cdf83e8515e",
   "kind": "skill",
@@ -288,27 +288,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies when the user needs to view or create OKRs, manage objectives and key results, or check alignments."
+        "reason": "It states it applies when the user wants to view or create OKRs, manage objectives and key results, or view alignments."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It gives a decision table and an ordered flow, such as reading the user ID, listing cycles, then reading cycle details before writes."
+        "answer": "partly",
+        "reason": "It gives a decision table of command paths and a draft workflow, but the visible text stops before the full procedure."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It names concrete command forms and flags, but the visible text shows no full worked example."
+        "reason": "It lists command names in a table but shows no worked examples in the visible text."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as no score on drafts, drop-draft removing a whole objective draft, and publishing only after user confirmation."
+        "reason": "It names excluded areas such as tasks, calendar and performance reviews, and requires explicit confirmation before publishing drafts."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only the lark-cli binary and uses the bot identity only when the user explicitly asks for it."
+        "answer": "partly",
+        "reason": "It needs the Lark command line tool and allows bot identity only on explicit request, which fits the task but still grants broad account access."
       }
     }
   },

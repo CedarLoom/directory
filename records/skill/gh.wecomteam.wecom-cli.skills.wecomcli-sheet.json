@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 3500,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 240,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 302,
@@ -65,12 +65,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "adds WeCom spreadsheet and local table handling that the Directory's session, review and git workflow capabilities do not cover."
+    "reason": "It adds WeCom spreadsheet and local table file editing, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70.21,
     "parts": [
@@ -206,13 +206,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through WeCom online spreadsheets and local Excel or CSV files, covering sheet creation and import, cell reads and writes, sub-sheets, styles, search, validation, filters and version history via the wecom-cli tool.",
+    "text": "Handles WeCom online spreadsheets and local Excel, CSV and TSV files, covering creating and importing sheets, reading and writing cells, sub-sheets, styles, validation, filters and version history.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "83f9b68aa8cd7316d0bd0b719817654b63298810994aba4c8576ae144a5fe41c",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "e65c6a09421a5c24d6d539f104c5ea08c229d44f",
   "instructionHash": "8dbb3c8615bf3ddc78bc0ffb7669536dc83d77ed1dbaecf6b50b601db5759582",
   "kind": "skill",
@@ -298,27 +298,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text lists triggers such as online sheet links, Excel or CSV requests and writing to sheets."
+        "reason": "the description names triggers such as online sheets, Excel or CSV requests and sheet links, and points other cases to other skills."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a routing table that names the reference to read for each user action, plus operating rules to follow first."
+        "reason": "it sets a routing table that tells the agent which reference file to read before building each command."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "it lists many actions and sample link types, but the shown text has few concrete command examples."
+        "answer": "no",
+        "reason": "the visible part of the text gives no worked examples of commands or outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names excluded tasks, routes them to other skills, and refuses exporting online sheets to local files."
+        "reason": "it lists what is not supported, such as chart operations and exporting sheets to local files."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "it requires the wecom-cli binary and a shared prerequisite check, but the cut-off text leaves the full tool scope unclear."
+        "answer": "yes",
+        "reason": "it needs only the wecom-cli binary and file reading, which fits spreadsheet tasks."
       }
     }
   },

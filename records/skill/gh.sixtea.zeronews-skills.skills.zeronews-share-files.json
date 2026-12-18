@@ -52,7 +52,7 @@
     "stepCount": 11,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 870,
+    "installs": 1000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a file sharing tunnel to the ZeroNews client alongside its port expose and webhook skills, and requires login and a running client first."
+    "reason": "It adds a ZeroNews file sharing workflow beside the plugin's own repository, watcher and review flows, which it does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.84,
+        "points": 3.02,
         "max": 10
       },
       {
@@ -179,13 +179,13 @@
     "github"
   ],
   "summary": {
-    "text": "Shares a local folder through ZeroNews as a remote file browser protected by an admin password, after checking that login and the client are running.",
+    "text": "Shares a local folder through ZeroNews as a remote file browser with an admin password, checking login and the running client first and sending HTTP port or webhook needs to other skills.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "0a97f0b14fb98134b6e6a66244cb2b4574bfbe2ec398e4a074e2080423612f53",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "7b64d103f1edea88fe97671ef8b4aa0b9000e51b",
   "instructionHash": "6c4ecb566fa52bfa584ae60164c1e509d30e9d599a5bb734bd5c0a5e133937d3",
   "kind": "skill",
@@ -235,5 +235,31 @@
     "path": "skills/zeronews-share-files",
     "commit": "7b64d103f1edea88fe97671ef8b4aa0b9000e51b"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it states that it applies when asked to publish a folder or remote file browsing, and not for a generic HTTP port."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a numbered gate, a settings collection step and a command to create the tunnel."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it shows one command and a minimal JSON config but no complete worked example from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names the login and client prerequisites, the absolute path rule and the anonymous read-only result on an old client."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it asks for shell access with the sandbox disabled and full local permissions, which is broader than sharing a folder strictly needs."
+      }
+    }
+  }
 }

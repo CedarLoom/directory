@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T00:08:48Z",
+    "pushedAt": "2026-12-18T02:08:43Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.4.1",
@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds desktop app control that CedarLoom lacks, with headless-by-default limits and per-step checks that sit beside its session and change rules."
+    "reason": "It adds desktop GUI control beside the plugin's repository, branch and issue workflows, sharing only the idea of an agent acting on a host through commands."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 89.39,
     "parts": [
@@ -196,13 +196,13 @@
     "github"
   ],
   "summary": {
-    "text": "Desktop GUI automation skill that drives apps on macOS, Windows and Linux through native accessibility trees via the agent-desktop CLI, running headless by default and observing, acting on and verifying controls.",
+    "text": "Lets an agent operate desktop apps on macOS, Windows and Linux through native accessibility trees, observing controls, clicking, editing fields, managing windows and reading notifications. It runs headless by default and asks the user before headed or destructive steps.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "411bcdec50f0868fe4efbb3e9ffb596db75e23b18f89a412e3b2ef5644f42ec2",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "5cea3a7d4a06193191602e34b11f61e2d70ddbd6",
   "sinceLastRating": {
     "commit": "e0f9adf237f3027f9799e4cc00e83e481758c799",
@@ -382,5 +382,31 @@
     "path": "skills/agent-desktop",
     "commit": "5cea3a7d4a06193191602e34b11f61e2d70ddbd6"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description names the desktop GUI tasks it covers, such as observing controls, clicking, editing fields and launching apps."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "the body gives an observe, act and verify procedure with a fast-path command list and error branching."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes bash command examples for launch, snapshot, find, click, set-value, type and close-app."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it states the headless-only rule, the unsaved-work risk of close-app --force and the unauthenticated DevTools port exposure."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it needs broad desktop control, including launching apps and opening a DevTools port, which exceeds what many simple tasks require."
+      }
+    }
+  }
 }

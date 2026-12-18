@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:53:11Z",
+    "pushedAt": "2026-12-18T10:19:14Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.9.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "c1dc3d441b9639b4492c804afbf071b2520827db"
+    "headSha": "3e3de7812a5e553f346b5a391c8ed39d341cdea1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6962987?v=4",
   "itemLastCommit": "2026-11-17",
@@ -57,7 +57,7 @@
     "stepCount": 12,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 7000,
+    "installs": 7200,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Looks up Slack Web API method contracts, which CedarLoom does not cover, while CedarLoom's own rules, workflows and repository tooling stay separate."
+    "reason": "Covers Slack API lookup, which none of the workflow, review, release or watcher capabilities do, so it adds a separate reference beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.58,
+        "points": 5.62,
         "max": 10
       },
       {
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "Helps a developer find the right Slack Web API method, read its scopes, token type, arguments and rate limits, and call it carefully with cursor pagination and error handling.",
+    "text": "Helps find the right Slack Web API method, read its scopes, token type, arguments and rate limits from the live docs, and call it with cursor pagination and error checks. Read calls run directly, while writes need the developer's confirmation first.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "426c3f3cfa9ae63bafc9d4bd3cfc13ade3b66cb2950d4d6b74125c0287d71312",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c1dc3d441b9639b4492c804afbf071b2520827db",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "3e3de7812a5e553f346b5a391c8ed39d341cdea1",
   "instructionHash": "eb7594938e16215da8448e6f67e3ed7baf8571ead18a3e0bc8ca6a0feee2a1bf",
   "kind": "skill",
   "frontmatterFields": [
@@ -379,9 +379,35 @@
   "copyFrom": {
     "repository": "slackapi/slack-skills-plugin",
     "path": "skills/slack-api",
-    "commit": "c1dc3d441b9639b4492c804afbf071b2520827db"
+    "commit": "3e3de7812a5e553f346b5a391c8ed39d341cdea1"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists the questions and error types that trigger it, plus example method names and link patterns."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure covering discovery, reading the method contract, checking authentication and then calling the method."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes method names, endpoint patterns and example request and response references to follow."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states critical rules, deprecated methods to avoid and the requirement to confirm state-changing calls with the developer."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It uses web fetches and optionally the Slack CLI, and can run API calls, which goes beyond reading docs for its task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

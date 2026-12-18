@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Lark or Feishu messaging actions that CedarLoom does not provide itself, with no overlap with its session, review or repository capabilities."
+    "reason": "It adds Lark chat actions that none of the listed capabilities cover, since those focus on repositories, issues, pull requests and agent sessions."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 87.48,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Skill for Lark or Feishu instant messaging through the lark-cli tool. It sends and replies to messages, searches chat history, manages group chats and members, moves images and files, and handles interactive card messages and their button callbacks.",
+    "text": "Lark messaging skill for sending and replying to messages, searching chat history, managing group chats and members, moving images and files, handling emoji reactions, and sending interactive cards with button callbacks.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "c0e140d1758db7bc8c59541964334e386c9151500c21e75bdc9a775bae0d3ed7",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "e88959a9e465e5b6708d67ffe5e74b8d9e6a1b7e5facb20618e3632390e9cb61",
   "kind": "skill",
@@ -288,27 +288,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names the requests that call for it, such as sending messages, searching chats and handling card callbacks."
+        "reason": "The description lists the user requests that trigger it, such as sending messages, searching chat history and handling card callbacks."
       },
       "steps": {
         "answer": "partly",
-        "reason": "The visible part gives ordered rules, such as reading the shared auth guide first and fetching docs before sending, but the procedure is cut off."
+        "reason": "The shown text mainly points to reference files for card creation and attachment handling rather than giving its own step-by-step procedure."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "Some command flags appear inline, but the visible text has few full worked examples."
+        "answer": "no",
+        "reason": "The shown text names commands and flags but gives no worked example of a full call."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as Opus-only voice messages, non-downloadable stickers and cards that are not compacted in event subscriptions."
+        "reason": "It names clear limits, such as Opus-only voice messages, folder resources that cannot be downloaded directly and stickers that cannot be downloaded."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only the lark-cli binary and messaging scopes tied to its listed tasks, with the identity choice left to each call."
+        "answer": "partly",
+        "reason": "It requires the Lark command line tool and can act under either user or bot tokens across many messaging actions, which is broader than some single tasks need."
       }
     }
   },

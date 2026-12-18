@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-12-17",
@@ -56,7 +56,7 @@
     "stepCount": 8,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 6700,
+    "installs": 6900,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -75,20 +75,20 @@
     "rust"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the alert-management and change-handling workflow of the CedarLoom plugin, but adds Coralogix-specific alert definitions and notification routing that CedarLoom does not cover."
+    "reason": "It adds Coralogix alert management, which none of the listed capabilities cover, beside the repository workflow tools."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 85.84,
+    "total": 85.87,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.53,
+        "points": 5.56,
         "max": 10
       },
       {
@@ -192,14 +192,14 @@
     "github"
   ],
   "summary": {
-    "text": "cx-alerts is a skill that guides an agent through listing, inspecting, creating, deleting, enabling and disabling Coralogix alert definitions with the cx CLI. It covers alert types, priority levels, routing labels and Cases-based notifications.",
+    "text": "Lets an agent list, inspect, create, delete, enable and disable Coralogix alert definitions through the cx command line tool, with defaults for priority and case-based notifications.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "f1561662ae7b4cb071132a4653a5a456df964af5bf387adde729037edfbbbad9",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "sinceLastRating": {
     "commit": "15a6d38e48339d079df95d3f019572ccc6694045",
     "newAuthors": 1,
@@ -316,32 +316,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-alerts",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists many explicit trigger phrases and the scope of managing Coralogix alert definitions with the cx CLI."
+        "reason": "The skill lists many explicit trigger phrases and states that it applies when the user wants to manage Coralogix alert definitions with the cx CLI."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered create workflow with commands to build, create and verify an alert."
+        "reason": "A numbered create workflow runs from gathering the alert target and priority through building the payload, creating it and verifying the result."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a logs threshold alert example with a JSON payload."
+        "reason": "It includes a Logs Threshold JSON example, although the example is cut off in the shown text."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes several payload rules and pitfalls, such as the routing prefix and the Cases default, but does not clearly state general risks of changing live alerts."
+        "reason": "It names several payload rules and pitfalls, such as the routing prefix and the Logs Unique Count group-by limit, but it does not state a clear scope boundary."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It relies only on the cx alerts CLI commands needed for its task."
+        "reason": "It only uses the cx alerts commands that alert management requires, with no broader access."
       }
     }
   }

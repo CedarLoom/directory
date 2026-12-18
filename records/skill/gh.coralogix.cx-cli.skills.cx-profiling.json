@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-10-25",
@@ -56,7 +56,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3100,
+    "installs": 3300,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -75,20 +75,20 @@
     "rust"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Adds Coralogix profiling queries for CPU, memory and flame graphs, which the plugin's own workflow capabilities do not cover."
+    "reason": "It shares no function with the listed capabilities and adds read-only queries of profiling data for services."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 81.7,
+    "total": 81.78,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.51,
+        "points": 4.59,
         "max": 10
       },
       {
@@ -192,14 +192,14 @@
     "github"
   ],
   "summary": {
-    "text": "Answers continuous-profiling questions for Coralogix services with the cx profiling command line tool. It ranks services by CPU or memory use, lists profile types and filters, shows when usage changed by pod or version, and drills into flame graphs of hot functions.",
+    "text": "Queries Coralogix continuous-profiling data through the cx profiling CLI to find which services and functions use the most CPU or memory, when usage spiked, and which pod or version caused it.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "770def3cfe099554fde8f0e3066a54b9524bea00c3fcd44041d8047c83618618",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "instructionHash": "114bed2df61b60fa2ded6b19816bf8783d7e99498c2313cd5a7251b8f6362efa",
   "kind": "skill",
   "frontmatterFields": [
@@ -314,32 +314,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-profiling",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists trigger phrases and clearly says when to use the skill, and it names the related skill for other cases."
+        "reason": "The description lists trigger phrases, says when to use the skill, and names another skill for resource usage questions."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives a numbered investigation workflow from ranking services to reading flame graph functions."
+        "reason": "It gives a numbered investigation workflow that moves from ranking services to finding the responsible code."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete cx profiling commands with flags for each step."
+        "reason": "It includes concrete cx profiling commands with flags for ranking, filtering, metrics and flame graphs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names the required permission, the cost of flame graph calls, the need for profiling to be enabled, and the read-only nature of the commands."
+        "reason": "It names the required read permission, the slow flame graph calls, empty results and services without profiling data."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It runs only read-only cx profiling commands, though it does need the cx tool and a read permission."
+        "reason": "It runs only read-only cx profiling commands that need a single read permission, which fits its task."
       }
     }
   }

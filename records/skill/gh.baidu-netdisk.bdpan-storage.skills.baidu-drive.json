@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 410,
-    "starTrend": 0.05,
+    "starTrend": 0.06,
     "starsGained30d": 0,
     "adoption": 25,
     "sentiment": 0.55,
@@ -56,7 +56,7 @@
     "stepCount": 35,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 8000,
+    "installs": 8400,
     "testsShipped": false,
     "readMinutes": 87,
     "toolClasses": 2
@@ -85,18 +85,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Baidu Netdisk file storage and memory backup that none of the listed capabilities cover, so it sits beside the workflow and repository tools."
+    "reason": "Adds cloud file storage and memory backup, which none of the plugin's repository, review and workflow capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 74.52,
+    "total": 74.58,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.76,
+        "points": 5.82,
         "max": 10
       },
       {
@@ -226,13 +226,13 @@
     "github"
   ],
   "summary": {
-    "text": "Manages files in Baidu Netdisk for an agent, covering upload, download, transfer, sharing, file and text search, full-text reading, moving, copying, renaming and folder creation. It also checks storage quota and can back up or restore agent memory files on supported Claw hosts.",
+    "text": "Lets an agent manage Baidu Netdisk files by uploading, downloading, sharing, searching, moving and renaming them, and reports storage usage. It also backs up and restores agent memory on certain Claw hosts.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "5cc71b1b434f3c5f4f0bb0afc1c19b6581e3d03f4bd15830a5419a7015571aa0",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "68cf5c7ba3246036ca350af96d4123de459c22b3",
   "instructionHash": "fe0fa68bd8a039f38ea9105724383d727abb4136f5363b89fde4b650dcf49397",
   "kind": "skill",
@@ -781,27 +781,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states explicit trigger conditions, a list of phrases that activate it and a DO NOT TRIGGER list for other cloud services and local memory tasks."
+        "reason": "The trigger rules name the Baidu Drive keywords, the operations covered and cases where the skill must not run."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It gives a command pattern and a login script procedure, but the rest of the file is cut off, so the full step sequence cannot be confirmed."
+        "answer": "yes",
+        "reason": "It gives the command format, a session identifier procedure and login and update steps to follow in order."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a sample search command and a table of user phrases mapped to backup, list and restore operations."
+        "reason": "It includes a sample search command and a table of user phrases that map to backup, list and restore actions."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It sets security constraints, restricts file operations to one app directory, forbids reading stored credentials and bans silent updates."
+        "reason": "It sets security constraints on credentials, updates, environment variables and path traversal, and limits file operations to one app folder."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It requests Bash, Read, Glob and Grep, and Bash is needed to run the CLI, but Bash is a broad grant for a file-management task."
+        "reason": "Bash is needed to run the CLI, but Read, Glob and Grep are granted more broadly than the CLI workflow appears to require."
       }
     }
   },

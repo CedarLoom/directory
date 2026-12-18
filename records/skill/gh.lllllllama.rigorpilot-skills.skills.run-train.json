@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 470,
-    "starTrend": -0.13,
+    "starTrend": -0.12,
     "starsGained30d": 0,
     "adoption": 23,
     "sentiment": 0.5,
@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds training run execution and evidence reporting, which CedarLoom does not handle."
+    "reason": "It runs model training with its own evidence capture, a research step the plugin's code, review and repository workflows do not cover, so it adds to them rather than repeating them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.16,
     "parts": [
@@ -212,13 +212,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Runs a chosen training command conservatively for startup checks, short runs, full kickoff or resume in deep learning repositories. It records the command, config, seed, logs, checkpoints and metrics in standard output files.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Runs a selected deep learning training command conservatively for startup checks, short runs, full kickoff or resume, and writes command, config, seed, log, checkpoint and metric evidence into a standard train outputs folder.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "9081dbe6838e3f5ea839675421f207ddf7d7c4c2d4a995f1a694a7b868859741",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "47036640f38e06095a97fa35ffefb699df76288b",
   "instructionHash": "7bc253e99d23225a4da06b59c1a6d2b0cd16b90d1a0bd3d9c0da870f7f79f11b",
   "kind": "skill",
@@ -261,28 +261,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists when to apply and when not, such as a selected command versus setup or exploration."
+        "reason": "The description and the when to apply and when not to apply sections clearly state the run modes and the situations where the skill should not be used."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It lists expected inputs and run modes but gives no ordered procedure."
+        "reason": "It lists input expectations and output files, but gives no step by step procedure for running the training command."
       },
       "examples": {
         "answer": "no",
-        "reason": "It gives no worked example, only a list of input expectations and output files."
+        "reason": "The text includes no example commands, sample runs or sample outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names what it does not own and says to record partial, blocked and resumed states clearly."
+        "reason": "It has explicit when not to apply rules and clear boundaries, such as no environment setup, no sweeps and no choosing the research goal."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Running training needs shell access, which fits the task, but the text states no tool list."
+        "reason": "It runs training scripts and writes output files, but the text does not say which tool permissions it needs."
       }
     }
   },

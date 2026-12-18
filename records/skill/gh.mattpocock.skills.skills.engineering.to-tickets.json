@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:23:59Z",
+    "pushedAt": "2026-12-18T14:01:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "61703f8f71d668e40369940cc95e0d758d02e67b"
+    "headSha": "349eb107553f051004ac8fb48323ba4e0e804193"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "itemLastCommit": "2026-10-06",
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It turns planned work into dependency ordered tickets, which the worker and watcher capabilities could then pick up beside it."
+    "reason": "Adds ticket breakdown beside the watcher and per-issue workers, which take the ready issues this skill publishes, and shares the ready-for-agent label convention."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81,
     "parts": [
@@ -211,13 +211,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Breaks a plan, spec or conversation into tracer bullet tickets that each declare their blocking edges, then publishes them to the configured tracker as local files or native issues. Use it when work needs splitting into ordered slices.",
+    "text": "Breaks a plan, spec or conversation into tracer-bullet tickets, each listing the tickets that block it, and publishes them to the configured tracker as local files or linked issues.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "62b2ec85d9020b62a91860fd2a4c2d291889372f3f9e1f0edfba60d9f43cf9e7",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "d8405d55ed1ba7f9b2b09eea93409a690218f29eb1938993781608e5a0a14dc4",
   "kind": "skill",
@@ -260,6 +260,32 @@
     "commit": "49dd158d1076134a641b33efb035946536778336"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "The description says what it produces but not when to invoke it, and model invocation is disabled."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Gives a numbered process from gathering context through quizzing the user to publishing the tickets."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "Provides ticket templates and an expand-contract sequence for wide refactors, but no worked example."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "Names rules such as avoiding file paths and never closing parent issues, but states no limits of its own."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It reads referenced issues and writes ticket files or publishes to the tracker, which matches its task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

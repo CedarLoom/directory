@@ -63,12 +63,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a Link identity workflow for presenting attestations and claims to services, which none of the plugin's own capabilities cover."
+    "reason": "Adds Link identity attestation and credential commands that CedarLoom does not cover, letting sessions present proofs to services beside its repository and issue workflow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70.2,
     "parts": [
@@ -201,17 +201,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Teaches agents to use Link CLI identity commands to obtain and present Link attestation tokens and signed user claims such as email when a service requests them, through an HTTP client or browser automation.",
+    "text": "Guides use of Link CLI identity commands to request, pop and present attestation tokens and signed user claims for services that ask for them.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "01a9d51bdb346047f2d39c606daa62e4e589f85d9cfa75ada00428269323bae8",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "1e2d0da6355628f624aaed139217e1f0e5148644",
   "instructionHash": "60a35d571c3b185c5278691663253e8e6005f514078485ed9afc213c7d67ef75",
   "kind": "skill",
@@ -341,27 +340,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states plainly that it applies when a service requests an attestation token or signed user claims."
+        "reason": "It states that it applies when a service requests an attestation token or signed user claims."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a setup check, then ordered commands for attestations, credentials, presentation, sending and error recovery."
+        "reason": "It gives ordered command sequences for requesting, popping and presenting, plus recovery steps for common errors."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes bash commands for each step and sample JSON outputs for pop and present."
+        "reason": "It includes bash command examples and sample JSON outputs for each command."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names beta status, the version requirement, the rule against retyping tokens, per-user home directories and nonce expiry."
+        "reason": "It names its beta status, the version requirement, and rules such as no manual token transcription and keeping proofs out of logs."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell access to link-cli and a global npm install, which is broader than reading or presenting proofs alone."
+        "reason": "It allows only the Link CLI and its install command, which fits the task, though the install command adds a global npm package."
       }
     }
   },

@@ -38,8 +38,8 @@
     }
   ],
   "signals": {
-    "stars": 7300,
-    "starTrend": 0.04,
+    "stars": 7400,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 750,
     "sentiment": 0.75,
@@ -83,16 +83,16 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It shares the audit, fix and fresh-subagent review work with CedarLoom, but its focus is scoring skill files by real run outputs with git rollback."
+    "reason": "Shares the audit of agent instructions and the maintenance pass that rewrites skill text, but adds real-output testing and revert on edits that do not help."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 61.83,
+    "total": 61.85,
     "parts": [
       {
         "signal": "installs",
@@ -101,7 +101,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.54,
+        "points": 9.56,
         "max": 10
       },
       {
@@ -226,13 +226,13 @@
     "github"
   ],
   "summary": {
-    "text": "Darwin Skill evolves and scores skill files by running each skill against a bare-model baseline, blind-judging the real outputs, keeping only edits that measurably help and reverting the rest.",
+    "text": "Evolves and scores skill files by running each skill against a bare-model baseline and blind-judging the real outputs, keeping only edits that measurably help. Offers health checks, a nine-part rubric, held-out tests, git rollback and human checkpoints.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "400ac5b3cc611ff1df6ec25b69d8190cb2522723664daf75cf5582aedcfb9fd1",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "92669bde044441ad025b7ea223ae5523b84642b9",
   "sinceLastRating": {
     "commit": "58ec983f095378868c77b28df5f72aad3a74c8c8",
@@ -361,27 +361,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body list trigger phrases and three clear usage modes, from a quick health check to a full optimization run."
+        "reason": "the description lists trigger phrases and states the situations for scoring, optimizing and re-testing a skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The body gives numbered phases with inputs, outputs and the commands to run at each step."
+        "reason": "the text gives a numbered phase procedure with clear inputs, outputs and checkpoints for each stage."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a JSON test format sample and a prompt reference file, but few fully worked examples."
+        "reason": "it shows a JSON test-set format and a usage table, but no complete worked run of the process."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its evidence levels, notes that real-environment checks are not done for system-operating skills, and warns about scoring noise."
+        "reason": "it states evidence levels, that real-environment claims need a live test, cost estimates, and that absolute scores have noise of plus or minus 8."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs subagents, git branches, file copies and a Python script, which is broad for a skill that mainly edits one skill file."
+        "reason": "it needs subagents, script runs, git branches and temporary directories, which is broader than a read-only check but matches its editing task."
       }
     }
   },

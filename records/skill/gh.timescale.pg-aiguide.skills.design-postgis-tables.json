@@ -84,12 +84,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide."
+    "reason": "Adds PostGIS schema guidance that none of CedarLoom's capabilities cover, beside its repository setup, review and watcher flows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 73.26,
     "parts": [
@@ -225,13 +225,13 @@
     "github"
   ],
   "summary": {
-    "text": "Reference skill for designing PostGIS spatial tables. It covers geometry and geography types, coordinate systems, spatial indexing and performance patterns for location-based applications.",
+    "text": "Skill that guides the design of PostGIS spatial tables, covering geometry types, SRID choice, GiST indexing and performance patterns for location data in PostgreSQL 15 or later.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f649d2d8f54d51280f3f30917c295edd9908311a2323c89f78133457c5d2c6c1",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "973ba41773a676669857252c3d84e650e66fcf4b",
   "instructionHash": "85733063b018039bc46bebd9f9bb778b9e475cfa03a9ff17674160037dd91a0f",
   "kind": "skill",
@@ -278,27 +278,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The skill opens with scoping questions and its sections state when to choose geometry or geography."
+        "answer": "partly",
+        "reason": "It opens with scoping questions for a design but never states a clear trigger for when the skill applies."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It gives design questions and rules but no full step-by-step procedure for building a table."
+        "answer": "yes",
+        "reason": "It gives a numbered set of scoping questions, core rules and index-creation steps to follow in order."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes several SQL examples for geometry and geography tables, distance queries and SRID transforms."
+        "reason": "It includes SQL examples for geometry and geography tables, SRID transforms and distance queries."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes SQL injection risks, a BRIN caveat and a comparison of geometry and geography trade-offs, but does not cover every case."
+        "reason": "It notes SQL injection precautions and the GEOMETRY versus GEOGRAPHY tradeoffs, but the shown text does not set clear scope limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The text asks for no tools and gives only reference guidance and SQL examples for the owner to apply."
+        "reason": "It asks for no tools and only gives written guidance on table design and SQL."
       }
     }
   },

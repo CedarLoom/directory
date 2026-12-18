@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the dependency and version-awareness focus of reading tool changelogs and releases, but adds a Convex-specific docs lookup beside CedarLoom's rules and workflow."
+    "reason": "Like the CedarLoom skills, it checks installed versions and fetches current sources before writing code, reusing the same pin-verify-fetch habit."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 62.56,
     "parts": [
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "convex-docs pins the project's installed Convex and component versions, then fetches current docs or reads the installed package's types to get the exact API for that version. It prefers a served docs tool, then markdown pages, then general web search, and hands the code back to convex-expert.",
+    "text": "Pulls current Convex docs for the project's pinned version, preferring a docs tool, markdown pages or the installed package types over memory, and hands the fresh facts to a separate idiom skill. It is a freshness layer rather than a full code writer.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "672c797ee8810e01379366899ab79e2f4c768fa3f44f40ae72b020f120521507",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "c0df061b5af211b084ab546b417976f2902d44918dd0447874e6664c51cc3efc",
   "kind": "skill",
@@ -261,27 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The skill says it applies when a Convex API might be stale or a version-mismatch build error appears, which makes the trigger clear."
+        "answer": "partly",
+        "reason": "The description says to use it when pinning the installed version and fetching current docs, but it does not spell out a trigger such as before writing unfamiliar Convex APIs."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow covering pinning the version, following the freshness hierarchy, verifying types and applying the fact."
+        "reason": "The workflow gives numbered steps; pin the version, follow the freshness hierarchy, verify against node-modules, use the fact narrowly and handle version-mismatch errors."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It shows a node command and a package path for pinning and checking types, but has no full worked example."
+        "answer": "no",
+        "reason": "The text contains no worked examples, only inline commands for reading the version from package json."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that general web results are unverified and that installed types outrank docs, but does not list clear scope limits or risks."
+        "reason": "It names a freshness hierarchy and says web results are unverified, but it does not state what happens when no source can be reached."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only file reads of package metadata, a docs lookup and a fetch of docs pages, which fits the task."
+        "answer": "partly",
+        "reason": "It relies on reading package files, fetching docs pages and optionally a docs tool, which fits the task, but web fetching and an MCP tool are broader than a version check alone."
       }
     }
   },

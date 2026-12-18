@@ -57,7 +57,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 520,
+    "installs": 540,
     "testsShipped": false,
     "readMinutes": 21,
     "toolClasses": 0
@@ -69,18 +69,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the fresh-context review of a diff or plan with the Directory's review capability, but sends the review to another agent CLI and adds per-family availability checks and round budgets."
+    "reason": "It shares the fresh-context diff review and the review loop with the item's capabilities, adding delegation to other agent CLIs and per-round budgets."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 68.52,
+    "total": 68.57,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.16,
+        "points": 2.21,
         "max": 10
       },
       {
@@ -184,13 +184,13 @@
     "github"
   ],
   "summary": {
-    "text": "Asks another agent CLI for an independent, read-only review of a plan or implementation, then sends the findings to intake and repeats rounds on a new pin until a limit or a stop. Requires the agentflow plugin and a launcher for delegated sessions.",
+    "text": "Requests an independent, read-only review of an agentflow plan or implementation from another agent CLI, then sends each report to intake and repeats rounds up to a set limit.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "b06c63333e9227471e1b11e026505116602a9821c355c9dd24c0a2c571d3acfa",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "fec49e9e646cfa6085ecf1a676ad83c348d1fb92",
   "instructionHash": "d04a9cba8a79a31616ebd62c1feff977b3489da6e052c250cdfa1809bf67f9c6",
   "kind": "skill",
@@ -238,27 +238,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies when the caller selects another agent CLI for plan or code review, and it says which other review paths to use instead."
+        "reason": "It states that it applies when the user selects external review for an agentflow plan or implementation."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered review round procedure covering target selection, dispatch, archiving, intake handoff and the transition rules."
+        "reason": "It gives a numbered review round procedure covering target selection, dispatch, recording and handoff to intake."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no worked examples, only a usage hint in the argument line."
+        "reason": "The text includes no worked examples of a review round or its record lines."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as round budgets, unavailable reviewers, the point that a read-only profile is not full filesystem isolation, and a security model with stated boundaries."
+        "reason": "It names its security boundary and states that a read-only profile does not ensure filesystem isolation."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs a delegated-session launcher and permission to write review records, but reviewers get read-only access and the skill grants no source edits or outward actions."
+        "reason": "Reviewers are read-only and it writes only local evidence, but it needs a delegated-session launcher and external agent CLIs."
       }
     }
   }

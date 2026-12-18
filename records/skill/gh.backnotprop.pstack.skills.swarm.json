@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T05:22:15Z",
+    "pushedAt": "2026-12-18T14:27:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "headSha": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 8000,
-    "starTrend": 0.37,
+    "stars": 8300,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 22000,
+    "installs": 23000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the parallel subagent fan out and fresh worker pattern of the worker and review capabilities, but adds race selection rules and a consolidated report."
+    "reason": "It fans out parallel workers like the capability that starts one worker per issue, but swarm runs them on briefs rather than issues or pull requests."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 80.76,
+    "total": 80.88,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.09,
+        "points": 7.15,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.73,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Fans out parallel subagent workers on one brief each, drains them, and returns a single consolidated report with a result table. Suited to parallel coverage, races between model arms, gauntlets and exploration tasks.",
+    "text": "Fans out parallel subagent workers on one brief each, drains them, and returns a single consolidated report for coverage, races, gauntlets and exploration.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "56cc0eb174a939e8faa70eb0bfac7ab5cd25dda2c139e7ac7d001d2f01fcffff",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "51534cf6ba81c69ebb734fb66478adc4409b9a31",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "9e96163f882f3d9450a116ad7567c189a986ac3a",
   "instructionHash": "d8e6b37e4b9624893a174a2ec03df89988e97c921ca2c3646a7bb6e887bb94ef",
   "kind": "skill",
   "frontmatterFields": [
@@ -270,32 +270,32 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/swarm",
-    "commit": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "commit": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "Names the trigger phrases and the coverage, race, gauntlet and exploration cases where the swarm applies."
+        "reason": "States when to use it, naming a swarm command and trigger phrases along with parallel coverage, races, gauntlets and exploration."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Lists four ordered phases, frame, fan out, aggregate and report, with numbered steps inside the framing phase."
+        "reason": "Gives four numbered phases with concrete actions for framing, fanning out, aggregating results and reporting."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "Gives trigger phrases and example task shapes but no worked example run with real inputs and results."
+        "answer": "no",
+        "reason": "Includes no worked example, only trigger phrases and short descriptions of each phase."
       },
       "limits": {
         "answer": "partly",
-        "reason": "Covers worker dropouts, missing results and respawn limits, but does not name cost, time or risk limits of running many workers."
+        "reason": "Covers worker dropouts, gaps and a single retry rule, but sets no limits on worker count, cost or run time."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Needs subagent spawning, writable output paths and optional cloud or local environments, which is broader than a read and report task needs."
+        "reason": "Spawns background subagents in cloud or local environments, with local access only when a worker needs it, which is broad for fan-out work."
       }
     }
   },

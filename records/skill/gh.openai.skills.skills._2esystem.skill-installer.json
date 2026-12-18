@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It installs Codex skills from GitHub rather than running CedarLoom's change classes, review flow or repository setup, so it sits beside those capabilities."
+    "reason": "It shares only the general idea of fetching agent skills from GitHub, while CedarLoom covers session rules, risk classes, workers and repository watching."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 73.8,
     "parts": [
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Lists and installs Codex skills from the curated openai skills collection or from another GitHub repo path, including private repos, into the local skills folder.",
+    "text": "Installs Codex skills into the Codex skills folder from a curated GitHub list or a given repo path, including private repos, and lists the skills available.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "3d715bc989317218bc7cc70a900f987776821c51b10d19a9f84bd4f35c2b1209",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49f948faa9258a0c61caceaf225e179651397431",
   "instructionHash": "7cafe0ea891c7d1eb5975092f7fc7a5970581d59b5209692f95defc5530a3f99",
   "kind": "skill",
@@ -327,27 +327,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names three cases, listing skills, installing a curated skill and installing a skill from another repo, including private ones."
+        "reason": "the skill names three clear cases; listing available skills, installing a curated skill and installing from another repo."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives the helper scripts to run for listing and installing, along with options for ref, destination and download method."
+        "reason": "it gives a procedure with helper scripts for listing, installing from a repo path or URL, and the fallback download methods."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes sample commands for listing the experimental set and installing an experimental skill from the openai repo."
+        "reason": "it includes example commands for listing experimental skills and installing one from the openai skills repo."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It states that an existing skill folder is not overwritten, that preinstalled system skills are skipped and that auth errors trigger a git fallback."
+        "answer": "partly",
+        "reason": "it notes the existing-folder abort, the preinstalled system skills and the network need, but it does not warn about the risks of running third-party skill code."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs network access and may use an optional token for private repos, which goes beyond reading files, though this fits its installing task."
+        "answer": "yes",
+        "reason": "it needs network access, script execution and optional tokens, which the install task requires, and listing is kept separate."
       }
     }
   },

@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds staged schema change and data backfill steps for live Convex apps, which none of the listed capabilities cover."
+    "reason": "It gives a Convex-specific data migration procedure that none of the plugin's capabilities cover, though its verify step is loosely similar to the plugin's review of changes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 62.56,
     "parts": [
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Migrates a deployed Convex app's schema by adding new fields as optional, backfilling existing rows with a migration package, verifying row counts, and only then making the field required.",
+    "text": "Stages a schema change on a deployed Convex app; makes a new field optional, backfills existing rows with the Convex dev migrations package, verifies row counts and validity, then makes the field required.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "401f8c293a8c4d6b95665b00d4beac31071c31adb8aa8edf684088b26f5fec09",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "06c104cc56919b4101a9c7b0cd1ca6543de6d8e9c47cde87c4ccdc3749c40719",
   "kind": "skill",
@@ -261,27 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The description and workflow clearly state it applies to changing a deployed schema and backfilling existing data."
+        "answer": "partly",
+        "reason": "The description states the purpose, but the skill gives no explicit trigger for when to use it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered four-step procedure from optional field through backfill, verification and tightening the validator."
+        "reason": "It gives a numbered four-step workflow from optional field through backfill, run, verify and tightening."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill includes no code samples or worked examples of a migration."
+        "reason": "The skill includes no code samples, sample migrations or worked examples."
       },
       "limits": {
         "answer": "partly",
-        "reason": "Its rules warn against tightening validators early and call for verifying counts, but it names no other limits or risks."
+        "reason": "The rules warn against tightening a validator too early, but the skill names no other limits or risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only to install a migration package and run a migration, which fits the task without extra access."
+        "reason": "It asks for no tool access beyond installing the package and running the migration its task requires."
       }
     }
   },

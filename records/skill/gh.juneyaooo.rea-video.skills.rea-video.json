@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T07:23:27Z",
+    "pushedAt": "2026-12-17T15:21:43Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.0",
       "date": "2026-11-11"
     },
     "archived": false,
-    "headSha": "410421a3bc1006249e61253c5ad93ec3ac83eecb"
+    "headSha": "f3069512874086cb3f98d94c87a9e64300a61396"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/60815510?u=cb47c5b64bd84b4b8699499ef9afc67ae54dce54&v=4",
   "itemLastCommit": "2026-12-07",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 20000,
-    "starTrend": 0.16,
+    "starTrend": 0.2,
     "starsGained30d": 0,
     "adoption": 2800,
     "sentiment": 0.8,
@@ -57,7 +57,7 @@
     "stepCount": 25,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6100,
+    "installs": 6500,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -86,18 +86,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a video breakdown and remake workflow that none of the listed capabilities cover, though it can pass AI shots to a separate generation tool."
+    "reason": "Analyses reference videos for remaking, a separate job the plugin's repository, review and watcher capabilities do not cover, so it adds video analysis beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 88.28,
+    "total": 88.37,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.4,
+        "points": 5.49,
         "max": 10
       },
       {
@@ -224,18 +224,17 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Reverse-engineers a video shot by shot, judging whether each shot is filmed, AI-generated, 3D, animated or coded, and maps its overlays, sound, rhythm and lighting. It then gives a plan for remaking the video.",
+    "text": "Reverse-engineers a video shot by shot, judging whether each shot is filmed, AI-generated, 3D, animated or coded, then flags AI edits, overlays, audio sources and pacing and gives a remake plan.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f1e45a308f0917dff5cf655cd329bfd99b9067358ebefbf00c63ee5850587aa1",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "410421a3bc1006249e61253c5ad93ec3ac83eecb",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "f3069512874086cb3f98d94c87a9e64300a61396",
   "instructionHash": "c3d9e3155f2463675c6acdddc6c6096acc452cf6d6adee964d598a658f477567",
   "kind": "skill",
   "frontmatterFields": [
@@ -319,32 +318,32 @@
   "copyFrom": {
     "repository": "juneyaooo/rea-video",
     "path": "skills/rea-video",
-    "commit": "410421a3bc1006249e61253c5ad93ec3ac83eecb"
+    "commit": "f3069512874086cb3f98d94c87a9e64300a61396"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names clear trigger questions, such as asking how a video was made, whether it is AI, or how to remake it."
+        "reason": "It says plainly to use it when a user shares a reference video and asks how it was made, whether it is AI or how to remake it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It sets out a numbered run order covering setup, survey, decomposition, review and reading the output in layers."
+        "reason": "It gives a numbered flow of commands, from survey and decompose to summary and review, with a reading order for the output files."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes runnable shell command lines with flags for each stage, though no worked sample output appears in the shown part."
+        "answer": "partly",
+        "reason": "It shows command lines and a reading order, but no sample output or worked example from a real video."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It requires a visual check before calling a shot real or AI, marks uncertain results as pending, and says what to do when no vision model is available."
+        "reason": "It says unverifiable shots must be marked pending, works without a vision model, and warns that frame and metadata checks can be altered."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs shell commands, installs ffmpeg and Python, and reads an env file holding model settings, which goes beyond analysis alone."
+        "reason": "It needs shell access, ffmpeg, Python and an optional env file with model keys, more than viewing a video would need, though running the tool is its task."
       }
     }
   },

@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T16:18:55Z",
+    "pushedAt": "2026-12-18T16:29:59Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "d8df86c1c42ce5a0c8518ba4c1dc520159b795a3"
+    "headSha": "20342d39b294fd4f251af1a80a7f2c8e54a78047"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6091078?v=4",
   "itemLastCommit": "2026-10-31",
@@ -53,7 +53,7 @@
     "stepCount": 33,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 5400,
+    "installs": 5500,
     "testsShipped": false,
     "readMinutes": 37,
     "toolClasses": 0
@@ -72,18 +72,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Celigo integration domain knowledge that the plugin's workflow rules do not cover, such as hook point choice and data shapes."
+    "reason": "It adds Celigo hook point knowledge that none of the listed workflow capabilities cover, though its script guidance could support the audit and setup work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 68.28,
+    "total": 68.31,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.24,
+        "points": 5.27,
         "max": 10
       },
       {
@@ -213,14 +213,14 @@
     "github"
   ],
   "summary": {
-    "text": "Explains how to write Celigo JavaScript hook scripts, covering which hook point fits each stage, the input and output data shapes, and how to debug script behavior without changing anything until the owner asks.",
+    "text": "Explains how to write Celigo JavaScript hook scripts, covering which hook point to pick, input and output shapes, available modules and common errors. It applies to flows, APIs and tools.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "8c6ff03c19aff09b52623598aa150a31b799336d2d2096aac7ec23a6ce493c8d",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "d8df86c1c42ce5a0c8518ba4c1dc520159b795a3",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "20342d39b294fd4f251af1a80a7f2c8e54a78047",
   "instructionHash": "c15aa7d272b0559513888b0a674b8132294ef9fd4942f0886b0d52a9ce94a974",
   "kind": "skill",
   "frontmatterFields": [
@@ -409,7 +409,7 @@
   "copyFrom": {
     "repository": "celigo/ai",
     "path": "skills/writing-scripts",
-    "commit": "d8df86c1c42ce5a0c8518ba4c1dc520159b795a3"
+    "commit": "20342d39b294fd4f251af1a80a7f2c8e54a78047"
   },
   "flagLines": [
     {
@@ -420,27 +420,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and opening text state clearly that it applies when creating or editing scripts, choosing a hook point or debugging behavior."
+        "reason": "The description and opening text say to use it when creating or editing scripts, choosing a hook point or debugging script behavior."
       },
       "steps": {
         "answer": "partly",
-        "reason": "the hook tables and rules guide the work in order, but the text gives no numbered procedure to follow."
+        "reason": "It gives hook tables and ordered rules for each hook, but no step-by-step procedure for writing a script."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes a complete JavaScript function showing how to rewrite response errors in a postSubmit hook."
+        "reason": "It includes a JavaScript example that enriches postSubmit error messages from the destination response body."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names risks such as duplicate records on retry, whole-page failures from a throw, and edits to a shared script reaching every hook that uses it."
+        "reason": "It names pitfalls such as a bare array dropping pages, whole-page failures and duplicate writes on retry, and warns that edits reach every hook that shares a script."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it names no tools and asks for none, and it separates read-only diagnosis from changes made only when the user asks."
+        "reason": "It requests no tool access of its own and only warns that edits and test runs write to the account, so it asks for nothing beyond its task."
       }
     }
   },

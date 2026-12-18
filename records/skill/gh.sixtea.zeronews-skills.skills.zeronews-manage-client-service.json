@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 870,
+    "installs": 1000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It covers the ZeroNews client service lifecycle that CedarLoom's watcher controls do not, adding OS service handling beside them."
+    "reason": "CedarLoom has no ZeroNews client service control, so this item adds a separate tunnel client service manager beside the repository and watcher tools."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 69.84,
+    "total": 70.02,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.84,
+        "points": 3.02,
         "max": 10
       },
       {
@@ -179,13 +179,13 @@
     "github"
   ],
   "summary": {
-    "text": "Manages the ZeroNews client as a native OS service on Linux, macOS and Windows, covering install, start, stop, restart, status and uninstall, and reloads it after browser login changes the config.",
+    "text": "Manages the ZeroNews client as a native operating system service, covering install, start, stop, restart, status and uninstall, and reloads it after browser login changes the config. Requires running on the user's own computer rather than in an agent sandbox.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "2adef85b6c1b6b09f912c7f524d0c065e6325fa6edb7025e8d1f9ffcb3e1f255",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "7b64d103f1edea88fe97671ef8b4aa0b9000e51b",
   "instructionHash": "afe3b416bd883580afc4d8e050e42eb0ee4bdf8fe3054221c58a5f6a00130654",
   "kind": "skill",
@@ -273,27 +273,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it applies after configure or when expose fails because the client is not running."
+        "reason": "It states it applies after configure or when expose fails because the client is not running, and after login changes the config."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a four-step workflow covering intent, privilege checks, service commands and post-login reload."
+        "reason": "It gives a four-step procedure covering intent, privilege detection, service commands and OS differences."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete shell commands for status, system service install and start, and macOS user services."
+        "reason": "It includes bash command examples for root, non-root and macOS user service sessions."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names platform differences, forbids installing or uninstalling without an explicit request and requires local execution outside sandboxes."
+        "reason": "It names platform differences, local execution requirements, and rules against installing or uninstalling without explicit user request."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks for sudo and sandbox-disabled shell access, which is wider than a status check alone would need."
+        "reason": "It needs shell access and may use sudo or Administrator rights for service installs, though it checks for root first and limits elevation."
       }
     }
   }

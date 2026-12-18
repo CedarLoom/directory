@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 470,
-    "starTrend": -0.13,
+    "starTrend": -0.12,
     "starsGained30d": 0,
     "adoption": 23,
     "sentiment": 0.5,
@@ -75,7 +75,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.26,
     "parts": [
@@ -212,13 +212,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Scans a repository's README and common project files, extracts documented commands and sorts them into inference, evaluation, training or other candidates. It returns a minimal reproduction plan with risks, without installing, downloading or running anything.",
+    "text": "Helper skill that scans a research code repository, reads its README and common project files, and sorts documented commands into inference, evaluation and training candidates to plan a minimal reproduction without running anything.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "d469d21f61beee0c92dfe83f3efed6bd43f2d349b24b61c40212a006dcd8f107",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "47036640f38e06095a97fa35ffefb699df76288b",
   "instructionHash": "290f61a6ff07d07f140700341787f308c546448aee621be9398ccb8c394d0319",
   "kind": "skill",
@@ -260,6 +260,32 @@
     "commit": "47036640f38e06095a97fa35ffefb699df76288b"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and sections state when to apply and when not to apply, with clear boundaries."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It lists a scan, extraction, classification and plan return sequence, with defined output expectations."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It gives no worked examples of inputs or outputs beyond the listed expectations."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names clear boundaries, excluding environment setup, asset download, command execution and high-risk patching."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It needs only read access to the target repository and its helper scripts, with no install or run steps."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

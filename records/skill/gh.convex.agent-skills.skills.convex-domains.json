@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -65,18 +65,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a Convex-specific domain setup procedure that none of the session rules, repository setup or watcher capabilities cover."
+    "reason": "Adds custom domain and DNS setup for a Convex app, which none of the listed capabilities cover, beside the repository setup and release tools."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 64.04,
+    "total": 64.06,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -206,13 +206,13 @@
     "github"
   ],
   "summary": {
-    "text": "Sets up a domain you already own to point at a Convex app, creating DNS records through your registrar or an authenticated DNS CLI, attaching the custom domain, and rebinding passkey origins.",
+    "text": "Guides a user through pointing a domain they own at a Convex app by creating DNS records, attaching the custom domain and rebinding the auth origin for passkeys or OAuth.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "3bfbdd71e3843ac2c6f37c9c06afe2b0abaf2cf6d2cb0e314537018a5bb43622",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "c25e58036bbdd774ca1bbf8e9b8385598b627f0778a556e92252ace21b7cd3c7",
   "kind": "skill",
@@ -262,27 +262,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and first workflow line state it applies when pointing an owned domain at a Convex app."
+        "reason": "The description and opening line state plainly that it applies when a user wants to point an owned domain at Convex."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The workflow gives six numbered steps from identifying the target through final HTTPS checks."
+        "reason": "It gives a numbered six-step workflow from identifying the target through final HTTPS verification."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It names provider commands and a dig check, but gives no worked example of the records to create."
+        "reason": "It gives concrete CLI commands and record types, but no full worked example with sample output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The rules cover credentials, live-domain confirmation, the TXT record, passkey user loss and re-publishing after rebinding."
+        "reason": "It sets rules on credentials, user-visible DNS changes and the sign-in break caused by changing the passkey domain."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It uses only already authenticated DNS CLIs, checks auth read-only first and runs changes only after the user confirms."
+        "answer": "partly",
+        "reason": "It runs DNS CLIs and dig on the user's machine, which goes beyond reading files, though each change needs confirmation first."
       }
     }
   },

@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:25:29Z",
+    "pushedAt": "2026-12-18T15:01:35Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.0.202",
-      "date": "2026-12-17"
+      "tag": "v1.0.219",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "1612b4041a19157142149f67932adcfccb099a7c"
+    "headSha": "ea8008fcb9029d06b54cfc4c6240ce618e155464"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/686?u=0dcd46bd74c64512b0329b336000c6c59070d585&v=4",
   "itemLastCommit": "2026-11-28",
@@ -56,7 +56,7 @@
     "stepCount": 13,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 1200,
+    "installs": 1300,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -72,18 +72,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a Discussions answering flow, while CedarLoom only shares the GitHub limits that block mutating actions outside the owner's own steps."
+    "reason": "Adds a GitHub Discussions answering skill that the plugin does not cover, using only read operations plus at most one reply comment."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 79.59,
+    "total": 79.7,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.26,
+        "points": 3.37,
         "max": 10
       },
       {
@@ -184,18 +184,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Answers one numbered GitHub Discussion thread from the repository's own content, then either posts a single top-level reply or stops without commenting. It never runs code or mutating commands and skips threads already answered.",
+    "text": "Answers a numbered GitHub Discussion thread in read-only mode, posting a single top-level reply only when the repository content supports an accurate answer, and otherwise stopping without comment.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "0ba40cb1754fc18934d0498c6786d21134282c613483e34478a94eec76054c06",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "1612b4041a19157142149f67932adcfccb099a7c",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "ea8008fcb9029d06b54cfc4c6240ce618e155464",
   "instructionHash": "663958ea79040b029c4e7677c5261942841d38a9294fce89868d935c085c96bb",
   "kind": "skill",
   "frontmatterFields": [
@@ -244,32 +243,32 @@
   "copyFrom": {
     "repository": "lsegal/aviary",
     "path": ".agents/skills/gh-discuss",
-    "commit": "1612b4041a19157142149f67932adcfccb099a7c"
+    "commit": "ea8008fcb9029d06b54cfc4c6240ce618e155464"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies when the user invokes the command or asks to answer a Discussions thread."
+        "reason": "The skill names its invocation forms and the request phrases that trigger it, and it states the single-thread scope."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered validation, research, and reply or stop procedures with the commands to run."
+        "reason": "It gives a numbered validation, research, reply or stop, and reporting procedure with the exact commands to run."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a query and a mutation example, but no worked example of a finished answer."
+        "reason": "It includes one GraphQL fetch command and one reply mutation, but no worked example of an answer or a stop case."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits clearly; read-only work, one top-level reply, no code execution, and stopping when the answer is uncertain."
+        "reason": "It sets out read-only rules, forbidden commands, out-of-repository reads, and conditions that stop the skill without action."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs Discussions write access for the posting step, and the rest of its work is read-only, so the scope is close to its task."
+        "reason": "It needs a Discussions write scope and optional MCP issue tools, although its task only ever writes one comment and otherwise reads."
       }
     }
   }

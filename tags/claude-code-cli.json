@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-context-isolation",
@@ -8,7 +8,7 @@
       "owner": "parcadei",
       "repo": "Continuous-Claude-v3",
       "score": 66.85,
-      "stars": 3966,
+      "stars": 3967,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -26,14 +26,14 @@
         "claude-skills",
         "mcp"
       ],
-      "summary": "Teaches agents to run in the background and pass results through files, so long agent transcripts do not flood the main context window. It also tells sessions to verify work with tests rather than reading full task output.",
+      "summary": "Tells agents to run subagents in the background and pass results through files rather than the TaskOutput tool, keeping full transcripts out of the main context window. Also covers spotting stuck agents.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the isolated agent context and subagent orchestration that CedarLoom runs, adding file-based handoff rules and a warning against reading full task output."
+      "fitReason": "Shares the isolated subagent approach with the plugin's fresh-subagent review and per-issue worker flows, but this skill is only written guidance for file-based handoffs."
     },
     {
       "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-orchestration",
@@ -42,7 +42,7 @@
       "owner": "parcadei",
       "repo": "Continuous-Claude-v3",
       "score": 61.87,
-      "stars": 3966,
+      "stars": 3967,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -60,14 +60,14 @@
         "claude-skills",
         "mcp"
       ],
-      "summary": "Tells Claude to hand implementation work to subagents when the user asks to build or implement something, so the main session keeps its context small. It gives a table of when to use an agent, an example prompt and trigger words.",
+      "summary": "Tells the main session to hand implementation work, such as multi-file edits and plan phases, to subagents so its own context stays small. Simple one-line fixes and quick config changes stay in the main session.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the plugin's agent orchestration capability of running implementation work in isolated agents to keep the main context small."
+      "fitReason": "Shares the idea of delegating implementation work to isolated subagents, which CedarLoom also uses for its per-issue workers and fresh review agents."
     }
   ]
 }

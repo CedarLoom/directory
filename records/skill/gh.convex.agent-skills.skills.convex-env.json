@@ -65,12 +65,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Convex specific steps for storing and reading deployment secrets, which the repository setup and agent rules capabilities do not cover."
+    "reason": "It covers Convex secrets handling, which none of the CedarLoom capabilities do, though its setup step touches repository setup a little."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 62.06,
     "parts": [
@@ -206,13 +206,13 @@
     "github"
   ],
   "summary": {
-    "text": "Explains how to store Convex deployment env vars and secrets, declare them in the app config, read them through the typed env export, and confirm they are set without printing their values.",
+    "text": "Sets and wires Convex deployment env vars and secrets, keeping values out of code and git and reading them through the typed env export in Convex functions.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "28868440a2a5f8d9522e762e167c816f366bd5338f8bacd3aca310370116eb21",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "5176ccc5dd68faf78f6e946dee526ad27096645ac35031fa9f4a2f53130a91db",
   "kind": "skill",
@@ -262,27 +262,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "partly",
-        "reason": "The description says what the skill sets up but never states when to reach for it."
+        "answer": "yes",
+        "reason": "the description states it sets and wires Convex deployment env vars and secrets for an app."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives five numbered steps from declaring the variable through confirming it is set."
+        "reason": "a five-step workflow runs from declaring the variable to confirming it is set."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes the CLI set and list commands and a piped stdin example."
+        "answer": "partly",
+        "reason": "it shows inline commands and a config snippet but no full worked example."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It states that secrets must stay out of git, that local env files do not reach Convex functions, and that each deployment needs its own value."
+        "answer": "partly",
+        "reason": "it notes that local env files do not reach Convex functions and that the process environment is a fallback, but has no explicit limits section."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only calls the Convex CLI commands that setting and checking variables requires."
+        "reason": "it needs only the Convex command line to set and list variables."
       }
     }
   },

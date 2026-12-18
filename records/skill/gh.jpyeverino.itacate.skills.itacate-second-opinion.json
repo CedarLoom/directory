@@ -60,14 +60,14 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds a fresh-subagent review of plan files, which the audit capability does not cover since it targets instructions, docs and code rather than plans."
+    "reason": "CedarLoom already reviews a branch's diff in a fresh subagent that never saw the reasoning, so this skill applies the same fresh-context review to plans."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 57.9,
     "parts": [
@@ -203,13 +203,13 @@
     "github"
   ],
   "summary": {
-    "text": "Sends a finished plan to a fresh subagent with clean context, which reviews it against a fixed rubric covering open questions, alternatives and gaps. The owner then decides which findings to apply.",
+    "text": "Reviews a written plan in a fresh subagent with no prior context, using a fixed rubric to surface open questions, missing alternatives and gaps. Meant for finished plans in any domain.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "1e587887b130250abf53a1cf3f0d2fefd8c9a479e265fcc0487395ba5a3140a4",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "81f85d985499fd882a599fd84b4f41c192b985f4",
   "instructionHash": "042ae980a1f53fc2d1e91c1187c1b9e11b5a13d72ac705ca5eadff331c5d938c",
   "kind": "skill",
@@ -253,27 +253,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly that it applies once a plan is settled, when a plan file is written or shared, when the plan-review hook fires, or when the owner asks for a review."
+        "reason": "it names clear triggers such as a resolved plan, a shared plan file, a plan-review hook or a request for a second opinion."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives four numbered steps, from getting the plan as a file through to offering the next actions."
+        "reason": "it gives numbered steps for getting the plan file, launching a fresh subagent, relaying the review and offering next steps."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "Only one illustrative fact appears in the prompt guidance, and no worked example of a review or its output is given."
+        "answer": "no",
+        "reason": "it gives no worked example of a prompt, input or review output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It sets constraints such as no fork agents, no self-review and no repeat runs on an unchanged plan, but it does not name the item's own limits or risks."
+        "reason": "it lists what not to do, but it does not state limits on plan size, cost or failure cases."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs the Agent tool for a general-purpose subagent and pbcopy for copying the review, which fits the task."
+        "reason": "it asks only for the Agent tool with the general-purpose type and forbids the fork type that would inherit the conversation."
       }
     }
   },

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T13:20:32Z",
+    "pushedAt": "2026-12-17T23:29:11Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.23.0",
       "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "c23332fb243d5a4ef109e278d497b9b3e6252364"
+    "headSha": "5cf3f8b6e0f9b1d59e247d38f6b554396dfe13cb"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/252718527?v=4",
   "itemLastCommit": "2026-11-10",
@@ -82,14 +82,14 @@
     "solo-founder"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds a committed decision and learning memory with supersede and redact steps, which CedarLoom does not offer beside its mishap log and session rules."
+    "reason": "both inject project rules into each session start, but this adds a supersedable log of decisions and lessons beside those rules."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70.68,
     "parts": [
@@ -225,14 +225,14 @@
     "github"
   ],
   "summary": {
-    "text": "Keeps an append-only log of settled project decisions and learnings in a committed JSONL file, shown at session start. Adds, supersedes, redacts and looks up entries through a Node CLI.",
+    "text": "Keeps an append-only log of settled project decisions and short lessons, and shows the active ones at session start. Lets you add, supersede, redact and look up entries through a command line tool.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "8acf5866e55340cefd8fbe5704761f91c5e6360c17a7961ba8fa109fab0f5b5f",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c23332fb243d5a4ef109e278d497b9b3e6252364",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5cf3f8b6e0f9b1d59e247d38f6b554396dfe13cb",
   "instructionHash": "4195e74d418d1a3d20150b2bf2bb870d7143a3a76da49966d61db1732f3001db",
   "kind": "skill",
   "frontmatterFields": [
@@ -335,7 +335,7 @@
   "copyFrom": {
     "repository": "tonone-ai/tonone",
     "path": "skills/apex-decisions",
-    "commit": "c23332fb243d5a4ef109e278d497b9b3e6252364"
+    "commit": "5cf3f8b6e0f9b1d59e247d38f6b554396dfe13cb"
   },
   "flagLines": [
     {
@@ -346,27 +346,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists the phrases that trigger the skill, such as log this decision or show learnings."
+        "reason": "the skill lists the exact phrases that trigger each action, such as log this decision or show learnings."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill gives a numbered procedure from parsing intent through running the CLI to reporting the result."
+        "reason": "it gives a numbered procedure from parsing intent through collecting fields to reporting the CLI result."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it shows CLI invocations for each operation and a sample report layout."
+        "answer": "partly",
+        "reason": "it shows command patterns, an example decision and a report box, but no full worked session from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it states that redact hides text without deleting it, and that a redacted decision cannot be superseded."
+        "reason": "it states that redaction hides text without deleting it, forbids secrets and customer data, and says a redacted decision cannot be superseded."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Read fits the lookups, but Bash is unscoped and the skill only needs to run one CLI script."
+        "reason": "Bash is broad, though it is needed to run the node CLI that edits the log, and Read covers the rest."
       }
     }
   },

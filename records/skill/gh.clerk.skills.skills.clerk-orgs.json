@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T23:18:45Z",
+    "pushedAt": "2026-12-18T16:17:28Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "17f7fb4d9fd5a955a70e4af851379e543e7fb234"
@@ -65,12 +65,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Clerk-specific organization setup guidance beside the plugin's own rules for team-scoped data and access control."
+    "reason": "It adds Clerk-specific guidance on organizations, roles and SSO that the plugin's workflow capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 84.2,
     "parts": [
@@ -206,13 +206,13 @@
     "github"
   ],
   "summary": {
-    "text": "Clerk skill for setting up Organizations in B2B and multi-tenant apps, covering org switching, roles and permissions, domain checks, enterprise SSO and member invitations. It also helps decide whether an app needs Organizations at all.",
+    "text": "Guides agents through Clerk Organizations for B2B and multi-tenant apps, covering org switching, roles and permissions, domain checks, enterprise SSO, member invitations and programmatic org setup with the Clerk CLI and API.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "f96b5e76aeba44c316d81951fae27b3a5c34e62a8cfa080400e308647dbca06b",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "17f7fb4d9fd5a955a70e4af851379e543e7fb234",
   "instructionHash": "1ae71c9999b00d7b4355aa116d4118e1259c4a39ec551c2490558dd80bb7ee08",
   "kind": "skill",
@@ -463,27 +463,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill says when to use it, including team, workspace, tenant and multi-user sharing cases even when the word organization is absent."
+        "reason": "The description and body state clearly when to load it, for team workspaces, role checks, tenant routing and projects whose customers are teams or companies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The Quick Start gives five numbered steps from enabling Organizations to capping membership."
+        "reason": "It gives a decision table for whether to enable Organizations, then quick start steps and configuration procedures."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete CLI and API command examples for creating orgs, managing members and patching settings."
+        "reason": "It includes concrete CLI and API commands for enabling orgs, creating orgs and managing memberships."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names prerequisites and the tradeoff between membership modes, but has no dedicated limits section."
+        "reason": "It names prerequisites and warns against enabling Organizations without asking, but the shown text is cut off before any full limits section."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Only WebFetch is listed, yet the text runs clerk CLI commands that would need shell access."
+        "reason": "It requests only WebFetch, yet its steps run clerk CLI and API commands that the declared tool list does not cover."
       }
     }
   },

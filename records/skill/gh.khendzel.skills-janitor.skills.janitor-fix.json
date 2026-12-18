@@ -41,8 +41,8 @@
     }
   ],
   "signals": {
-    "stars": 160,
-    "starTrend": 0.15,
+    "stars": 170,
+    "starTrend": 0.16,
     "starsGained30d": 0,
     "adoption": 23,
     "sentiment": 0.5,
@@ -84,14 +84,14 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Applies previewed fixes to skill files after confirmation, like the audit and maintenance capability, and adds pruning of broken symlinks and empty skill folders."
+    "reason": "It shares the maintenance pass that audits skills and applies findings, since it repairs skill files and clears leftovers in the owner's own skill directories."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 67.61,
+    "total": 67.7,
     "parts": [
       {
         "signal": "installs",
@@ -100,7 +100,7 @@
       },
       {
         "signal": "stars",
-        "points": 3.94,
+        "points": 4.03,
         "max": 10
       },
       {
@@ -225,13 +225,13 @@
     "github"
   ],
   "summary": {
-    "text": "Previews and then applies repairs to broken frontmatter in your own user, project and Codex skill files, and can prune broken symlinks, empty skill folders and orphaned skill copies after asking for confirmation.",
+    "text": "Fixes broken frontmatter in your own user, project and Codex skill files, and with prune mode removes broken symlinks, empty skill folders and orphaned copies. It previews every change first and logs each edit.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "0d1534f2c4c0787b1aeff2b7c249f4f88d3443982a585088b4ea02a838f878af",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "4b42f391fd537b791d1c09c7825be0bc641fd41c",
   "instructionHash": "12575b4e8be175c70f82619592fcb95af2688f3dac090e779aad9ebda762229b",
   "kind": "skill",
@@ -309,6 +309,32 @@
     "commit": "4b42f391fd537b791d1c09c7825be0bc641fd41c"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names its trigger and says when to use prune mode for broken symlinks, empty folders and orphaned skills."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a clear sequence of preview, confirmation and then apply, with commands for each stage."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Two examples show an input request with the expected preview, confirmation and output lines."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that plugin skills are skipped, template descriptions need replacing, moved link targets should be relinked, and removals need confirmation."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It requests Read and general bash execution, which is broader than the single fix script it needs to run."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

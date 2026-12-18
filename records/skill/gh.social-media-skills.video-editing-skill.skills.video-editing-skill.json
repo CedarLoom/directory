@@ -38,10 +38,10 @@
     }
   ],
   "signals": {
-    "stars": 60,
-    "starTrend": 0.53,
+    "stars": 64,
+    "starTrend": 0.7,
     "starsGained30d": 0,
-    "adoption": 23,
+    "adoption": 24,
     "sentiment": 0.5,
     "release": true,
     "nameValid": true,
@@ -56,7 +56,7 @@
     "stepCount": 19,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 1400,
+    "installs": 1500,
     "testsShipped": true,
     "readMinutes": 61,
     "toolClasses": 0
@@ -89,23 +89,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds video editing, captioning and social posting, which the code, repository and GitHub capabilities do not cover."
+    "reason": "It shares the plan-then-confirm habit with the watcher's gated merges but adds video editing, which none of the other capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 78.94,
+    "total": 79.14,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.46,
+        "points": 3.56,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 2.51,
+        "points": 2.61,
         "max": 10
       },
       {
@@ -227,17 +227,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Edits talking-head videos like an editor would, removing silences, filler words and retakes, adding punch-ins, cleaning audio and writing captions and chapters. It shows a cut list for approval before rendering and posts to YouTube and other platforms only after the owner says yes.",
+    "text": "Edits talking-head videos by cutting pauses, filler words, stutters and retakes, adding punch-ins, cleaning audio, and writing captions and chapters. It shows a cut list for the owner's yes before rendering, and posts to platforms only after a second yes.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "17a35c45e1681add72234bd178f105c139b615f672c984c26b831c3ce82a78b5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f94d0517d717de281ee23569094aac616d32f4ef",
   "instructionHash": "57e71355e43be50482293d0eb3b70af308d3b61a65d71d22fe4291f5409dfa64",
   "kind": "skill",
@@ -347,6 +346,32 @@
     "commit": "f94d0517d717de281ee23569094aac616d32f4ef"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names concrete trigger phrases and the kinds of recordings it fits, such as course lessons and product demos."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives numbered steps for setup, transcription, planning the edit, rendering and posting."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes runnable command lines and a short edit file snippet showing the replace and cut fields."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that kept ranges are never cut, that posting needs a yes, and that burned captions cannot be corrected after posting."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs ffmpeg, Python, optional transcription keys and a connected posting account, which goes beyond local editing alone."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

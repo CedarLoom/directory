@@ -84,12 +84,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds wet-lab experiment ordering and result retrieval for protein assays, which none of the listed workflow capabilities cover."
+    "reason": "It adds submission to an external protein assay lab, which none of the listed repository and agent workflow capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.95,
     "parts": [
@@ -225,13 +225,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides Claude through the Adaptyv Bio Foundry API and Python SDK to design protein assays, estimate costs, submit sequences, track lab progress and retrieve results.",
+    "text": "Guides Python and REST use of the Adaptyv Bio Foundry cloud lab to design protein assays, estimate costs, submit sequences, track experiments and retrieve results. Requires network access and a bearer token.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "e9a0ccd4f738ba431b8ec2326611b505685861d5bc14bef929fec83e57d971b1",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "157fc7be3a4b6784821be0b58fa19d69b26990e0",
   "instructionHash": "5e3174c912976aedf154364e756d9ebb74e30083788bcd53e1724861f6f605f5",
   "kind": "skill",
@@ -349,27 +349,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it applies to Adaptyv Foundry, its assay types, and code that uses adaptyv or FoundryClient."
+        "reason": "The description and opening name the Adaptyv Foundry use cases and the adaptyv or FoundryClient code."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered steps for connecting, browsing targets, estimating cost, submitting, confirming the quote and retrieving results."
+        "reason": "The Connect, browse, estimate, submit and retrieve sections give ordered procedures."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes Python and curl examples for listing targets, creating experiments, reading quotes and fetching results."
+        "reason": "It includes bash and Python code examples for browsing, estimating, submitting and retrieving results."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It warns about incomplete estimates, asynchronous quotes, missing kinetic values, unsupported SDK helpers and that examples were checked only with mocked responses."
+        "reason": "It notes unconfirmed quotes, invoice versus payment, missing kinetic values and incomplete result states."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs network access and a bearer token with write scope to create experiments and confirm quotes, which goes beyond the read-only access that result retrieval alone requires."
+        "reason": "It needs network access and a write-scoped token for experiment submissions, which fits the lab task but is broad for read-only work."
       }
     }
   },

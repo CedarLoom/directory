@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-12-17",
@@ -56,7 +56,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6100,
+    "installs": 6200,
     "testsShipped": false,
     "readMinutes": 17,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It drives the external Coralogix case lifecycle, which the plugin's own repository, pull request and issue workflows do not cover."
+    "reason": "It adds Coralogix incident case handling, which the plugin does not cover, while its watcher works on repository pull requests and issues."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 82.23,
+    "total": 82.25,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.4,
+        "points": 5.42,
         "max": 10
       },
       {
@@ -192,14 +192,14 @@
     "github"
   ],
   "summary": {
-    "text": "Manages Coralogix cases through the cx CLI, covering triage, acknowledging, assigning, resolving, closing, commenting, priority changes, parent-child links and creating manual cases.",
+    "text": "Guides an agent through Coralogix Cases with the cx CLI, covering creation, triage, assignment, resolution, closing, comments, parent-child links and timelines.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "34fa5e7ab885d9f82633e4fa57b01bcec927812a899573dbb1f88692b933357f",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "sinceLastRating": {
     "commit": "15a6d38e48339d079df95d3f019572ccc6694045",
     "newAuthors": 1,
@@ -261,32 +261,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-cases",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists many explicit trigger phrases and states when the skill applies to Coralogix cases."
+        "reason": "The skill lists the exact request phrases that trigger it, such as triage a case or link cases."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives command tables, lifecycle rules and a case creation procedure, but no step-by-step triage flow."
+        "reason": "It gives command tables and lifecycle rules, but no numbered procedure for a typical workflow."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a full bash example of creating a case with priority, description, labels and an assignee."
+        "reason": "It includes a full cx cases create example with title, priority, description, labels and assignee."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It has a table of what the CLI cannot do, warns that resolving is irreversible and explains that manual cases receive no automatic updates."
+        "reason": "It names what the CLI cannot do, such as attaching indicators, listing cases and reopening resolved cases."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs the cx CLI for case changes, which fits its task, though resolve and close are write actions."
+        "reason": "It needs only the cx CLI for case work, though it can make irreversible changes such as resolving cases."
       }
     }
   }

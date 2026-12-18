@@ -62,12 +62,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Shares the owner question flow with the session mode switch, but adds a plan interview checked against stored memory and a readable copy for partners."
+    "reason": "It adds a structured planning interview that checks plans against stored memory, which the session modes and capabilities listed here do not provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 53,
     "parts": [
@@ -203,13 +203,13 @@
     "github"
   ],
   "summary": {
-    "text": "Relentless one-question-at-a-time interview that tests a plan against existing OKF memory before acting, recording each settled answer into OKF as it is resolved.",
+    "text": "Interviews the owner one question at a time about a plan, tests it against the existing OKF memory files before any action, and records each settled answer in OKF as it is resolved.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "f03d8c8de35f0e0bc207a393f7d61773fb6e0f42f7a8120c44a2dd8c45a10606",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "81f85d985499fd882a599fd84b4f41c192b985f4",
   "instructionHash": "04f2cb16f3034d94506a2ea79cb225d506a2c5beeff26d5e8c88b13044c56d20",
   "kind": "skill",
@@ -251,6 +251,32 @@
     "commit": "81f85d985499fd882a599fd84b4f41c192b985f4"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the situations and example phrases that trigger it, such as planning a decision or asking to be questioned."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a clear sequence of steps covering setup, the question cycle, capture, confirmation and publishing."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes one concrete scenario about a returned product, but no other worked examples."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It requires owner confirmation before acting and names git as the source of truth, but it does not state clear limits on scope or failure."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It reads files, searches Drive and the web, and writes OKF files, which suits a fact-checking interview, though the web and Drive access is broad."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

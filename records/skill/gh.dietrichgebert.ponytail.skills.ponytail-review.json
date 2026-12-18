@@ -57,7 +57,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 96000,
+    "installs": 97000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -83,13 +83,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 86.03,
+    "total": 86.05,
     "parts": [
       {
         "signal": "installs",
-        "points": 9.03,
+        "points": 9.05,
         "max": 10
       },
       {
@@ -221,13 +221,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Reviews a change for logic bugs, security risks, load problems, missing tests, slow code and unneeded code, reading the connected code and explaining each finding in plain English. It lists ranked findings with fixes and changes no code.",
+    "text": "Reviews a code change for logic bugs, security holes, scale problems, missing tests, slowness and unneeded code, then gives a plain English report with numbered findings and a verdict. It reads the connected code, not only the diff, and changes no code.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "d59b86bb6ad2c5edc5b6e4b4ad0d75653f1f6f86d016b3e6b1881fbe6b42863f",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
   "instructionHash": "79b6390834ecc3a23afef517892883fa79d7eab9aa37857fc22dec3d5d4aa029",
   "kind": "skill",
@@ -271,27 +271,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists trigger phrases such as review this and code review, plus the slash command."
+        "reason": "The description lists trigger phrases such as 'review this' and 'review my PR' and names the slash command."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Sections 1 to 4 give an ordered procedure from understanding the change through checking and reporting."
+        "reason": "Sections 1 to 4 give an ordered procedure covering understanding, search, verification and report format."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "The output section includes a worked example of one finding with all four parts."
+        "answer": "partly",
+        "reason": "One sample finding shows the expected format, but there is no full sample review and the trigger phrases are not worked through."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names a Not checked line and requires a concrete case for each finding, but it does not state the skill's own boundaries."
+        "reason": "It says what to do when nothing is found and when something cannot be checked, but it sets no explicit boundaries on scope or assumed load."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The task only needs reading the diff, the connected code and a search for callers, and the skill states that it changes no code."
+        "reason": "The task needs only reading code, diffs and search, and the skill says it changes no code, so no extra access is asked for."
       }
     }
   },

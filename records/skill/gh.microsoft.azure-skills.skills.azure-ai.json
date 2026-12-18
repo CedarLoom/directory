@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-12-01",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 910000,
+    "installs": 920000,
     "testsShipped": false,
     "readMinutes": 363,
     "toolClasses": 0
@@ -72,12 +72,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Azure AI service diagnostics, which CedarLoom does not cover."
+    "reason": "It adds Azure AI service build and diagnostic guidance that none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 62.4,
     "parts": [
@@ -214,14 +214,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Helps build and troubleshoot apps on Azure AI services, including Search, Speech, Document Intelligence, Content Understanding, Translator, Language, Vision, Face and OpenAI. It routes each service to diagnostic references and ends every diagnosis with a final check step.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Guides building and troubleshooting Azure AI services such as AI Search, Speech, Document Intelligence, Translator, Language, Vision, Face, moderation and OpenAI, with diagnostic references and error checks.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "23e14619932500e7d9a661544e891a2ad1e15c4ab51e0a8d56f581cc452fa52e",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "4e976d7f91fa275af05d06778f26e55a459ca735c76a55bbe84125a2ac396349",
   "kind": "skill",
   "frontmatterFields": [
@@ -407,7 +407,7 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-ai",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [
     {
@@ -417,28 +417,28 @@
     }
   ],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It has a scope table and a long trigger list showing which requests it handles and which go elsewhere."
+        "reason": "The description lists explicit trigger terms such as vector search, indexer, transcription, OCR and 401 errors."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It gives an answer contract and per service references, but no single ordered procedure."
+        "answer": "yes",
+        "reason": "Each diagnosis follows a stated answer contract with a preflight reference and a final Verify step."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It cites sample status codes for the final check step, but gives no full worked example."
+        "reason": "It cites sample status codes and expected results, but the shown text has no full worked example."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names handoffs to other skills and says to state when evidence cannot establish a cause."
+        "answer": "partly",
+        "reason": "It states that evidence may not establish a cause and sets routing boundaries, though the file is cut off before its full content."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It uses Azure MCP and command line tools per service and asks the user to enable them, which is broad."
+        "reason": "It relies on Azure MCP and CLI tools that reach beyond reading diagnostics, so the access needed is broader than a read-only task would require."
       }
     }
   },

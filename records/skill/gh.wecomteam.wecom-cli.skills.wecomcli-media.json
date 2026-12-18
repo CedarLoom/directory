@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 3500,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 240,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 180,
@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds file transfer between WeCom media IDs and local files, beside the disk and email skills that produce or consume those IDs."
+    "reason": "It adds media file download and upload for WeCom, a file transfer step that none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.46,
     "parts": [
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Skill for downloading WeCom media files to a local path from a media ID, and uploading local files to obtain a media ID for other skills. It does not parse file contents, never invents IDs or paths, and cannot download protected links.",
+    "text": "Downloads WeCom media files to a local path from a media ID and uploads local files to obtain a media ID for other skills. It does not parse file contents and refuses to decode protected links.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "027db8f9ae6af0df0130f649b1c79a59c921ea046b4a22b3b018c62ccff5ccf9",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "e65c6a09421a5c24d6d539f104c5ea08c229d44f",
   "instructionHash": "5ced8e39d33a100f2011792621d21d244a9e44b159ab7f0e4c26ecfef3214ba9",
   "kind": "skill",
@@ -268,27 +268,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly that other skills or users should read it when a media ID must become a local file or a local file must become a media ID."
+        "reason": "the skill names the cases where other skills return a media ID or a local file must become one."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It lists commands with inputs and returns for each operation, but gives no numbered procedure."
+        "answer": "yes",
+        "reason": "it gives the download and upload commands with their inputs, outputs and usage rules."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes command examples with JSON input for both download and upload."
+        "reason": "it includes a download command and an upload command with sample JSON input."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as no content parsing, no invented IDs or paths, and protected links that cannot be downloaded."
+        "reason": "it states it does not parse content, must not invent IDs or paths, and cannot download protected links."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks only for the media subcommands of the WeCom command line tool and forbids generic workarounds such as curl or Python."
+        "reason": "it needs only the WeCom command line tool for the media commands, which matches its task."
       }
     }
   },

@@ -52,7 +52,7 @@
     "stepCount": 39,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 64000,
+    "installs": 65000,
     "testsShipped": true,
     "readMinutes": 3,
     "toolClasses": 3
@@ -62,18 +62,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a Chinese prose editing skill with 31 wording checks, beside the audit passes by focusing on natural wording in text rather than on repository instructions or code."
+    "reason": "It edits prose style in Chinese text, which the directory's audit and maintenance passes touch only when fixing docs, and it adds no repository, workflow or release tooling of its own."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 77.33,
+    "total": 77.35,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.5,
+        "points": 8.52,
         "max": 10
       },
       {
@@ -203,13 +203,13 @@
     "github"
   ],
   "summary": {
-    "text": "Edits existing Chinese articles, comments and documents to cut filler, repetition and template-like phrasing while keeping facts, certainty levels and the author's voice. It does not judge authorship or aim at AI detectors.",
+    "text": "Edits Chinese articles, comments and documents to remove filler, repetition and template phrasing while keeping facts, degrees of certainty and the author's voice, for polishing existing text only.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "e181f9d5e1cc3c46c2990f9aee69d2fd3ca5dbfbd480831a2a8035195e2241a4",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
   "instructionHash": "c0ee3aed29487ba6d970327108e061b2cd5241b10e246aa954f6c4340735a928",
   "kind": "skill",
@@ -298,6 +298,32 @@
     "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the skill states it suits polishing existing text and not judging authorship or passing AI detectors."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a four step workflow from reading the input through to a final check of the rewrite."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "each listed pattern has a before and after example plus cases that should be kept as written."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it sets priority rules that keep facts, qualifiers and attributions and says it does not judge who wrote a text."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it asks for file write and edit rights that only the file rewriting case needs, plus a question tool."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

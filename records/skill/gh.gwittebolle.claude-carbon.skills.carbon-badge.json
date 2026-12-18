@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a carbon footprint badge beside CedarLoom, which reports on tool and skill use but not on energy or emissions."
+    "reason": "The skill adds a carbon footprint badge beside the session tools, since none of the listed capabilities produce a badge or measure emissions."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 63.76,
     "parts": [
@@ -230,13 +230,13 @@
     "github"
   ],
   "summary": {
-    "text": "Runs a bundled script that finds the Claude Carbon install and prints a Markdown badge snippet and image link showing the user's Claude Code carbon footprint for a README. The badge is a static monthly figure for one developer.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Generates a markdown badge of your total Claude Code carbon footprint for the month, ready to paste into your profile README or a personal project. It runs a bash script that finds the install and prints the snippet and badge link.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "0bc93dce6b07b805985b10d4011bd4e17227994401b7510c8871ae88786dc795",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8181431c1311a9bd839eb45ddea284821bf7e3a3",
   "instructionHash": "aa6b0d356da4243b58bbbf21553bbc7121ba2cbbd4e30d8c3bf6db185d8f8b60",
   "kind": "skill",
@@ -500,28 +500,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says to generate a badge for READMEs, and the text says where the badge belongs."
+        "reason": "It states it generates a badge for READMEs and says where the badge belongs and when to re-run it."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It runs one script and says to show the output unchanged, with no wider procedure."
+        "answer": "yes",
+        "reason": "It gives a run-the-script procedure and says to present the printed output exactly as shown."
       },
       "examples": {
         "answer": "no",
-        "reason": "No sample output or sample invocation appears beyond the script itself."
+        "reason": "It includes no example of the badge snippet or the printed output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says the badge is one developer's static monthly total, not for team repositories, and names a fallback if the script is missing."
+        "reason": "It names limits; the badge belongs in a personal profile or project, not a team repository, and it is a static image that needs a re-run to refresh."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs a shell script that reads settings and plugin folders, which is broad for printing a badge."
+        "reason": "It needs bash and reads the settings file and plugin folders, which goes beyond generating a single badge."
       }
     }
   },

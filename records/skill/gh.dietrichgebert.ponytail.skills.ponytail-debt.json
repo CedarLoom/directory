@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 76000,
+    "installs": 77000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a one-shot report on deferred shortcut comments, which sits beside the Directory's audit and maintenance passes and its mishap log rather than duplicating any of them."
+    "reason": "It adds a read-only ledger of deferred code shortcuts beside the audit and maintenance passes, without repeating their fixes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 80.73,
+    "total": 80.74,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.73,
+        "points": 8.74,
         "max": 10
       },
       {
@@ -220,13 +220,13 @@
     "github"
   ],
   "summary": {
-    "text": "ponytail-debt lists every shortcut comment in a repository as a debt ledger, flagging those with no upgrade trigger. It only reports and changes nothing.",
+    "text": "Lists every shortcut comment and older ponytail comment in a repository as a one-shot debt ledger, showing each limit and upgrade trigger and flagging entries with no trigger. It changes no files.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f21ae7c109130043949c6ec44836575d094fe4285b9715e148aca9088e5d0de7",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
   "instructionHash": "073571005e9bf69929aa9798ead9b7ecee1142e2a40bf0fac584809ac2e4ba0c",
   "kind": "skill",
@@ -270,27 +270,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text gives explicit trigger phrases and a slash command for when to run it."
+        "reason": "The description and body name trigger phrases and the slash command, and say when the report applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It lists the grep scan, the output row format, the no-trigger flag and the closing count."
+        "reason": "It gives a grep scan command, a row output format, a no-trigger tag rule and a closing count line."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows one row template and a sample grep command but no worked example output."
+        "reason": "It shows an output row template and a grep command but no worked example of a finished ledger."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states it reads and reports only, changes nothing, and is one-shot, and it says to skip non-deferral hits."
+        "reason": "It states it is one-shot, changes nothing, skips ignored files and skips hits that are not deferrals."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs git grep, git blame and optionally file writes on request, which fits the task, though it does not state a tool list."
+        "answer": "yes",
+        "reason": "It needs only a read-only git grep scan, and writing a file happens only if the user asks."
       }
     }
   },

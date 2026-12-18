@@ -65,12 +65,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds provider-specific integration guides for InsForge and shares no workflow with the plugin's session rules, change risk classes or GitHub flow."
+    "reason": "It shares only the general idea of setting up a repository, and adds provider guides for InsForge auth and x402 payments beside the plugin's own workflows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -206,13 +206,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides wiring third-party auth providers like Clerk, Auth0 and WorkOS into InsForge for JWT based row level security, and adding the OKX x402 facilitator for onchain pay-per-use billing.",
+    "text": "Guides an agent through wiring external auth providers such as Clerk, Auth0 or WorkOS into InsForge for JWT based row level security, and through adding the OKX x402 facilitator for onchain pay per use billing.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "8890213a29c011fe62c78dbef5b8ce58735e893e51761c684291960a89fa1f5b",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "83cc02fb576c2936253aea4b85fe597dda49ea63",
   "instructionHash": "9fa9f4edb63aa8265d98102d564ed6ac79b35522f7d2b65b4e6a548ed91ed8db",
   "kind": "skill",
@@ -255,6 +255,32 @@
     "commit": "83cc02fb576c2936253aea4b85fe597dda49ea63"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the provider tables state which provider or payment setup calls for each guide."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The Setup section gives three numbered steps, from identifying the provider to following its guide."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It points to the reference guides for full code examples rather than including examples itself."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "Common Mistakes and the warning on mock mode name risks, but the skill does not state its own scope limits."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks only for reading the guides and one secret lookup through the InsForge command line, which fits its task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

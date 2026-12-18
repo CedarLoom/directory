@@ -55,7 +55,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6300,
+    "installs": 6700,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -65,18 +65,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a Test Architect module setup route through another skill, which sits beside the repository setup and maintenance capabilities listed for CedarLoom."
+    "reason": "it only points to the bmad skill for module setup and shares nothing with the listed capabilities beyond general repository setup."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 60.59,
+    "total": 60.67,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.45,
+        "points": 5.53,
         "max": 10
       },
       {
@@ -177,17 +177,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Metadata record for the Test Architect module in the bmod set, not meant to be run. It points to the bmad skill, which sets up the Test Architect module if needed or reports its current state.",
+    "text": "A metadata record for the Test Architect module of the BMad Method that only points to the bmad skill, which sets the module up or reports its state. It does not run on its own.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "0ff95de7fb79b8dd98194fced6738cce6688a811946a47cafedfc0e5ec641def",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "bd8a25f701103bd2e4804068477f20ce35aa2599",
   "instructionHash": "ab801985b97e70b6b926f65fc9827d3e70284a74905419593a96f1a07d5a0bd5",
   "kind": "skill",
@@ -231,27 +230,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "no",
-        "reason": "The skill says never to invoke it, so it gives no situation where it should be used."
+        "answer": "partly",
+        "reason": "It says never to invoke this skill and only names when to call the bmad skill with setup tea."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives one step, invoking the bmad skill with setup tea, plus a fallback suggestion for installing that skill."
+        "reason": "It gives one step, invoking the bmad skill with setup tea, plus a fallback install command if that skill is missing."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no examples of input or output."
+        "reason": "It offers no worked example beyond a single install command."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It states that the folder is a record and must not be run, but names no other risks or constraints."
+        "answer": "no",
+        "reason": "It names no limits or risks beyond the case where the bmad skill is missing."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs only the bmad skill for its task, but its fallback suggests running an install command."
+        "reason": "It only calls another skill, but it also suggests installing a skill from a package source, which goes beyond its own task."
       }
     }
   }

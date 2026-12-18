@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-10-02",
@@ -57,7 +57,7 @@
     "stepCount": 25,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 910000,
+    "installs": 920000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Mermaid architecture diagrams of Azure resource groups, which CedarLoom does not cover, and works read-only like its audit passes."
+    "reason": "It adds Azure architecture diagramming, which none of the listed capabilities cover, though it shares read-only resource inspection with the audit and setup capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -213,14 +213,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Analyzes an Azure resource group and writes a Mermaid architecture diagram in a markdown file that describes each resource and how they connect. It reads resources through Azure tools or the az command line and is meant to leave them unchanged.",
+    "text": "Analyzes the resources in an Azure resource group and writes a markdown file with a detailed Mermaid architecture diagram showing how they connect, with secret values replaced by placeholder names.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "a5e56e2a0bcca86a2fda530781333a73a82a3e353a1d592064a99113bb50ef02",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "162174f40a912d8c388b53b74c5ed015e532a36b8064df7c71e08da43f10b85b",
   "kind": "skill",
   "frontmatterFields": [
@@ -266,32 +266,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-resource-visualizer",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists explicit trigger phrases such as create architecture diagram and map Azure infrastructure."
+        "reason": "The skill lists explicit trigger phrases and states when a user wants a resource diagram."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives a numbered workflow from resource group selection through discovery, diagram construction and file creation."
+        "reason": "It gives a numbered workflow from resource group selection through discovery, diagram construction and file creation."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It points to an example diagram asset and shows sample az commands, but the shown text has no worked end-to-end example."
+        "reason": "It points to a sample diagram file and includes a few az command lines, but gives little inline worked output."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It says analysis is read-only, secret values must be replaced with placeholders, and large groups should be split, though the text is cut before any dedicated limits section."
+        "answer": "yes",
+        "reason": "It states read-only analysis, placeholder handling for secrets, edge cases such as no resources or missing permissions, and advice for large groups."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It relies on read-only Azure queries and creating one markdown file, which fits the task and it is told not to modify resources."
+        "answer": "partly",
+        "reason": "It is read-only by design, but it asks for Azure MCP tools and a general terminal with az, which is broader than a listing task strictly needs."
       }
     }
   },

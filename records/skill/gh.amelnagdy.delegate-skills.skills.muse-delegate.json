@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -82,12 +82,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the build, review and land flow with the plugin's review and fix steps, but hands the implementation to an external Muse CLI run rather than a subagent."
+    "reason": "Shares delegating coding work and reviewing the diff before landing it, since CedarLoom runs fresh subagent reviews and per-issue workers that track to pull requests."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 64.96,
     "parts": [
@@ -223,13 +223,13 @@
     "github"
   ],
   "summary": {
-    "text": "Delegates a bounded coding task to the Muse Code CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the work itself. Not for tasks small enough to do inline.",
+    "text": "Hands a bounded coding task to the separate Muse Code CLI as a background implementer, then has the orchestrating agent review the diff and make the commit itself.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "221914967f3bc2be224355621a026fd680c1e81ee9f37b1949f39754d1ba9502",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "64dde7c1cf87303a1112c3d6a7ff6d4dd2c54390cb86ef7d0940a2f23f9e9831",
   "kind": "skill",
@@ -361,6 +361,32 @@
       "line": 37
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names clear trigger phrases, a preference for owner-reviewed commits, and cases where it should not be used."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a five-step loop with the brief, dispatch, wait, review and land stages, plus commands and a result file."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command-line flag usage, but it has no complete worked example of a brief or a finished run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It lists when not to use it, the install and sign-in needs, the Windows gap, and that other orchestrators are unproven."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell and file access for its task, but the implementer runs with the sandbox off for approvals and the workspace rules loaded, which widens what that run can do."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

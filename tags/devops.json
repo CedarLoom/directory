@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.boshu2.agentops.plugin",
@@ -28,7 +28,7 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "Claude Code plugin bundling AgentOps skills, subagents and a policy hook dispatcher for DevOps style work with AI coding agents. Its folders are generated copies, so changes belong in the canonical source folders.",
+      "summary": "AgentOps is a Claude Code plugin with skills, agents and a policy hook dispatcher for DevOps style work by AI coding agents. It shapes work, tracks it as a graph and has each change reviewed by a separate context.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -71,7 +71,7 @@
         "software-architecture",
         "software-development"
       ],
-      "summary": "Navox Agents is a Claude Code plugin of 19 agent prompts that runs a full sprint, from strategy and spec through design, build, review, QA, security and shipping, ending with a retrospective. A Python SDK can run the same team headless.",
+      "summary": "Claude Code plugin with 19 agent prompts that run a full sprint cycle, from strategy, spec and architecture through build, review, QA, security, privacy and shipping, plus a mobile chain for React Native.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -104,14 +104,16 @@
         "terraform",
         "testing"
       ],
-      "summary": "Guides an agent through writing, reviewing and debugging Terraform and OpenTofu modules, tests, CI, scans and state operations, diagnosing the failure mode first and applying version-aware checks.",
+      "summary": "Guides an agent through writing, reviewing and debugging Terraform or OpenTofu modules, tests, CI pipelines and state operations. It diagnoses the failure mode first, such as identity churn, secret exposure or blast radius, then loads matching reference files on demand.",
+      "hotChange24h": 5,
+      "hotRank": 130,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Terraform and OpenTofu diagnosis, module, testing and CI guidance that the plugin's general change workflow does not cover."
+      "fitReason": "Adds Terraform and OpenTofu diagnosis and response rules that none of the listed capabilities cover, beside the repository audit and maintenance passes."
     },
     {
       "id": "gh.boshu2.agentops.plugin.skills.agy-native",
@@ -140,14 +142,14 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "Runs a supplied task in headless AGY (Antigravity, Gemini) only when the caller names that runtime, then reports the run's evidence and whether the turn finished.",
+      "summary": "Runs a supplied task in headless AGY (Antigravity, Gemini) only when the caller names that runtime, with a time limit, disclosed permissions and a report of whether the turn finished.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a headless AGY runtime adapter with explicit timeouts and permission disclosure, which the plugin's own subagent dispatch and review do not provide."
+      "fitReason": "It shares the fresh-context idea of the subagent review but adds a headless AGY runtime adapter that the other capabilities do not provide."
     },
     {
       "id": "gh.boshu2.agentops.plugin.skills.architecture",
@@ -176,14 +178,14 @@
         "devops",
         "opencode-plugin"
       ],
-      "summary": "Compares interface designs and locates structural friction in a codebase, then proposes ranked module boundary changes with call-site sketches and migration paths. It only analyses and edits no files.",
+      "summary": "Compares interface designs and locates structural friction in a codebase, then proposes ranked module and boundary changes with migration steps. It edits no files and returns an honest no-proposal result when structure is not the cause.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds read-only structural design analysis that CedarLoom does not list, sitting beside its code audits and its review of diffs."
+      "fitReason": "It adds read-only analysis of module depth and seams, which none of the listed capabilities performs, though it hands chosen changes on to planning and refactoring."
     },
     {
       "id": "gh.dynatrace.dynatrace-for-ai.skills.dt-js-runtime",
@@ -192,7 +194,7 @@
       "owner": "dynatrace",
       "repo": "dynatrace-for-ai",
       "score": 70.42,
-      "stars": 193,
+      "stars": 194,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -209,14 +211,14 @@
         "mcp",
         "observability"
       ],
-      "summary": "Teaches agents to write server-side JavaScript or TypeScript for the Dynatrace AppEngine runtime, covering the function contract, limits, available APIs, fetch with credentials and the SDK packages.",
+      "summary": "Reference guide for writing Dynatrace AppEngine functions in JavaScript or TypeScript, covering the default export contract, runtime limits, Web and Node modules, fetch with a credential vault, and SDK packages. It also shows how to run code with dtctl.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares no capability with the plugin and adds reference material for Dynatrace runtime code beside the plugin's repository workflow tools."
+      "fitReason": "It documents a function runtime rather than the agent workflow, watcher or repository tasks CedarLoom performs, so it adds reference material beside them."
     },
     {
       "id": "gh.dynatrace.dynatrace-for-ai.skills.dt-obs-hosts",
@@ -225,7 +227,7 @@
       "owner": "dynatrace",
       "repo": "dynatrace-for-ai",
       "score": 74,
-      "stars": 193,
+      "stars": 194,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -242,14 +244,14 @@
         "mcp",
         "observability"
       ],
-      "summary": "Guides queries on Dynatrace host and process metrics, such as CPU, memory, disk, network, containers and listening ports, for infrastructure health, inventory and cost reporting.",
+      "summary": "Guides Dynatrace queries for host and process metrics such as CPU, memory, disk, network, containers and inventory, with alert thresholds and cost attribution for infrastructure analysis.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Dynatrace host and process query knowledge that none of the listed capabilities provides, though it could support the watcher or maintenance passes."
+      "fitReason": "It covers Dynatrace telemetry queries for host data, which the plugin's session, delivery and repository capabilities do not touch, though its host monitoring fits beside the plugin's watcher and maintenance work."
     },
     {
       "id": "gh.jeremylongshore.tons-of-skills-marketplace._2eagents.skills.beads",
@@ -258,11 +260,11 @@
       "owner": "jeremylongshore",
       "repo": "tons-of-skills-marketplace",
       "score": 84.23,
-      "stars": 2995,
+      "stars": 3001,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T03:42:21Z",
+      "pushedAt": "2026-12-18T00:53:45Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -283,14 +285,14 @@
         "saas",
         "skills"
       ],
-      "summary": "Skill for using the bd or Beads CLI to track durable project tasks, find ready work, claim and close issues, record blockers and follow-ups, and resume work across sessions and handoffs.",
+      "summary": "Teaches an agent to use the bd or Beads command line tool as a shared project task tracker for finding ready work, claiming and closing tasks, tracking blockers and recovering context across sessions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares issue handling and ready-work selection with the per-issue worker and watcher, but adds its own Beads task store for handoff."
+      "fitReason": "Shares ready work discovery, task claiming and follow-up tracking with the watcher and per-issue workers, while keeping its own local task database."
     }
   ]
 }

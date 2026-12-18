@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T07:24:02Z",
+    "pushedAt": "2026-12-18T00:00:28Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "3b4abd34f35089244de3a90d748f45b039600900"
+    "headSha": "5993f5e8f12875d4219b1d1da55c0c0a9feba315"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/4219041?u=316618a38505e15c49ee525c79fe9ee324bc3218&v=4",
   "itemLastCommit": "2026-12-15",
@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a style extraction workflow that none of the listed capabilities covers, beside the repository setup and audit features."
+    "reason": "It adds visual style extraction, which none of the listed repository, review, watcher or maintenance capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 59,
     "parts": [
@@ -179,14 +179,14 @@
     "github"
   ],
   "summary": {
-    "text": "Measures a user-chosen public web page, saved HTML file or image, then turns its colors, type scale and layout into a reusable HTML design canvas for matching a visual style. It runs on explicit request and reports any missing measurements.",
+    "text": "Measures a user-chosen visual reference, such as a public web page, saved HTML file or image, and turns its colors, type scale and layout into a reusable HTML design canvas.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "c35cc447197d7e4d4cbe5b68dcbd1bdb8976dc646436c3055874c39c36a35ab3",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "3b4abd34f35089244de3a90d748f45b039600900",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5993f5e8f12875d4219b1d1da55c0c0a9feba315",
   "instructionHash": "96e59b9fe9c6a2f4a9f5200a3e42eaceef545063e63f4a1030df3597c211cc8b",
   "kind": "skill",
   "frontmatterFields": [
@@ -236,32 +236,32 @@
   "copyFrom": {
     "repository": "crodris/skills",
     "path": "skills/extract-taste",
-    "commit": "3b4abd34f35089244de3a90d748f45b039600900"
+    "commit": "5993f5e8f12875d4219b1d1da55c0c0a9feba315"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it applies only to explicit style extraction or reference matching from a named public page, saved HTML or image."
+        "reason": "It states clearly that it applies to explicit style extraction or reference matching from a page, saved HTML, PNG or JPEG."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a clear sequence of measuring the source, building the canvas file and applying variables only after user approval."
+        "reason": "It gives a measurement run, a canvas build with checks, and a report of the path and any substitutions."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes literal command examples for public sites, local HTML files and local images."
+        "reason": "It gives one command example for each supported input type; site, html and image."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names connection and size caps, rejected redirects, offline rendering gaps and the rule against inspecting original sources."
+        "reason": "It names limits such as three connections, 2 MB per response, no redirects and offline rendering with scripts disabled."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs Node, Chrome and file writes for its task, and it bars reading other files or pages to fill gaps."
+        "answer": "partly",
+        "reason": "It needs Node, Chrome, a file write and network fetches of public pages, which fit its task but are broad."
       }
     }
   }

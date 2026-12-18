@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.mralexivy.automode._.automode",
@@ -35,12 +35,12 @@
         "reasoning-effort",
         "self-learning"
       ],
-      "summary": "AutoMode is a Claude Code plugin that routes each prompt to Haiku, Sonnet or Opus and sets effort to match. It learns from your own sessions, keeps long chats cache-warm, and adds risk floors with an independent review for risky changes.",
+      "summary": "AutoMode is a community plugin for Claude Code that picks Haiku, Sonnet or Opus and the effort level for each prompt. It learns from past sessions, keeps long chats cache-warm, and adds risk floors with a review workflow.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "Shares the risk classification, independent review and per-prompt routing of the item's capabilities, but it adds model and effort switching that the Directory's listed capabilities do not cover."
+      "fitReason": "It shares per-prompt risk classing, the risk-based review workflow and session start hooks with CedarLoom, and adds model and effort routing plus cache keeping beside them."
     },
     {
       "id": "gh.spobi.context-carwash.plugin",
@@ -48,8 +48,8 @@
       "name": "carwash",
       "owner": "Spobi",
       "repo": "context-carwash",
-      "score": 72.38,
-      "stars": 74,
+      "score": 72.4,
+      "stars": 75,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -78,12 +78,12 @@
         "handover",
         "statusline"
       ],
-      "summary": "Carwash is a Claude Code plugin that shows the full size of the session context and how long until the prompt cache expires. It lets you clear the session without losing the context you choose to carry into the next one.",
+      "summary": "Carwash is a plugin that shows the full size of the session context and how long until the cache expires, and lets the owner pick which context is kept when clearing for the next session.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "Adds a live view of context size and cache expiry, which CedarLoom does not show, and lets you choose which context carries over a clear."
+      "fitReason": "It touches the same session clear point as CedarLoom's context rules but adds a live context size view and selective carry over, which CedarLoom does not offer."
     },
     {
       "id": "gh.mralexivy.automode._2eclaude.skills.growth",
@@ -119,14 +119,14 @@
         "reasoning-effort",
         "self-learning"
       ],
-      "summary": "Weekly growth routine that takes a metrics snapshot, checks each submission in a registry, finds new lists and directories, and drafts the week's promotional posts in one pull request. Use it to promote the project, draft posts, submit to lists or report stars and traffic.",
+      "summary": "Weekly growth routine for the AutoMode project that takes a metrics snapshot, checks submissions in its registry, finds new lists and directories, and drafts the week's posts in one pull request.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a marketing routine for metrics, outreach and posts that none of the listed capabilities cover, though it delivers its work through a pull request as the change flow does."
+      "fitReason": "It adds a marketing and outreach routine that CedarLoom does not cover, though it opens a pull request and tracks listings much as CedarLoom handles repository work."
     },
     {
       "id": "gh.mralexivy.automode._2eclaude.skills.publish-results",
@@ -162,14 +162,14 @@
         "reasoning-effort",
         "self-learning"
       ],
-      "summary": "This skill tells maintainers to update every page that shows a benchmark result whenever a public number changes or a release is about to merge. A CI test checks that the pages match the committed rows.",
+      "summary": "Publishes each benchmark result to every page that shows it, including the README, docs, website, FAQ data and experiment reports, and blocks release merges until the pages match.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a procedure for keeping benchmark numbers in sync across the README, site, docs and reports, which the docs audit capability does not cover."
+      "fitReason": "It adds a benchmark-specific publishing checklist across README, docs, site and reports that the general audit and maintenance pass does not cover."
     }
   ]
 }

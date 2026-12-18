@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Basecamp command discovery, output modes and ping handling, which none of the CedarLoom capabilities cover."
+    "reason": "Adds Basecamp task and message handling beside CedarLoom's own session rules and watcher, sharing no workflow with its repository review or release steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 77.13,
     "parts": [
@@ -211,13 +211,13 @@
     "github"
   ],
   "summary": {
-    "text": "Lets an agent run the Basecamp CLI for projects, todos, cards, messages, files, schedules, pings, check-ins and settings. It sets rules for command discovery, output modes, project scope and replies, and forbids reading credential files.",
+    "text": "Gives an agent operating rules and command discovery for the Basecamp CLI, covering projects, todos, messages, files, pings, check-ins and account settings. It requires checking command help before writing, parsing URLs for IDs, and avoiding credential files.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "a06bc1247a996b01fe8a8e25ca113aac762448d911e2bc75fa62971ac70de238",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "de683feb1c78c4825e5a9688fa6532a6685e25cc",
   "instructionHash": "4d3ad9e324395af02bbedd6e38b262923aa7fd45aa5092645003e4436684af32",
   "kind": "skill",
@@ -530,11 +530,11 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and trigger list state clearly which Basecamp requests and actions the skill covers."
+        "reason": "the description and long trigger list state clearly which Basecamp requests should route to this skill."
       },
       "steps": {
         "answer": "yes",
@@ -546,11 +546,11 @@
       },
       "limits": {
         "answer": "yes",
-        "reason": "non-negotiable rules and pagination and profile constraints name what the agent must not do."
+        "reason": "non-negotiable rules forbid reading credential files, piping JSON to external tools and posting without instructions."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs broad shell access to the CLI including write operations, though it forbids reading credential files."
+        "reason": "it needs shell access to run the Basecamp CLI, which fits the task, but its broad trigger list could invoke it for many requests."
       }
     }
   },

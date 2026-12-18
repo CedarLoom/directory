@@ -69,14 +69,14 @@
     "unmaintained"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the session continuity purpose of the CedarLoom context rules that load at session start, clear or compact, but adds a fixed summary template for handoffs."
+    "reason": "It supplies a compaction summary format that CedarLoom does not provide, while its session start rules cover a related compaction moment."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 47.19,
     "parts": [
@@ -212,13 +212,13 @@
     "github"
   ],
   "summary": {
-    "text": "context-preservation is a skill that generates structured summaries of a session's goal, active files, decisions and next steps so work can resume after context compaction. It is marked deprecated and unmaintained in its repository.",
+    "text": "Generates structured context summaries covering the objective, active files, constraints and a resume handoff so a session can continue after compaction. The repository is marked unmaintained, so it serves as a historical reference only.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "22d5fd62a4c8b10e11247715c0c7f7b33a1740f6b5069d64d65146bd5083f424",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "dfbdd82b35e329be918c731ea0a9c026b62800f7",
   "instructionHash": "e3a16946a56fc935ae6ebb82f72d73da88da7ae90bc5e43d092f8eda04845e7c",
   "kind": "skill",
@@ -262,27 +262,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states it runs when compaction is imminent or requested."
+        "reason": "It states that it applies when compaction is imminent or requested."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives four ordered output sections with extraction rules for each."
+        "reason": "It gives extraction rules for each section and a fixed output format to follow."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes WRONG and RIGHT examples for goal, paths, changes and next step."
+        "reason": "It includes wrong and right examples for the goal, file paths, recent changes and next step."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "it sets validation checks and avoidance rules but does not name its own limits."
+        "answer": "no",
+        "reason": "It names no limits, such as what a summary can miss or how sensitive content is handled."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The skill's text describes reading and summarizing session files, and it does not ask for extra tools, but its repository calls it unmaintained."
+        "reason": "It declares no tools but draws on Read, Write and Edit activity, so the access it needs is implied rather than stated."
       }
     }
   },

@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 730,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 110,
     "sentiment": 0.65,
@@ -80,14 +80,14 @@
     "subagents"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the code review and quality focus of CedarLoom's audit and maintenance passes, but is a reference guide rather than a workflow that runs reviews or fixes."
+    "reason": "It adds coding-level review criteria beside CedarLoom's risk classes and review flow, and shares only the goal of checking code before a change lands."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.92,
     "parts": [
@@ -223,13 +223,13 @@
     "github"
   ],
   "summary": {
-    "text": "ai-development-guide is a skill that gives technical decision criteria, anti-pattern detection, debugging guidance and quality gates for backend and frontend code. It covers fail-fast error handling, deciding when code duplication should be merged, and common failure patterns.",
+    "text": "ai-development-guide is a skill that gives decision criteria for code design, including fail-fast error handling, when to consolidate duplicated code, and common failure patterns such as symptom fixes and unverified premises, for implementing, reviewing or debugging backend and frontend code.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "3a8d0ca0c210526efa3c8c2bb9afa74b1b5e557afe5552bacf3e251a26f7f18b",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "27d15ca0bc4aab47607a40403ff2c8cb00cfef48",
   "instructionHash": "c5781bc28fc11f0d48d6ddb399d2ee67ddc282e860253652f091efa885d19d70",
   "kind": "skill",
@@ -273,27 +273,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says it applies when implementing, reviewing or diagnosing code, so the trigger is stated."
+        "reason": "The description and the opening guidance state when to use it, covering implementing, reviewing and diagnosing code."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It lists guidelines, criteria and a pattern for handling errors, but gives no step-by-step procedure for a task."
+        "reason": "It gives principles and avoidance methods in lists, but no ordered procedure is visible in the shown text."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a pseudocode pattern contrasting silent fallback with explicit failure, but no worked examples."
+        "reason": "It includes a pseudocode pattern contrasting silent fallback with explicit failure, but no worked cases appear in the shown part."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It states when fallbacks are acceptable and lists review triggers that require design review."
+        "answer": "partly",
+        "reason": "It notes when fallbacks are acceptable and when design review is needed, though it does not name its own scope limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The text asks for no tool access, only guidance on how to write and review code."
+        "reason": "The text asks for no tool access; it only supplies guidance for code work."
       }
     }
   },

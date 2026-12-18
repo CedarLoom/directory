@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-10-09",
@@ -57,7 +57,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 910000,
+    "installs": 920000,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Azure Data Explorer query, schema and cluster tools that CedarLoom does not provide, and it works beside the plugin's own development workflow."
+    "reason": "It adds Azure Data Explorer query and schema work that the CedarLoom capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -213,14 +213,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Queries and analyzes Azure Data Explorer data with KQL for log, telemetry and time series work, and lists its clusters and databases through Azure tools. The skill also falls back to Azure CLI commands when those tools fail.",
+    "text": "Queries and analyzes Azure Data Explorer clusters with KQL for log analytics, telemetry and time series, with schema lookup and an Azure CLI fallback.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "e59947e471cf065c23958fabeb3023d5e523a70b727c5b43e8510b164da917e5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "61cdce222aeb8baa77a8dd408f4ba94059e48f176c84bbc015eee0561e10a47f",
   "kind": "skill",
   "frontmatterFields": [
@@ -281,32 +281,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-kusto",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states clear WHEN triggers such as KQL queries, ADX clusters, log analytics and anomaly detection."
+        "reason": "It lists clear trigger terms such as KQL queries, Kusto databases, ADX clusters, telemetry and anomaly detection."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The Core Workflow gives four ordered steps from discovering resources through analyzing results."
+        "reason": "It gives a core workflow of discovering resources, exploring schema, querying data and analyzing results."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Each query pattern includes a concrete KQL example with a stated use case."
+        "reason": "It includes KQL examples for basic retrieval, aggregation, time series and joins, plus a cross-workspace union."
       },
       "limits": {
         "answer": "partly",
-        "reason": "Common Issues lists access, timeout and syntax problems with remedies, but it does not state clear limits on what the skill should not do."
+        "reason": "It lists common issues and fallback triggers, but it states no explicit scope limits or data handling risks."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "The listed tools are mainly read-only listings, schema lookups and queries, which fits the task of analyzing data."
+        "answer": "partly",
+        "reason": "It mostly uses read-oriented query and listing tools, but the CLI fallback sends raw REST calls that reach beyond what a simple query needs."
       }
     }
   },

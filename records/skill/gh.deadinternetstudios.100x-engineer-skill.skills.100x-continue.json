@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T13:10:51Z",
+    "pushedAt": "2026-12-18T15:02:50Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.1.8",
-      "date": "2026-12-09"
+      "tag": "v0.1.9",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "b0a22784465d96e3d5548e0da5ad5b31af48edea"
+    "headSha": "69939cc8455c2474b6df0d66a1779a5d7e9cda85"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
-  "itemLastCommit": "2026-12-09",
+  "itemLastCommit": "2026-12-17",
   "popularity": [
     {
       "signal": "stars",
@@ -39,10 +39,10 @@
     }
   ],
   "signals": {
-    "stars": 7600,
-    "starTrend": 0.36,
+    "stars": 7800,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 540,
+    "adoption": 550,
     "sentiment": 0.65,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 940,
+    "installs": 970,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -88,23 +88,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a resume path for the separate 100x run workflow, which the plugin's session rules, change classes and watcher do not cover."
+    "reason": "It resumes an interrupted 100x run inside one folder, a separate workflow that CedarLoom's per-issue worker tracking and watcher do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 79.54,
+    "total": 79.62,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.94,
+        "points": 2.98,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.6,
+        "points": 9.64,
         "max": 10
       },
       {
@@ -197,47 +197,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Resumes an unfinished 100x run in the current folder from its last recorded state, logging the resume and continuing at the next step. Replies with a single line and starts no work when no run is open or the run has already finished.",
+    "text": "Resumes an unfinished 100x run in the current folder from its last saved state, picking the skill that matches the run mode and logging the resume, or reports that nothing is left to pick up.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "819c338b039ad5fe71942831cd38d80d62ba6d53a0d5f8fe5ba88d21d4004191",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "promptVersion": 9,
+    "sourceHash": "c03405cb94f88a0c6157b92af6932a25192037af8de98912d75a3405cea60522",
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "b0a22784465d96e3d5548e0da5ad5b31af48edea",
-  "instructionHash": "e4e6091742b4151c88bf752295e1d45ad598ba7bd3784ca4c6b95dbd55ffbb7a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "69939cc8455c2474b6df0d66a1779a5d7e9cda85",
+  "sinceLastRating": {
+    "commit": "b0a22784465d96e3d5548e0da5ad5b31af48edea",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "75d3f1ac1d10caf3b399d3bc2960674a7b33d904c6c54c7761b7e77305b2a956",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -283,55 +269,32 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-continue",
-    "commit": "b0a22784465d96e3d5548e0da5ad5b31af48edea"
+    "commit": "69939cc8455c2474b6df0d66a1779a5d7e9cda85"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "Says plainly when to run it, on an owner request to continue or after a watchdog message."
+        "reason": "The description names the trigger phrases and says a watchdog message or a retried night child asks for the same resume."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Gives numbered steps covering status checks, logging the resume, mode handling and a short reply."
+        "reason": "The skill gives six numbered steps covering status checks, decisions by run state, logging, mode routing, repairing the state and replying."
       },
       "examples": {
-        "answer": "no",
-        "reason": "It gives no worked example of input or output."
+        "answer": "partly",
+        "reason": "It quotes a few trigger phrases and one log command template, but gives no worked example of a full resume."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, such as never starting a second run, stopping at finished runs and never resetting or deleting changes."
+        "reason": "It names exceptions such as retried mockups, forbids starting a second run and forbids resetting, checking out over or deleting changes."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs git and the 100x tool, and it forbids resets and deletions, allowing only a stash that keeps every change."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.540Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "Plain instructions with no shouted capitals, repeated MUST, role-play preamble or step by step crutches. Nothing works around limits that past model generations had."
-      },
-      "consistent": {
         "answer": "partly",
-        "reason": "Step 2 says never run init because it would start a second run, yet it tells the owner to run init fresh for a finished run. The other steps agree with each other and with the description."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "The compatibility field carries install and download detail the agent never needs while resuming. The mode branches in step 4 are long and could move to separate files read only when needed."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names the slash command and the resume phrases a task would match, including the watchdog trigger. It gives a resume procedure tied to the 100x suite that an agent would not follow as well unaided."
+        "reason": "It needs shell access to git, git stash and the 100x command line tool, and stash push can move uncommitted work, which its task requires but is still a write action."
       }
     }
   }

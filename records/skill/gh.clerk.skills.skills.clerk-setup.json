@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T23:18:45Z",
+    "pushedAt": "2026-12-18T16:17:28Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "17f7fb4d9fd5a955a70e4af851379e543e7fb234"
@@ -66,12 +66,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Sets up a repository with agent instructions and checks, and it also installs plugins and connects an MCP server, which overlaps with the setup capability and adds Clerk-specific authentication setup."
+    "reason": "It shares the project setup capability and the rule against replacing existing keys or auth without approval, while adding Clerk-specific authentication steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.29,
     "parts": [
@@ -181,13 +181,13 @@
     "github"
   ],
   "summary": {
-    "text": "Sets up Clerk authentication in a project using the Clerk CLI, the Clerk plugin and framework quickstarts, handling new apps, existing apps and migrations from other auth systems. It asks for approval before installing tools or changing existing auth.",
+    "text": "Sets up Clerk authentication in a project through the Clerk CLI, the Clerk plugin and framework quickstarts, and plans any move from another auth provider only with the owner's approval.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "eb475a70890db59d9c34e784da6acb396149fb0ccc0f627a0b1e9d8721f19793",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "17f7fb4d9fd5a955a70e4af851379e543e7fb234",
   "sinceLastRating": {
     "commit": "f25dff657c833aba94556b4b117272c1975e04f5",
@@ -470,27 +470,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says it applies when adding Clerk, initializing Clerk, scaffolding an app with Clerk, or migrating to Clerk."
+        "reason": "The skill names clear triggers, such as adding Clerk, initializing Clerk, scaffolding a new app with Clerk or migrating an existing authentication system."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text gives a numbered checklist, install steps, CLI commands and branches for new, existing and migrating projects."
+        "reason": "It gives a numbered flow with a checklist, a plugin install step, existing-project branches and a set of CLI commands."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows command examples and a checklist, but no full worked example of a finished setup."
+        "reason": "It includes command examples and a checklist text, but no worked end-to-end example of a finished setup."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It requires approval before migration, avoids replacing existing keys or applications, and warns about Node version and global installs."
+        "reason": "It requires approval before changing existing auth, forbids pulling production keys without the print flag and names minimum Node versions."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It lists only WebFetch, but the body runs npx commands and uses MCP tools, which the allowed list does not cover."
+        "reason": "It declares only WebFetch, yet its steps run shell commands and MCP tools, so the declared access does not fully match the task."
       }
     }
   }

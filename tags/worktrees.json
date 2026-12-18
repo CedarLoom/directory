@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.rohitg00.pro-workflow._.pro-workflow",
@@ -36,7 +36,7 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Pro Workflow is a Claude Code plugin that stores coding corrections and decisions in a searchable local database and adds wiki search, session handoffs and daily workflow commands.",
+      "summary": "Saves corrections and coding decisions to a local database so later Claude Code sessions can search and replay them, and adds commands for planning, commit review, handoffs and a searchable project wiki.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -49,7 +49,7 @@
       "name": "agent-teams",
       "owner": "rohitg00",
       "repo": "pro-workflow",
-      "score": 77.7,
+      "score": 77.76,
       "stars": 2994,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -78,14 +78,14 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Explains how to run several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks, plus guidance on team size and when to use teams instead of subagents or worktrees.",
+      "summary": "Guide for coordinating several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks. It covers team sizing, task splitting, and when to pick teams over subagents or worktrees.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "shares CedarLoom's parallel session and worktree ideas, but adds a lead with teammate messaging and shared task lists beyond its per-issue workers."
+      "fitReason": "It shares the idea of splitting work across several sessions in separate worktrees, like CedarLoom starting one worker per issue, but adds shared task lists, mailbox messaging and file-lock claiming."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
@@ -122,14 +122,14 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
+      "summary": "Detects the project type of a new codebase and sets up lint, typecheck, test and format commands plus a settings file, asking before overwriting existing settings and reporting missing tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels."
+      "fitReason": "Like the repository setup capability, it configures checks for a project and leaves changes to the owner's approval."
     },
     {
       "id": "gh.stablyai.orca.skills.orca-cli",
@@ -138,11 +138,11 @@
       "owner": "stablyai",
       "repo": "orca",
       "score": 84.6,
-      "stars": 190530,
+      "stars": 194192,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:56Z",
+      "pushedAt": "2026-12-18T18:38:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -167,15 +167,15 @@
         "worktrees",
         "yc-backed"
       ],
-      "summary": "Guides an agent to operate the Orca app from the command line, covering worktrees, terminals, repos, automations, worktree comments and Orca's embedded browser. It first picks the right executable, then loads the version-matched guide.",
-      "installs": 371323,
+      "summary": "This skill drives Orca through its command line tool to manage worktrees, terminals, repos, automations, comments and the embedded browser, and it loads a version-matched guide before acting.",
+      "installs": 371511,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares worktree handling and starting agent sessions in separate worktrees with the plugin, and adds terminal reading, agent messaging and browser control through the Orca CLI."
+      "fitReason": "It shares worktree and terminal control with the CedarLoom session and worker capabilities, and adds the embedded browser and agent handoff messaging beside them."
     },
     {
       "id": "gh.stablyai.orca.skills.orca-computer-use",
@@ -183,12 +183,12 @@
       "name": "orca-computer-use",
       "owner": "stablyai",
       "repo": "orca",
-      "score": 79.09,
-      "stars": 190530,
+      "score": 79.14,
+      "stars": 194192,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:56Z",
+      "pushedAt": "2026-12-18T18:38:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -213,14 +213,14 @@
         "worktrees",
         "yc-backed"
       ],
-      "summary": "Drives the GUI of local app windows in the background through the Orca command line, using accessibility trees, clicks, typing, menus and screenshots for native apps and external browsers when no programmatic path can finish the task.",
+      "summary": "Drives a local app window's GUI in the background through the Orca command line, using accessibility tree reads, clicks, typing, menus and screenshots. Meant only for windows that programmatic tools cannot reach, and it loads a version-matched guide first.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds GUI control of app windows, which none of the listed capabilities cover, and it uses the same kind of session setup and retry rules that the plugin follows."
+      "fitReason": "Adds GUI window control that none of the listed capabilities provides, beside the session, worker and watcher tools."
     },
     {
       "id": "gh.stablyai.orca.skills.orchestration",
@@ -229,11 +229,11 @@
       "owner": "stablyai",
       "repo": "orca",
       "score": 84.5,
-      "stars": 190530,
+      "stars": 194192,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:56Z",
+      "pushedAt": "2026-12-18T18:38:35Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -258,15 +258,15 @@
         "worktrees",
         "yc-backed"
       ],
-      "summary": "Starts and tracks separate Orca worker agents for split or parallel code changes and for work that needs another agent such as Codex, then returns their results. It also covers hand offs and terminal control through the Orca command line.",
-      "installs": 364320,
+      "summary": "Runs work in separate Orca worker agents, including other agents such as Codex, and returns their results. It also covers handing work to another worktree, supervising workers and reading or waiting on terminals.",
+      "installs": 364485,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the idea of isolated worker agents and worktrees with the plugin's worker and watcher features, but runs work through Orca's own CLI and workers."
+      "fitReason": "It shares worker dispatch, per-worktree isolation and tracking of agent results with CedarLoom's worker and watcher capabilities, and adds terminal control and worktree management."
     }
   ]
 }

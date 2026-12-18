@@ -87,12 +87,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds reference material on Go's built-in and standard library data structures, a topic the plugin's rules and checks do not cover."
+    "reason": "It adds Go language guidance on data structure choice and internals, which the plugin's workflow, review and repository capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 86.93,
     "parts": [
@@ -202,13 +202,13 @@
     "github"
   ],
   "summary": {
-    "text": "Teaches a coding agent Go data structures, covering slice and map internals, arrays, container packages, string builders, generic collections and pointer types, with guidance on choosing among them.",
+    "text": "Teaches Go data structures and their internals, covering slices, maps, arrays, container packages, string builders, generics and pointers, with guidance on choosing, preallocating and copying them.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "66a4788b73887e0e35a9130dc07026d1a2a57b76937b512ccd15e3fe2e9f038e",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
   "instructionHash": "4d1570fb5b1c4ca82a14e051a1228f0fb26826634cbd0dc393cccb401376cd28",
   "kind": "skill",
@@ -293,5 +293,31 @@
     "path": "skills/golang-data-structures",
     "commit": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states that it applies when choosing or optimizing Go data structures, implementing generic containers, or using container or unsafe or weak pointer types."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives rules and preallocation guidance, but no step-by-step procedure for selecting or applying a structure."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes Go code for preallocating slices and maps, fixed-size arrays, and a generic set type."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names what it excludes, such as profiling-driven optimization, and warns about unsafe pointer conversions and slice aliasing."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It lists shell, Git, Agent, LSP and external documentation tools, which exceed what reading and explaining Go code needs."
+      }
+    }
+  }
 }

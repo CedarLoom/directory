@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the review and plan-review flow and the worker-style delegation to a separate model, but runs Codex CLI rather than the owner's own Claude Code sessions."
+    "reason": "Both run a review of code changes by a separate reviewer that has not seen the original reasoning, though this skill uses an OpenAI model instead of a fresh subagent."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 66.09,
     "parts": [
@@ -218,13 +218,13 @@
     "github"
   ],
   "summary": {
-    "text": "codex-skill delegates coding, code review and plan review to the OpenAI Codex CLI in non-interactive mode, choosing a sandbox level for each run. It keeps reviews advisory and asks the user before applying fixes.",
+    "text": "Delegates coding tasks, code reviews and plan reviews to the OpenAI Codex CLI in non-interactive mode, choosing the sandbox level and relaying the results to the user.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "bcc92e4f8536ad3854580f2281030ebd352cf213fb359ffa0d69cf2063fe033e",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ca920a07d9f39415894d1744a7be6be9dde314d2",
   "instructionHash": "5ecc0f673c0f080d75254a310c8e52d3d0cf24e0eaf99b41e2ff74dad5ba2aa8",
   "kind": "skill",
@@ -319,6 +319,32 @@
       "line": 15
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists clear trigger phrases and states when to delegate coding or request a second-opinion review."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a preflight check, an install command and a workflow for running codex exec and relaying the results."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "A common commands block shows full-auto implementation, read-only analysis, diff review and image-driven runs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets sandbox rules, forbids raising privileges on its own and requires asking the user before applying review fixes."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It lists Write, Task and npm, brew and git commands that go beyond what running the Codex CLI needs."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

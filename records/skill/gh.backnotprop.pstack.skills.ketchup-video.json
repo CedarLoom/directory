@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T05:22:15Z",
+    "pushedAt": "2026-12-18T14:27:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "headSha": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 8000,
-    "starTrend": 0.37,
+    "stars": 8300,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 17000,
+    "installs": 18000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares the waiting calls idea with the owner question queue but adds a rendered, subtitled video recap of the session's work."
+    "reason": "It adds a video recap of session work, which none of the listed capabilities produce, while reusing the catch up flow of the ketchup skill."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 75.42,
+    "total": 75.56,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.75,
+        "points": 6.83,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.73,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Catches the user up on the session in a short silent video of subtitled slides showing what happened, with the calls still waiting on the user listed as text below. It covers only the work since the user's last message before the command.",
+    "text": "Catches the user up like the ketchup skill, but shows what happened as a short silent subtitled video of slides, with waiting calls as text beneath. Writes and renders the video outside the repo.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "a13bcd3510d4babd94dd46b7a94b1952fce313a29635742c2cf2895bd2cd4e20",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "51534cf6ba81c69ebb734fb66478adc4409b9a31",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "9e96163f882f3d9450a116ad7567c189a986ac3a",
   "instructionHash": "2b3f77efec81d7b28d5efe22368647e554fd4a77470759303e58f647f8fdb3dc",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,32 +264,32 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/ketchup-video",
-    "commit": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "commit": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names its trigger, the ketchup video command, and states that it catches the user up on the session."
+        "reason": "It states that it runs for the ketchup video command and explains where its time window starts."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered procedure covering the time window, slide drafting, subtitles, rendering and a check of the rendered file."
+        "reason": "It gives a procedure for drawing slides, writing subtitles, rendering the file and checking each frame before embedding."
       },
       "examples": {
         "answer": "no",
-        "reason": "It gives no worked examples of slides, subtitles or the reply."
+        "reason": "It includes no worked examples of slides, subtitles or the final reply."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It sets a cap of 10 slides, a read-only rule with one exception and a fallback when rendering fails, but it names no broader risks."
+        "reason": "It sets slide count, hold length and a one-line fallback when rendering fails, but names no wider risks."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs to write and render a video outside the repo, which its task requires, and otherwise relies on the read-only rule."
+        "answer": "partly",
+        "reason": "It needs writing and rendering outside the repo, which the task requires, while otherwise staying read-only."
       }
     }
   },

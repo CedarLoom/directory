@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-11-09",
@@ -57,7 +57,7 @@
     "stepCount": 13,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 860000,
+    "installs": 870000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds cloud migration assessment and code conversion to Azure, which none of the listed capabilities cover, though it hands off to a separate deployment step."
+    "reason": "It adds a cloud migration workflow that none of the listed capabilities cover, though it hands off to Azure deployment steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -213,14 +213,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Assesses cross-cloud workloads such as AWS Lambda, Elastic Beanstalk, Heroku, App Engine, Fargate, Kubernetes and Cloud Run, then converts their code for Azure Functions, App Service or Container Apps. It produces a report and hands off to deployment.",
+    "text": "Assesses cross-cloud workloads such as AWS Lambda, Beanstalk, Heroku, App Engine, Fargate, Kubernetes and Cloud Run, then converts their code and config for Azure Functions, App Service or Container Apps.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "d4bb33972c6dc4f1a04f87d62dd5b0c4004493c2a47d4fc8a4b722988a875d20",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "541496396c5d4f09e3467bf81f96b374aeb1528dddc01e4076ea77504866146d",
   "kind": "skill",
   "frontmatterFields": [
@@ -266,9 +266,35 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-cloud-migrate",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The WHEN clause lists specific trigger phrases such as migrate Lambda to Functions and Spring Boot to Container Apps."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps covering folder creation, assessment, migration, a user question and a handoff."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It maps source and target services in a table but gives no worked examples of commands or converted code."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It says it never modifies the source directory and falls back to tools for unmatched scenarios, but names no other limits or risks."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It uses Azure MCP tools and writes output files, which fit the task, but does not restrict assessment to read-only actions."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

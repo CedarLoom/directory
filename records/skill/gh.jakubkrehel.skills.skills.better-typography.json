@@ -53,7 +53,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 57000,
+    "installs": 58000,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -63,18 +63,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a domain-specific review of text rendering, which an audit pass could apply, while CedarLoom's workflow, repository and GitHub steps stay separate."
+    "reason": "It adds text rendering rules that none of the listed capabilities cover, and it leaves writing, headings and layout to other skills."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 71.19,
+    "total": 71.21,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.35,
+        "points": 8.37,
         "max": 10
       },
       {
@@ -178,13 +178,13 @@
     "github"
   ],
   "summary": {
-    "text": "This skill sets and reviews text rendering, covering the type scale, line-height, letter-spacing, font features, wrapping, truncation, punctuation and mobile input sizes, and writes its fixes in the project's styling system.",
+    "text": "Sets and reviews how text renders, covering type scale, line-height, letter-spacing, font loading, wrapping, truncation and punctuation, and writes its fixes in the project's styling system.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "186037335bf8f733dbca884e6c6192a983c181e74d3c0f8cc8312ffb2081ea6a",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
   "instructionHash": "3d11529fde2f18b35ffca676aa1af0f70272ce9e1dd10e64bd1b818256ce0e3a",
   "kind": "skill",
@@ -228,27 +228,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "the description and opening section state clearly that it sets and reviews how text renders."
+        "answer": "partly",
+        "reason": "The description and scope say what it covers and what it hands off, but no sentence names a trigger for invoking it."
       },
       "steps": {
         "answer": "partly",
-        "reason": "it gives many rules and named options for each topic but no ordered procedure to follow."
+        "reason": "Most sections state rules and values rather than a procedure, though a few give ordered choices such as the two mobile input fixes."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes concrete CSS properties and Tailwind utility examples for sizes, wrapping, truncation and input sizing."
+        "reason": "Nearly every section includes concrete CSS or Tailwind declarations and specific values to apply."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names its limits, such as balance being ignored past six lines, heuristics applying only where they break the project's scale, and the mobile input fix needing a design choice."
+        "reason": "It labels heuristics as optional, forbids proposing new typefaces unless asked, and flags where the owner must choose between fixes."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it names no tools or permissions, and its work is limited to reading and editing the project's styling files."
+        "answer": "partly",
+        "reason": "No tool list is given, and its fixes edit the project's styling files, which a review-only task would not need."
       }
     }
   }

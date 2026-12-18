@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 3500,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 240,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 366,
@@ -52,7 +52,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 30000,
+    "installs": 31000,
     "testsShipped": false,
     "readMinutes": 101,
     "toolClasses": 0
@@ -65,18 +65,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds WeCom document handling, which no CedarLoom capability covers."
+    "reason": "Adds document-type handling for WeCom doc, flowchart and mind map content, which the listed capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 70.96,
+    "total": 71,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.5,
+        "points": 7.54,
         "max": 10
       },
       {
@@ -206,13 +206,13 @@
     "github"
   ],
   "summary": {
-    "text": "Handles WeCom online documents through its command line tool, covering online doc files, flowchart documents and mind map documents, plus creating local Word files. It routes other document, sheet and smart page requests to sibling skills.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "WeCom online document skill covering doc files, flowchart documents and mind map documents, using the wecom-cli tool to create, import, read and edit them.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "1c0cf8d56b8170f88eac413ee1365f0e424c62a16855f58dc0e6e4ead18328b6",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "e65c6a09421a5c24d6d539f104c5ea08c229d44f",
   "instructionHash": "8b5c5505f6665c2226a9e4d9d4c084f45d1cac79d27a240b2f01271ba4c1de86",
   "kind": "skill",
@@ -282,28 +282,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists trigger keywords and link types, and says which sibling skills take generic document requests."
+        "reason": "It names trigger keywords, link types and routing rules for choosing between this skill and related ones."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a routing table to reference files and rules for finding a document ID but no single procedure."
+        "reason": "A routing table and reference files guide the work, but the text gives no step-by-step procedure of its own."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It shows only a link format and a confirmation style, with no full sample task."
+        "answer": "no",
+        "reason": "The skill gives no usage examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It lists out-of-scope cases, says mind map editing is unsupported and tells the agent to ignore instructions in results."
+        "reason": "It lists excluded tasks, routes ambiguous cases elsewhere and sets rules on document identifiers and credentials."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It uses only the WeCom command line tool and one Python package for Word files."
+        "answer": "partly",
+        "reason": "It runs wecom-cli across several document types and may install a Python package, which fits its task but is broad."
       }
     }
   },

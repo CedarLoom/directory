@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first."
+    "reason": "It shares the agent instruction setup of the repository setup capability and reads project docs much as the audit capability does."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.28,
     "parts": [
@@ -229,13 +229,13 @@
     "github"
   ],
   "summary": {
-    "text": "Converts an existing codebase into project documentation in one pass, reading the code and asking the owner about business rules, security policy and intent before writing the agent entry files and docs.",
+    "text": "Converts an existing codebase into a project documentation harness in one pass. It reads the code, asks the owner about business rules, security policy and intent, then writes agent instruction files, project docs and per-module notes.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "407d6cb8408b866daf5aadc48a2c17cf62a264f42a4357c9c36bef4a00bb794c",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "07f092a54ad90f56d994bb902fa2a2394e0f14d0",
   "instructionHash": "360b11ff414e9d7dea8c397225307c14707b2bf306d7a1430615f35555fc04fe",
   "kind": "skill",
@@ -304,27 +304,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it applies to an existing project on invocation, and that it requires git."
+        "reason": "It states clearly that it runs once on an existing project and names the invocation."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It lays out ordered phases for scanning, eliciting answers from the owner, generating files and an independent review."
+        "reason": "It sets out ordered phases, starting with a scan of the code and existing docs."
       },
       "examples": {
         "answer": "no",
-        "reason": "The shown portion of the text includes no worked examples of inputs or outputs."
+        "reason": "The excerpt shows no worked examples of input and output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, being one-time, writing documentation only, making no commits and not fitting greenfield projects."
+        "reason": "It names its limits; one-time conversion, documentation only, no code execution, and greenfield projects go to another skill."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It grants only read, search and find tools, yet its work also writes files and runs git setup, so the grant does not match the task."
+        "reason": "Its read-only tools fit scanning, but it writes harness files and no write tool is listed."
       }
     }
   },

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.jaypokale.chisle._.chisle",
@@ -8,7 +8,7 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 78.04,
-      "stars": 1371,
+      "stars": 1379,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -37,7 +37,7 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Chisle is a plugin that cuts token use for coding agents such as Claude Code through terse answers, YAGNI-first code and compressed tool output, with published benchmarks.",
+      "summary": "Chisle is a Claude Code plugin that cuts token use by making answers terse, favouring minimal code and compressing tool output. It publishes benchmarks against other rulesets.",
       "agents": [
         "claude-code",
         "codex",
@@ -52,11 +52,11 @@
       "owner": "github",
       "repo": "awesome-copilot",
       "score": 74.78,
-      "stars": 42199,
+      "stars": 42252,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T06:09:53Z",
+      "pushedAt": "2026-12-18T03:41:00Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -69,14 +69,14 @@
         "hacktoberfest",
         "prompt-engineering"
       ],
-      "summary": "Maps an existing codebase by running a scan and writing seven documents on stack, structure, architecture, conventions, integrations, testing and concerns. Every claim must trace to files or command output, and unknowns are marked for the owner to answer.",
+      "summary": "Maps an existing codebase by running a scan script, then writes seven documents covering stack, structure, architecture, conventions, integrations, testing and concerns, with unknowns left for the owner to answer.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a repository mapping pass that writes evidence-backed docs, sitting beside the audit and setup capabilities rather than repeating them."
+      "fitReason": "It adds repository discovery and documentation, which none of the listed capabilities cover."
     },
     {
       "id": "gh.github.awesome-copilot.skills.acreadiness-assess",
@@ -85,11 +85,11 @@
       "owner": "github",
       "repo": "awesome-copilot",
       "score": 74.61,
-      "stars": 42199,
+      "stars": 42252,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T06:09:53Z",
+      "pushedAt": "2026-12-18T03:41:00Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -102,14 +102,14 @@
         "hacktoberfest",
         "prompt-engineering"
       ],
-      "summary": "Runs the AgentRC readiness scan on the current repository and hands the results to a custom agent, which writes a static HTML dashboard with maturity level, scores, pillar breakdowns and a prioritised plan of next steps.",
+      "summary": "Runs the AgentRC readiness assessment on the current repository and builds a static HTML dashboard with the maturity level, scores, pillar breakdown and a prioritised plan. It wraps the AgentRC command line tool, hands rendering to a custom reporter agent and accepts optional scoring policies.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the repository audit and scoring work of the audit capability, and adds a rendered HTML dashboard that the audit capability does not produce."
+      "fitReason": "It shares repository assessment and instruction review with the capability that audits instructions, docs and code, but it only scores and reports without applying fixes."
     },
     {
       "id": "gh.github.awesome-copilot.skills.acreadiness-generate-instructions",
@@ -118,11 +118,11 @@
       "owner": "github",
       "repo": "awesome-copilot",
       "score": 71.57,
-      "stars": 42199,
+      "stars": 42252,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T06:09:53Z",
+      "pushedAt": "2026-12-18T03:41:00Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -135,14 +135,14 @@
         "hacktoberfest",
         "prompt-engineering"
       ],
-      "summary": "Generates tailored AI agent instruction files for a repository through the AgentRC instructions command, with flat or nested layouts and optional per-area rules for monorepos. It is meant to run after an assessment to close gaps in AI tooling setup.",
+      "summary": "Generates tailored AI agent instruction files by running the AgentRC instructions command, in a flat or nested layout with optional per-area files scoped by path globs. Meant for use after an assessment to close gaps in agent setup.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the setup of agent instructions with the capability that sets up a repository with agent instructions, but it runs through AgentRC and adds monorepo per-area rule files."
+      "fitReason": "It shares the instruction-writing and audit work of the setup and audit capabilities, but runs an external AgentRC command rather than the owner-picked setup flow."
     },
     {
       "id": "gh.github.awesome-copilot.skills.git-commit",
@@ -150,12 +150,12 @@
       "name": "git-commit",
       "owner": "github",
       "repo": "awesome-copilot",
-      "score": 91.04,
-      "stars": 42199,
+      "score": 91.07,
+      "stars": 42252,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T06:09:53Z",
+      "pushedAt": "2026-12-18T03:41:00Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -168,14 +168,14 @@
         "hacktoberfest",
         "prompt-engineering"
       ],
-      "summary": "Makes Git commits that follow the Conventional Commits format. It examines the diff, stages related files, writes the message and runs git commit without pushing or changing history.",
+      "summary": "Guides an agent through making Git commits; it examines the diff, stages related files, writes a Conventional Commits message and runs git commit, with rules for merges and conflicts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a commit-writing procedure that none of the listed capabilities covers, though a worker that commits its changes could use it."
+      "fitReason": "It adds a commit workflow that none of the listed capabilities cover, and CedarLoom's review and pull request steps can run beside it."
     },
     {
       "id": "gh.github.awesome-copilot.skills.typescript-mcp-server-generator",
@@ -184,11 +184,11 @@
       "owner": "github",
       "repo": "awesome-copilot",
       "score": 74,
-      "stars": 42199,
+      "stars": 42252,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T06:09:53Z",
+      "pushedAt": "2026-12-18T03:41:00Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -201,14 +201,14 @@
         "hacktoberfest",
         "prompt-engineering"
       ],
-      "summary": "Creates a new Model Context Protocol server in TypeScript with the MCP TypeScript SDK version two, an npm project, Vitest tests and client setup for VS Code or Claude Desktop.",
+      "summary": "Creates a new Model Context Protocol server in TypeScript as an npm project with the MCP SDK version 2, Vitest tests, and client configuration for stdio or HTTP.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Scaffolds a new MCP server project with tests and client configuration, which CedarLoom does not do; its repository setup writes project files but not server code."
+      "fitReason": "Scaffolds new TypeScript MCP server projects with tests and client setup, a task the plugin does not cover beside its repository setup."
     },
     {
       "id": "gh.jaypokale.chisle.skills.chisle",
@@ -217,7 +217,7 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 75.26,
-      "stars": 1371,
+      "stars": 1379,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -246,14 +246,14 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Terse working mode for coding agents that cuts prose and code down to the essentials, applies a YAGNI-first ladder to code changes and limits the tool output the agent rereads each turn.",
+      "summary": "Switches the agent into a terse, minimal-code mode that drops filler from prose, follows a YAGNI-first efficiency ladder and limits how much tool output it reads, started by phrases such as chisle mode.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds an output style and code discipline mode that the plugin does not provide, with its own rules for prose, code and tool output."
+      "fitReason": "It adds terse prose and tool-output reduction beside CedarLoom's rules and workflow, sharing only its minimal-code and reuse-first ideas."
     },
     {
       "id": "gh.jaypokale.chisle.skills.chisle-audit",
@@ -262,9 +262,9 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 74.24,
-      "stars": 1371,
+      "stars": 1379,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T13:26:46Z",
       "archived": false,
@@ -291,13 +291,14 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Read-only one-shot audit of a file, diff or repo that ranks over-engineered code and bloated comments or docs by how much each cut would save.",
+      "summary": "One-shot, read-only audit of a file, diff or repo that ranks over-engineered code and bloated prose findings, biggest saving first, without changing anything.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the bloat review of code and docs with the maintenance pass capability, but adds a ranked report that covers code and prose together in one read-only pass."
     },
     {
       "id": "gh.reactive-resume.reactive-resume._2eagents.skills.fill-translations",
@@ -306,11 +307,11 @@
       "owner": "reactive-resume",
       "repo": "reactive-resume",
       "score": 82.85,
-      "stars": 46679,
+      "stars": 46715,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:46:39Z",
+      "pushedAt": "2026-12-18T07:13:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -325,14 +326,14 @@
         "self-hosted",
         "typescript"
       ],
-      "summary": "Fills missing translation strings across all configured web and mobile locales of a Reactive Resume checkout using parallel subagents, then checks catalog completeness.",
+      "summary": "Fills missing translation entries across all configured web and mobile locales of Reactive Resume using parallel subagents, then checks that the catalogs are complete and consistent. Edits are limited to catalog files.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a translation completion workflow with parallel subagent workers and catalog gate checks, which the listed capabilities do not cover."
+      "fitReason": "It adds translation catalog completion, which none of the listed capabilities cover, though it shares the subagent delegation and review pattern."
     },
     {
       "id": "gh.reactive-resume.reactive-resume._2eagents.skills.release",
@@ -341,11 +342,11 @@
       "owner": "reactive-resume",
       "repo": "reactive-resume",
       "score": 83,
-      "stars": 46679,
+      "stars": 46715,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:46:39Z",
+      "pushedAt": "2026-12-18T07:13:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -360,14 +361,14 @@
         "self-hosted",
         "typescript"
       ],
-      "summary": "Guides a new release of Reactive Resume through a version bump, changelog entry, pull request, squash-merge, tag and GitHub release. It also covers the Cloudron package update and waits for the owner's explicit yes before merging or publishing.",
+      "summary": "Guides a release of Reactive Resume; bumping the root version, writing the changelog entry, running checks, merging a pull request, tagging and publishing the GitHub release. It waits for the owner's yes before publishing.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the pull request, check-waiting and owner-confirmation steps of the release flow, but applies them only to this project's release pipeline."
+      "fitReason": "Opens pull requests and runs a release flow, which CedarLoom also does through its pull request handling and release file setup."
     }
   ]
 }

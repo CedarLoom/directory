@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T15:56:14Z",
+    "pushedAt": "2026-12-18T11:18:07Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.14.14",
-      "date": "2026-12-15"
+      "tag": "v1.14.15",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "539d12b532b8eab995ed6ca3b1027f83fc0d5d92"
+    "headSha": "fcfc49ce916aaae2c85f9a775db40e652c2aff16"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1961952?v=4",
   "itemLastCommit": "2026-11-22",
@@ -56,7 +56,7 @@
     "stepCount": 15,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 8300,
+    "installs": 8400,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -80,13 +80,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.81,
+        "points": 5.82,
         "max": 10
       },
       {
@@ -213,18 +213,17 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Reviews workspace changes, commits or branch comparisons with the host coding agent's own model, while the ocr CLI selects the files and resolves review rules. Suited to users who have no separate API key for the native OCR pipeline.",
+    "text": "Reviews workspace changes, pull requests, commits or branch comparisons using the host agent's own model, with the ocr CLI selecting files and resolving the rules to apply.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "6a418bfbddcb5b87378a7a3839dc80887368017f79440cf399fae50c586b47f3",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "539d12b532b8eab995ed6ca3b1027f83fc0d5d92",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "fcfc49ce916aaae2c85f9a775db40e652c2aff16",
   "instructionHash": "7182cdd590eb1e1fd6164d73665950e9db92d0b2ddc2f6b396c27634b6665b07",
   "kind": "skill",
   "frontmatterFields": [
@@ -376,32 +375,32 @@
   "copyFrom": {
     "repository": "alibaba/open-code-review",
     "path": "skills/open-code-review-delegate",
-    "commit": "539d12b532b8eab995ed6ca3b1027f83fc0d5d92"
+    "commit": "fcfc49ce916aaae2c85f9a775db40e652c2aff16"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and Step 1 state when to use it and when to pick the native open-code-review skill instead."
+        "reason": "It states that it applies when the user has no separate API key for OCR and points to the native pipeline skill for the other case."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Steps 1 to 7 give a numbered procedure from previewing files through reporting and optional fixes."
+        "reason": "It gives seven numbered steps from preview through classification, reporting and optional fixes, with the exact commands for each."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "A table of common invocations and concrete git and ocr command lines show how each scenario runs."
+        "answer": "partly",
+        "reason": "It includes a table of command invocations for common scenarios but no worked example of a review output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names exclusions, coverage accounting and the rule to skip false positives, but it has no explicit section on what the skill cannot do."
+        "reason": "It names coverage tracking, skipped-file reasons and the rule to avoid running the analysis mode, but it does not state risks of relying on the host model."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs git, the ocr CLI and file reads for its task, but it also writes diff files outside the repository and deletes them, which goes beyond reviewing."
+        "answer": "yes",
+        "reason": "It needs the ocr CLI and read-only git commands, plus a temporary diff file it deletes afterwards, which fits the review task."
       }
     }
   },

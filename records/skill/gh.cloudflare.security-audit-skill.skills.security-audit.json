@@ -12,13 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T14:10:45Z",
+    "pushedAt": "2026-12-17T12:50:39Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9"
+    "headSha": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-17",
   "popularity": [
     {
       "signal": "stars",
@@ -34,11 +34,11 @@
     }
   ],
   "signals": {
-    "stars": 88000,
-    "starTrend": 0.05,
+    "stars": 89000,
+    "starTrend": 0.06,
     "starsGained30d": 0,
     "adoption": 6100,
-    "sentiment": 0.7,
+    "sentiment": 0.65,
     "release": false,
     "nameValid": true,
     "descriptionLength": 457,
@@ -52,7 +52,7 @@
     "stepCount": 35,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 150000,
+    "installs": 160000,
     "testsShipped": false,
     "readMinutes": 31,
     "toolClasses": 0
@@ -62,18 +62,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the diff review in a fresh agent and the code review work of the Directory, and adds staged audits with dependency advisory checks and lifecycle passes beside them."
+    "reason": "It shares the fresh-subagent review of a branch's diff and the audit of code with CedarLoom, but adds many attack-class passes and dependency checks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 87.92,
+    "total": 88.01,
     "parts": [
       {
         "signal": "installs",
-        "points": 9.62,
+        "points": 9.71,
         "max": 10
       },
       {
@@ -204,14 +204,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides defensive security reviews of code, from a single diff or focused question to a full multi-phase audit that ranks findings by severity and gives source evidence and fixes. Sessions can pick the workflow that fits the change.",
+    "text": "Guides defensive security audits of codebases and reviews of single changes, choosing among diff review, unit review and several cross-checking passes. It asks the owner which repositories the agents may read and reports findings with source evidence, priority and smallest fixes.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "8288247900845f316e12d8c86ca22258e5b5265c01b244180d9fadbe612592ab",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
   "sinceLastRating": {
     "commit": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
     "files": [
@@ -276,32 +276,32 @@
   "copyFrom": {
     "repository": "cloudflare/security-audit-skill",
     "path": "skills/security-audit",
-    "commit": "0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9"
+    "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the requests that call for it, such as security questions, focused reviews, diff reviews and full audits, and says when a full audit applies."
+        "reason": "The description and decision order name the request types, such as diff review, focused questions and full audits, and when each applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered decision list, a script to run first, and the passes to add, each with its unit of work and cost."
+        "reason": "It gives a fixed decision order, a table of workflows with their cost and scope, and a script to run before a full audit."
       },
       "examples": {
         "answer": "partly",
-        "reason": "The shown part has a cost table and a decision order, but no worked example of a finding or a run."
+        "reason": "It shows a command and a workflow table, but no worked example of a finding or report."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states what each workflow misses, that unexecuted results stay unvalidated, and that deployed settings go to the owners."
+        "reason": "The table lists what each workflow misses, and it states that results without execution stay unvalidated."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It reads the checkout and runs a local script that executes no code, and it asks the user before any network fetch or repository access."
+        "answer": "partly",
+        "reason": "It runs a local script and reads the repository, while network fetches and sandbox runs need the owner's approval."
       }
     }
   },

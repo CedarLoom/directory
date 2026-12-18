@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Sits beside the owner's repository tooling; it adds Notion access that CedarLoom does not provide, and its confirmation step resembles the owner-approval rule."
+    "reason": "Notion access is a separate domain, but its confirm-before-changing rule echoes the CedarLoom guard on modifying operations and its token handling sits beside the config capability."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -209,13 +209,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Notion API skill that teaches Claude to read, create, update and delete Notion pages, databases and blocks through direct REST calls with curl and jq. It covers authentication, endpoints, pagination, rate limits and request size limits, and asks for confirmation before changes.",
+    "text": "Gives Claude instructions and curl examples for calling the Notion REST API to read, create, update, archive and delete pages, databases, blocks and comments, using a token from the environment and asking first before changing data.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "19645a04926d0f7ee1965a38921d809d1396a3c7d765eea1023701022eeea629",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "9b0e00ad1b941165e2506545bbfddafa34cf2cb8",
   "instructionHash": "f3d49c0cbd99674bffb22bb3ac749cce27a9f989844230828e9a770101d475e9",
   "kind": "skill",
@@ -760,27 +760,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states clearly that it applies whenever the user asks to interact with Notion."
+        "reason": "The description and body state clearly that it applies whenever the user asks to interact with Notion."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It lists authentication and endpoint procedures with commands, but gives no end-to-end workflow for a task."
+        "answer": "yes",
+        "reason": "It walks through authentication, request headers, endpoints and pagination with concrete curl steps."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes curl examples for search, page creation, updates, block appends and deletes."
+        "reason": "Each endpoint includes a runnable curl command with a JSON body."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It documents rate limits, request size limits and a confirmation rule before destructive operations."
+        "answer": "partly",
+        "reason": "It lists rate limits, size caps and a confirmation rule, but the excerpt does not show the full set of risks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs Bash with curl and jq plus the Notion token, which fits its task but grants broad write access to the workspace."
+        "reason": "It needs shell access for curl and jq and a Notion token, which fits the task, though it reaches an external service."
       }
     }
   },

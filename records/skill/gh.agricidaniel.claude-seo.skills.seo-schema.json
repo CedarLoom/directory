@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 4700,
     "sentiment": 0.85,
@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds schema markup detection, validation and generation that none of the listed capabilities covers, beside the audit and maintenance passes."
+    "reason": "It adds Schema org markup checks for web pages, which CedarLoom does not cover, beside its general audit passes on code and docs."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 79.85,
     "parts": [
@@ -216,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "Detects, validates or generates Schema JSON LD markup for a supplied page or entity, and flags deprecated types and ratings restricted by jurisdiction. Use it only when structured data or rich result markup is requested.",
+    "text": "Detects, validates and generates Schema org JSON-LD structured data for a supplied page or entity, used only when rich-result markup is requested, and flags deprecated types and rating markup that some markets restrict.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "3165536ebf0ec59215a599ef4d0c2f3ce4b2621ada0c08501f5fcc9476815784",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
   "sinceLastRating": {
     "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
@@ -312,27 +312,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states it should be used only when structured data or rich result markup is requested."
+        "reason": "It states that it applies only when structured data or rich-result markup is requested."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Detection and validation sections give numbered checks, such as extracting JSON LD, checking Microdata and RDFa, and validating required properties."
+        "reason": "It gives numbered detection steps, then validation checks and a procedure for crawler-gated markup."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes one inline JSON example for a rating on a series, and points to a separate templates file for the other types."
+        "reason": "It gives one inline JSON-LD example and points to a templates file for the other types."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states the crawler gating caveat, notes the jurisdiction risk reading is not legal advice, and says to confirm with counsel."
+        "reason": "It names jurisdiction restrictions on rating markup, says it is not legal advice, and sets caveats for crawler gating."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs plugin scripts and can query Search Console, which goes beyond reading the supplied page, though these fit its verification task."
+        "reason": "It runs a plugin script and can query Search Console, which goes beyond reading the supplied page."
       }
     }
   },

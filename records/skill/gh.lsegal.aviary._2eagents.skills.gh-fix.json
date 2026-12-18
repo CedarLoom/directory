@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:25:29Z",
+    "pushedAt": "2026-12-18T15:01:35Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.0.202",
-      "date": "2026-12-17"
+      "tag": "v1.0.219",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "1612b4041a19157142149f67932adcfccb099a7c"
+    "headSha": "ea8008fcb9029d06b54cfc4c6240ce618e155464"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/686?u=0dcd46bd74c64512b0329b336000c6c59070d585&v=4",
   "itemLastCommit": "2026-11-29",
@@ -56,7 +56,7 @@
     "stepCount": 113,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 1200,
+    "installs": 1300,
     "testsShipped": false,
     "readMinutes": 54,
     "toolClasses": 0
@@ -72,18 +72,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the issue to pull request to merge flow with the per-issue worker, the CI repair and the merge step, though it uses a separate clone rather than a git worktree."
+    "reason": "It shares pull request opening, CI repair and merging of green pull requests with the watcher, and per-issue work in isolated clones similar to one worker per issue in its own worktree."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 74.02,
+    "total": 74.13,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.26,
+        "points": 3.37,
         "max": 10
       },
       {
@@ -184,18 +184,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Fixes one numbered GitHub issue end to end in a separate clone, from a draft pull request through CI repair to merge, unless the issue holds the merge back.",
+    "text": "Fixes one numbered GitHub issue end to end in a separate clone, opening a draft pull request first, pushing checkpoints, running tests, repairing CI and merging the passing pull request unless a hold applies.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "860fbb22f3767078f1456b6e2c92d157071de8ca903e9cbe31822d072e06d953",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "1612b4041a19157142149f67932adcfccb099a7c",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "ea8008fcb9029d06b54cfc4c6240ce618e155464",
   "instructionHash": "42eb721aace34c9d89f6608e084e069624418b3a0e83e71c2d71713fa0f15ac2",
   "kind": "skill",
   "frontmatterFields": [
@@ -309,32 +308,32 @@
   "copyFrom": {
     "repository": "lsegal/aviary",
     "path": ".agents/skills/gh-fix",
-    "commit": "1612b4041a19157142149f67932adcfccb099a7c"
+    "commit": "ea8008fcb9029d06b54cfc4c6240ce618e155464"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names the invocation forms and the issue-to-merge situations where the workflow applies."
+        "reason": "It names the invocation forms and the conditions under which it runs, including the issue number format and optional advice."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It lists ordered phases from validation through the draft pull request, implementation, CI repair and merge."
+        "reason": "It gives an ordered procedure from validation through draft pull request, implementation, CI repair and merge."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows invocation forms such as OWNER REPO with an issue number, but no worked example run is included."
+        "reason": "It shows the command forms and advice options but gives no worked run from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It stops when the issue withholds merge, when a blocker needs the user, and it never changes the user's existing checkout."
+        "reason": "It names stop conditions, merge hold rules, the rule against altering the existing checkout and comment requirements before stopping."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs authenticated GitHub write access and merge rights, which the merge step requires, but that is broad for a fix task."
+        "reason": "It needs git, an authenticated gh session with write and merge rights and workflow access, which is broad but tied to the issue-to-merge task."
       }
     }
   }

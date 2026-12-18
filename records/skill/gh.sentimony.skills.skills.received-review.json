@@ -57,7 +57,7 @@
     "stepCount": 31,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 1100,
+    "installs": 1200,
     "testsShipped": false,
     "readMinutes": 18,
     "toolClasses": 0
@@ -79,13 +79,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 78.51,
+    "total": 78.62,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.15,
+        "points": 3.26,
         "max": 10
       },
       {
@@ -189,13 +189,13 @@
     "github"
   ],
   "summary": {
-    "text": "The skill checks review feedback for technical validity before any fix is made, giving each finding an assessment and a disposition such as accept, reject, partial, defer or escalate. It keeps no persistent state and checks each resolution before re-review.",
+    "text": "Checks review feedback from reviewers, CI output or static analysis for technical validity before any fix is made. It assigns each finding a disposition, fixes only the accepted ones, verifies each resolution and summarizes the outcome.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "df3e471da5487c8e95e09f8aa2e03b45b6190b277658b6ba2058aded09d3edb4",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "23e73899049a608273c23fa11c8ff12fbf5d5ace3bf3705ce1a53a7fa2607f7a",
   "kind": "skill",
@@ -282,27 +282,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text states it applies when code-review findings, PR comments or reviewer suggestions need a verdict or disposition."
+        "reason": "The description states it applies when code-review findings, PR comments, CI output or reviewer suggestions need a verdict or disposition."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Sections 0 to 2 give an ordered procedure for establishing the tree, normalizing each finding and separating assessment from action."
+        "reason": "It gives numbered sections with an ordered flow, from establishing the current tree to classifying and dispositioning each finding."
       },
       "examples": {
         "answer": "no",
-        "reason": "The visible text contains no worked examples of findings or dispositions."
+        "reason": "The text shown has no worked example of a finding being validated or resolved, only command listings and tables."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names what it does not do, such as obtaining the initial review, running final verification, merging, or silently expanding scope."
+        "reason": "It states what the skill does not own, keeps standalone use stateless and forbids writes to GitHub and other network calls."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "Tool use is read-only Git inspection and read-only GitHub reads, with no writes to GitHub and no other network calls."
+        "answer": "partly",
+        "reason": "It relies on read-only Git and GitHub reads, but the GitHub reads may cover PR and comment text under the project account beyond the single finding."
       }
     }
   }

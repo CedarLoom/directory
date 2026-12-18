@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:09:53Z",
+    "pushedAt": "2026-12-18T03:41:00Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "66ba5f9707b703ba5e699f5361e29ec86040b580"
+    "headSha": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/9919?v=4",
   "itemLastCommit": "2026-05-04",
@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 42000,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 5600,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 361,
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the repository audit and scoring work of the audit capability, and adds a rendered HTML dashboard that the audit capability does not produce."
+    "reason": "It shares repository assessment and instruction review with the capability that audits instructions, docs and code, but it only scores and reports without applying fixes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74.61,
     "parts": [
@@ -212,14 +212,14 @@
     "github"
   ],
   "summary": {
-    "text": "Runs the AgentRC readiness scan on the current repository and hands the results to a custom agent, which writes a static HTML dashboard with maturity level, scores, pillar breakdowns and a prioritised plan of next steps.",
+    "text": "Runs the AgentRC readiness assessment on the current repository and builds a static HTML dashboard with the maturity level, scores, pillar breakdown and a prioritised plan. It wraps the AgentRC command line tool, hands rendering to a custom reporter agent and accepts optional scoring policies.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "2a71518ca61b48c6edc82ae9d676e19ad0c623495827c0a2fcf01a843a5cd7e1",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "66ba5f9707b703ba5e699f5361e29ec86040b580",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172",
   "instructionHash": "b8310823600e0c21fe75748421e9f37c296b963b5328a7937c5dc880dddd89fc",
   "kind": "skill",
   "frontmatterFields": [
@@ -269,32 +269,32 @@
   "copyFrom": {
     "repository": "github/awesome-copilot",
     "path": "skills/acreadiness-assess",
-    "commit": "66ba5f9707b703ba5e699f5361e29ec86040b580"
+    "commit": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body state clearly that it applies when the user asks to assess, audit, score or check the AI readiness of a repository."
+        "reason": "The skill states clearly that it applies when someone asks to assess, audit, or score a repository's AI readiness."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives numbered steps covering prerequisites, policy choice, the readiness scan and the hand off to the reporter agent."
+        "reason": "The skill gives numbered steps covering prerequisites, policy choice, the scan command, the reporter handoff and the summary."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It shows invocation patterns with and without a policy file and a CI gating command, but gives no worked output example."
+        "answer": "yes",
+        "reason": "It shows example invocations with and without a policy file, plus the command line usage."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that it only creates the report file and mentions CI gating, but does not spell out failure cases or required Node setup beyond a version minimum."
+        "reason": "It notes that it only creates the report file and gives CI gating advice, but it does not describe failure cases or the limits of the scoring."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs a shell to run the scan and write access for the single report file, which matches its task without extra permissions."
+        "answer": "partly",
+        "reason": "It needs shell access and fetches an AgentRC package from GitHub without a pinned version, though it writes only the report file."
       }
     }
   },

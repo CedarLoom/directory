@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.faizkhairi.claude-code-blueprint.plugins.blueprint-guards",
@@ -10,7 +10,7 @@
       "score": 71.58,
       "stars": 74,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-17T09:57:21Z",
       "archived": false,
@@ -37,10 +37,12 @@
         "reference-architecture",
         "windsurf"
       ],
+      "summary": "Plugin that bundles four PreToolUse guard hooks; it blocks git pushes to listed domains, blocks commits that contain leaked secrets, and asks before edits to lint, build or Claude settings files.",
       "agents": [
         "claude-code",
         "copilot-cli"
-      ]
+      ],
+      "fitReason": "It shares the refusal of repository host actions outside the owner's own steps, since it blocks pushes to listed domains and asks before config edits."
     },
     {
       "id": "gh.juanandresgs.claude-ctrl.skills.context-preservation",
@@ -51,7 +53,7 @@
       "score": 47.19,
       "stars": 192,
       "licenseClass": "none",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-08-07T00:05:50Z",
       "archived": true,
@@ -68,14 +70,14 @@
         "software-engineering",
         "unmaintained"
       ],
-      "summary": "context-preservation is a skill that generates structured summaries of a session's goal, active files, decisions and next steps so work can resume after context compaction. It is marked deprecated and unmaintained in its repository.",
+      "summary": "Generates structured context summaries covering the objective, active files, constraints and a resume handoff so a session can continue after compaction. The repository is marked unmaintained, so it serves as a historical reference only.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the session continuity purpose of the CedarLoom context rules that load at session start, clear or compact, but adds a fixed summary template for handoffs."
+      "fitReason": "It supplies a compaction summary format that CedarLoom does not provide, while its session start rules cover a related compaction moment."
     },
     {
       "id": "gh.juanandresgs.claude-ctrl.skills.decide",
@@ -103,14 +105,14 @@
         "software-engineering",
         "unmaintained"
       ],
-      "summary": "Generates an interactive decision configurator in the browser from a research folder, the plan file or recent conversation, with option cards, filters, live cost totals and a confirm step that saves the chosen decisions to a JSON file. The repository is marked as deprecated and unmaintained.",
+      "summary": "Builds an interactive browser configurator from research, a plan or conversation, with option cards, filters, live costs and saved choices. The repository is marked deprecated and unmaintained.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds an interactive decision configurator that turns research or plan trade-offs into a browser form, which the other listed capabilities do not cover."
+      "fitReason": "It shares the plan and decision-gathering idea with the Planner flow but adds a browser-based option configurator for choosing among alternatives."
     }
   ]
 }

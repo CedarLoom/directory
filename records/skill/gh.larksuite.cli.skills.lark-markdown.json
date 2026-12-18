@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Lark Drive Markdown file handling, which none of the listed capabilities cover, beside the session, review and repository tooling."
+    "reason": "It adds a Feishu Drive file workflow that the session rules, risk classes and watcher of this plugin do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 83.5,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Lets an agent view, create, upload, edit and compare native Markdown files stored in Lark Drive through the lark-cli tool. Plain local Markdown work and Docx imports are handled by other tools.",
+    "text": "Lark Markdown skill for viewing, creating, uploading, editing and comparing native Markdown files kept in Feishu Drive through the lark-cli tool. It leaves out local-only Markdown work, docx import and general Drive management.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "59e3cbee2600278b60dacdd6972664e8e83ee7e26a0a8357024b9142e633781e",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "18b7b867478333c757c8c7a948107e818120fb98bbfd404890a9abd56ec34490",
   "kind": "skill",
@@ -273,27 +273,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states when to use the skill and explicitly excludes plain local Markdown files, Docx imports and general Drive management."
+        "reason": "The description and decision list state when to use the skill and when to switch to other skills."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a routing list and command choices for each task, but no single ordered procedure from start to finish."
+        "reason": "It gives a decision list and command shortcuts, but no full ordered procedure for each operation."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes bash examples that contrast an unescaped regex pattern with a correctly escaped one for the patch command."
+        "reason": "It includes a bash example showing the correct escaping of a regular expression pattern."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, including the required md suffix, the non-atomic patch behaviour, the ban on empty results and the retry rules."
+        "reason": "It names limits such as non-atomic patching, refused empty content and support for only a single pattern."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only the lark-cli binary and the Lark identity that each Drive task requires, with no broader access requested."
+        "answer": "partly",
+        "reason": "It needs lark-cli and asks for user or bot identity on Drive, which fits the task but covers broad file access."
       }
     }
   },

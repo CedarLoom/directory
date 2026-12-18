@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.sandbaseai.sandbase-skills._.sandbase-skills",
@@ -37,11 +37,11 @@
         "research-tools",
         "social-listening"
       ],
-      "summary": "A collection of installable Agent Skills for research, social, marketing and business workflows, led by a multi-source search skill with an offline evidence ledger validator.",
+      "summary": "Packages the multi-source-search research Skill for agents, with its references and an offline evidence-ledger validator for fact-checking claims against several sources. The wider repository offers many more Skills for social, marketing and data work.",
       "agents": [
         "claude-code"
       ],
-      "fitReason": "Supplies task-specific skill instructions for research and marketing, while CedarLoom covers session rules, risk-based change flows and GitHub repository automation."
+      "fitReason": "It shares no capability with the list and adds a research fact-checking Skill with an evidence-ledger validator beside them."
     },
     {
       "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep._.aris",
@@ -50,7 +50,7 @@
       "owner": "wanshuiyin",
       "repo": "Auto-claude-code-research-in-sleep",
       "score": 54.14,
-      "stars": 20993,
+      "stars": 21054,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -79,7 +79,7 @@
         "paper-writing",
         "research-automation"
       ],
-      "summary": "ARIS is a set of plain text skills for autonomous machine learning research, covering cross-model review loops, idea discovery and experiment automation. It runs with Claude Code, Codex, OpenClaw or other LLM agents without a framework.",
+      "summary": "ARIS is a set of Markdown-only skills for autonomous machine learning research, covering cross-model review loops, idea discovery and experiment automation. It works with Claude Code, Codex and other LLM agents.",
       "agents": [
         "claude-code",
         "codex",
@@ -123,7 +123,7 @@
         "research-tools",
         "social-listening"
       ],
-      "summary": "Guides an accessibility review that inspects the project, sets a WCAG target, combines automated checks with keyboard and screen-reader review, and returns evidence-backed findings with fixes. It uses SandBase only for generated media.",
+      "summary": "Guides a bounded accessibility review that inspects files, checks rendered output against a stated WCAG target using automated and keyboard or screen reader review, and reports findings with fixes. It calls external media services only when local tools cannot provide the needed output.",
       "agents": [
         "claude-code",
         "codex",
@@ -168,14 +168,14 @@
         "research-tools",
         "social-listening"
       ],
-      "summary": "Plans, implements or reviews agentic eval work in an existing codebase with checks on compatibility, security and verification. Calls the SandBase API only for external data or model inference, and asks for confirmation before any paid call.",
+      "summary": "Plans, implements or reviews agentic eval work in an existing codebase with compatibility, security and verification controls. It keeps core work local, and uses the SandBase service only for external data or model calls after the owner confirms cost.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a bounded eval planning and verification workflow with paid-call confirmation rules, which the directory's review and build flows do not cover."
+      "fitReason": "It adds an eval-focused workflow with its own verification gates and paid external service rules, which sit beside the session rules and risk-based build flow CedarLoom already applies."
     },
     {
       "id": "gh.wanshuiyin.auto-claude-code-research-in-sleep.skills.ablation-planner",
@@ -183,8 +183,8 @@
       "name": "ablation-planner",
       "owner": "wanshuiyin",
       "repo": "Auto-claude-code-research-in-sleep",
-      "score": 82.97,
-      "stars": 20993,
+      "score": 82.99,
+      "stars": 21054,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -213,7 +213,7 @@
         "paper-writing",
         "research-automation"
       ],
-      "summary": "Plans ablation studies for a paper once main results pass a result-to-claim check. Codex drafts the ablation list as a reviewer would, then Claude Code checks compute and feasibility and runs the experiments.",
+      "summary": "Plans ablation studies for a paper once main results pass the result to claim check, with Codex proposing the reviewer questions and Claude Code checking compute and running the experiments.",
       "agents": [
         "claude-code",
         "codex",
@@ -229,7 +229,7 @@
       "owner": "wanshuiyin",
       "repo": "Auto-claude-code-research-in-sleep",
       "score": 87.62,
-      "stars": 20993,
+      "stars": 21054,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -258,14 +258,14 @@
         "paper-writing",
         "research-automation"
       ],
-      "summary": "Quick single-paper reader that fetches an AlphaXiv LLM-optimized summary of an arXiv paper, falling back to full markdown and then LaTeX source. Not meant for broad literature search.",
+      "summary": "Looks up one arXiv paper through AlphaXiv summaries, falling back to the full text and then the LaTeX source when needed, and adds the paper to a research wiki if one exists.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds single-paper reading of arXiv papers, which none of the listed capabilities cover, while the Directory's own capabilities handle sessions, repositories and audits."
+      "fitReason": "Adds quick single-paper reading, which none of the session, review, pull request, repository or watcher capabilities cover."
     }
   ]
 }

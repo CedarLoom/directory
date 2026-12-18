@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Redis specific monitoring and diagnostics guidance that none of the listed capabilities cover, though its incident triage steps loosely resemble the mishap log."
+    "reason": "It adds Redis-specific monitoring and debugging guidance, while the plugin shares only its general watching of repositories and alerts on security issues."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -182,13 +182,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guidance on which Redis metrics to monitor, which built-in commands help when diagnosing slow queries or memory pressure, and when to use the Redis Insight GUI.",
+    "text": "Guidance on which Redis metrics to monitor, which built-in commands to use for incident triage such as the slow log and memory checks, and when to use the Redis Insight GUI for interactive work.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "1eba64795398fa7dca0ac181bf01ceb10685e97e713370c4d8ca4d26ad7af96c",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
   "instructionHash": "9d5510a4563d08f6e6061cee8cf4bf7c08080e2e7849590c8fe07160bcfddf47",
   "kind": "skill",
@@ -250,27 +250,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names clear triggers such as setting up monitoring, diagnosing a regression, profiling a slow search and wiring metrics into a monitoring system."
+        "reason": "The skill lists clear triggers such as setting up monitoring, diagnosing a performance regression and profiling a slow search query."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a metrics table and a triage command list, but no step by step procedure to follow."
+        "reason": "It gives tables of metrics and commands and a few code snippets, but no ordered procedure for running an investigation."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes Python snippets that read INFO metrics and print slow log entries."
+        "reason": "Python snippets show the hit ratio calculation and how to read slow log entries."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that Redis Insight does not replace exporting metrics, but it does not name version or deployment limits."
+        "reason": "It notes that Redis Insight does not replace exporting metrics, but gives no thresholds caveats or warnings about load from running diagnostic commands."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only reads server stats and diagnostic output, so it needs no write or admin access for its task."
+        "reason": "The frontmatter requests no tool access, and the skill only describes commands and metrics for the reader to use."
       }
     }
   }

@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:56:55Z",
+    "pushedAt": "2026-12-18T17:52:18Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v7.1.0",
@@ -57,7 +57,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 64000,
+    "installs": 65000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -74,20 +74,20 @@
     "superpowers"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds a read-only analysis skill for past Claude Code sessions; it shares only the session-log and watcher themes with the CedarLoom plugin and does not replace its rules or flows."
+    "reason": "It shares the session review and failure analysis of the mishap log capability, since both examine past session behaviour to find what went wrong."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 85.46,
+    "total": 85.48,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.5,
+        "points": 8.52,
         "max": 10
       },
       {
@@ -220,13 +220,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "diagnosing-superpowers guides a session through intake, locating transcripts on disk, and parallel analyst reviews, then writes a cited report of what went wrong, with optional GitHub issue search and scrubbed bundle export.",
+    "text": "Helps a user pin down what went wrong in a coding agent session by reading its transcripts on disk, then writes a cited report with optional GitHub issue and scrubbed bundle steps.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "69495cec6a2d70e4a9f711e8a11ad868933707bae4425e0a7e349f7f4505c29f",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "fb41b80f16c570e11d8c89d6affe43f6fda396306cfe7806251d2a36fcd6a543",
   "kind": "skill",
@@ -268,6 +268,32 @@
     "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names the specific complaints and situations that trigger the skill, such as repeated work, ignored plans and high cost."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "A numbered seven step workflow covers intake, locating sessions, triage, reporting, issues, export and similar sessions."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "A quick reference table maps complaints to the analysts to read first, but it gives no worked example of a finished report."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The hard rules state read-only access, no superpowers diagnosis, human prompts only and approval gates before any archive or issue."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell commands, the gh tool, zip or tar and subagent dispatch, which is broader than reading transcripts alone, though each use ties to a stated step."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-12-09",
@@ -57,7 +57,7 @@
     "stepCount": 25,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 640000,
+    "installs": 650000,
     "testsShipped": false,
     "readMinutes": 17,
     "toolClasses": 0
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds cloud reliability checks for Azure resources, which none of the listed capabilities cover."
+    "reason": "Adds Azure-specific reliability checks and remediation that the CedarLoom capabilities do not cover, such as zone redundancy and failover for Functions and App Service."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 86.68,
     "parts": [
@@ -211,14 +211,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Assesses Azure Functions and App Service resources for zone redundancy, zone-redundant storage, health probes and multi-region failover. It then guides staged remediation with CLI or infrastructure code patches after user confirmation.",
+    "text": "Assesses Azure Functions and App Service apps for zone redundancy, storage redundancy, health probes and multi-region failover. Then applies confirmed fixes through CLI or infrastructure as code patches.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "82d152e6181b6dea4549f47b79ef5a95cae7fb9ef8df5fdcd7acb2a068e4a0f6",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "2447de7221d6a105ce7640c0452d1666ab8d212e10a1c9f5529626aaf2796ffd",
   "kind": "skill",
   "frontmatterFields": [
@@ -258,32 +258,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-reliability",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists explicit trigger phrases and a scope note on which resource types it covers."
+        "reason": "It lists clear trigger phrases and states which resource types it covers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It defines a phased workflow with discovery, platform checks, per-service deep dive and staged remediation."
+        "reason": "It gives a phased workflow from discovery through assessment, checklist and staged remediation."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It gives a list of example user requests that activate the skill."
+        "reason": "It lists example user requests for each kind of reliability check."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that only Functions and App Service are supported and that Container Apps support is planned but not yet available."
+        "reason": "It names its scope limits, noting Container Apps support is planned but not yet available."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Assessment needs only Reader access, but configuration changes require Contributor access, which goes beyond a read-only check."
+        "reason": "It needs Reader access for assessment and Contributor access for changes, which goes beyond read-only checks."
       }
     }
   },
