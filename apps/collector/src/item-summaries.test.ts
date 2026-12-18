@@ -158,6 +158,30 @@ it('reuses a summary of another model when the source text and prompt match, and
   });
 });
 
+it('asks the model again for a summary it could reuse when the run redoes every summary', async () => {
+  const result = await summarize([record('lint')], {
+    settings: {
+      generate: model(written),
+      model: 'claude-haiku-5-5',
+      maxCalls: 50,
+      maxMinutes: 60,
+      redo: true,
+      now: () => 0,
+    },
+    previous: previousRun([['lint', { summary: earlier }]]),
+    generatedAt: '2026-12-01T06:00:00Z',
+    readSources: async () => [source],
+    describe: () => undefined,
+    readCapabilities,
+    log: () => undefined,
+  });
+  expect({ text: result.records[0]?.value.summary?.text, calls: result.run.calls, reused: result.run.reused }).toEqual({
+    text: 'Runs ESLint on each edited file.',
+    calls: 1,
+    reused: 0,
+  });
+});
+
 it('reuses a summary of another run where the last run has none current, and counts it as reused', async () => {
   const result = await run([record('lint')], [source], {
     generate: model(written),

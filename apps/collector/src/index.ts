@@ -98,7 +98,7 @@ function setting(name: string): string | undefined {
 /**
  * The summary step as the environment sets it: `SUMMARY_MODEL` names the Claude model, asked with `ANTHROPIC_API_KEY`,
  * `SUMMARY_MAX_CALLS` caps the items sent to the model in one run, each with up to two retries, and
- * `SUMMARY_MAX_MINUTES` the minutes after which the step starts no request.
+ * `SUMMARY_MAX_MINUTES` the minutes after which the step starts no request, and `SUMMARY_REDO=1` asks the model for every item.
  */
 function summarySettings(): SummarySettings {
   const model = setting('SUMMARY_MODEL') ?? defaultSummaryModel;
@@ -119,6 +119,7 @@ function summarySettings(): SummarySettings {
     model,
     maxCalls: Number(calls),
     maxMinutes: Number(minutes),
+    redo: setting('SUMMARY_REDO') === '1',
     now: () => systemClock.now(),
   };
 }

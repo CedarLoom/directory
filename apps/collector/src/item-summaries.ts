@@ -49,6 +49,8 @@ export interface SummarySettings {
   maxCalls: number;
   /** Minutes from the step's start after which it starts no request, so a slow model leaves time for the later steps. */
   maxMinutes: number;
+  /** Asks the model for every item, reusing no summary and keeping no dropped answer, for a run that redoes them all. */
+  redo?: boolean;
   /** The current time in milliseconds. */
   now: () => number;
 }
@@ -474,6 +476,7 @@ function unchanged(
 
 /** The record from `unchanged` with the last run's outcome, else with that of `summariesFrom`. */
 function unchangedHereOrThere(step: SummaryStep, record: ScoredRecord, before: Previous, texts: Texts) {
+  if (step.settings.redo === true) return undefined;
   const here = unchanged(step, record, before, texts);
   if (here !== undefined || step.summariesFrom === undefined) return here;
   const there = previousOutcome(step.summariesFrom, record);
