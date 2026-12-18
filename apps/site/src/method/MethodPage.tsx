@@ -418,11 +418,12 @@ function OwnInterest() {
         </List.Item>
         <List.Item>
           <Trans id="method.ownInterest.ownItems">
-            The items of CedarLoom's own repositories, cedarloom, second-brain and the Orca plugins orca-cedarloom,
-            orca-cswap and orca-ponytail, are included regardless of rank, in addition to the items each kind keeps, so
-            they take no place from any other item. They are scored with the same rubric as every other item; no score
-            is set by hand, and the list and the item pages mark them as from the makers of this Directory. The front
-            page shows the makers' plugin in a card of its own beside the intro, apart from the ranked tiles.
+            The items of CedarLoom's own repositories, cedarloom, second-brain, the Orca plugins orca-cedarloom,
+            orca-cswap and orca-ponytail, and the CedarLoom extensions cedarloom-cswap and cedarloom-ponytail, are
+            included regardless of rank, in addition to the items each kind keeps, so they take no place from any other
+            item. Their skills and plugins are scored with the same rubric as every other item; no score is set by hand,
+            and the list and the item pages mark them as from the makers of this Directory. The front page shows the
+            makers' plugin in a card of its own beside the intro, apart from the ranked tiles.
           </Trans>
         </List.Item>
       </List>
