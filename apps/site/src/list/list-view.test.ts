@@ -12,7 +12,7 @@ const rows = Array.from({ length: 52 }, (_, index) => row(`r${index}`, index, [i
 const runAt = '2026-12-01T00:00:00Z';
 
 it('previews the counts, tags and filter counts of the whole list with its first 50 rows by score', () => {
-  const { sorted, counts, ...preview } = listPreview(rows, runAt, {});
+  const { sorted, counts, ...preview } = listPreview(rows, 'skill', runAt, {});
   expect({
     ...preview,
     sorted: sorted.map(({ id }) => id),
@@ -40,4 +40,30 @@ it('shows the rows a search keeps, in its order, with the counts of its filters'
     tags: ['common', 'rare'],
     none: 2,
   });
+});
+
+/** An extension row, which has no score. */
+function extension(id: string, name: string): Row {
+  return {
+    kind: 'extension',
+    id,
+    name,
+    licenseClass: 'none',
+    fit: 'overlaps',
+    listedOfficial: false,
+    archived: false,
+    flagCount: 0,
+    tags: [],
+    category: 'code-quality',
+  };
+}
+
+it('extensions sort by name in the preview, as they have no score', () => {
+  const { sorted } = listPreview(
+    [extension('a', 'Zeta'), extension('b', 'Alpha'), extension('c', 'Mu')],
+    'extension',
+    runAt,
+    {},
+  );
+  expect(sorted.map(({ name }) => name)).toEqual(['Alpha', 'Mu', 'Zeta']);
 });

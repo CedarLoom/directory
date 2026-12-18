@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Category, CodeUse, CodingAgent, LicenseClass, Maintenance } from './data-types.ts';
+import type { Category, CodeUse, CodingAgent, Kind, LicenseClass, Maintenance } from './data-types.ts';
 import { categories, codeUses, codingAgents, licenseClasses, maintenanceStates } from './vocabulary.ts';
 
 // The page policy allows no eval, and zod's `new Function` probe would be reported as a violation.
@@ -17,9 +17,9 @@ export const boardDefaultSort: Readonly<Record<SkillBoard, string>> = {
 };
 
 /** Sort fields available only on the Skills list. */
-export const skillSortIds = ['installs', 'installs24h', 'hotRank'] as const;
+const skillSortIds = ['installs', 'installs24h', 'hotRank'] as const;
 
-export const sortIds = [
+const sortIds = [
   'score',
   'name',
   'repository',
@@ -101,3 +101,26 @@ export const listSearch = z.object({
 
 export type ListSearch = z.output<typeof listSearch>;
 export type ListFilters = Omit<ListSearch, 'sort' | 'page'>;
+
+// Extensions have no score and name no agents, so their list drops the score and agent controls.
+const skillSortSet: ReadonlySet<string> = new Set(skillSortIds);
+
+/** The sorts a list of kind offers: the skills.sh ones on the Skills list only, and score on a scored kind only. */
+export function kindSortIds(kind: Kind | undefined): readonly SortId[] {
+  return sortIds.filter(
+    (id) => (kind === 'skill' || !skillSortSet.has(id)) && (kind !== 'extension' || id !== 'score'),
+  );
+}
+
+/** The sort a list of kind shows for sort: one it does not offer falls back to score, or to name on a list of extensions. */
+export function kindSort(sort: string, kind: Kind | undefined): string {
+  if (kindSortIds(kind).includes(sortField(sort))) return sort;
+  return kind === 'extension' ? 'name.asc' : 'score.desc';
+}
+
+/** The filters a list of kind applies: the skill board on the Skills list only, and no score or agent on extensions. */
+export function kindFilters(filters: ListFilters, kind: Kind | undefined): ListFilters {
+  const board: SkillBoard = kind === 'skill' ? filters.board : 'all';
+  if (kind !== 'extension') return { ...filters, board };
+  return { ...filters, board, scoreMin: undefined, scoreMax: undefined, agent: [] };
+}

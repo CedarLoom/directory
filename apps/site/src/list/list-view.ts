@@ -1,6 +1,6 @@
-import type { CodeUse, Row } from '../data-types.ts';
+import type { CodeUse, Kind, Row } from '../data-types.ts';
 import { type ChoiceCounts, choiceCounts, filterRows } from '../filter-rows.ts';
-import { defaultSearch, type ListFilters, pageSize } from '../list-search.ts';
+import { defaultSearch, kindSort, type ListFilters, pageSize } from '../list-search.ts';
 import { sortRows } from '../sort-rows.ts';
 
 // Vite inlines the map at each use of import.meta.env.CODE_USES: the list modules read it here, once.
@@ -37,9 +37,14 @@ export function listView(
   };
 }
 
-/** What a list page shows of `rows` under the default search, with only its first page of rows: the page's preview. */
-export function listPreview(rows: readonly Row[], runAt: string, uses: Readonly<Record<string, CodeUse>>): ListView {
+/** What the list page of kind shows of `rows` under the default search, with only its first page of rows: its preview. */
+export function listPreview(
+  rows: readonly Row[],
+  kind: Kind,
+  runAt: string,
+  uses: Readonly<Record<string, CodeUse>>,
+): ListView {
   const { sort, ...filters } = defaultSearch;
-  const view = listView(rows, { filters, sort }, runAt, uses);
+  const view = listView(rows, { filters, sort: kindSort(sort, kind) }, runAt, uses);
   return { ...view, sorted: view.sorted.slice(0, pageSize) };
 }
