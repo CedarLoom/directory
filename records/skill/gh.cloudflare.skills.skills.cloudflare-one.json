@@ -13,13 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:44:01Z",
+    "pushedAt": "2026-12-17T18:34:58Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
+    "headSha": "632f781b4a1f889050af7dbf70e83375135ba1ad"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
-  "itemLastCommit": "2026-11-06",
+  "itemLastCommit": "2026-12-17",
   "popularity": [
     {
       "signal": "stars",
@@ -36,10 +36,10 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0.03,
+    "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 390,
-    "sentiment": 0.45,
+    "adoption": 400,
+    "sentiment": 0.5,
     "release": false,
     "nameValid": true,
     "descriptionLength": 296,
@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Covers network access setup on Cloudflare, which is outside CedarLoom's workflow capabilities."
+    "reason": "It adds Cloudflare-specific planning, configuration and service token guidance for access and network products, which the plugin's general change workflow does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -179,48 +179,33 @@
         "points": 3,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 62.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides designing, configuring, troubleshooting and reviewing Cloudflare One deployments, including how scripts and agents reach pages behind Cloudflare Access with service tokens. It asks the agent to fetch current documentation first.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
-    "sourceHash": "c89950eb93beb1637bb1e2640eb6333772075a69173149012c05825433ea95f0",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "text": "Guides agents through designing, configuring, troubleshooting and reviewing Cloudflare One access and network deployments, and through reaching Access-protected webpages and APIs from non-browser clients using service token headers.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
+    "sourceHash": "c88ff9bcb2b2bf8d5a53caba188604694e6ede43854f95d330c0d755daaf38cb",
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
-  "instructionHash": "c68dd7579a09d8d1fa7a4ade410cafeab54d4cdc6f9509d4c4a55a63a75ac08a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "sinceLastRating": {
+    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 7,
+        "removed": 7,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "a9d2fc5438058b7218805c3c3a21e2e0e44e81f6acdd7a36b4a1e5e873828a0e",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -418,55 +403,32 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/cloudflare-one",
-    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
+    "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names design, configuration, troubleshooting and review, plus non-browser access to pages behind Access."
+        "reason": "The description names the design, configuration, troubleshooting and review tasks and the non-browser Access case."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a five step workflow from classifying the ask to proposing a change set with rollback."
+        "reason": "The workflow gives five ordered steps from classifying the ask through proposing a change set with rollback."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows a header sample for service tokens but little else."
+        "reason": "It shows the two Access service token headers in a code block but gives no full worked scenario in the visible text."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It says not to log or forward secrets, to stage risky changes and not to automate interactive logins."
+        "answer": "partly",
+        "reason": "It requires checking current docs, staging risky changes and never exposing secrets, but the visible text does not list the skill's own scope limits."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It asks only for what the task needs and warns against exposing credentials."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.549Z",
-    "answers": {
-      "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly plain and current with no capitals or repeated emphatic blocks. It still relies on many absolute Never and do not rules that current models would not need."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "No direct conflicts stand out among the rules and steps. The Gateway TLS and DLP sections are duplicated, which adds noise but no contradiction."
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "The body is very long, with large tables, many reference links and sprawling checklists. Much of this detail belongs in separate reference files that the agent reads only when needed."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers such as Access protected endpoints and migration planning. The body adds specific knowledge, such as service token header handling and split tunnel alignment pitfalls, that an agent would not apply unaided."
+        "reason": "It may create tokens and policies and inspect account resources when access is available, which goes beyond read-only needs for many tasks."
       }
     }
   }

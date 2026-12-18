@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 1500,
+    "stars": 1600,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 190,
@@ -53,7 +53,7 @@
     "stepCount": 6,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 400,
+    "installs": 420,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -78,23 +78,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds scheduled YouTube niche research that CedarLoom does not cover, sharing only the idea of recurring watch runs with its repository watcher."
+    "reason": "Like the watcher, it runs on a schedule and reports only what changed, but it monitors YouTube niches rather than repositories and its digests are research notes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 82.04,
+    "total": 82.19,
     "parts": [
       {
         "signal": "installs",
-        "points": 1.82,
+        "points": 1.88,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 7.22,
+        "points": 7.31,
         "max": 10
       },
       {
@@ -193,13 +193,13 @@
     "github"
   ],
   "summary": {
-    "text": "Runs a scheduled YouTube niche watch from saved searches, comparing each run with the last to flag new channels, median view movers and ad changes in a dated digest. It needs the TubeLab MCP.",
+    "text": "Runs scheduled checks on chosen YouTube niches through TubeLab and writes a dated digest of new channels, rising channels and ad changes, with notes on what is worth studying. Requires the TubeLab server.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "d8c309a440af2d2a7704f6fe633bc11555e122bc1a60d3716fe610bae3aa46de",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "9573e36cdaa06bb0cf9c2a53aa473d214f992c8f",
   "instructionHash": "8d92fa4a7e57fc90cf8f8f09e5fff358fc5d0d7b206849f64373afcc0e8cc147",
   "kind": "skill",
@@ -245,27 +245,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "Names the trigger plainly, a user wanting scheduled monitoring of YouTube niches with a digest of new or breakout channels."
+        "reason": "States clearly that it applies when the user wants scheduled monitoring of YouTube niches with a digest of new or breakout channels."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Gives a numbered six step workflow from reading the config to writing the dated digest and refreshing the stored values."
+        "reason": "Gives a numbered six-step workflow, from reading the config and state files to writing the digest and refreshing stored values."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Includes a sample config file, a sample state file and a full digest layout."
+        "reason": "Includes sample config and state JSON and a full digest output template with the expected fields."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "Names the need for TubeLab, the baseline rule for first runs, and common pitfalls with their thresholds."
+        "answer": "partly",
+        "reason": "Pitfalls and a note on working without TubeLab name some risks, but nothing states a cap on searches or thumbnail fetches."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "Needs the TubeLab MCP for searches and writes files in the watchlist folder, but does not state a narrower permission scope."
+        "answer": "yes",
+        "reason": "It needs the TubeLab server, reads and writes only the watchlist files and fetches thumbnails for the digest, all within its task."
       }
     }
   }

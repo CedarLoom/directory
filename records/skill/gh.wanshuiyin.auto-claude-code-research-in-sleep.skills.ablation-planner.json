@@ -57,7 +57,7 @@
     "stepCount": 10,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 660,
+    "installs": 670,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 4
@@ -95,13 +95,13 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 82.97,
+    "total": 82.99,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.47,
+        "points": 2.49,
         "max": 10
       },
       {
@@ -231,13 +231,13 @@
     "github"
   ],
   "summary": {
-    "text": "Plans ablation studies for a paper once main results pass a result-to-claim check. Codex drafts the ablation list as a reviewer would, then Claude Code checks compute and feasibility and runs the experiments.",
+    "text": "Plans ablation studies for a paper once main results pass the result to claim check, with Codex proposing the reviewer questions and Claude Code checking compute and running the experiments.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "5a15e249bef940aa95463dde9b6aab9e3643185610b387ce8c601da43cce80f2",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "cc50a8d9471dc39dbda1c6487ffcb65deeda3e96",
   "instructionHash": "d3fb600df1afac2df287fa8c7a57015d326282fb0a4edacfe7d920d54d54ac8d",
   "kind": "skill",
@@ -292,6 +292,32 @@
     "commit": "cc50a8d9471dc39dbda1c6487ffcb65deeda3e96"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill file states it applies when main results pass the result to claim check or when a user requests ablation planning."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives five numbered steps, from preparing context through Codex design, plan parsing, feasibility review and running the ablations."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a prompt template and plan table layout, but no worked example of a completed ablation plan."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "Rules cap compute and set priorities, but the skill never states what it cannot do or where its results may mislead."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It requests unrestricted shell access and file writes, which exceed a design-only task, though running experiments needs some of them."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -66,12 +66,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Works on pasted prose in any session and shares none of the CedarLoom rules, checks, or GitHub flows, so it adds writing edits beside them."
+    "reason": "It adds writing edits and pattern detection for prose, which none of the repository's workflow and release capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 80.08,
     "parts": [
@@ -207,13 +207,13 @@
     "github"
   ],
   "summary": {
-    "text": "no-ai-slop edits pasted drafts into clearer, more direct writing while keeping the writer's voice, or scans a draft for named AI-slop patterns without rewriting it. It is for requests to make a draft less AI-sounding or to audit one.",
+    "text": "Edits drafts into sharper, more human writing while keeping the author's voice, or flags AI-style patterns such as banned buzzwords and binary contrasts without rewriting the draft.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "ffebb5d957b870241af2285f555193a529f7767296bc538b92031462cbc0fb1a",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "000650b156983f5159695b441477f4e63b25dc85",
   "instructionHash": "67b5f88d68a08c319b41da9f01d5f8eb8370300844c64a3583ac8b42a55a4523",
   "kind": "skill",
@@ -257,27 +257,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states clearly that it applies when a user wants a draft clearer, more direct, or less AI-sounding, or asks whether writing reads as AI."
+        "reason": "The description and body name the cases directly; a draft to clarify, sharpen or de-AI, or a question whether writing reads as AI."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It sets out two jobs, edit and detect, with a procedure for each, including quoting lines and returning a What changed section."
+        "reason": "It sets two jobs, and each has a set procedure; minimum edit with a What changed section, or quote each named pattern with a short fix."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It gives before and after rewrites, such as turning a binary contrast into a plain statement of the point."
+        "reason": "It gives before and after rewrites for several patterns, such as a colon reveal and a portability test."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It says it will not score a draft or guess whether AI wrote it, and it asks the user when meaning or audience is unclear."
+        "answer": "partly",
+        "reason": "It says not to score drafts or guess authorship and to keep the writer's voice, but it names no limits on subject matter or output quality."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs no tools at all, since its task is editing text the user pastes into the session."
+        "reason": "The task works on pasted text and asks for no tools or external access."
       }
     }
   },

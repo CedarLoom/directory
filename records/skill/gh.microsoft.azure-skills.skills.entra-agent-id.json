@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-07-28",
@@ -57,7 +57,7 @@
     "stepCount": 16,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 680000,
+    "installs": 690000,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Microsoft Entra agent identity provisioning and token exchange, which the plugin's own capabilities do not cover, while the plugin handles session rules, change review and pull requests."
+    "reason": "Shares the idea of provisioning identities for agents, but adds Entra agent identity setup and runtime token exchange, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -213,14 +213,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Skill for creating Microsoft Entra Agent Identity Blueprints, principals and per-instance agent identities through Microsoft Graph, and setting up OAuth token exchange for agents, including the Entra SDK for AgentID sidecar.",
+    "text": "Provisions Microsoft Entra Agent Identity blueprints, principals and per-instance agent identities through Microsoft Graph, and sets up OAuth token exchange for agents, including the Entra SDK sidecar for other languages.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "1f92b98ae8f67bffeb3eaaec5c1da8dc36881dab911e993c75e4622923ded85b",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "917fe63e7a08911d951366bdec182fdff74c4fa7252fe44c0dd5fc9e232d89bb",
   "kind": "skill",
   "frontmatterFields": [
@@ -361,32 +361,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/entra-agent-id",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists clear trigger phrases and a DO NOT USE section that points to the related skills."
+        "reason": "The skill has a clear USE FOR list and a When to Use section naming concrete provisioning and token flow tasks."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The core workflow gives numbered steps for creating the Blueprint, its principal and the agent identities."
+        "reason": "Core Workflow gives numbered steps for creating the blueprint, its principal and the agent identities, with code."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Python snippets for authentication, Blueprint creation, principal creation and agent identity creation are included."
+        "reason": "Each step includes Python snippets, and the authentication section shows PowerShell and Python setup."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It names limits such as the unsupported credential type and required roles, but the rest of the file is cut off, so other limits cannot be checked."
+        "answer": "yes",
+        "reason": "It names excluded uses, required Entra roles, and warns that the default Azure credential is rejected by these APIs."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "The Graph scopes and the documentation search tool match the provisioning task, and the skill does not ask for broader access."
+        "answer": "partly",
+        "reason": "It asks for several broad delegated Graph scopes and calls the Azure CLI to read the signed-in user, which goes beyond what the provisioning task strictly needs."
       }
     }
   },

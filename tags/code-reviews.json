@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.joetawil7.first-pass._.first-pass",
@@ -37,7 +37,7 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "Adds rules to Claude Code sessions that make the agent check the code around a change, asking ten questions before coding and having a fresh reviewer agent check the diff. Work counts as done only after a test that failed before the change and CI checks pass in a clean checkout.",
+      "summary": "A Claude Code plugin that makes the agent examine the code around a change, answering ten questions before coding, having a fresh-context reviewer read each diff, and requiring a failing test and clean CI before calling work done.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -80,14 +80,14 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
+      "summary": "Bug-fix routine that repairs the whole class of a bug, not only the reported instance. It reproduces the bug with a failing test, searches for the same pattern, then adds a helper, check or rule to stop it returning.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
+      "fitReason": "It shares the pre-mortem, ship-check finish and code audit capabilities, and adds a reproduce-then-search routine for bug classes."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.habit-words",
@@ -98,7 +98,7 @@
       "score": 73.12,
       "stars": 107,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-10-17T22:25:59Z",
       "archived": false,
@@ -125,14 +125,14 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "Finds the habit words a user writes to their coding agent that make its answers worse, then maps each one to the checks it should trigger.",
+      "summary": "Finds the phrases a user habitually types to a coding agent that worsen its answers, such as demands for certainty, and maps each one to the checks it should trigger. It reads recent Claude Code prompts and writes a block so those checks run without the words.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have."
+      "fitReason": "It learns from the user's own prompts, which none of the listed capabilities does, and maps the phrases onto the existing working rules."
     }
   ]
 }

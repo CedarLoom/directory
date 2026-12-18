@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-context-isolation",
@@ -8,7 +8,7 @@
       "owner": "parcadei",
       "repo": "Continuous-Claude-v3",
       "score": 66.85,
-      "stars": 3966,
+      "stars": 3967,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -26,14 +26,14 @@
         "claude-skills",
         "mcp"
       ],
-      "summary": "Teaches agents to run in the background and pass results through files, so long agent transcripts do not flood the main context window. It also tells sessions to verify work with tests rather than reading full task output.",
+      "summary": "Tells agents to run subagents in the background and pass results through files rather than the TaskOutput tool, keeping full transcripts out of the main context window. Also covers spotting stuck agents.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the isolated agent context and subagent orchestration that CedarLoom runs, adding file-based handoff rules and a warning against reading full task output."
+      "fitReason": "Shares the isolated subagent approach with the plugin's fresh-subagent review and per-issue worker flows, but this skill is only written guidance for file-based handoffs."
     },
     {
       "id": "gh.parcadei.continuous-claude-v3._2eclaude.skills.agent-orchestration",
@@ -42,7 +42,7 @@
       "owner": "parcadei",
       "repo": "Continuous-Claude-v3",
       "score": 61.87,
-      "stars": 3966,
+      "stars": 3967,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -60,14 +60,14 @@
         "claude-skills",
         "mcp"
       ],
-      "summary": "Tells Claude to hand implementation work to subagents when the user asks to build or implement something, so the main session keeps its context small. It gives a table of when to use an agent, an example prompt and trigger words.",
+      "summary": "Tells the main session to hand implementation work, such as multi-file edits and plan phases, to subagents so its own context stays small. Simple one-line fixes and quick config changes stay in the main session.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the plugin's agent orchestration capability of running implementation work in isolated agents to keep the main context small."
+      "fitReason": "Shares the idea of delegating implementation work to isolated subagents, which CedarLoom also uses for its per-issue workers and fresh review agents."
     },
     {
       "id": "gh.rhowardstone.claude-code-scientist._2eclaude.skills.brainstorming",
@@ -96,14 +96,14 @@
         "science-research",
         "scientific-papers"
       ],
-      "summary": "Guides Claude through an intent, requirements and design exploration step before creative work such as experiments, hypotheses, features or architecture decisions. It asks clarifying questions and compares at least two approaches before implementation begins.",
+      "summary": "Guides the agent to clarify intent, requirements and two or three design options before creative work, then record the decision. Includes checklists for experiments and research questions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a design exploration step before implementation, which the listed capabilities do not cover, while the risk classification and build flow stay separate."
+      "fitReason": "It adds a design exploration step before implementation, beside the risk classes and build flow that CedarLoom sets."
     },
     {
       "id": "gh.rhowardstone.claude-code-scientist._2eclaude.skills.claim-extraction",
@@ -132,14 +132,14 @@
         "science-research",
         "scientific-papers"
       ],
-      "summary": "Guides evidence extraction from research papers, with exact quotes, DOIs, page locations and justified confidence scores for each claim. Use it when reviewing literature so that every claim keeps its provenance.",
+      "summary": "Guides a researcher through pulling evidence from academic papers, recording each claim with its exact quote, source identifier, location and a justified confidence score. It also covers handling conflicts between papers and saving the findings to an evidence report file.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds literature evidence extraction for scientific review, which the coding workflow capabilities do not cover, while sharing a focus on checked and justified outputs."
+      "fitReason": "It adds a literature evidence workflow that none of the listed repository, session or watcher capabilities cover, though its structured report format resembles the mishap log records."
     }
   ]
 }

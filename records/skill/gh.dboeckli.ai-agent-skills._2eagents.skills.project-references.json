@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-06T20:50:33Z",
+    "pushedAt": "2026-12-18T18:39:25Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "da1a3bacb555a1ebabf1447287bf9b582b1a2028"
@@ -53,7 +53,7 @@
     "stepCount": 26,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 13000,
+    "installs": 14000,
     "testsShipped": false,
     "readMinutes": 24,
     "toolClasses": 0
@@ -74,18 +74,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It searches local reference repositories and lists workflow triggers, which the Directory capabilities do not cover beside repository setup and audits."
+    "reason": "It adds cross-repository pattern lookup and workflow trigger reports that the plugin does not cover, beside its setup and audit work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.4,
+        "points": 6.5,
         "max": 10
       },
       {
@@ -215,13 +215,13 @@
     "github"
   ],
   "summary": {
-    "text": "Looks up conventions and implementations in locally cloned reference repositories of your own GitHub projects, clones or pulls them through scripts, and lists GitHub Actions triggers across them.",
+    "text": "Looks up conventions and concrete patterns in locally cloned copies of your own GitHub repositories, citing source files, and can clone, update and report on GitHub Actions workflow triggers.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "fbe90c26322809d05b9cf091e04d10bed85d5947cd5000e892c34f6e5b4b1ecc",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "da1a3bacb555a1ebabf1447287bf9b582b1a2028",
   "instructionHash": "74bdad45848ddb6a61b69e27f2378781fd62c163085229646b6e0509417dec71",
   "kind": "skill",
@@ -346,27 +346,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body name concrete triggers, such as uncertainty about Helm, Kubernetes, CI or Docker conventions, and requests to clone, update or search references."
+        "reason": "It says to invoke it before guessing at a convention and names the requests that trigger it, such as cloning or searching reference repositories."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives numbered steps for checking the local mirror, asking which project to use, searching file first and citing the source."
+        "reason": "It gives numbered steps for checking the local mirror, asking which project to use, searching targeted and citing the source."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Four worked examples cover a Helm convention lookup, cloning a new reference repo, a configuration search and a workflow trigger overview."
+        "reason": "It includes four worked examples covering a Helm convention, cloning a repository, a config lookup and a trigger overview."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It states that operations on reference projects are read-only, that sync runs only on explicit request and that pulls are refused when local changes exist."
+        "answer": "partly",
+        "reason": "It states the reference projects are read-only and sources must be cited, but names no limits on private repository access or large checkouts."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs shell, git and gh access for cloning, pulling and searching, which matches the reference lookup task without edits to the reference projects."
+        "reason": "It needs shell, git and the gh command only for cloning, updating and listing repositories, which matches its task."
       }
     }
   },

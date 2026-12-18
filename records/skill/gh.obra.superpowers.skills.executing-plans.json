@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:56:55Z",
+    "pushedAt": "2026-12-18T17:52:18Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v7.1.0",
@@ -83,7 +83,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 89.44,
     "parts": [
@@ -222,13 +222,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Executing-plans is a skill for carrying out an implementation plan inline in the current session, with the agent doing each task itself. It keeps a progress ledger, uses test-first checks per step, and runs one fresh-context review of the whole branch at the end.",
+    "text": "Guides an agent to carry out an implementation plan itself in the current session, task by task, with a progress ledger, test-first checks and one fresh-context review of the whole branch at the end.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "da122ff5728e2486b9e7cd0d2f8308293c1333827da2557ab0e90f79ae82569f",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "9f2775062d0b142cc5d68be94cdb10245ab8abbcbf4cebcc2af10dc8031a07aa",
   "kind": "skill",
@@ -288,27 +288,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text states it applies when a plan is executed inline by the agent's choice or when no subagent tool is available."
+        "reason": "It states clearly that it applies when the owner chooses inline execution or no subagent tool is available."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered per-task process with setup, a ledger, TDD gates and a final review."
+        "reason": "It gives a numbered per-task and final-review procedure with setup, ledger and commit rules."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a process diagram and ledger format lines but no worked example of a full run."
+        "reason": "The text has no worked examples, though the flow diagram illustrates the sequence of steps."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names stop conditions, such as irreversible operations, security-sensitive actions and broken plans."
+        "reason": "It names four stop conditions and states when another skill is preferred over this one."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It relies on worktree and workspace scripts and a subagent for review, which go beyond a narrow task but match its purpose."
+        "reason": "It needs worktree, script and ledger file access plus a separate reviewer dispatch, which fits the task but is broad."
       }
     }
   },

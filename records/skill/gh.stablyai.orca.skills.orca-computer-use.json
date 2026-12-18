@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:59:56Z",
+    "pushedAt": "2026-12-18T18:38:35Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.4.312",
-      "date": "2026-12-16"
+      "tag": "v1.4.314",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "fc5e319567bacd73b22ba57d5e7d19768f65ca6c"
+    "headSha": "aeb336c0e1c8bb8cf15a683f68a10e260a97deb5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/127256420?v=4",
   "itemLastCommit": "2026-11-27",
@@ -39,9 +39,9 @@
   ],
   "signals": {
     "stars": 190000,
-    "starTrend": 0.19,
+    "starTrend": 0.23,
     "starsGained30d": 0,
-    "adoption": 12000,
+    "adoption": 13000,
     "sentiment": 0.8,
     "release": true,
     "nameValid": true,
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2500,
+    "installs": 2600,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -87,18 +87,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds GUI control of app windows, which none of the listed capabilities cover, and it uses the same kind of session setup and retry rules that the plugin follows."
+    "reason": "Adds GUI window control that none of the listed capabilities provides, beside the session, worker and watcher tools."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 79.09,
+    "total": 79.14,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.23,
+        "points": 4.28,
         "max": 10
       },
       {
@@ -202,14 +202,14 @@
     "github"
   ],
   "summary": {
-    "text": "Drives the GUI of local app windows in the background through the Orca command line, using accessibility trees, clicks, typing, menus and screenshots for native apps and external browsers when no programmatic path can finish the task.",
+    "text": "Drives a local app window's GUI in the background through the Orca command line, using accessibility tree reads, clicks, typing, menus and screenshots. Meant only for windows that programmatic tools cannot reach, and it loads a version-matched guide first.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "133e0a79524a4f3d5c7b9994abdcd67675a54efb8cb1002cd6bdc77ac4341f0e",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "fc5e319567bacd73b22ba57d5e7d19768f65ca6c",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "aeb336c0e1c8bb8cf15a683f68a10e260a97deb5",
   "instructionHash": "d8850d7e1f30e189871ef61b95099573b2fe474ced72a7d9cafac2d7b58888d2",
   "kind": "skill",
   "frontmatterFields": [
@@ -247,32 +247,32 @@
   "copyFrom": {
     "repository": "stablyai/orca",
     "path": "skills/orca-computer-use",
-    "commit": "fc5e319567bacd73b22ba57d5e7d19768f65ca6c"
+    "commit": "aeb336c0e1c8bb8cf15a683f68a10e260a97deb5"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies only when an app window needs GUI control that programmatic paths cannot reach, and that it does not cover the embedded browser."
+        "reason": "The description and stub state when GUI control is needed and when not, including that Orca's embedded browser is excluded."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It gives steps for choosing the executable and loading the guide, but the actual GUI procedure is deferred to the guide loaded at runtime."
+        "answer": "yes",
+        "reason": "It gives ordered steps for resolving the CLI, loading the guide and handling errors and retries."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text includes no usage examples of commands or GUI actions."
+        "reason": "It shows command syntax only, with no worked examples of a task from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names exclusions, forbids running the open command to retry, and sets rules for sandbox failures and not falling through to other executables."
+        "reason": "It names limits such as not bringing windows forward, not running open to retry and not falling back to another executable."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell execution and may request escalated permissions, which goes beyond a pure GUI task, though this is tied to the Orca CLI itself."
+        "reason": "It runs shell commands and may re-run them with escalated permissions, which goes beyond read-only discovery for some tasks."
       }
     }
   }

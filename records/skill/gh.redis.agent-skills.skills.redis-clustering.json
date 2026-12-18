@@ -52,7 +52,7 @@
     "stepCount": 2,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2600,
+    "installs": 2700,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -67,18 +67,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Redis data design advice that none of the plugin's workflow, review, risk or repository setup capabilities cover."
+    "reason": "It adds Redis key design and replica read guidance that none of the listed plugin capabilities provides."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.28,
+        "points": 4.33,
         "max": 10
       },
       {
@@ -182,13 +182,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guidance on designing Redis Cluster keys with hash tags to avoid CROSSSLOT errors, and on sending reads to replicas to scale read-heavy workloads.",
+    "text": "Guidance for designing Redis Cluster keys with hash tags so multi-key commands avoid CROSSSLOT errors, and for routing reads to replicas to scale read-heavy workloads.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "69101757895489039f46cd3a041a187657ffeeaeae8238db3eb18a5ef0326bb5",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
   "instructionHash": "fc21d808cd53a54f92a5200d8b975a6bb431bdf2c7891dfb4bd7f46f967cb01c",
   "kind": "skill",
@@ -250,27 +250,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names clear triggers such as designing keys for a sharded cluster, debugging CROSSSLOT errors and routing reads to replicas."
+        "reason": "The skill names specific situations, such as designing keys for a sharded cluster or debugging CROSSSLOT errors on MGET or pipelines."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives rules of thumb and code patterns for hash tags and replica reads rather than a numbered procedure."
+        "reason": "It gives rules of thumb and code examples, but no step-by-step procedure for applying them."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes Python code showing same slot and cross slot key layouts and a replica read setup."
+        "reason": "It includes Python examples for hash-tagged keys, CROSSSLOT failures, and replica-backed reads."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names the trade-off that replicas are eventually consistent and warns against tagging every key."
+        "reason": "It states that replicas are eventually consistent and should not serve reads needing strict freshness, such as balances."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks for no tools at all, which suits text that only describes key design and read routing."
+        "reason": "The skill declares no tools and asks for no access beyond giving guidance for its task."
       }
     }
   }

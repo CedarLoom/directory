@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.cocoindex-io.cocoindex-code._.cocoindex-code",
@@ -8,7 +8,7 @@
       "owner": "cocoindex-io",
       "repo": "cocoindex-code",
       "score": 86.88,
-      "stars": 3018,
+      "stars": 3020,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -37,7 +37,7 @@
         "rust",
         "tree-sitter"
       ],
-      "summary": "Provides AST-based semantic code search for coding agents through a ccc skill that indexes a repository and searches it on demand. The index is kept up to date as the agent works.",
+      "summary": "Provides AST-based semantic code search over an indexed codebase, usable from the command line or by coding agents through a skill or MCP server.",
       "agents": [
         "claude-code",
         "codex",
@@ -52,7 +52,7 @@
       "owner": "epoko77-ai",
       "repo": "im-not-ai",
       "score": 63.05,
-      "stars": 7107,
+      "stars": 7124,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -76,12 +76,12 @@
         "translationese",
         "writing"
       ],
-      "summary": "Agent skill that rewrites AI-written Korean text into natural prose while keeping facts, claims and figures unchanged. It detects translationese, mechanical parallelism and awkward AI vocabulary across many patterns and runs in Claude Code, Codex CLI, Gemini CLI and Copilot CLI.",
+      "summary": "Rewrites Korean text written by AI into natural human style without changing facts, claims or figures, detecting translationese, mechanical parallelism and awkward AI vocabulary across 86 patterns.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "Adds a Korean text rewriting skill beside the CedarLoom workflow tools and shares no capability with them."
+      "fitReason": "It adds a Korean prose rewriting pass that none of these workflow, review or repository upkeep capabilities cover."
     },
     {
       "id": "gh.faizkhairi.claude-code-blueprint.plugins.blueprint-guards",
@@ -92,7 +92,7 @@
       "score": 71.58,
       "stars": 74,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-17T09:57:21Z",
       "archived": false,
@@ -119,10 +119,12 @@
         "reference-architecture",
         "windsurf"
       ],
+      "summary": "Plugin that bundles four PreToolUse guard hooks; it blocks git pushes to listed domains, blocks commits that contain leaked secrets, and asks before edits to lint, build or Claude settings files.",
       "agents": [
         "claude-code",
         "copilot-cli"
-      ]
+      ],
+      "fitReason": "It shares the refusal of repository host actions outside the owner's own steps, since it blocks pushes to listed domains and asks before config edits."
     },
     {
       "id": "gh.jaypokale.chisle._.chisle",
@@ -131,7 +133,7 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 78.04,
-      "stars": 1371,
+      "stars": 1379,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -160,7 +162,7 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Chisle is a plugin that cuts token use for coding agents such as Claude Code through terse answers, YAGNI-first code and compressed tool output, with published benchmarks.",
+      "summary": "Chisle is a Claude Code plugin that cuts token use by making answers terse, favouring minimal code and compressing tool output. It publishes benchmarks against other rulesets.",
       "agents": [
         "claude-code",
         "codex",
@@ -174,12 +176,12 @@
       "name": "zh-skills",
       "owner": "laolaoshiren",
       "repo": "claude-code-skills-zh",
-      "score": 51.88,
-      "stars": 944,
+      "score": 51.9,
+      "stars": 945,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T14:34:25Z",
+      "pushedAt": "2026-12-18T16:07:33Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -204,7 +206,7 @@
         "skills",
         "zh-cn"
       ],
-      "summary": "The zh-skills plugin installs 22 original Chinese-language skills for Claude Code, covering translation of English skills into Chinese, read-only code review, Chinese README writing, API test generation, refactoring advice and performance profiling.",
+      "summary": "The plugin zh-skills installs 22 original Chinese language skills for Claude Code, covering writing and code review, and links to a catalog of more than 450 other listed skills.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -218,11 +220,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 62.37,
-      "stars": 5693,
+      "stars": 5719,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T01:04:05Z",
+      "pushedAt": "2026-12-17T16:36:10Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -247,7 +249,7 @@
         "opencode",
         "pstack"
       ],
-      "summary": "pstack is a Claude Code plugin that ports a set of agent skills for bug reproduction, design sketches, comparing candidate solutions, reviewing diffs and trimming prose. A session start hook routes each goal to a fitting workflow, and the agent reports what it checked.",
+      "summary": "Claude Code port of an opinionated skill stack for agent workflows, with skills for root-causing bugs, sketching designs, reviewing diffs and cutting prose. It also adds a session hook and local scripts for watching and shipping pull requests.",
       "agents": [
         "claude-code",
         "codex",
@@ -291,7 +293,7 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Pro Workflow is a Claude Code plugin that stores coding corrections and decisions in a searchable local database and adds wiki search, session handoffs and daily workflow commands.",
+      "summary": "Saves corrections and coding decisions to a local database so later Claude Code sessions can search and replay them, and adds commands for planning, commit review, handoffs and a searchable project wiki.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -334,11 +336,11 @@
         "research-tools",
         "social-listening"
       ],
-      "summary": "A collection of installable Agent Skills for research, social, marketing and business workflows, led by a multi-source search skill with an offline evidence ledger validator.",
+      "summary": "Packages the multi-source-search research Skill for agents, with its references and an offline evidence-ledger validator for fact-checking claims against several sources. The wider repository offers many more Skills for social, marketing and data work.",
       "agents": [
         "claude-code"
       ],
-      "fitReason": "Supplies task-specific skill instructions for research and marketing, while CedarLoom covers session rules, risk-based change flows and GitHub repository automation."
+      "fitReason": "It shares no capability with the list and adds a research fact-checking Skill with an evidence-ledger validator beside them."
     },
     {
       "id": "gh.0xs4n4tg.papercut-explainer.skills.papercut-script",
@@ -346,8 +348,8 @@
       "name": "papercut-script",
       "owner": "0xs4n4tg",
       "repo": "papercut-explainer",
-      "score": 70.22,
-      "stars": 314,
+      "score": 70.26,
+      "stars": 318,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -368,14 +370,14 @@
         "text-to-speech",
         "video-generation"
       ],
-      "summary": "Turns a link into a 22-30 second cut-paper explainer reel script, with a sourced facts list, a banner fact track, a staging table and a humour pass.",
+      "summary": "Turns a link into a short cut-paper reel script by researching sourced facts and writing a 75-95 word script on a fixed ten-beat structure, with banner facts, a staging table and a humour pass.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It writes video scripts from research and does not overlap the working rules, GitHub pull request flow, repository setup or maintenance passes listed for CedarLoom."
+      "fitReason": "It adds script writing for cut-paper video reels, which none of the plugin's repository, branch, issue and watcher capabilities cover."
     },
     {
       "id": "gh.alchaincyf.nuwa-skill",
@@ -384,7 +386,7 @@
       "owner": "alchaincyf",
       "repo": "nuwa-skill",
       "score": 59.41,
-      "stars": 40637,
+      "stars": 40742,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -413,14 +415,14 @@
         "prompt-engineering",
         "skills"
       ],
-      "summary": "Builds a runnable persona skill that imitates how a named person thinks, from research on their writings and talks. It extracts their mental models, decision heuristics and speaking style, and can also suggest a thinking approach for a vague need.",
+      "summary": "Distills a real person or topic into a runnable persona skill by researching their works and talks, extracting thinking models and decision heuristics, then checking the result against material the model has not seen.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It covers skill creation from web and local research, which the Directory's setup and audit capabilities do not, and adds persona distillation beside them."
+      "fitReason": "It builds new persona skills from research, which none of the listed capabilities do, though it writes agent instruction files into a skill directory much as the repository setup capability does."
     },
     {
       "id": "gh.alchaincyf.zhangxuefeng-skill",
@@ -429,7 +431,7 @@
       "owner": "alchaincyf",
       "repo": "zhangxuefeng-skill",
       "score": 65.79,
-      "stars": 10909,
+      "stars": 10914,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -458,14 +460,14 @@
         "prompt-engineering",
         "skills"
       ],
-      "summary": "Adopts the thinking style of Chinese education adviser Zhang Xuefeng, based on his public statements, to advise on college choice, careers and social mobility. It asks for family background and checks employment data before answering.",
+      "summary": "Role-play skill that answers as the Chinese education adviser Zhang Xuefeng, giving advice on college majors, school choice and career planning after looking up current employment and admission data.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a persona based advisory skill for education and career choices, which no other CedarLoom capability provides."
+      "fitReason": "It adds a persona-based education and career advice style that none of the listed capabilities cover."
     },
     {
       "id": "gh.dceoy.speckit-agent-skills.skills.speckit-taskstoissues",
@@ -474,7 +476,7 @@
       "owner": "dceoy",
       "repo": "speckit-agent-skills",
       "score": 69.67,
-      "stars": 182,
+      "stars": 183,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
@@ -494,14 +496,14 @@
         "specifications",
         "workflow-automation"
       ],
-      "summary": "Deprecated skill that turns each task in the feature task list into a GitHub issue, skipping tasks that already have one, and points users to the bundled github extension instead.",
+      "summary": "Deprecated skill that turns a feature's tasks file into dependency-ordered GitHub issues, skipping tasks that already have one, and points users to the bundled github extension instead.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Creates GitHub issues from Spec Kit task lists with deduplication, a task the Directory's listed capabilities do not cover, and it runs only inside Spec Kit projects."
+      "fitReason": "It handles GitHub issues for planned tasks, while the watcher starts and tracks issues and pull requests, so they share only the issue host."
     },
     {
       "id": "gh.el4cteo.blender-skills.skills.blender-addon-development",
@@ -509,8 +511,8 @@
       "name": "blender-addon-development",
       "owner": "el4cteo",
       "repo": "blender-skills",
-      "score": 85.44,
-      "stars": 6597,
+      "score": 85.46,
+      "stars": 6711,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -536,14 +538,14 @@
         "unity",
         "unreal-engine"
       ],
-      "summary": "Guides writing or debugging a Blender add-on or extension, covering operators, panels, property groups, modal tools, registration cleanup, manifest checks, packaged builds and reload tests.",
+      "summary": "Guides writing or debugging a Blender add-on or extension, covering operators, panels, property registration, modal tools, manifest checks, package builds and reload tests.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Blender-specific add-on rules and build checks that the plugin's general repository workflows do not cover."
+      "fitReason": "It adds Blender extension development guidance beside the repository setup and maintenance capabilities, sharing only the idea of build and check steps."
     },
     {
       "id": "gh.el4cteo.blender-skills.skills.blender-asset-qa",
@@ -551,8 +553,8 @@
       "name": "blender-asset-qa",
       "owner": "el4cteo",
       "repo": "blender-skills",
-      "score": 71.9,
-      "stars": 6597,
+      "score": 71.96,
+      "stars": 6711,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -578,14 +580,14 @@
         "unity",
         "unreal-engine"
       ],
-      "summary": "Reviews a Blender mesh or asset for z-fighting, floating parts, flipped normals, holes, UV defects, skin weights and missing textures, using measurements and multi-angle preview images before delivery.",
+      "summary": "Inspects a Blender mesh for z-fighting, floating parts, flipped normals, holes, UV defects, skin weights and missing textures, and produces multi-angle preview images for review before delivery.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds 3D asset inspection that CedarLoom's audit and review capabilities do not cover, since they target code, docs and instructions rather than Blender meshes."
+      "fitReason": "It checks Blender assets for geometry and texture defects, which CedarLoom does not cover, while CedarLoom audits instructions, docs and code."
     },
     {
       "id": "gh.el4cteo.blender-skills.skills.blender-camera-framing",
@@ -593,8 +595,8 @@
       "name": "blender-camera-framing",
       "owner": "el4cteo",
       "repo": "blender-skills",
-      "score": 78.07,
-      "stars": 6597,
+      "score": 78.41,
+      "stars": 6711,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -620,14 +622,14 @@
         "unity",
         "unreal-engine"
       ],
-      "summary": "Fits a new Blender camera or checks shot framing across animation frames, reporting whether subjects stay inside a chosen frame area, clip near or far, or fill too little of the image.",
+      "summary": "Frames Blender cameras for animated shots by checking subject edges across sampled frames, fitting new static cameras, and reporting clipping and fill evidence.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds per-frame Blender camera framing checks that the session rules, change risk classes and repository setup capabilities do not provide."
+      "fitReason": "Adds Blender camera framing checks, a domain that the plugin's session rules, risk classes and repository workflows do not cover."
     },
     {
       "id": "gh.el4cteo.blender-skills.skills.blender-character-rigging",
@@ -635,8 +637,8 @@
       "name": "blender-character-rigging",
       "owner": "el4cteo",
       "repo": "blender-skills",
-      "score": 80.9,
-      "stars": 6597,
+      "score": 81,
+      "stars": 6711,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -662,14 +664,14 @@
         "unity",
         "unreal-engine"
       ],
-      "summary": "Guides Blender rigging with Rigify metarigs, armature binding, weight repair, stress pose tests and game skeleton preparation. Covers fitting joints and checking deform weights before exporting to engines such as Unity and Unreal.",
+      "summary": "Guides Blender character rigging; fitting Rigify metarigs, binding meshes with weights, checking deformation across stress poses, and preparing game skeletons for engines such as Unity and Unreal.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Blender rigging know-how that none of the plugin's session, review, repository watch or maintenance capabilities cover."
+      "fitReason": "Adds Blender character rigging know-how that the plugin's session rules, change workflow and repository tools do not cover."
     },
     {
       "id": "gh.el4cteo.blender-skills.skills.blender-clothing",
@@ -677,470 +679,8 @@
       "name": "blender-clothing",
       "owner": "el4cteo",
       "repo": "blender-skills",
-      "score": 80.39,
-      "stars": 6597,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:04:16Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "blender",
-        "blender-python",
-        "bpy",
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "game-assets",
-        "gemini-cli",
-        "godot",
-        "mcp",
-        "pbr",
-        "rigging",
-        "roblox",
-        "unity",
-        "unreal-engine"
-      ],
-      "summary": "Creates Blender clothing that follows a character through poses and body morphs, covering fitted garment shells, skin weight transfer, hiding covered skin and checks for body clipping across animation frames.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ],
-      "fitReason": "It adds Blender garment fitting and clipping checks beside the agent workflow capabilities, which cover repository setup, code review, pull requests and GitHub tasks."
-    },
-    {
-      "id": "gh.el4cteo.blender-skills.skills.blender-compositing",
-      "kind": "skill",
-      "name": "blender-compositing",
-      "owner": "el4cteo",
-      "repo": "blender-skills",
-      "score": 71.95,
-      "stars": 6597,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:04:16Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "blender",
-        "blender-python",
-        "bpy",
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "game-assets",
-        "gemini-cli",
-        "godot",
-        "mcp",
-        "pbr",
-        "rigging",
-        "roblox",
-        "unity",
-        "unreal-engine"
-      ],
-      "summary": "Finishes Blender renders in the compositor by inspecting effects, placing a render over a still plate with alpha, grading exposure and saturation in scene-linear values, adding bloom and debugging Viewer differences.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ],
-      "fitReason": "It adds Blender compositing and render finishing steps, which none of the directory's session, review, branch or GitHub capabilities cover."
-    },
-    {
-      "id": "gh.el4cteo.blender-skills.skills.blender-core",
-      "kind": "skill",
-      "name": "blender-core",
-      "owner": "el4cteo",
-      "repo": "blender-skills",
-      "score": 80.13,
-      "stars": 6597,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:04:16Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "blender",
-        "blender-python",
-        "bpy",
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "game-assets",
-        "gemini-cli",
-        "godot",
-        "mcp",
-        "pbr",
-        "rigging",
-        "roblox",
-        "unity",
-        "unreal-engine"
-      ],
-      "summary": "Gives agents Blender 5 series workflows for running bpy through a live bridge or headless runs, with tools to inspect blend files and plan modeling, UV, baking, rigging, animation, export and QA work.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ],
-      "fitReason": "Adds Blender-specific pipeline knowledge and headless tooling that the plugin's session and repository workflow does not cover, sharing only its focus on checked changes."
-    },
-    {
-      "id": "gh.el4cteo.blender-skills.skills.blender-game-optimization",
-      "kind": "skill",
-      "name": "blender-game-optimization",
-      "owner": "el4cteo",
-      "repo": "blender-skills",
-      "score": 79.72,
-      "stars": 6597,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:04:16Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "blender",
-        "blender-python",
-        "bpy",
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "game-assets",
-        "gemini-cli",
-        "godot",
-        "mcp",
-        "pbr",
-        "rigging",
-        "roblox",
-        "unity",
-        "unreal-engine"
-      ],
-      "summary": "Guides reducing triangle count, draw calls and texture memory for Blender game assets against mobile, web, VR, console or desktop budgets. It covers baseline measurement, static LOD creation, cost reduction and separating collision geometry.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ],
-      "fitReason": "It adds Blender game asset budgeting, LOD generation and collision planning, which none of the listed capabilities cover, beside the review and build flow."
-    },
-    {
-      "id": "gh.el4cteo.blender-skills.skills.blender-gaussian-splats",
-      "kind": "skill",
-      "name": "blender-gaussian-splats",
-      "owner": "el4cteo",
-      "repo": "blender-skills",
-      "score": 76.74,
-      "stars": 6597,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:04:16Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "blender",
-        "blender-python",
-        "bpy",
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "game-assets",
-        "gemini-cli",
-        "godot",
-        "mcp",
-        "pbr",
-        "rigging",
-        "roblox",
-        "unity",
-        "unreal-engine"
-      ],
-      "summary": "Inspects and imports 3D Gaussian splat scans from PLY or SPZ files in Blender, checks point budgets and attributes, and previews a cropped or filtered copy. Native import needs a recent Blender release.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ],
-      "fitReason": "Adds Blender splat inspection, cropping and filtering, which none of the session, repository, GitHub or maintenance capabilities provide."
-    },
-    {
-      "id": "gh.el4cteo.blender-skills.skills.blender-hair-grooming",
-      "kind": "skill",
-      "name": "blender-hair-grooming",
-      "owner": "el4cteo",
-      "repo": "blender-skills",
-      "score": 85.32,
-      "stars": 6597,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:04:16Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "blender",
-        "blender-python",
-        "bpy",
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "game-assets",
-        "gemini-cli",
-        "godot",
-        "mcp",
-        "pbr",
-        "rigging",
-        "roblox",
-        "unity",
-        "unreal-engine"
-      ],
-      "summary": "Guides an agent through grooming hair, fur or a beard on a Blender surface, from guide curves and interpolated children to strand materials and game hair cards with a texture atlas.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ],
-      "fitReason": "It shares no session rules, repository watching or GitHub actions with the listed capabilities, and adds Blender hair grooming and card conversion beside them."
-    },
-    {
-      "id": "gh.el4cteo.blender-skills.skills.blender-hardsurface-modeling",
-      "kind": "skill",
-      "name": "blender-hardsurface-modeling",
-      "owner": "el4cteo",
-      "repo": "blender-skills",
-      "score": 74.8,
-      "stars": 6597,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:04:16Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "blender",
-        "blender-python",
-        "bpy",
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "game-assets",
-        "gemini-cli",
-        "godot",
-        "mcp",
-        "pbr",
-        "rigging",
-        "roblox",
-        "unity",
-        "unreal-engine"
-      ],
-      "summary": "Guides hard-surface modeling in Blender for props, furniture, vehicles and mechanical parts, covering bevel, boolean, subdivision and weighted normal stacks, silhouette tuning and fixing pinching or shading seams.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ],
-      "fitReason": "It adds Blender modeling know-how beside the plugin's repository setup, review, pull request and maintenance flows, sharing only the general audit idea."
-    },
-    {
-      "id": "gh.el4cteo.blender-skills.skills.blender-pbr-materials",
-      "kind": "skill",
-      "name": "blender-pbr-materials",
-      "owner": "el4cteo",
-      "repo": "blender-skills",
-      "score": 74.77,
-      "stars": 6597,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:04:16Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "blender",
-        "blender-python",
-        "bpy",
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "game-assets",
-        "gemini-cli",
-        "godot",
-        "mcp",
-        "pbr",
-        "rigging",
-        "roblox",
-        "unity",
-        "unreal-engine"
-      ],
-      "summary": "Guides building Blender PBR materials from texture maps or presets, with correct color spaces, normal and roughness wiring, edge wear, grime, decals, trim sheets and tileable surfaces.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ],
-      "fitReason": "Adds Blender-specific material and texturing know-how that the plugin's general build, review and repository workflow does not cover."
-    },
-    {
-      "id": "gh.el4cteo.blender-skills.skills.blender-rendering",
-      "kind": "skill",
-      "name": "blender-rendering",
-      "owner": "el4cteo",
-      "repo": "blender-skills",
-      "score": 80.62,
-      "stars": 6597,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:04:16Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "blender",
-        "blender-python",
-        "bpy",
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "game-assets",
-        "gemini-cli",
-        "godot",
-        "mcp",
-        "pbr",
-        "rigging",
-        "roblox",
-        "unity",
-        "unreal-engine"
-      ],
-      "summary": "Guides rendering in Blender with Cycles, EEVEE or Workbench, covering GPU or CPU choice, sample and denoising settings, color management, cheap proof renders, detail crops and delivery of EXR, PNG or MP4 files.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ],
-      "fitReason": "It covers Blender render settings and output, while CedarLoom covers session rules, change review and repository maintenance, so it adds a separate domain."
-    },
-    {
-      "id": "gh.el4cteo.blender-skills.skills.blender-retopology-uv",
-      "kind": "skill",
-      "name": "blender-retopology-uv",
-      "owner": "el4cteo",
-      "repo": "blender-skills",
-      "score": 74.67,
-      "stars": 6597,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:04:16Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "blender",
-        "blender-python",
-        "bpy",
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "game-assets",
-        "gemini-cli",
-        "godot",
-        "mcp",
-        "pbr",
-        "rigging",
-        "roblox",
-        "unity",
-        "unreal-engine"
-      ],
-      "summary": "Guides retopology of a Blender sculpt or scan with Quadriflow, Decimate, planar reduction or manual edge flow, then unwraps UVs, packs islands, sets texel density or prepares a lightmap.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ],
-      "fitReason": "It adds Blender modeling and UV layout work that none of the listed capabilities cover."
-    },
-    {
-      "id": "gh.el4cteo.blender-skills.skills.blender-sculpting",
-      "kind": "skill",
-      "name": "blender-sculpting",
-      "owner": "el4cteo",
-      "repo": "blender-skills",
-      "score": 77.72,
-      "stars": 6597,
-      "licenseClass": "permissive",
-      "fit": "complements",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:04:16Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "blender",
-        "blender-python",
-        "bpy",
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "game-assets",
-        "gemini-cli",
-        "godot",
-        "mcp",
-        "pbr",
-        "rigging",
-        "roblox",
-        "unity",
-        "unreal-engine"
-      ],
-      "summary": "Guides organic sculpting in Blender with voxel remesh, dyntopo, Multires, masks and face sets, plus a headless script for batch mesh operations before retopology and baking.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ],
-      "fitReason": "It adds sculpting and high-poly preparation, which none of the listed capabilities cover, while its handoff to retopology and baking touches the build and review flow."
-    },
-    {
-      "id": "gh.el4cteo.blender-skills.skills.blender-stylized-npr",
-      "kind": "skill",
-      "name": "blender-stylized-npr",
-      "owner": "el4cteo",
-      "repo": "blender-skills",
-      "score": 77.56,
-      "stars": 6597,
+      "score": 80.47,
+      "stars": 6711,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -1166,23 +706,23 @@
         "unity",
         "unreal-engine"
       ],
-      "summary": "Creates cel shading, toon bands, rim lighting, ink outlines and Grease Pencil line art in Blender for stylized rendering, with a helper tool for setup. It also covers render checks and preparing stylized looks for game engines.",
+      "summary": "Makes Blender clothing follow a character through poses and body morphs, covering fitted garments, skin weight transfer, hidden covered faces and clipping checks. Works with other Blender skills for simulation, rigging, QA and export.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Not a match for the listed capabilities, which concern the agent's own repository workflow rather than Blender shading."
+      "fitReason": "Its garment build and checking flow is a domain-specific workflow, which is outside the plugin's generic working rules, change risk, and repository management capabilities."
     },
     {
-      "id": "gh.el4cteo.blender-skills.skills.blender-video-editing",
+      "id": "gh.el4cteo.blender-skills.skills.blender-compositing",
       "kind": "skill",
-      "name": "blender-video-editing",
+      "name": "blender-compositing",
       "owner": "el4cteo",
       "repo": "blender-skills",
-      "score": 74.32,
-      "stars": 6597,
+      "score": 72.29,
+      "stars": 6711,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1208,14 +748,476 @@
         "unity",
         "unreal-engine"
       ],
-      "summary": "Edits rendered shots, footage, music, titles and crossfades into an MP4 or image sequence in Blender's Video Sequencer, and tracks features and solves a camera for match moving in a live Clip Editor.",
+      "summary": "Finishes a Blender render in the compositor by adding a still background plate with alpha, scene-linear exposure and saturation, bloom, and checks for differences between Viewer and final renders.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Blender video editing and camera tracking, which none of the listed capabilities cover, though it shares the habit of working on a copy before tracking changes."
+      "fitReason": "It shares no capability with the listed plugin features, since it adds Blender compositing and render finishing rather than agent workflow tools."
+    },
+    {
+      "id": "gh.el4cteo.blender-skills.skills.blender-core",
+      "kind": "skill",
+      "name": "blender-core",
+      "owner": "el4cteo",
+      "repo": "blender-skills",
+      "score": 80.19,
+      "stars": 6711,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-16T15:04:16Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "blender",
+        "blender-python",
+        "bpy",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "gemini-cli",
+        "godot",
+        "mcp",
+        "pbr",
+        "rigging",
+        "roblox",
+        "unity",
+        "unreal-engine"
+      ],
+      "summary": "Guides agents through Blender bpy work via a live bridge or headless runs, routing tasks to specialist skills for modeling, UVs, materials, rigging, animation, export and QA.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds Blender specific modeling, rigging and rendering know-how that CedarLoom does not cover, sharing only general quality checks and staged handoffs with its capabilities."
+    },
+    {
+      "id": "gh.el4cteo.blender-skills.skills.blender-game-optimization",
+      "kind": "skill",
+      "name": "blender-game-optimization",
+      "owner": "el4cteo",
+      "repo": "blender-skills",
+      "score": 79.79,
+      "stars": 6711,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-16T15:04:16Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "blender",
+        "blender-python",
+        "bpy",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "gemini-cli",
+        "godot",
+        "mcp",
+        "pbr",
+        "rigging",
+        "roblox",
+        "unity",
+        "unreal-engine"
+      ],
+      "summary": "Reduces triangle count, draw calls and texture memory for Blender game assets by measuring mobile, web, VR or desktop budgets, cleaning meshes, building LOD levels and planning collision proxies and instancing.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds Blender game asset budgeting and LOD generation that none of the listed capabilities cover, though its cleanup step resembles the audit capability."
+    },
+    {
+      "id": "gh.el4cteo.blender-skills.skills.blender-gaussian-splats",
+      "kind": "skill",
+      "name": "blender-gaussian-splats",
+      "owner": "el4cteo",
+      "repo": "blender-skills",
+      "score": 77.09,
+      "stars": 6711,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-16T15:04:16Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "blender",
+        "blender-python",
+        "bpy",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "gemini-cli",
+        "godot",
+        "mcp",
+        "pbr",
+        "rigging",
+        "roblox",
+        "unity",
+        "unreal-engine"
+      ],
+      "summary": "Inspects and imports 3D Gaussian splat scans from PLY or SPZ files in Blender, checking point budgets, opacity and spherical harmonics, then previews a local crop or saves a filtered copy.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds a Blender-specific splat import and filtering workflow that the Directory's session, review and repository capabilities do not cover."
+    },
+    {
+      "id": "gh.el4cteo.blender-skills.skills.blender-hair-grooming",
+      "kind": "skill",
+      "name": "blender-hair-grooming",
+      "owner": "el4cteo",
+      "repo": "blender-skills",
+      "score": 85.41,
+      "stars": 6711,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-16T15:04:16Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "blender",
+        "blender-python",
+        "bpy",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "gemini-cli",
+        "godot",
+        "mcp",
+        "pbr",
+        "rigging",
+        "roblox",
+        "unity",
+        "unreal-engine"
+      ],
+      "summary": "Guides Blender hair, fur and beard grooming from scalp masks and guide curves through children, curls and strand materials, then converts the result to game hair cards with a texture atlas.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds Blender hair grooming and game card export beside the CedarLoom plugin's repository, session and agent workflow capabilities, sharing only the general idea of a risk-aware build step."
+    },
+    {
+      "id": "gh.el4cteo.blender-skills.skills.blender-hardsurface-modeling",
+      "kind": "skill",
+      "name": "blender-hardsurface-modeling",
+      "owner": "el4cteo",
+      "repo": "blender-skills",
+      "score": 74.91,
+      "stars": 6711,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-16T15:04:16Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "blender",
+        "blender-python",
+        "bpy",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "gemini-cli",
+        "godot",
+        "mcp",
+        "pbr",
+        "rigging",
+        "roblox",
+        "unity",
+        "unreal-engine"
+      ],
+      "summary": "Guides hard-surface modeling in Blender for props, furniture, vehicles and mechanical parts, covering bevel, boolean, subdivision and weighted normal stacks plus silhouette and shading fixes.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds Blender modeling know-how that the repository agent, watcher and audit capabilities do not cover."
+    },
+    {
+      "id": "gh.el4cteo.blender-skills.skills.blender-pbr-materials",
+      "kind": "skill",
+      "name": "blender-pbr-materials",
+      "owner": "el4cteo",
+      "repo": "blender-skills",
+      "score": 74.83,
+      "stars": 6711,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-16T15:04:16Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "blender",
+        "blender-python",
+        "bpy",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "gemini-cli",
+        "godot",
+        "mcp",
+        "pbr",
+        "rigging",
+        "roblox",
+        "unity",
+        "unreal-engine"
+      ],
+      "summary": "Builds and textures Blender PBR materials, wiring texture maps with correct color spaces, adding edge wear, grime, rust or dust, placing decals, painting vertex colors and making trim sheets and tileable surfaces.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds Blender material texturing know-how that none of the listed repository workflow capabilities cover, though its build and wear steps could run inside the review flow."
+    },
+    {
+      "id": "gh.el4cteo.blender-skills.skills.blender-rendering",
+      "kind": "skill",
+      "name": "blender-rendering",
+      "owner": "el4cteo",
+      "repo": "blender-skills",
+      "score": 80.69,
+      "stars": 6711,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-16T15:04:16Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "blender",
+        "blender-python",
+        "bpy",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "gemini-cli",
+        "godot",
+        "mcp",
+        "pbr",
+        "rigging",
+        "roblox",
+        "unity",
+        "unreal-engine"
+      ],
+      "summary": "Guides rendering in Blender with Cycles, EEVEE or Workbench, covering GPU fallback, samples, color management, denoising, cropped detail renders, multi-camera EXR output and MP4 checks.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds Blender rendering know-how beside the session rules and repository workflows, sharing only the idea of checking delivered files."
+    },
+    {
+      "id": "gh.el4cteo.blender-skills.skills.blender-retopology-uv",
+      "kind": "skill",
+      "name": "blender-retopology-uv",
+      "owner": "el4cteo",
+      "repo": "blender-skills",
+      "score": 74.74,
+      "stars": 6711,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-16T15:04:16Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "blender",
+        "blender-python",
+        "bpy",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "gemini-cli",
+        "godot",
+        "mcp",
+        "pbr",
+        "rigging",
+        "roblox",
+        "unity",
+        "unreal-engine"
+      ],
+      "summary": "Guides retopology and UV layout for Blender meshes, covering reduction methods such as Quadriflow, Decimate and planar, plus UV unwrapping, packing, texel density and lightmap preparation.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds Blender mesh and UV craft beside the repository, review, worktree and watcher capabilities, which do not cover 3D modeling."
+    },
+    {
+      "id": "gh.el4cteo.blender-skills.skills.blender-sculpting",
+      "kind": "skill",
+      "name": "blender-sculpting",
+      "owner": "el4cteo",
+      "repo": "blender-skills",
+      "score": 77.74,
+      "stars": 6711,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-16T15:04:16Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "blender",
+        "blender-python",
+        "bpy",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "gemini-cli",
+        "godot",
+        "mcp",
+        "pbr",
+        "rigging",
+        "roblox",
+        "unity",
+        "unreal-engine"
+      ],
+      "summary": "Guides sculpting of organic forms and creatures in Blender, covering multires detail, voxel remesh, dynamic topology, masks, face sets and scripted sculpt operations before retopology or baking.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds Blender sculpting know-how and a headless sculpt command, which the plugin's agent workflow capabilities do not cover."
+    },
+    {
+      "id": "gh.el4cteo.blender-skills.skills.blender-stylized-npr",
+      "kind": "skill",
+      "name": "blender-stylized-npr",
+      "owner": "el4cteo",
+      "repo": "blender-skills",
+      "score": 77.69,
+      "stars": 6711,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-16T15:04:16Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "blender",
+        "blender-python",
+        "bpy",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "gemini-cli",
+        "godot",
+        "mcp",
+        "pbr",
+        "rigging",
+        "roblox",
+        "unity",
+        "unreal-engine"
+      ],
+      "summary": "Sets up cel shading in Blender with toon bands, rim light, inverted-hull outlines and Line Art or Grease Pencil strokes, then gives render checks and export notes for stylized games.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds Blender look-development know-how beside the repository workflows and does not repeat their review, watcher or setup steps."
+    },
+    {
+      "id": "gh.el4cteo.blender-skills.skills.blender-video-editing",
+      "kind": "skill",
+      "name": "blender-video-editing",
+      "owner": "el4cteo",
+      "repo": "blender-skills",
+      "score": 74.41,
+      "stars": 6711,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-16T15:04:16Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "blender",
+        "blender-python",
+        "bpy",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "game-assets",
+        "gemini-cli",
+        "godot",
+        "mcp",
+        "pbr",
+        "rigging",
+        "roblox",
+        "unity",
+        "unreal-engine"
+      ],
+      "summary": "Edits rendered shots, footage, music and titles into an MP4 or image sequence in Blender's video sequencer, and tracks features and solves a camera in a live Clip Editor for match moving.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "Adds Blender video editing and camera tracking know-how, which none of the plugin's repository workflow, review or watcher capabilities cover."
     },
     {
       "id": "gh.epoko77-ai.im-not-ai.skills.humanize",
@@ -1224,7 +1226,7 @@
       "owner": "epoko77-ai",
       "repo": "im-not-ai",
       "score": 73.52,
-      "stars": 7107,
+      "stars": 7124,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1248,14 +1250,14 @@
         "translationese",
         "writing"
       ],
-      "summary": "Runs a Korean text rewriting flow that removes AI-like phrasing from Hangul text, choosing a light, standard or heavy path by a route hint, with a strict mode that forces the heavy path.",
+      "summary": "Entry command that rewrites AI-generated Korean text to read more naturally by running a humanizer pipeline sized by a route hint, with an option to force the strict three-call mode.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Korean text rewriting with route-based call paths, which none of the listed plugin capabilities cover."
+      "fitReason": "It adds Korean text rewriting, which none of the listed capabilities cover, alongside the repository and session tools."
     },
     {
       "id": "gh.epoko77-ai.im-not-ai.skills.humanize-korean",
@@ -1264,7 +1266,7 @@
       "owner": "epoko77-ai",
       "repo": "im-not-ai",
       "score": 74.08,
-      "stars": 7107,
+      "stars": 7124,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1288,14 +1290,14 @@
         "translationese",
         "writing"
       ],
-      "summary": "Rewrites Korean text that reads as AI-written so it sounds more like human writing, changing style, rhythm and wording while keeping the content. It detects many AI tell patterns and picks a light, standard or heavy path based on the text.",
+      "summary": "Rewrites Korean text produced by AI tools so it reads like human writing, detecting translationese and AI tells while keeping the content intact. It picks a light, standard or heavy pass from a size and severity score.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a Korean prose rewriting skill that none of the listed session, repository or GitHub workflow capabilities cover."
+      "fitReason": "It edits Korean prose for style and rhythm and works on text rather than repositories, so it adds a language editing step beside the audit and maintenance capabilities."
     },
     {
       "id": "gh.gokayfem.shader-skills.skills.shader-art-coding",
@@ -1303,8 +1305,8 @@
       "name": "shader-art-coding",
       "owner": "gokayfem",
       "repo": "shader-skills",
-      "score": 77.96,
-      "stars": 1265,
+      "score": 78.04,
+      "stars": 1293,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1332,14 +1334,14 @@
         "webgl",
         "webgl2"
       ],
-      "summary": "Shader art coding skill for writing, debugging, optimizing, porting and explaining procedural GLSL fragment shaders for Shadertoy and WebGL2, with a function library, bundler, checker and offline preview.",
+      "summary": "Writes, debugs, optimizes and ports procedural GLSL fragment shaders for Shadertoy and WebGL2, with a shader library, dependency bundler, checker and offline preview.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a graphics domain skill with a shader library, bundler and preview, which the plugin's session rules, review and GitHub workflow do not cover."
+      "fitReason": "Shares no capability with the plugin's session, review or repository watching tools, and adds GLSL shader authoring, bundling and checking."
     },
     {
       "id": "gh.gregorycarnegie.egui-agent-skills.skills.egui-kittest",
@@ -1370,14 +1372,14 @@
         "testing",
         "ui-design"
       ],
-      "summary": "Writes and runs UI tests for egui and eframe Rust code without opening a window. It covers harness setup, finding widgets by accessibility labels, simulated clicks and typing, frame stepping, and image snapshot comparison.",
+      "summary": "Writes and runs egui kittest UI tests for egui and eframe code, finding widgets through the accessibility tree, simulating input, stepping frames and comparing image snapshots.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds UI test writing and running for egui code, which the plugin's build and review flow could use but which none of its listed capabilities provide."
+      "fitReason": "It adds UI test writing for egui code, which the listed capabilities do not cover, beside the review, setup and maintenance work they already include."
     },
     {
       "id": "gh.gregorycarnegie.egui-agent-skills.skills.egui-ui-design",
@@ -1385,10 +1387,10 @@
       "name": "egui-ui-design",
       "owner": "gregorycarnegie",
       "repo": "egui-agent-skills",
-      "score": 65.5,
+      "score": 65.6,
       "stars": 0,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-09-13T19:20:32Z",
       "archived": false,
@@ -1408,14 +1410,14 @@
         "testing",
         "ui-design"
       ],
-      "summary": "Guides the design and review of egui and eframe app screens, covering layout, primary buttons, wording, colours, text sizes, keyboard use and accessibility, and checks a rendered screenshot.",
+      "summary": "Guides the design and review of egui and eframe screens, dialogs, forms, menus and themes, covering layout, primary buttons, wording, colours, text sizes, keyboard use and accessibility, then checks a rendered screenshot.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds egui screen design and UX audit guidance, which CedarLoom's audit pass for instructions, docs and code does not cover, and it runs beside the session rules."
+      "fitReason": "Like the audit capability, it reviews existing interfaces for problems and reports findings, here limited to UX and accessibility of egui screens."
     },
     {
       "id": "gh.jaypokale.chisle.skills.chisle",
@@ -1424,7 +1426,7 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 75.26,
-      "stars": 1371,
+      "stars": 1379,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1453,14 +1455,14 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Terse working mode for coding agents that cuts prose and code down to the essentials, applies a YAGNI-first ladder to code changes and limits the tool output the agent rereads each turn.",
+      "summary": "Switches the agent into a terse, minimal-code mode that drops filler from prose, follows a YAGNI-first efficiency ladder and limits how much tool output it reads, started by phrases such as chisle mode.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds an output style and code discipline mode that the plugin does not provide, with its own rules for prose, code and tool output."
+      "fitReason": "It adds terse prose and tool-output reduction beside CedarLoom's rules and workflow, sharing only its minimal-code and reuse-first ideas."
     },
     {
       "id": "gh.jaypokale.chisle.skills.chisle-audit",
@@ -1469,9 +1471,9 @@
       "owner": "JayPokale",
       "repo": "Chisle",
       "score": 74.24,
-      "stars": 1371,
+      "stars": 1379,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-11T13:26:46Z",
       "archived": false,
@@ -1498,13 +1500,14 @@
         "ponytail",
         "token-optimization"
       ],
-      "summary": "Read-only one-shot audit of a file, diff or repo that ranks over-engineered code and bloated comments or docs by how much each cut would save.",
+      "summary": "One-shot, read-only audit of a file, diff or repo that ranks over-engineered code and bloated prose findings, biggest saving first, without changing anything.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "It shares the bloat review of code and docs with the maintenance pass capability, but adds a ranked report that covers code and prose together in one read-only pass."
     },
     {
       "id": "gh.kevinjkc.siee",
@@ -1534,14 +1537,14 @@
         "python",
         "skills-sh"
       ],
-      "summary": "SIEE plans which installed agent skills a task needs, scores and routes them, records run outcomes and audits capability gaps and overlaps. It uses the Python 3 standard library only and needs no network.",
+      "summary": "SIEE plans, scores and tracks which installed skills a task needs, using a local registry, a routing graph and run telemetry, with no network access.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares skill routing, gap checks, run logging and workflow reuse with several capabilities, but works on the skill catalog rather than the working rules or the review flow."
+      "fitReason": "The skill shares skill routing, usage reports and capability gap audits with the Directory's own capabilities, but it focuses on choosing skills rather than watching repositories or reviewing diffs."
     },
     {
       "id": "gh.laolaoshiren.claude-code-skills-zh.skills.ai-video-producer",
@@ -1549,12 +1552,12 @@
       "name": "ai-video-producer",
       "owner": "laolaoshiren",
       "repo": "claude-code-skills-zh",
-      "score": 67.53,
-      "stars": 944,
+      "score": 67.55,
+      "stars": 945,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T14:34:25Z",
+      "pushedAt": "2026-12-18T16:07:33Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1579,14 +1582,14 @@
         "skills",
         "zh-cn"
       ],
-      "summary": "Turns a topic or script into a publishable AI video in Chinese, covering research, proposal, script, storyboard, assets, editing, subtitles and multi-platform export. It covers talking-head, explainer, product demo and short drama formats.",
+      "summary": "Turns a topic or script into a publishable Chinese-first AI video through research, script and storyboard, asset generation, editing, burned-in subtitles and multi-platform export. Covers talking head, narration, product demo and short drama formats.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It runs a staged video production pipeline for Chinese short-form content, which none of the CedarLoom capabilities cover, though its stage gates resemble the review flow of a change."
+      "fitReason": "It adds a video content production pipeline that none of the coding workflow capabilities cover."
     },
     {
       "id": "gh.laolaoshiren.claude-code-skills-zh.skills.api-tester",
@@ -1594,12 +1597,12 @@
       "name": "api-tester",
       "owner": "laolaoshiren",
       "repo": "claude-code-skills-zh",
-      "score": 70.53,
-      "stars": 944,
+      "score": 70.67,
+      "stars": 945,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T14:34:25Z",
+      "pushedAt": "2026-12-18T16:07:33Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1624,14 +1627,14 @@
         "skills",
         "zh-cn"
       ],
-      "summary": "API tester skill for designing and running HTTP, REST, GraphQL and gRPC interface tests and contract checks from OpenAPI specs, route code and existing tests. It separates test generation from running against local or remote environments, and leaves pure logic tests to another skill.",
+      "summary": "Writes and runs API tests and contract checks for HTTP, REST, GraphQL and gRPC endpoints, based on OpenAPI specs, route code and existing tests. It requires explicit authorization before running against shared or remote environments.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a focused API contract testing procedure that the plugin does not provide, while its build, review and fix flow stays separate."
+      "fitReason": "It adds a focused API testing procedure beside the plugin's build, review and fix flow, which covers code changes in general."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.architect",
@@ -1640,11 +1643,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 74.63,
-      "stars": 5693,
+      "stars": 5719,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T01:04:05Z",
+      "pushedAt": "2026-12-17T16:36:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1669,14 +1672,14 @@
         "opencode",
         "pstack"
       ],
-      "summary": "Sketches types, signatures and module boundaries before code is written, comparing two shapes and choosing one, then checks later implementation deviations against the saved sketch.",
+      "summary": "Sketches types, signatures and module boundaries before any code is written, comparing two shapes and picking the one with clear state ownership. Keeps the saved sketch current as accepted deviations arrive during implementation.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow."
+      "fitReason": "Adds up front design sketching of types and module boundaries, a step none of the listed capabilities cover, though it points to an arena skill for contested designs."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.arena",
@@ -1685,11 +1688,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 79.73,
-      "stars": 5693,
+      "stars": 5719,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T01:04:05Z",
+      "pushedAt": "2026-12-17T16:36:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1714,14 +1717,14 @@
         "opencode",
         "pstack"
       ],
-      "summary": "Runs several parallel candidate attempts at the same task, has a separate judge score them against a rubric, then picks the strongest as a base and grafts useful parts of the others into it.",
+      "summary": "Spawns several parallel candidate attempts at the same task, picks one as a base, grafts the strongest parts of the others into it, then verifies the result. Candidates are scored against a rubric derived from the task itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover."
+      "fitReason": "it shares fresh subagent review and per candidate git worktree isolation with the review and worker capabilities, while adding parallel candidate fan out and grafting."
     },
     {
       "id": "gh.oldcircle.geo-sleuth.skills.geo-sleuth",
@@ -1730,7 +1733,7 @@
       "owner": "oldcircle",
       "repo": "geo-sleuth",
       "score": 68.5,
-      "stars": 8690,
+      "stars": 8723,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1757,14 +1760,14 @@
         "reverse-image-search",
         "satellite-imagery"
       ],
-      "summary": "Geolocates or dates a photo by combining metadata, OCR, reverse image search, map and satellite matching, sun and skyline math, and checks each conclusion against data, reporting coordinates, an error radius and tiered confidence.",
+      "summary": "Locates where or when a photo was taken by ranking candidates from metadata, OCR, reverse image search, OpenStreetMap and satellite matching, reporting coordinates with an error radius.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds photo geolocation methods such as OCR, satellite matching and sun math that none of the listed session, workflow and repository capabilities cover."
+      "fitReason": "it shares the research and reporting workflow in general terms but adds photo geolocation, which none of the listed capabilities cover."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.agent-teams",
@@ -1772,7 +1775,7 @@
       "name": "agent-teams",
       "owner": "rohitg00",
       "repo": "pro-workflow",
-      "score": 77.7,
+      "score": 77.76,
       "stars": 2994,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -1801,14 +1804,14 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Explains how to run several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks, plus guidance on team size and when to use teams instead of subagents or worktrees.",
+      "summary": "Guide for coordinating several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks. It covers team sizing, task splitting, and when to pick teams over subagents or worktrees.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "shares CedarLoom's parallel session and worktree ideas, but adds a lead with teammate messaging and shared task lists beyond its per-issue workers."
+      "fitReason": "It shares the idea of splitting work across several sessions in separate worktrees, like CedarLoom starting one worker per issue, but adds shared task lists, mailbox messaging and file-lock claiming."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
@@ -1845,14 +1848,14 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
+      "summary": "Detects the project type of a new codebase and sets up lint, typecheck, test and format commands plus a settings file, asking before overwriting existing settings and reporting missing tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels."
+      "fitReason": "Like the repository setup capability, it configures checks for a project and leaves changes to the owner's approval."
     },
     {
       "id": "gh.sandbaseai.sandbase-skills.marketing.accessibility-review",
@@ -1890,7 +1893,7 @@
         "research-tools",
         "social-listening"
       ],
-      "summary": "Guides an accessibility review that inspects the project, sets a WCAG target, combines automated checks with keyboard and screen-reader review, and returns evidence-backed findings with fixes. It uses SandBase only for generated media.",
+      "summary": "Guides a bounded accessibility review that inspects files, checks rendered output against a stated WCAG target using automated and keyboard or screen reader review, and reports findings with fixes. It calls external media services only when local tools cannot provide the needed output.",
       "agents": [
         "claude-code",
         "codex",
@@ -1935,14 +1938,14 @@
         "research-tools",
         "social-listening"
       ],
-      "summary": "Plans, implements or reviews agentic eval work in an existing codebase with checks on compatibility, security and verification. Calls the SandBase API only for external data or model inference, and asks for confirmation before any paid call.",
+      "summary": "Plans, implements or reviews agentic eval work in an existing codebase with compatibility, security and verification controls. It keeps core work local, and uses the SandBase service only for external data or model calls after the owner confirms cost.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a bounded eval planning and verification workflow with paid-call confirmation rules, which the directory's review and build flows do not cover."
+      "fitReason": "It adds an eval-focused workflow with its own verification gates and paid external service rules, which sit beside the session rules and risk-based build flow CedarLoom already applies."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.00-andruia-consultant",
@@ -1951,11 +1954,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 78.2,
-      "stars": 51643,
+      "stars": 51732,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:17:14Z",
+      "pushedAt": "2026-12-18T17:34:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1980,14 +1983,14 @@
         "mcp",
         "skill-library"
       ],
-      "summary": "Diagnoses a new or existing AI project in Spanish, proposes existing skills, and drafts a task backlog and implementation plan for the owner to review.",
+      "summary": "Guides the start or improvement of an AI project in Spanish by diagnosing existing code and constraints, then proposing existing skills and drafting a task list and implementation plan.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It plans a project from its code and constraints, while the plugin's setup and audit capabilities handle repository files, checks and maintenance passes."
+      "fitReason": "Shares repository setup and the audit of code and instructions with the plugin's capabilities, but adds project diagnosis and task planning in Spanish."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.007",
@@ -1996,11 +1999,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 59.35,
-      "stars": 51643,
+      "stars": 51732,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:17:14Z",
+      "pushedAt": "2026-12-18T17:34:23Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -2025,14 +2028,14 @@
         "mcp",
         "skill-library"
       ],
-      "summary": "Security audit skill covering threat modeling with STRIDE or PASTA, OWASP checks, hardening, code review, incident response and infrastructure security, limited to authorized targets.",
+      "summary": "Guides security audits, hardening, threat modeling with STRIDE and PASTA, OWASP checks, code review and incident response for a project, starting with read-only analysis of explicitly authorized targets.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the code audit and branch review capabilities, but adds a security focus on threat modeling, hardening and incident response."
+      "fitReason": "Shares code and docs auditing and security handling with CedarLoom, but adds threat modeling, red team and blue team work and incident response beside them."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.10-andruia-skill-smith",
@@ -2041,11 +2044,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 77.61,
-      "stars": 51643,
+      "stars": 51732,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:17:14Z",
+      "pushedAt": "2026-12-18T17:34:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2070,14 +2073,14 @@
         "mcp",
         "skill-library"
       ],
-      "summary": "Drafts or improves a reusable agent skill by defining its inputs and outputs, writing the skill file with examples and limits, running the repository checks and preparing a pull request.",
+      "summary": "Guides an agent in creating or improving a skill by defining its inputs and outputs, drafting the skill file with examples and limits, running the repository's own checks and preparing a pull request without installing or publishing it.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds drafting of new skill files with inputs, outputs and examples, which the setup and audit capabilities do not cover."
+      "fitReason": "It shares repository setup with agent instructions, checks and pull request preparation, but it covers only new or revised skill files rather than whole repositories."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.bash-linux",
@@ -2086,11 +2089,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 86.87,
-      "stars": 51643,
+      "stars": 51732,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:17:14Z",
+      "pushedAt": "2026-12-18T17:34:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2115,14 +2118,14 @@
         "mcp",
         "skill-library"
       ],
-      "summary": "Gives a quick reference of Bash terminal patterns on macOS or Linux, covering command chaining, file and process handling, text processing, environment variables, networking, script templates and error handling.",
+      "summary": "Gives Bash and Linux terminal patterns for chaining commands, file and process handling, text processing, environment variables, networking and script templates with error handling, aimed at interactive work on macOS or Linux systems.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It is a general shell reference with no agent rules, workflow, review or GitHub actions, so it adds knowledge the plugin's flows do not cover."
+      "fitReason": "Supplies a shell command reference and script patterns beside the plugin's agent workflow rules, without repeating its review, watcher or repository setup steps."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.interactive-portfolio",
@@ -2131,11 +2134,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 72.56,
-      "stars": 51643,
+      "stars": 51732,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:17:14Z",
+      "pushedAt": "2026-12-18T17:34:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2160,14 +2163,14 @@
         "mcp",
         "skill-library"
       ],
-      "summary": "Guides the building of portfolios for developers, designers and creatives that present work clearly and turn visitors into job or client leads. The full procedure sits in a separate reference file.",
+      "summary": "Provides guidance for building portfolios aimed at landing jobs and clients, covering developer, designer and creative portfolios, and points to a detailed guide for the full procedure.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds portfolio design advice that none of these capabilities cover, though the repository setup and audit features touch on documentation."
+      "fitReason": "It adds portfolio design guidance that none of the repository, session, or watcher capabilities cover."
     },
     {
       "id": "gh.tractorjuice.arc-kit._2eclaude.skills.auto-memory",
@@ -2176,11 +2179,11 @@
       "owner": "tractorjuice",
       "repo": "arc-kit",
       "score": 75.23,
-      "stars": 2298,
+      "stars": 2299,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T16:40:26Z",
+      "pushedAt": "2026-12-18T10:03:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2205,14 +2208,14 @@
         "software-architecture",
         "traceability"
       ],
-      "summary": "Guides Claude Code in keeping a persistent memory store for each project, with a short index loaded every session, detailed topic files, and rules for what to save, update and prune.",
+      "summary": "Guides Claude Code to keep persistent project knowledge in a memory directory, with a short index file, topic files, rules for what to save, and steps for pruning stale entries.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the agent instruction and audit themes with repository setup and audits, but adds a cross-session memory store that the plugin does not provide."
+      "fitReason": "It shares the memory idea with the session context rules but adds a dedicated structure for keeping project knowledge across sessions."
     },
     {
       "id": "gh.tractorjuice.arc-kit._2eclaude.skills.certification-questions",
@@ -2221,11 +2224,11 @@
       "owner": "tractorjuice",
       "repo": "arc-kit",
       "score": 72.14,
-      "stars": 2298,
+      "stars": 2299,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T16:40:26Z",
+      "pushedAt": "2026-12-18T10:03:11Z",
       "archived": false,
       "flagCount": 0,
       "tags": [

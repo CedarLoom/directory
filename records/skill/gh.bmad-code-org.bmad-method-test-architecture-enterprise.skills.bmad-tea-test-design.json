@@ -55,7 +55,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6200,
+    "installs": 6500,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -65,18 +65,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a test planning workflow with its own modes and checkpoints, which none of the CedarLoom capabilities provide directly."
+    "reason": "It adds test plan design and risk assessment, which the plugin's change risk classes and build flow do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 73.56,
+    "total": 73.63,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.42,
+        "points": 5.49,
         "max": 10
       },
       {
@@ -177,17 +177,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Creates system-level or epic-level test plans from source evidence, saved with a progress checkpoint under a test artifacts folder. Offers create, resume, validate and edit modes and needs the bmod-tea knowledge skill installed beside it.",
+    "text": "Creates a system-level or epic-level test plan with a risk assessment, grounded in source evidence and saved under the test artifacts folder. It also validates or edits existing plans and resumes interrupted runs.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "3e167fcbe81be0492845672e25b74d0123960c4cfc3eeaaecccd081c557c9c20",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "bd8a25f701103bd2e4804068477f20ce35aa2599",
   "instructionHash": "b3a2ca7eb8ff68413530d66c9cb0e42f46dc5c86e58af7706c40ef4b5e33ad90",
   "kind": "skill",
@@ -231,27 +230,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names trigger phrases such as 'lets design test plan' and 'I want to create test strategy'."
+        "reason": "It states the trigger phrases clearly, such as asking to design a test plan or create a test strategy."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives a mode choice, ordered activation steps and step files for each mode."
+        "reason": "It gives numbered activation steps and a mode routing procedure for create, resume, validate and edit."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text includes no worked examples or sample outputs."
+        "reason": "It gives trigger phrases but no worked examples of inputs or resulting test plans."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It states stop conditions for missing setup and a headless run, but names no explicit limits on scope or risk."
+        "reason": "It names read-only inputs and the need for the bmod-tea companion skill, but has no explicit limits section."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs resolver scripts, reads and writes plan artifacts, and can run an installer on approval, which goes beyond writing a plan."
+        "reason": "It runs config scripts, may run a package installer on approval and writes files under the test artifacts folder, which fits the task but is broad."
       }
     }
   }

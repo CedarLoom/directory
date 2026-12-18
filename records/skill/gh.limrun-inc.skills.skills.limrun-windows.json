@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:54:08Z",
+    "pushedAt": "2026-12-18T15:28:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.5.18",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 770,
+    "installs": 930,
     "testsShipped": false,
     "readMinutes": 16,
     "toolClasses": 0
@@ -79,18 +79,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds cloud Windows machines for running and testing apps, which the plugin's local build, review and pull request flow does not cover."
+    "reason": "It adds cloud Windows instances and desktop control, which the listed capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 66.95,
+    "total": 67.2,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.68,
+        "points": 2.93,
         "max": 10
       },
       {
@@ -194,13 +194,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent to create and drive cloud Windows virtual machines with the lim CLI, running PowerShell, syncing files, controlling the desktop and UI elements, and managing snapshots and recordings.",
+    "text": "Teaches an agent to create and drive Limrun Windows cloud machines through the lim command line, running PowerShell, syncing files, controlling the desktop, reading UI elements and keeping disks with snapshots.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "f46a5dd44c20ba4c5ff9db4b4f31bfe3fad22c415c792b226f4b094fde51d081",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757",
   "sinceLastRating": {
     "commit": "a47c86aa237d4ed051db84961d745fd818fba19b",
@@ -662,27 +662,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states it applies when the user wants a cloud Windows machine, a Windows desktop, or to test a Windows app's UI."
+        "reason": "It states clearly that it applies when the user wants a cloud Windows machine, a Windows VM or desktop, or to test a Windows app's UI."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered commands for creating an instance, syncing files, running commands, and driving the desktop with screenshots between actions."
+        "reason": "It gives an ordered procedure covering install, auth, create, run, sync, drive the desktop and clean up."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes many concrete command-line examples for creating, running, syncing, pulling files and pressing keys."
+        "reason": "It includes many concrete command examples for each task, such as run, sync, press-key and record."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as the default short inactivity timeout, Windows being enabled per organization, and guest files lost unless pulled before deletion."
+        "reason": "It names limits such as organization-level enablement, short default timeouts, and guest files that vanish when the instance ends."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell access and the lim CLI, and runs commands as an administrator in the guest, plus an optional identity token to reach the user's cloud accounts."
+        "reason": "It needs shell access, the lim CLI, admin-rights commands on the cloud machine and optional access to the user's cloud identity tokens, which goes beyond a narrow task."
       }
     }
   }

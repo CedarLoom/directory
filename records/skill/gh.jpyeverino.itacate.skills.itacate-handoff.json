@@ -62,12 +62,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a session handoff with a knowledge-base flush that the plugin does not provide, sharing only the idea of clearing and compacting sessions with the plugin's context rules."
+    "reason": "It writes handoff documents for passing work to a new agent, a task the plugin does not list, though it shares the session clear and compact moments and the knowledge log."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 58,
     "parts": [
@@ -203,13 +203,13 @@
     "github"
   ],
   "summary": {
-    "text": "Compacts the current session into a handoff document for a new agent, first moving lasting knowledge into the project's OKF knowledge base. Meant for ending a session or passing work to another agent, and it saves the handoff file in the tmp folder.",
+    "text": "Packs a session into a handoff document for a new agent, first moving lasting knowledge into the OKF knowledge base and removing secrets and personal data from the handoff, which is saved in the temp folder.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "4c374fc82eed68eec71c522e4e8ae36af5af98e36139f0c69744659904f98c68",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "81f85d985499fd882a599fd84b4f41c192b985f4",
   "instructionHash": "c16ed70128d695d00763591e19eff1be88d1854798a71a8b7a26cfa169482289",
   "kind": "skill",
@@ -255,27 +255,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description names clear triggers such as clearing context, ending a session or handing work to another agent."
+        "reason": "The skill names clear triggers such as ending a session, clearing context or handing work to another agent."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a numbered procedure covering the summary, artifact references, reading order, skill suggestions, cleanup and the focus argument."
+        "reason": "It gives a numbered procedure covering the summary, artifact references, reading order, suggested skills, data removal and the argument focus."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it gives sample trigger phrases but no worked example of a finished handoff document."
+        "reason": "Trigger phrases appear in the description, but the body includes no sample handoff document."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it says to strip secrets and that handoffs are disposable, but it names no other risks or failure cases."
+        "reason": "It says what to exclude and that handoffs are temporary, but it does not name failure cases or conditions where the handoff falls short."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it only needs to read the project knowledge base and write one temporary file, and it names no other tools."
+        "reason": "The task needs only reading the project knowledge folder and writing one file to the temp folder, and the skill names no extra tools."
       }
     }
   },

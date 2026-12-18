@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds LLM response caching on Redis Cloud, which none of the plugin's workflow, review or repository management capabilities cover."
+    "reason": "It adds LLM response caching, which sits beside the working rules and workflows, since none of the capabilities cover caching model calls."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -182,13 +182,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guidance for semantic caching of LLM responses on the Redis Cloud LangCache service, covering cache-aside calls, similarity threshold tuning, and splitting caches by task or attribute. Useful for cutting API cost and latency.",
+    "text": "Guidance for adding a semantic cache in front of LLM calls using Redis Cloud LangCache, covering search and set through an SDK or REST API, tuning the similarity threshold, and splitting caches by task type or attribute.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "625461f6c51819e691f78be7259816cab009d1308b7accef0dfd0a821d2f0a99",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
   "instructionHash": "a86dd02e3936834c22b869e1458cf19bdcc49b7ab8fa81004c38514935e97c20",
   "kind": "skill",
@@ -245,27 +245,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It clearly lists when to apply, such as caching LLM completions or RAG answers and tuning hit rate against precision."
+        "reason": "It lists concrete situations such as caching completions, tuning hit rate and splitting one app's workloads across caches."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered cache-aside flow and a procedure for adjusting the similarity threshold by watching hit rate."
+        "reason": "It gives a numbered cache-aside procedure of search first, then calling the model and storing the response on a miss."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes Python SDK samples, threshold examples and REST endpoint usage."
+        "reason": "It includes Python samples for search, set, threshold settings and separate cache objects per task."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It notes the preview status of LangCache and the risk of off-topic answers from loose thresholds."
+        "answer": "partly",
+        "reason": "It notes the preview status and the precision trade-off of lower thresholds but has no dedicated limits section."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only cache search and set calls with a cache key, with nothing beyond its caching task."
+        "reason": "It only calls the cache service with an API key read from environment variables, which matches the task."
       }
     }
   }

@@ -41,7 +41,7 @@
     "stars": 33000,
     "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 2000,
+    "adoption": 2100,
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
@@ -83,12 +83,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a single-message Gmail read command for Google Workspace mail, which none of the plugin's capabilities cover."
+    "reason": "It adds reading of Gmail messages through a Google Workspace command line tool, which the plugin's own capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 75.09,
     "parts": [
@@ -221,16 +221,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Reads one Gmail message by its ID and returns its body as plain text or JSON, optionally with the From, To, Subject and Date headers.",
+    "text": "Reads one Gmail message by its ID and prints its body as plain text or HTML, optionally with From, To, Subject and Date headers, in text or JSON format.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "6fc1b061a7fd3ef3aed1d406f95227d935d5948b8e13976193a5ad1dca3b404b",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a03c82b813732736e64d62910fd98f48b01a40c7",
   "instructionHash": "1c9999b9d1ff12ce82e8753e4d06cae1bf4923054b2200850cc53971597794a4",
   "kind": "skill",
@@ -296,27 +297,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "The text names what the skill does but gives no guidance on when to choose it over other Gmail commands."
+        "reason": "The skill states its task but not when to choose it over the other Gmail skills."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It shows one usage command and a flag table, but no ordered procedure for reading a message."
+        "reason": "It lists usage and flags in order but gives no step-by-step procedure for reading a message."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It lists three runnable command examples, including one that pipes JSON output through jq."
+        "reason": "It includes three command examples covering the plain read, the headers flag and piping JSON output to jq."
       },
       "limits": {
-        "answer": "no",
-        "reason": "It names no limits or risks, such as auth failures, missing message IDs or message size."
+        "answer": "partly",
+        "reason": "It notes the auth prerequisite and HTML conversion but names no failure cases, such as a missing message ID."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only the gws binary and reads one message, which fits a read-only task."
+        "reason": "It needs only the gws command to read one message, which matches its task."
       }
     }
   },

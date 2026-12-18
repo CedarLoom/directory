@@ -32,8 +32,8 @@
     }
   ],
   "signals": {
-    "stars": 9600,
-    "starTrend": 0.11,
+    "stars": 9700,
+    "starTrend": 0.13,
     "starsGained30d": 0,
     "adoption": 1100,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 560000,
+    "installs": 570000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -62,14 +62,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a video preview step for Remotion projects, which CedarLoom does not cover, beside its build, review and fix flow."
+    "reason": "Runs a local video preview server, a different job from the plugin's session rules, watcher and review flow, so it adds a new use beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 71.94,
+    "total": 71.96,
     "parts": [
       {
         "signal": "installs",
@@ -78,7 +78,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.94,
+        "points": 9.96,
         "max": 10
       },
       {
@@ -204,13 +204,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Opens the Remotion Studio preview for a video project so the owner can see and steer changes, with flags for log level, port and starting another instance.",
+    "text": "Starts the Remotion Studio preview for a video project and explains how to open its URL, either automatically in the browser or in an in-app browser. Also lists the log level, port and new instance flags.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "b60481fe8c385b6864e30d734cb3b1a81af36fb66cb173322f3b43f4b7fdad12",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
   "sinceLastRating": {
     "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
@@ -277,27 +277,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that Studio should be opened when a video is created or edited once the project can run."
+        "reason": "it says to open Studio when creating or editing a video once the project can run."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives the exact commands and the sequence for the browser choice, including when to use the no-open flag."
+        "reason": "it gives the exact commands and the checks to run after the URL is printed."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It shows command lines and a flag table but no worked session from start to finish."
+        "answer": "yes",
+        "reason": "it shows the bash commands for both the automatic and the no-open modes."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that the no-open flag needs an in-app browser and lists flag effects, but names no real risks or failure cases."
+        "reason": "it says not to use no-open without an in-app browser but names no other risks or failure cases."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only the Studio command and an in-app browser, which matches the task of previewing a video."
+        "reason": "it needs a shell to run npx and the in-app browser only for the no-open mode, which matches the task."
       }
     }
   },

@@ -79,7 +79,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 79.02,
     "parts": [
@@ -189,13 +189,13 @@
     "github"
   ],
   "summary": {
-    "text": "Prepares a Git diff or commit range for review, gathers the requirements a reviewer needs, and requests a structured review from a separate reviewer that reports verdicts and findings without making fixes.",
+    "text": "Prepares a branch, commit range or working-tree change for an independent review against its requirements and Git diff, then collects structured findings with verdicts for requirements, scope, quality and risk. It does not fix findings or finish the branch.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "6e5f1fb8a0896512562ea6aa17bfd9445f18cd9ed1b04d77163777c58aea3048",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "3c0e507e7eb69d2c47afd9c6d4af5ce907a4678d33d75b59513e05bee6349b43",
   "kind": "skill",
@@ -241,27 +241,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states when it applies, including completed or partly committed implementations and multi-file or risky changes."
+        "reason": "The description and body state when a completed or partial implementation needs review and when a trivial edit can skip it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a six-step workflow from scoping the review through capturing repository state, reconciling requirements, assessing risk, dispatching and requiring structured output."
+        "reason": "A numbered workflow covers choosing the target, capturing repository state, reconciling requirements, assessing risk, dispatching the reviewer and requiring output."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It names specialist reviewer roles and a negative example, but it gives no complete worked review request."
+        "answer": "no",
+        "reason": "It gives a contract table and flow diagrams but no worked example of a request or a set of findings."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that it does not fix findings, decide their disposition, run the full verification gate or finish a branch, and it marks same-implementer results as partial evidence."
+        "reason": "It names degraded reviews, the read-only reviewer rule and the UNASSESSED verdict for gaps, and it states what the skill does not do."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The reviewer is limited to read-only inspection and the git commands listed are read-only, which matches the review task."
+        "reason": "The reviewer is limited to inspection and the repository commands are read-only, which fits the review task."
       }
     }
   }

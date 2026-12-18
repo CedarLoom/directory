@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 40000,
+    "stars": 41000,
     "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 4400,
@@ -84,12 +84,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It turns written books into reusable agent skills, which none of the listed working rules, review, repository setup or watcher capabilities do."
+    "reason": "It creates new skill files from documents, which none of the plugin's capabilities do, though it shares the skill file setup with the repository setup capability."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.07,
     "parts": [
@@ -225,13 +225,13 @@
     "github"
   ],
   "summary": {
-    "text": "Converts books and local documents into structured agent skills holding frameworks, principles, techniques and anti-patterns. It can also search and read books remotely through an MCP book server.",
+    "text": "Converts books and documents such as PDF, EPUB or Markdown files into structured agent skills with frameworks, principles, techniques and anti-patterns, or searches a remote book provider through MCP.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "5989c1578533e883b355f55f20d2fcbebd34d7da67fb5c3bc45177124969ff8d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "9b81bceb3ea9637e1aaadc600957753a462c0054",
   "instructionHash": "0abcb2c13294f63cde5109b3d921f59fdde70c33955f3c9cc3a67fab3fd9f90f",
   "kind": "skill",
@@ -757,27 +757,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text lists the trigger phrases and the modes that route each request."
+        "reason": "The skill states its triggers clearly, covering full conversion, analysis only, updates and remote search."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the text sets out a numbered procedure from Step 0 through Step 9 with stated inputs and outputs."
+        "reason": "It gives numbered steps from Step 0 to Step 9 and a defined workflow for each mode."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it gives sample commands for a local PDF path and a remote book search."
+        "answer": "partly",
+        "reason": "The help text shows a sample file path and a sample search query, but there are no full worked examples."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "it names the MCP requirement and the stop conditions, but the rest of the file is cut off so other limits cannot be confirmed."
+        "answer": "yes",
+        "reason": "It stops without a dry error when the MCP provider is missing and asks for explicit confirmation before setup."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it omits a fixed tool list on purpose and states that it needs only shell and file read and write."
+        "reason": "It omits allowed-tools on purpose and needs only shell and file read and write access for its task."
       }
     }
   },

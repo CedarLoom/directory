@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:54:08Z",
+    "pushedAt": "2026-12-18T15:28:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.5.18",
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds hands-on testing of an app on a cloud Android emulator, which the CedarLoom capabilities do not cover, and leaves APK builds to a separate build skill."
+    "reason": "Works after a build by driving the running app on a cloud emulator, a step the plugin's build, review and pull request flow does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -220,13 +220,13 @@
     "github"
   ],
   "summary": {
-    "text": "Drives an app on a Limrun cloud Android emulator, covering APK install, launch, taps, typing, UI tree reads, screenshots, video, logs, CPU and battery checks, shell and file transfer, network capture and proxy routing.",
+    "text": "Drives an app on a Limrun cloud Android emulator; installs an APK, launches or stops apps, taps, types, reads the UI tree, takes screenshots, records video, and reads logs, network traffic and performance data.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "983a755e6067615c7b9ee959e18c08145033fc357c59e40e58d53529890a1c67",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757",
   "sinceLastRating": {
     "commit": "dd6586e5ca8464d65082b776a78050e901f96195",
@@ -602,32 +602,6 @@
     "commit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757"
   },
   "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The description names the trigger phrases and says to use it after a build when the user wants to see or test the app on an emulator."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It gives ordered procedures for creating an instance, installing or syncing an APK, attaching a build and targeting the right instance."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "It includes runnable lim command examples for create, install, sync, attach and list."
-      },
-      "limits": {
-        "answer": "partly",
-        "reason": "It names some limits, such as never using a local emulator and the deprecated region flag, but it does not cover every failure case."
-      },
-      "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs a shell and the lim CLI for emulator work, but it also grants asset read access and sends feedback reports, which goes beyond the driving task alone."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

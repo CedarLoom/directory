@@ -35,8 +35,8 @@
     }
   ],
   "signals": {
-    "stars": 780,
-    "starTrend": 0.02,
+    "stars": 790,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 160,
     "sentiment": 0.5,
@@ -73,14 +73,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds chart pattern reading on top of the raw candle data that the gmgn market kline command returns, and does not overlap with the listed capabilities."
+    "reason": "Adds candle-based price pattern reading on top of the listed capabilities, which cover rules, reviews, pull requests and repository upkeep rather than market charts."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 68.97,
+    "total": 68.99,
     "parts": [
       {
         "signal": "installs",
@@ -89,7 +89,7 @@
       },
       {
         "signal": "stars",
-        "points": 6.26,
+        "points": 6.28,
         "max": 10
       },
       {
@@ -214,13 +214,13 @@
     "github"
   ],
   "summary": {
-    "text": "Classifies a token's candles into a named price-action pattern and scores it from 0 to 100 using six measurements computed from one kline response. Each point added or deducted comes with its stated reason.",
+    "text": "Classifies a token's candlestick data into a named price pattern, such as uptrend channel or breakdown, and scores it 0-100 from six measurements computed from the GMGN kline response. Each point added or deducted states its reason.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "70a7efc0bc9f043c0e2f904514c32aa675a474dcb887156fd950e80a74744dd5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a7aa99cc826962d833114aaa4a109772a9f070e6",
   "instructionHash": "b7c21524595f03cbe2b9fb6b6f78c838dde1a539647d44ea70f2b0a0f22c6513",
   "kind": "skill",
@@ -276,27 +276,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists trigger phrases in Chinese and English for chart reading, trend, breakdown and consolidation questions."
+        "reason": "The description and frontmatter name the questions that trigger it, such as asking about price action, chart patterns or whether a chart is breaking down."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives ordered steps for normalizing the response, computing six numbers and scoring the pattern."
+        "reason": "Step 1 and Step 2 give an ordered normalization and six computed measurements before the pattern and score are reached."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes two concrete gmgn-cli kline command lines for a BSC token and a Solana token."
+        "answer": "partly",
+        "reason": "Two command examples are given, but no sample response or worked reading shows how a pattern is named or scored."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names a minimum of eight usable candles, the Pro-only 1s resolution, the 500-candle cap and strict address validation."
+        "answer": "partly",
+        "reason": "It names the minimum of eight usable candles and the Pro-only one-second resolution, but does not say that patterns are not predictions."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only the gmgn-cli config check and one kline call, which fits the reading task."
+        "reason": "It needs only the gmgn-cli kline command and the config check, and it bars running config apply on the user's behalf."
       }
     }
   },

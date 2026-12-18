@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:59:07Z",
+    "pushedAt": "2026-12-18T18:36:00Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v16.5.2",
-      "date": "2026-12-15"
+      "tag": "v16.5.3",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "f0efc31e164cd41737740eaeb962ab1e4e62b61a"
+    "headSha": "86df940dd96bdf5a70666a81e85001663db55302"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/14985020?v=4",
   "itemLastCommit": "2026-12-09",
@@ -81,14 +81,14 @@
     "vercel"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "adds a framework-specific adoption sequence for Partial Prefetching, beside the repository setup and audit passes it shares with the plugin."
+    "reason": "Shares the audit and fix flow for one repository, since it reviews and changes prefetch behavior, but it targets only Next Partial Prefetching."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 78.5,
     "parts": [
@@ -221,17 +221,18 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Guides turning on Partial Prefetching in a Next app and working through the insights it raises, with a production test suite that checks prefetched UI is preserved before the flag is switched on.",
+    "text": "Guides a Next app through turning on Partial Prefetching, proving the legacy prefetched UI is kept with production tests, and working through the dev insights the flag surfaces.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "d2dcac8adb732739429a75e60c3b584dd2e62e180bc7c099c4a7928b534fcd56",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "f0efc31e164cd41737740eaeb962ab1e4e62b61a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "86df940dd96bdf5a70666a81e85001663db55302",
   "instructionHash": "a23bb6319de953cffd8d6a64e1a1dc1f1b157a0fc14d91fc0c50ed28d1f17bc0",
   "kind": "skill",
   "frontmatterFields": [
@@ -405,7 +406,7 @@
   "copyFrom": {
     "repository": "vercel/next.js",
     "path": "skills/next-partial-prefetching-adoption",
-    "commit": "f0efc31e164cd41737740eaeb962ab1e4e62b61a"
+    "commit": "86df940dd96bdf5a70666a81e85001663db55302"
   },
   "flagLines": [
     {
@@ -414,6 +415,32 @@
       "line": 39
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly that it applies when the user wants to enable Partial Prefetching, flip the flag, opt routes in or resolve its insights."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure with a preservation gate, a production test baseline and separate development insight passes."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It names the flag, the route export and the Link prefetch usage in prose but gives no worked example."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names prerequisites, the minimum Next version, blocking prerender errors and which checks need a development server."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It may install test dependencies and tooling and drive a browser, but it asks for consent first, so the access is broader than read-only yet gated."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

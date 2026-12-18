@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 200,
-    "starTrend": -0.45,
+    "starTrend": -0.42,
     "starsGained30d": 0,
     "adoption": 10,
     "sentiment": 0.7,
@@ -86,12 +86,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a procedure for keeping benchmark numbers in sync across the README, site, docs and reports, which the docs audit capability does not cover."
+    "reason": "It adds a benchmark-specific publishing checklist across README, docs, site and reports that the general audit and maintenance pass does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 68.26,
     "parts": [
@@ -227,13 +227,13 @@
     "github"
   ],
   "summary": {
-    "text": "This skill tells maintainers to update every page that shows a benchmark result whenever a public number changes or a release is about to merge. A CI test checks that the pages match the committed rows.",
+    "text": "Publishes each benchmark result to every page that shows it, including the README, docs, website, FAQ data and experiment reports, and blocks release merges until the pages match.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "a09621fcc532f906ef4c0d0b56dd93632875265cd457cc585797c8401bd238d7",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "instructionHash": "5064c6a2c240aca5f5a6463cfcb1fc1c86efe88eac27b4261b6a191866e0fc36",
   "kind": "skill",
   "frontmatterFields": [
@@ -292,27 +292,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly that it runs after a benchmark run changes a public number, before a release PR merges, and for edits to the benchmark sections."
+        "reason": "It states clearly that it applies after any benchmark run that changes a public number, before release merges and on edits to benchmark pages."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps covering the source of truth, every surface, honesty rules, and the check and live verification commands."
+        "reason": "It gives a numbered procedure from updating the source of truth through editing each surface to running checks and verifying the live site."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a surface table and shell commands, but no worked example of a published result from start to finish."
+        "reason": "It includes a table of surfaces and a few command lines but no full worked example of one result being published."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It states honesty rules and a CI check, but it does not say what the skill cannot cover or where its checks stop."
+        "reason": "It sets honesty rules such as keeping limit sections and citing competitor results, but does not name what its checks cannot catch."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs file edits, Node tests, grep, git, npm and curl for the live check, which fits the task of publishing results across the repository and site."
+        "answer": "partly",
+        "reason": "It runs tests, builds the site and fetches the live page, which goes beyond editing files but fits a release task."
       }
     }
   },

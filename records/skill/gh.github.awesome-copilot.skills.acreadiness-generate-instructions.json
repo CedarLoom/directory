@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:09:53Z",
+    "pushedAt": "2026-12-18T03:41:00Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "66ba5f9707b703ba5e699f5361e29ec86040b580"
+    "headSha": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/9919?v=4",
   "itemLastCommit": "2026-05-04",
@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 42000,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 5600,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 323,
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the setup of agent instructions with the capability that sets up a repository with agent instructions, but it runs through AgentRC and adds monorepo per-area rule files."
+    "reason": "It shares the instruction-writing and audit work of the setup and audit capabilities, but runs an external AgentRC command rather than the owner-picked setup flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.57,
     "parts": [
@@ -212,14 +212,14 @@
     "github"
   ],
   "summary": {
-    "text": "Generates tailored AI agent instruction files for a repository through the AgentRC instructions command, with flat or nested layouts and optional per-area rules for monorepos. It is meant to run after an assessment to close gaps in AI tooling setup.",
+    "text": "Generates tailored AI agent instruction files by running the AgentRC instructions command, in a flat or nested layout with optional per-area files scoped by path globs. Meant for use after an assessment to close gaps in agent setup.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "faf113d5e594e611f3aa4b29309b0f71304c9872a871776bd9382c59f2ee3f0c",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "66ba5f9707b703ba5e699f5361e29ec86040b580",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172",
   "instructionHash": "3bf0d54fd3c41e8b9d6bed3e9c44610e9e0731cb12efe585755a17fe0ea57915",
   "kind": "skill",
   "frontmatterFields": [
@@ -274,32 +274,32 @@
   "copyFrom": {
     "repository": "github/awesome-copilot",
     "path": "skills/acreadiness-generate-instructions",
-    "commit": "66ba5f9707b703ba5e699f5361e29ec86040b580"
+    "commit": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text states it applies when the user wants to create, regenerate or refresh agent instructions after an assessment."
+        "reason": "it states clearly that it is for creating, regenerating or refreshing instructions, typically after an assessment."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text gives a numbered procedure covering target choice, strategy, dry run, confirmation, post-processing and verification."
+        "reason": "it gives numbered steps covering the dry run, confirmation, layout post-processing and read-back verification."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes a sample frontmatter block for area files and a dry-run command with its options."
+        "answer": "partly",
+        "reason": "it shows a command template and a frontmatter sample but no complete worked run."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It explains trade-offs between strategies and default choices, but it does not clearly name risks such as overwriting existing files."
+        "reason": "a dry run and confirmation guard overwrites, but the text names no explicit risks or limits of the tool."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "Reading the config, running the AgentRC command and writing instruction files fits the task without requesting broader access."
+        "answer": "partly",
+        "reason": "it needs shell execution of a package fetched from a remote repository and file writes, including removing a directory, which goes beyond reading config."
       }
     }
   },

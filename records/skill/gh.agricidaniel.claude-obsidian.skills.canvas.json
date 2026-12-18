@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T12:46:36Z",
+    "pushedAt": "2026-12-17T12:16:03Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.1.0",
-      "date": "2026-12-03"
+      "tag": "v3.1.1",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "c4caf861f34bb53a6ee427b3722775e9a6122334"
+    "headSha": "fa71569952a20445cf2b46a35812e593fe7da8f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
   "itemLastCommit": "2026-12-03",
@@ -43,7 +43,7 @@
     "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 1700,
-    "sentiment": 0.85,
+    "sentiment": 0.8,
     "release": true,
     "nameValid": true,
     "descriptionLength": 300,
@@ -86,13 +86,14 @@
     "second-brain"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "Adds a canvas skill for Obsidian boards, which none of the plugin's capabilities cover, though it reuses the plugin's preview and approval pattern for vault file edits."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 85.19,
     "parts": [
@@ -228,14 +229,14 @@
     "github"
   ],
   "summary": {
-    "text": "Creates, inspects and updates Obsidian JSON Canvas boards with text, file, link and group nodes, applying each change through a recoverable transaction after a preview.",
+    "text": "Creates, inspects and updates Obsidian JSON Canvas boards with text, file, link, group and edge nodes, routing every change through one recoverable transaction after a preview.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "922db309eedc58ebefc6640baf2e57ccedeb7ef0a6e796a1cbc280bace0232fb",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "c4caf861f34bb53a6ee427b3722775e9a6122334",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "fa71569952a20445cf2b46a35812e593fe7da8f8",
   "instructionHash": "f56a206331ca370aa7a6b34d85d40aba4567e6a4ef44da3b6938e5b06a5d9f89",
   "kind": "skill",
   "frontmatterFields": [
@@ -304,32 +305,32 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-obsidian",
     "path": "skills/canvas",
-    "commit": "c4caf861f34bb53a6ee427b3722775e9a6122334"
+    "commit": "fa71569952a20445cf2b46a35812e593fe7da8f8"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill lists trigger phrases and request types, such as create canvas, add to canvas and canvas status."
+        "reason": "The description names requests such as create canvas, add to canvas and put this on the canvas, and lists the board types it handles."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a numbered drafting procedure followed by validation, preview and transaction apply commands."
+        "reason": "It gives a numbered draft, validate, preview and apply procedure with the transaction commands."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes minimal JSON examples of text and file nodes with positions and IDs."
+        "reason": "It includes minimal JSON examples of text and file nodes with positions and IDs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it states that boards cannot be deleted or renamed, that only HTTPS links are accepted and that link rendering contacts the host."
+        "reason": "It names the boundary against deleting or renaming boards, the render-time fetch from link nodes and the vault-only path rules."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs shell execution to run the transaction engine, though it bars host file tools for mutations."
+        "reason": "It needs shell execution of the core script to apply changes, though it bars host file tools and keeps writes inside one reviewed bundle."
       }
     }
   },

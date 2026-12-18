@@ -12,10 +12,10 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:25:28Z",
+    "pushedAt": "2026-12-18T17:19:47Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "headSha": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/332268629?v=4",
   "itemLastCommit": "2026-06-27",
@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 89000,
-    "starTrend": 0.06,
+    "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 12000,
     "sentiment": 0.5,
@@ -52,7 +52,7 @@
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2300,
+    "installs": 2400,
     "testsShipped": false,
     "readMinutes": 54,
     "toolClasses": 0
@@ -83,20 +83,20 @@
     "video-production"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the orchestrated flow of splitting work into sub-agents and loading working rules, but adds music analysis and video rendering that none of the listed capabilities cover."
+    "reason": "Shares only the idea of an orchestrator handing one unit of work to each sub-agent, while adding music analysis and video rendering that CedarLoom does not offer."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 76.43,
+    "total": 76.48,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.12,
+        "points": 4.17,
         "max": 10
       },
       {
@@ -197,18 +197,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Turns a music track into a beat-synced HyperFrames video by analyzing the audio once, planning frames, and building each frame with its own sub-agent. Typography and templates work with no assets, and any user images or videos are cut to the beat.",
+    "text": "Turns a music track into a beat-synced HyperFrames video by analyzing the audio once, planning frames with user approval and building each frame with a sub-agent. Optional user images or videos are cut in on the beat.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "0e2607ce4143034881b693e8b19eb970b5a967cf8625b324c73168a5a030b08d",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "4daa0566053be270ee6109dee0b0c940bcce7301",
   "instructionHash": "180ba9f587dc3efd1df9abb6361e95802ccb9ea45173161ff7497d1e8e280575",
   "kind": "skill",
   "frontmatterFields": [
@@ -372,32 +371,32 @@
   "copyFrom": {
     "repository": "openmontageinc/openmontage",
     "path": ".agents/skills/music-to-video",
-    "commit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "commit": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description opens with a clear trigger; the user has a music track and wants a beat-synced video."
+        "reason": "The description and opening line plainly state that it applies when the user has a music track and wants a beat-synced video."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Numbered steps run from setup through analysis, planning, building and rendering, with a gate to pass at each one."
+        "reason": "The skill runs numbered steps from setup to render, each with a goal and a gate that must pass before the next step."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows command snippets and folder layouts, but it gives no worked example of a finished video or its output."
+        "reason": "It shows setup and analyzer commands, but gives no worked example of a finished plan or rendered video."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It notes that calm music paces by phrase and that generation needs sign-in, but the shown text has no overall limits section."
+        "answer": "yes",
+        "reason": "It names limits such as calm music needing phrase pacing, a stop when not signed in, and the Python libraries required."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs installs, npx commands and a media generator beyond reading files, though each step serves rendering the video."
+        "reason": "It needs shell, Python, npx, media generation and sub-agent dispatch, which is broad for a video build task."
       }
     }
   }

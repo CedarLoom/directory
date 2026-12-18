@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.thedotmack.claude-mem",
@@ -8,11 +8,11 @@
       "owner": "thedotmack",
       "repo": "claude-mem",
       "score": 64,
-      "stars": 123185,
+      "stars": 123329,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:40:47Z",
+      "pushedAt": "2026-12-18T16:49:01Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,13 +37,13 @@
         "sqlite",
         "supermemory"
       ],
-      "summary": "claude-mem is a persistent memory plugin that captures what an agent does in each session, compresses it with AI and injects relevant context into later sessions across several coding agents. It also offers search tools and a web viewer for past observations.",
+      "summary": "Claude-Mem captures what an agent does in each session, compresses it with AI, and injects relevant context back into later sessions for Claude Code and other agents.",
       "agents": [
         "claude-code",
         "codex",
         "copilot-cli"
       ],
-      "fitReason": "Adds session-start context injection and memory search, which overlaps with the plugin's session rule injection, though claude-mem stores and compresses past tool activity rather than working rules."
+      "fitReason": "It adds cross-session memory of past tool use and observations, which CedarLoom does not provide, beside its session rules and mishap log."
     },
     {
       "id": "gh.wrg32786.operator-kit._.operator-kit",
@@ -81,7 +81,7 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "Adds five Claude Code subagents; Echo maps code, Newton researches with sources, Hypatia challenges plans, Iris writes design specs, and Lyra builds changes. Only Lyra may write files, and an optional hook adds project file hints.",
+      "summary": "A plugin of five Claude Code subagents where Echo maps code, Newton researches with sources, Hypatia challenges plans, Iris writes design specs and Lyra builds, plus an optional context-loader hook.",
       "agents": [
         "claude-code",
         "codex",
@@ -125,14 +125,14 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "Explains how Claude Code plugin parts work in this repository, covering manifests, skills, commands, agents, hooks and the marketplace registry. It serves as a reference for authoring or debugging plugins, not for operations.",
+      "summary": "Reference for how Claude Code plugin parts work in this repository, covering manifests, skills, commands, agents, hooks and the marketplace registry. Use it when writing or debugging plugins, not for operations.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It explains plugin mechanics that sit beside the session rules and repository setup capabilities, and it adds no actions of its own."
+      "fitReason": "It explains plugin machinery rather than performing any listed task, though it supports the setup and audit work."
     },
     {
       "id": "gh.athola.claude-night-market._2eclaude.skills.night-market-architecture-contract",
@@ -170,14 +170,14 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "Records the load-bearing design decisions, enforced invariants and accepted weak points of the claude-night-market plugin repository, to read before proposing a design change. Gating questions are sent to a separate change control skill.",
+      "summary": "Records the load-bearing design decisions, enforced invariants and accepted weak points of a multi-plugin Claude Code repository, so that a proposed design change can be judged against them. Gating questions are left to a separate change-control skill.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It holds the repository's design rules, invariants and known weak points for judging a change, while gating and review stay with the change classification and review capabilities."
+      "fitReason": "It records design rules and their evidence rather than running audits, reviews or merges, though it touches the audit and version-bump areas the capabilities cover."
     },
     {
       "id": "gh.thedotmack.claude-mem._2eclaude.skills.community-sweep",
@@ -185,12 +185,12 @@
       "name": "community-sweep",
       "owner": "thedotmack",
       "repo": "claude-mem",
-      "score": 83.83,
-      "stars": 123185,
+      "score": 83.89,
+      "stars": 123329,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:40:47Z",
+      "pushedAt": "2026-12-18T16:49:01Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -215,14 +215,14 @@
         "sqlite",
         "supermemory"
       ],
-      "summary": "Sweeps the open pull requests and issues of the claude-mem project, finishing and squash-merging community contributions under each contributor's own authorship, thanking them by name, closing fixed issues and keeping a private ledger of decisions.",
+      "summary": "Lands community pull requests under the contributor's name, finishing partly right ones on their branch, and answers or closes community issues. It keeps a private ledger and roster and reports each decision it makes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares pull request merging and issue triage with the watcher, and adds contributor credit, a private ledger and a written merge protocol beside them."
+      "fitReason": "It shares pull request and issue triage, merging and tracking of follow-ups with the watcher and the repository setup capabilities."
     }
   ]
 }

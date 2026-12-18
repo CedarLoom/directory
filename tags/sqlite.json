@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.thedotmack.claude-mem",
@@ -8,11 +8,11 @@
       "owner": "thedotmack",
       "repo": "claude-mem",
       "score": 64,
-      "stars": 123185,
+      "stars": 123329,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:40:47Z",
+      "pushedAt": "2026-12-18T16:49:01Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -37,13 +37,13 @@
         "sqlite",
         "supermemory"
       ],
-      "summary": "claude-mem is a persistent memory plugin that captures what an agent does in each session, compresses it with AI and injects relevant context into later sessions across several coding agents. It also offers search tools and a web viewer for past observations.",
+      "summary": "Claude-Mem captures what an agent does in each session, compresses it with AI, and injects relevant context back into later sessions for Claude Code and other agents.",
       "agents": [
         "claude-code",
         "codex",
         "copilot-cli"
       ],
-      "fitReason": "Adds session-start context injection and memory search, which overlaps with the plugin's session rule injection, though claude-mem stores and compresses past tool activity rather than working rules."
+      "fitReason": "It adds cross-session memory of past tool use and observations, which CedarLoom does not provide, beside its session rules and mishap log."
     },
     {
       "id": "gh.bytebase.dbhub.skills.dbhub",
@@ -52,11 +52,11 @@
       "owner": "bytebase",
       "repo": "dbhub",
       "score": 74,
-      "stars": 4157,
+      "stars": 4162,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T06:42:18Z",
+      "pushedAt": "2026-12-18T10:56:26Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -81,14 +81,14 @@
         "sqlite",
         "sqlserver"
       ],
-      "summary": "Guide for querying databases through the DBHub MCP server. It sets an explore first routine that inspects schemas, tables and columns before running SQL through its object search and SQL execution tools.",
+      "summary": "Guides an agent to query databases through the DBHub MCP server by exploring schemas and tables first, then running SQL with the right detail level and per-source tool names.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds database querying guidance for an MCP server, a capability outside the plugin's session rules, change classification and GitHub workflow tools."
+      "fitReason": "Adds database query guidance beside the CedarLoom capabilities, which do not cover querying databases through an MCP server."
     },
     {
       "id": "gh.thedotmack.claude-mem._2eclaude.skills.community-sweep",
@@ -96,12 +96,12 @@
       "name": "community-sweep",
       "owner": "thedotmack",
       "repo": "claude-mem",
-      "score": 83.83,
-      "stars": 123185,
+      "score": 83.89,
+      "stars": 123329,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:40:47Z",
+      "pushedAt": "2026-12-18T16:49:01Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -126,14 +126,14 @@
         "sqlite",
         "supermemory"
       ],
-      "summary": "Sweeps the open pull requests and issues of the claude-mem project, finishing and squash-merging community contributions under each contributor's own authorship, thanking them by name, closing fixed issues and keeping a private ledger of decisions.",
+      "summary": "Lands community pull requests under the contributor's name, finishing partly right ones on their branch, and answers or closes community issues. It keeps a private ledger and roster and reports each decision it makes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares pull request merging and issue triage with the watcher, and adds contributor credit, a private ledger and a written merge protocol beside them."
+      "fitReason": "It shares pull request and issue triage, merging and tracking of follow-ups with the watcher and the repository setup capabilities."
     }
   ]
 }

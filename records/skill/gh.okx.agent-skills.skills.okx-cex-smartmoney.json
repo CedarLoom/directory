@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 210,
-    "starTrend": 0,
+    "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 33,
     "sentiment": 0.4,
@@ -74,12 +74,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds OKX trading data analytics beside CedarLoom's development workflow, sharing only its routing to a dedicated skill and its read-only checks."
+    "reason": "It shares only the idea of reading external data through a CLI and adds OKX trader and market analytics that none of the repository capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -189,13 +189,13 @@
     "github"
   ],
   "summary": {
-    "text": "Read-only OKX Smart Money skill that lists leaderboard traders, their open and closed positions, order history and aggregated coin signals, using the okx CLI with the owner's credentials.",
+    "text": "Read-only OKX Smart Money skill for looking up leaderboard traders, their open and closed positions and orders, and aggregated coin signals through the okx CLI.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "02cffaff09dd47c04402565236fcfe5a867e3756f13ebb6a9c178fb3893aadc0",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "63f2b7ab2aeafc28e53bcef4d4a2db0d12ac846b",
   "sinceLastRating": {
     "commit": "7b938410c6470495e64e2e6d4c75c0a4a8d124c6",
@@ -283,27 +283,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and frontmatter list many trigger phrases and clearly name the user questions this skill answers."
+        "reason": "It names the trigger topics and says when a user asks about smart money, leaderboard traders or signals."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered credential and profile check, with first match wins rules and clear follow-on routing."
+        "reason": "It gives a preflight, install, credential check and routing procedure before the command index."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows a few command forms and a verification command, but has few worked examples in the part shown."
+        "reason": "It shows command syntax and flag patterns but no full worked example with results."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names clear limits, including live-only data, no demo mode and exclusion of coin-margined contracts from signals."
+        "reason": "It states the linear-only scope, the lack of demo mode and that the data is live only."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It runs only read-only commands, but needs an npm install and a logged-in or API-key session to work."
+        "answer": "yes",
+        "reason": "All ten commands are read-only, though it needs the okx CLI and stored credentials to run."
       }
     }
   }

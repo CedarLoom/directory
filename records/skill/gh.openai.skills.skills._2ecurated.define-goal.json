@@ -61,12 +61,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Shapes the objective before any work starts, which the listed capabilities do not cover, though it shares the idea of checking outcomes against evidence."
+    "reason": "Adds goal definition for the goal tool, which CedarLoom does not offer, though it shares the idea of checking work against explicit success criteria."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70.17,
     "parts": [
@@ -202,13 +202,13 @@
     "github"
   ],
   "summary": {
-    "text": "Helps the user turn a fuzzy intention into a measurable goal with checkable evidence and bounded scope, then sets it through the goal tool. Covers goal creation and refinement only, leaving out snapshots and logs.",
+    "text": "Helps the user turn a vague intention into a measurable objective with explicit evidence and bounded scope, then creates a goal through the goal tool once it meets a quality bar. It does not manage snapshots or logs.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "36f2868b8e3bfaea2fdc3fbe4c8f485ce6730d60b75e435f9b3755042d41e9e6",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49f948faa9258a0c61caceaf225e179651397431",
   "instructionHash": "d91bc2117a1de40d64952610cee4e3befd9fda47fa8872f1ab6c2177eda06cac",
   "kind": "skill",
@@ -250,6 +250,32 @@
     "commit": "49f948faa9258a0c61caceaf225e179651397431"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names clear triggers such as a request to create a goal, set an objective, or clarify success criteria."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow from confirming the need through checking the current goal state to creating the goal."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes good and weak objective examples and explains what separates them."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that it covers goal definition only, creates no snapshots, ledgers, decision logs or resume files, and says when to stop and ask the user."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only uses the goal tool to get and create a goal, which is all its task needs."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

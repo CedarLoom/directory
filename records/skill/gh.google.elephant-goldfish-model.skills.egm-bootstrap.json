@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T14:10:54Z",
+    "pushedAt": "2026-12-18T18:11:10Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.2.0",
       "date": "2026-12-04"
     },
     "archived": false,
-    "headSha": "c78ce56752ee0b15feacc182cb7cd92c4e58b0e8"
+    "headSha": "fcbf336a6b536f6ccd856970128ccb176b249594"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1342004?v=4",
   "itemLastCommit": "2026-12-10",
@@ -39,11 +39,11 @@
     }
   ],
   "signals": {
-    "stars": 27000,
+    "stars": 28000,
     "starTrend": 0.21,
     "starsGained30d": 0,
     "adoption": 2100,
-    "sentiment": 0.75,
+    "sentiment": 0.8,
     "release": true,
     "nameValid": true,
     "descriptionLength": 64,
@@ -84,12 +84,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the repository setup and audit work of the Directory's capabilities by generating agent instructions and checking docs across a repo, while adding README contract generation for directory trees."
+    "reason": "it shares repository setup and documentation audit work with the plugin, and adds contract README generation across a directory tree."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.17,
     "parts": [
@@ -225,14 +225,14 @@
     "github"
   ],
   "summary": {
-    "text": "EGM bootstrap skill creates and checks README contract files across a directory tree, splitting work into leaf and parent docs with subagent workers and a user approval gate above 15 subdirectories. Its scope is documentation only and no commits.",
+    "text": "Creates, updates and checks README contract files across a directory tree, writing Interface, Invariants and Side Effects sections for leaf packages and parent indexes. It uses scouts and parallel workers on large trees and asks the owner before a very large run.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "7b81e82712b4756bc8b4db79f33501d4398ff1da6b9adb76272a18ca0f902b35",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c78ce56752ee0b15feacc182cb7cd92c4e58b0e8",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "fcbf336a6b536f6ccd856970128ccb176b249594",
   "sinceLastRating": {
     "commit": "449cda076143fca87b6696bab59ca2c65d9f309a",
     "files": [
@@ -284,9 +284,35 @@
   "copyFrom": {
     "repository": "google/elephant-goldfish-model",
     "path": "skills/egm-bootstrap",
-    "commit": "c78ce56752ee0b15feacc182cb7cd92c4e58b0e8"
+    "commit": "fcbf336a6b536f6ccd856970128ccb176b249594"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "It says it bootstraps README files across a subtree but gives no explicit trigger conditions for when to invoke it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow covering discovery, a size gate, partitioning, worker flow and recorded verification commands."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It includes no worked examples of inputs or resulting README output."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as documentation-only writes, no execution of repository code, no commits, and a user gate above 15 subdirectories."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for shell, file and subagent spawning tools, which is more than a documentation-only task strictly needs."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

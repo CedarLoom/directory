@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Lark wiki and document-library management beside the repository, pull request and issue workflows the plugin covers, with no shared function."
+    "reason": "It works on a different platform's knowledge base and shares only the habit of confirming destructive steps with the owner's questions."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 85,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Manages Lark knowledge bases through the Lark CLI, covering spaces, space members and wiki nodes. It creates and looks up spaces, lists and changes members, organizes documents and shortcuts, and moves or copies nodes.",
+    "text": "Guides an agent through Lark Wiki knowledge spaces, their members and document nodes, covering creating, listing, moving and deleting nodes, with user identity preferred and owner confirmation required before deletions.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "5aa711d7df9425a2610f9b6a6b11cbf62e589c854c3c56fdb73ac0365c379eca",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "d99e53d983aa296e423b8f45bad9ee46b851224802e6c0493824c28dabd3a6dc",
   "kind": "skill",
@@ -288,27 +288,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists the requests that call for it, such as finding or creating documents in a knowledge base or managing space members."
+        "reason": "The description lists clear triggers, such as finding or creating documents in a knowledge base, browsing space structure, managing members and moving nodes."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered procedures, such as resolving a space ID from a URL before deleting a space or choosing the member type before adding a member."
+        "reason": "It gives ordered procedures, such as resolving a space ID from a node link before deleting a space and choosing the member type before adding a member."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete lark-cli command lines and a counterexample showing an incorrect space ID argument."
+        "reason": "It includes concrete command examples for node lookup, member operations and space deletion, plus a counter-example of what not to pass."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names hard limits, such as bot identity being unable to add department members, and requires confirmation before deletions and moves."
+        "reason": "It names hard limits, such as bot identity cannot add department members, and requires the owner to pick a space before any deletion runs."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It requires only the lark-cli binary and defaults to user identity, though deletion and moves are write operations."
+        "answer": "partly",
+        "reason": "It needs the lark-cli binary and can run write operations like deleting spaces and moving nodes out of Wiki, which go beyond read-only work but match its task."
       }
     }
   },

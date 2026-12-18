@@ -82,12 +82,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "adds a fingerprint score gate for CI pipelines by diffing scans against a saved baseline, which the plugin's build and review flow does not cover."
+    "reason": "It adds a fingerprint regression gate that none of CedarLoom's capabilities runs, while the repository setup capability only applies checks the owner picks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 69.49,
     "parts": [
@@ -224,13 +224,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Gates a build on browser fingerprint regressions using liarjs by saving a baseline scan as JSON, diffing later runs against it, and failing the job when the score drops below a floor.",
+    "text": "Adds a CI gate that runs the liarjs browser fingerprint scan, saves a JSON baseline, diffs later runs against it and fails the job when the consistency score drops below a floor. Covers GitHub Actions, GitLab CI and Docker pipelines.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "dff1cf76b8b2da596749873c97684a8a262fc5c4386c30f58ccbf1cb5af80699",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "4068c79209753c74f895a4a5a6d117fcde8d94d1",
   "instructionHash": "acf551bf12ffc1cfc3ecb051d78e81293aec335489d5736e16ef1b2897230f83",
   "kind": "skill",
@@ -306,27 +306,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the 'Use when' sentence say when to add the check to a pipeline, catch Chromium regressions, or track scores across commits."
+        "reason": "The description and the 'Use when asked to' sentence name the trigger clearly."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives ordered steps for saving a baseline, running a diff, setting an absolute floor, and wiring GitHub Actions with an artifact upload."
+        "reason": "The skill gives a scan, save, diff and pipeline workflow in order, with exit code meanings."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes shell commands for the floor and diff modes and a complete GitHub Actions YAML job."
+        "reason": "It includes shell commands and a GitHub Actions configuration snippet."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as headless scoring lower, datacenter IPs tripping checks, offline mode dropping cross-layer checks, and the need to pin the version."
+        "reason": "Headless runs score lower, datacenter IPs always trip one check, and offline mode skips eight cross-layer checks."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It asks for Bash, Read, Edit and Write, which cover running scans and editing pipeline files, with no network or account access requested."
+        "answer": "partly",
+        "reason": "Shell, read and write access are needed to run the scan and edit pipeline files, but Bash is a broad permission."
       }
     }
   },

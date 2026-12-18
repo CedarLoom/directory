@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T15:17:51Z",
+    "pushedAt": "2026-12-18T10:42:49Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.3.1",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 690,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 45,
     "sentiment": 0.5,
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a Docker-specific policy for destructive commands that CedarLoom's risk classes and owner confirmation rules do not cover."
+    "reason": "It adds Docker-specific policy for irreversible CLI commands beside the plugin's general risk classes and owner confirmation flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74.76,
     "parts": [
@@ -220,13 +220,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guardrail skill that makes the agent state what a destructive Docker command would delete and get confirmation first, with a narrow exception for low-risk container removal. It also indexes destructive commands owned by other Docker skills.",
+    "text": "Guardrail skill that makes the agent state what a destructive Docker command would delete and get confirmation first, with a narrow exception for single container cleanup. It also points to destructive commands documented in other Docker skills.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "e84102d95385867f1fe1c540479a0d02cb146d41bdffdf4ee1740e35147f3856",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8dda0341f9789928a2bc94d76b5fa822500ad830",
   "instructionHash": "990eab7eed9c1e883d6a939e46444baa4b25a581f534d129132b673873e2047f",
   "kind": "skill",
@@ -272,27 +272,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the When to use section list clear triggers, including vague requests like clean up and reset."
+        "reason": "The skill names its triggers, the commands it covers and the cases where another skill applies instead."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a confirm-before-running rule and tiers, but no numbered procedure for carrying out the check."
+        "reason": "It gives a core confirmation rule and tiered decisions, but no step-by-step procedure in the visible text."
       },
       "examples": {
         "answer": "no",
-        "reason": "The visible text lists commands and flags but shows no worked examples."
+        "reason": "The visible text lists commands and rules but includes no worked examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names what it excludes, such as Compose-specific commands and non-Docker operations, and it points to other skills."
+        "reason": "It names its exclusions, the Tier 1 exception conditions and the partly unverified override behavior of some flags."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It declares no tool access in its frontmatter and only guides when Docker commands should run."
+        "reason": "It declares no tool access and only governs when Docker commands may run, which fits its task."
       }
     }
   },

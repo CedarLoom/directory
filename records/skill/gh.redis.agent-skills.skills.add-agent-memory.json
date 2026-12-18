@@ -52,7 +52,7 @@
     "stepCount": 20,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 640,
+    "installs": 680,
     "testsShipped": false,
     "readMinutes": 13,
     "toolClasses": 0
@@ -67,18 +67,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds long-term user memory to agents, a function none of the listed capabilities cover, though it shares the terminal-driven setup style of the session tooling."
+    "reason": "it adds long-term user memory to an application agent, which the plugin's own capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 73.04,
+    "total": 73.12,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.43,
+        "points": 2.51,
         "max": 10
       },
       {
@@ -182,13 +182,13 @@
     "github"
   ],
   "summary": {
-    "text": "Wires Redis Agent Memory into an existing agent so it recalls and stores user memories across sessions. It asks five setup questions, writes a service config, provisions the service from the terminal and adds recall and write-back to each turn.",
+    "text": "Wires Redis Agent Memory into an existing agent so it remembers users across sessions. It asks five questions about what to keep, share, exclude and expire, provisions the service with the iris command line tool, then adds recall and write-back to each turn.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "8e18962a5b41834f8fe7966a4a1d6824d9b02f3144ff951822f71d41f5d0c4e6",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
   "instructionHash": "8617d08122d790f269e84538812e686edf404f4ebe9955b3d97faf8d2c07797c",
   "kind": "skill",
@@ -267,5 +267,31 @@
     "path": "skills/add-agent-memory",
     "commit": "74708dab4b3f81a9845803c3f642a4f7d443af69"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names clear triggers, such as an agent that forgets users or relies on an in-memory store."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered flow from discovery through configuration, provisioning and wiring."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a configuration file sample and the exact command sequence to run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It notes that exclusions are guidance rather than a firm rule and that stacks differ in setup."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the terminal, docs servers and several identity and service tokens, which is broader than a memory wiring task strictly requires."
+      }
+    }
+  }
 }

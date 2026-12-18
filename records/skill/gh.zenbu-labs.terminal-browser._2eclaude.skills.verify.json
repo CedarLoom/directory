@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T07:08:08Z",
+    "pushedAt": "2026-12-18T14:44:47Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "pixel-v0.4.31",
-      "date": "2026-12-16"
+      "tag": "pixel-v0.4.32",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "53032be0df4ac21eefda225a2b7e56bfb9c38c05"
+    "headSha": "6b7835f8d1cb203fc2e16bd4aa2677dda3d9a346"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/276775852?v=4",
   "itemLastCommit": "2026-07-21",
@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a headless recording harness for testing engine apps, a capability the listed Directory features do not cover."
+    "reason": "It adds a recording harness for verifying terminal apps, which the listed capabilities do not cover, though both aim to check work before it is accepted."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.6,
     "parts": [
@@ -218,14 +218,14 @@
     "github"
   ],
   "summary": {
-    "text": "Drives an engine app headlessly in a pseudo terminal, records every frame as a video, and builds a summary page with a timeline and checks.",
+    "text": "Drives an engine app headlessly in a pseudo terminal, records every frame with inputs overlaid, and builds a summary page with a timeline, pass or fail checks and stills.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "70d45036301843ae8e09c3e6dacb28360ccb685df184864166dc0d05ade8f6d0",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "53032be0df4ac21eefda225a2b7e56bfb9c38c05",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "6b7835f8d1cb203fc2e16bd4aa2677dda3d9a346",
   "instructionHash": "08f9481d53f8402c6236f2d915cdd8b3fa0d52244538337a5a3611323773f417",
   "kind": "skill",
   "frontmatterFields": [
@@ -263,9 +263,35 @@
   "copyFrom": {
     "repository": "zenbu-labs/terminal-browser",
     "path": ".claude/skills/verify",
-    "commit": "53032be0df4ac21eefda225a2b7e56bfb9c38c05"
+    "commit": "6b7835f8d1cb203fc2e16bd4aa2677dda3d9a346"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "partly",
+        "reason": "the text says every verification must be recorded and gives a target app but never states when a verification is needed."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it walks through writing a driver script, adding checks and stills, finishing the recording and opening the summary."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes a full Python driver script showing input, checks, a still and the finish call."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "the gotchas section names several limits such as window rounding, escape handling, drag behaviour and absolute paths."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "it spawns app processes and opens a summary in a split, which goes somewhat beyond the checking task itself."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

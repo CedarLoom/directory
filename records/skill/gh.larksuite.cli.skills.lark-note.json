@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a redirect for an older skill name beside the Lark meeting skill and shares no workflow with the CedarLoom capabilities listed."
+    "reason": "It shares no listed capability and only forwards Lark meeting requests to another skill, so it adds a naming bridge beside the Directory's plugin functions."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 78.5,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "A legacy compatibility entry for the lark-note name that does no work itself and instead directs the agent to read and follow the lark-meeting skill for every request.",
+    "text": "A compatibility alias for the older lark-note name that does no work itself and tells the agent to read and follow the lark-meeting skill for any such request.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "074093d07f3d218cc56a386162f2f278cbc57f774b83993c0c76a9c2e66a3ffc",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "db662eae8bc0739f4f509b9036f2996a4cbc441587e765fd14494f7e3bf23ef1",
   "kind": "skill",
@@ -262,27 +262,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says it applies only when the user or upstream configuration explicitly names lark-note."
+        "reason": "The description states it applies only when the user or upstream configuration explicitly names lark-note."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives one step, reading the lark-meeting SKILL file and following its routing, but no further procedure."
+        "reason": "It gives one step, reading the lark-meeting skill file and following its routing, but no further procedure."
       },
       "examples": {
         "answer": "no",
         "reason": "The text includes no examples of requests or outputs."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It states that it exists only for compatibility and does not handle business requests directly."
+        "answer": "partly",
+        "reason": "It says it only handles the old name and does not process business directly, but it does not describe failure cases."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs the lark-cli binary and only reads a file, so the required binary goes beyond what a redirect needs."
+        "reason": "It declares the lark-cli binary, although its own instructions only require reading a file."
       }
     }
   },

@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-08-13",
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 7200,
+    "installs": 7300,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Coralogix dashboard lookup, which none of the session, build or repository-setup flows cover."
+    "reason": "It searches Coralogix dashboards through the cx CLI, a area none of the listed capabilities covers, and adds dashboard discovery beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 76.65,
+    "total": 76.67,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.62,
+        "points": 5.64,
         "max": 10
       },
       {
@@ -192,14 +192,14 @@
     "github"
   ],
   "summary": {
-    "text": "Finds existing Coralogix dashboards and widgets by natural-language description or field path, so duplicate dashboards can be avoided before a new one is built. It also lists dashboards and fetches their full definitions for reuse.",
+    "text": "Finds existing Coralogix dashboards and widgets by description or field path using the cx dashboards CLI, so a duplicate can be spotted before a new dashboard is built.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "36ee8cb818836bdd8151e92c2c0cf9b501e3203eb030987a7f0bec04d1f0f6cc",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "instructionHash": "15b72de74f85f617a68ced87fc8fdf070d54b6396d61d044429daf6510ebe544",
   "kind": "skill",
   "frontmatterFields": [
@@ -284,32 +284,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-search-dashboard",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists many clear trigger phrases, such as finding a dashboard or widgets that reference a field."
+        "reason": "The description lists many clear trigger phrases such as find a dashboard and which dashboards use this field."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives commands and a search-first rule, but no numbered procedure."
+        "reason": "It gives a search then inspect sequence with commands, but not numbered steps."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes runnable command examples for each search type and for inspecting and cloning a dashboard."
+        "reason": "It includes bash examples for description search, field search and fetching a dashboard."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that description search is fuzzy and ranked by similarity, but names no access or rate limits."
+        "reason": "It notes that description search is fuzzy and ranked by similarity, but it names no other limits or risks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Searching is read-only, but the clone example runs a create command that writes to the account."
+        "reason": "Searching needs only read commands, yet the clone example runs the create command, which a search task does not need."
       }
     }
   }

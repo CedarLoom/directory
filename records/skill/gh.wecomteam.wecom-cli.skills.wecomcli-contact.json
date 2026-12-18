@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 3500,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 240,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 101,
@@ -62,12 +62,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a read-only contact lookup that a session can call during work, beside the plugin's own build, review and repository management flows."
+    "reason": "It adds a WeCom contact lookup that none of the coding, repository, release or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 76.46,
     "parts": [
@@ -203,13 +203,13 @@
     "github"
   ],
   "summary": {
-    "text": "Searches the WeCom contact directory by name, pinyin, English name or alias through wecom-cli, returning matching people with their user ID, department and management position.",
+    "text": "Searches a WeCom enterprise address book by name, pinyin, English name or alias through wecom-cli, returning matching people with their userid, department and management position.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "2d1e948f7da2d0d202bba89c31d1d1cf5760a0b634b610818bafeeba752ec80d",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "e65c6a09421a5c24d6d539f104c5ea08c229d44f",
   "instructionHash": "f3dfdf8602aac43aa7d1066de8bc220021a9c32351bc29c88fee57f3f5679e90",
   "kind": "skill",
@@ -265,27 +265,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it applies to finding contacts, telling apart people with the same name, getting a user ID and listing all same-name people."
+        "reason": "The skill states it applies to finding contacts, telling apart same-name people, getting a userid and listing all same-name people."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a precondition, a command template and parameter rules, but no numbered procedure for the lookup."
+        "reason": "It gives the command, parameter rules and display order, but no numbered procedure for the lookup flow."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It shows the command template and sample phrasings for full-list requests, but no complete worked example with results."
+        "answer": "no",
+        "reason": "It gives only a command template with a JSON placeholder and no worked example of a search or its output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names the limits of ten keywords per call, the five-person display cap and the hint shown when results are partial."
+        "reason": "It names the ten-keyword cap, the five-person display cap, the result hint warning and the rule to ask rather than guess missing keywords."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks only for the wecom-cli search command, which matches its single lookup task."
+        "reason": "It asks only for the wecom-cli contact search command, which matches the single task of looking up people."
       }
     }
   },

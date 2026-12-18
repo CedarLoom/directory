@@ -35,8 +35,8 @@
     }
   ],
   "signals": {
-    "stars": 780,
-    "starTrend": 0.02,
+    "stars": 790,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 160,
     "sentiment": 0.5,
@@ -71,14 +71,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds on-chain wallet and token tracking beside the CedarLoom development workflow tools, with no overlap in session rules, reviews or repository management."
+    "reason": "It adds crypto wallet trade tracking that none of the repository workflow capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 82.59,
+    "total": 82.61,
     "parts": [
       {
         "signal": "installs",
@@ -87,7 +87,7 @@
       },
       {
         "signal": "stars",
-        "points": 6.26,
+        "points": 6.28,
         "max": 10
       },
       {
@@ -186,13 +186,13 @@
     "github"
   ],
   "summary": {
-    "text": "Pulls recent trades from Smart Money, KOL and personally followed wallets on GMGN across several chains, and lists the tokens a wallet has bookmarked. Useful for spotting copy-trade ideas and whale activity.",
+    "text": "Shows real-time buy and sell trades from Smart Money, KOL and personally followed wallets on several chains, and lists the tokens a wallet has bookmarked on GMGN.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "07c5e82a301a69409cc2f172977e5ecaf97ffd40f0042fb497c40cfd1b310bca",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a7aa99cc826962d833114aaa4a109772a9f070e6",
   "sinceLastRating": {
     "commit": "09fce2bdf267803688c398db9b19084b0f1c8e0f",
@@ -335,27 +335,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the sub-command guidance say when to pick each command, such as asking what smart money or KOLs are buying."
+        "reason": "It lists clear trigger phrases, such as asking what smart money or KOLs are buying or which tokens a wallet follows."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "The skill gives a config check procedure, sub-command choices and rate limit handling in ordered steps."
+        "answer": "partly",
+        "reason": "It gives command forms and a config check, but the rest of the procedure is cut off in the shown text."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It shows the argument pattern and sample user questions for each sub-command but no full worked example of a result."
+        "answer": "no",
+        "reason": "The shown text includes no worked examples of commands or output."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names prerequisites, rate limits, the IPv6 restriction, the three data sources it must not confuse, and that portfolio queries belong to another skill."
+        "answer": "partly",
+        "reason": "It covers rate limits, IPv6 problems and the differences between the three data sources, but it names no risks of acting on trade signals."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs the gmgn-cli tool, an API key and a private key for one command, but it also asks for global npm installs and network probing that go beyond querying data."
+        "answer": "yes",
+        "reason": "It uses only the gmgn-cli commands it needs and forbids web and curl fetches, which keeps the tool access narrow."
       }
     }
   }

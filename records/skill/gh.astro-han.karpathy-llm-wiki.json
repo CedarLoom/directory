@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It builds a separate personal knowledge base from sources, which CedarLoom's change classes, review flow, repository setup and watcher do not cover."
+    "reason": "It shares only the idea of checking documents, since its linting verifies wiki facts against raw sources, and otherwise runs a separate knowledge base workflow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 73.68,
     "parts": [
@@ -194,13 +194,13 @@
     "github"
   ],
   "summary": {
-    "text": "Builds and maintains a personal knowledge base as an LLM-compiled wiki from raw source files, with steps for ingesting, querying and linting articles that stay tied to their sources.",
+    "text": "Skill that builds and maintains a personal LLM knowledge base of compiled wiki articles from raw sources, with triage, citation grounding and linting.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "0b9db730c1315c64021aa7723e33b0a07b982e7cdbb504f9697121a221bfbc80",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "eafcc77001e496cc43499e4923b663aec722c813",
   "instructionHash": "fb42ca5a38b63dbae04b517211433a2a5bc323ac35176faac11f9d82645e4c9d",
   "kind": "skill",
@@ -280,27 +280,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and trigger list name the situations where it applies, such as ingesting sources and asking what the user knows."
+        "reason": "The description and triggers name ingesting sources, querying the wiki, linting and phrases such as add to wiki."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives ordered procedures for fetching, triage, compiling, cascade updates, indexing and logging."
+        "reason": "It gives ordered steps for fetching to raw, triage, compiling, cascade updates, index updates and log entries."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows the log entry format and a few phrases, but no full worked ingest from start to finish."
+        "reason": "It shows file name patterns and log entry formats, but the shown text has no complete worked example of a session."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "it sets a grounding rule and a fallback to pasted text, but it does not list clear boundaries or risks of the approach."
+        "answer": "yes",
+        "reason": "It states the grounding invariant, immutable raw files, no-material stops, archive pages skipped by cascade updates and no auto-created structure."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it asks for web, file and script access, which is broader than the wiki edits it describes strictly need."
+        "reason": "It asks for web fetching, file writing and a verification script, which is broader than wiki editing alone but fits its ingest and lint tasks."
       }
     }
   }

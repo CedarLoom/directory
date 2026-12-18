@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-11-19",
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5600,
+    "installs": 5700,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Coralogix SLO inspection and editing that the GitHub-focused capabilities do not cover, though its writes also need an explicit flag like owner-only steps."
+    "reason": "it adds Coralogix SLO management, which none of the repository, release or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 77.88,
+    "total": 77.9,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.29,
+        "points": 5.31,
         "max": 10
       },
       {
@@ -192,14 +192,14 @@
     "github"
   ],
   "summary": {
-    "text": "Lists, inspects and checks the health of Coralogix SLO definitions with the cx CLI, and creates, updates or deletes them from JSON files once a confirmation flag is given.",
+    "text": "Manages Coralogix SLO definitions through the cx slos command, letting the owner list and inspect them, judge attainment against targets and error budgets, and create, update or delete definitions from JSON. Breach root-cause work is handed to a telemetry querying skill.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "bf89ed120ce48de3889c2f3f89a6979bfa4b11d21c8b955aa028540559d6c311",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "instructionHash": "bb2e6bdc3540e63a45c81be0d833ced1c27541354982c0f1e3ac78a94961e480",
   "kind": "skill",
   "frontmatterFields": [
@@ -329,32 +329,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-slos",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists the trigger phrases for listing, status checks, error budgets and create, update or delete requests."
+        "reason": "Lists the phrases that trigger it, such as check SLO status, error budget and create an SLO."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a round-trip procedure for editing an SLO and a triage path that moves from status to metric queries."
+        "reason": "Gives a round-trip procedure for creating and updating SLOs and steps for judging status against the target."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete cx slos and cx metrics query commands for each main task."
+        "reason": "Includes runnable bash commands for listing, status windows, metrics queries and creating an SLO."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as the server window cap, the rule against combining last with from and to, and the ambiguity of zero results."
+        "reason": "Names the --yes requirement, window limits, the ambiguity of zero results and the alert effects of deleting an SLO."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only the cx CLI, and its write commands are gated by the yes flag, which fits the task."
+        "answer": "partly",
+        "reason": "Needs write access to create, update and delete SLOs, which goes beyond the read-only inspection that most of the task requires."
       }
     }
   }

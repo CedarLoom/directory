@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:23:59Z",
+    "pushedAt": "2026-12-18T14:01:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "61703f8f71d668e40369940cc95e0d758d02e67b"
+    "headSha": "349eb107553f051004ac8fb48323ba4e0e804193"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "itemLastCommit": "2026-09-24",
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares its aim of tightening agent instructions and checks with the audit capability, but it works on one past session rather than running maintenance passes."
+    "reason": "It shares with the review of agent instructions, docs and checks, but it targets one past session rather than the whole repository."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 79,
     "parts": [
@@ -211,13 +211,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides a retrospective on a past coding session and proposes ranked fixes to the agent's environment, such as checks, coding rules, navigation pointers and instruction files.",
+    "text": "Runs a retrospective on a coding session and suggests improvements to the agent environment, such as navigation pointers, automated checks, coding standards and tool use, ranked by severity.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "67c1decf09c335a802b72885adb7b475485d3803636c70053467d99fb0a508bc",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "3ba53a59c4e95d64a2ed84d9e056f9c061e33c39568fc97dcb4186c237f61022",
   "kind": "skill",
@@ -262,27 +262,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "Each candidate category states when to use it, and the skill is invoked only when the user asks for it."
+        "reason": "The user invokes it for a retrospective on a named or current session, and each category states when it applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered procedure that reads the sources, looks for candidates in fixed categories and then presents them in order of severity."
+        "reason": "It gives numbered steps, from loading the writing guide through reading session sources to presenting ranked candidates."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text includes no worked examples of a retrospective or of the candidates it should produce."
+        "reason": "It gives no worked example of a retrospective or of a sample finding."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It sets a few boundaries, such as the review agent owning coding standards and a 1,000 line threshold for the standards file, but it names no general limits on scope or risk."
+        "answer": "no",
+        "reason": "It names no limits or risks, such as the cost of reading session logs or a suggested change that could backfire."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only the Skill tool plus reading session logs and repository files, and it asks for no write access to carry out its task."
+        "answer": "partly",
+        "reason": "It calls the Skill tool and may search session logs across the machine, which reaches beyond the repository the task needs."
       }
     }
   },

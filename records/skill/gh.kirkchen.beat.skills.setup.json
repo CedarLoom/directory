@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-07T02:10:32Z",
+    "pushedAt": "2026-12-18T03:39:51Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.11.0",
       "date": "2026-11-23"
     },
     "archived": false,
-    "headSha": "2c9bbb767b650849b41a13b990184682a71d2302"
+    "headSha": "d519fc61918bdd12dfb1ee521448c156bdbf4e95"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/293918?u=f948fdfb54b1c221d9d91918bdca0c5f13fd64da&v=4",
-  "itemLastCommit": "2026-11-19",
+  "itemLastCommit": "2026-12-18",
   "popularity": [
     {
       "signal": "stars",
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares CedarLoom's repository setup capability of writing agent instructions and checks, but it is tied to the Beat workflow and its config file."
+    "reason": "It sets up a repository's agent instructions and checks, the same kind of job the setup capability does, but only for the Beat workflow config and layout."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 78.17,
     "parts": [
@@ -208,14 +208,14 @@
     "github"
   ],
   "summary": {
-    "text": "Setup skill for the Beat BDD workflow plugin that creates or updates its project config, detects the tech stack, suggests test frameworks and writes the project layout files. Living-doc files are added later, when a skill first needs them.",
+    "text": "Sets up the Beat workflow in a project by asking for the artifact language, tech stack and test frameworks, then writes the project config and creates the folder layout for changes and features.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "922ad9e0fb32e380d05c4c5269b166572586add2eb32a2543d583cb18bd50c3e",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "2c9bbb767b650849b41a13b990184682a71d2302",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "d519fc61918bdd12dfb1ee521448c156bdbf4e95",
   "instructionHash": "af3addc9a90b93665c610f5230116d7395e4ed4b473d95f35197728fc1a48205",
   "kind": "skill",
   "frontmatterFields": [
@@ -324,9 +324,35 @@
   "copyFrom": {
     "repository": "kirkchen/beat",
     "path": "skills/setup",
-    "commit": "2c9bbb767b650849b41a13b990184682a71d2302"
+    "commit": "d519fc61918bdd12dfb1ee521448c156bdbf4e95"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and decision boundary state when to use it and when not to, such as editing the config directly."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Numbered steps walk through checking the existing config, asking questions, choosing frameworks, writing the config and creating directories."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows option lists, a framework table and a config snippet, but no complete worked run from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "The decision boundary lists what it does not cover, and it says existing migrations and living-doc files are left to the user or created later."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It reads existing files, asks the user questions, writes the config and creates directories, which fits the setup task without extra access."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

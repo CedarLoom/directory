@@ -21,7 +21,7 @@
     "archived": false,
     "headSha": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094"
   },
-  "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/66750157?u=1d066ba52f6392a499aced57ffb96d62de94860c&v=4",
+  "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/66750157?u=6653a44f226be5eb4a49c78aaefdbee018173f5f&v=4",
   "itemLastCommit": "2026-10-13",
   "popularity": [
     {
@@ -41,7 +41,7 @@
     "stars": 5100,
     "starTrend": 0,
     "starsGained30d": 0,
-    "adoption": 330,
+    "adoption": 340,
     "sentiment": 0.55,
     "release": true,
     "nameValid": true,
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 9500,
+    "installs": 9900,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -73,18 +73,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a drawing-to-figure workflow that hands its build and check to a separate create skill and leaves the plugin's repository and GitHub flows untouched."
+    "reason": "It adds conversion of an SVG drawing into a Hairline figure, which none of the listed capabilities cover, though it hands the build to another skill."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 77,
+    "total": 77.05,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.99,
+        "points": 6.04,
         "max": 10
       },
       {
@@ -188,13 +188,13 @@
     "github"
   ],
   "summary": {
-    "text": "Turns an SVG drawing into an isometric line figure built on the Hairline engine, with a pointer-driven gesture. It reads the drawing for its object and parts before building anything new.",
+    "text": "Turns an SVG drawing, such as an icon or logo, into an isometric line figure built on the Hairline engine, then gives it a gesture that responds to the pointer.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "8e8563f93ca35e21b4efd148460e1ac05fcbd6c4cc482003379aa743b0a760b2",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
   "instructionHash": "58ef8eb5e9b383f0752fe5f5a0531acd7914105162256c3b50891ad4e6e7135e",
   "kind": "skill",
@@ -236,5 +236,31 @@
     "path": "skills/hairline-adopt",
     "commit": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names the trigger, an SVG file the person wants as a Hairline figure, and the command it runs on."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The body gives a clear sequence; read the drawing, state the reading, take corrections, then hand off to the build skill."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The text includes no example input, output or sample session."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes one file at a time and the ownership of a third party's mark, but it does not state other limits such as unsupported SVG features."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The task needs only reading the file and invoking the build skill, and the text asks for no extra tool access."
+      }
+    }
+  }
 }

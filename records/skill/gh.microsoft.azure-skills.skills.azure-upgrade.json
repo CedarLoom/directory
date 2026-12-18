@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-10-20",
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Azure plan, SKU and SDK migration workflows that the Directory's capabilities do not cover, while sharing its rule of confirming changes with the owner first."
+    "reason": "Covers Azure plan, SKU and Java SDK migrations that none of the listed capabilities handle, though it shares the idea of applying a staged upgrade path to code."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -213,14 +213,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Assesses and upgrades Azure workloads to new plans, tiers or SKUs, including Functions Consumption to Flex Consumption and Redis to Azure Managed Redis. It also modernizes legacy Azure Java SDK source code.",
+    "text": "Assesses and upgrades Azure workloads between hosting plans, tiers or SKUs, and modernizes legacy Azure Java SDK code, asking for approval before source changes.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "d0b346d566803ff59a95be6173e0a600931bddec550eb8dd8bed89046ea5691c",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "fc28d71f4e8014a39043527dd857828cdd34d0751ced12966e1a0fd575e97434",
   "kind": "skill",
   "frontmatterFields": [
@@ -267,32 +267,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-upgrade",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The triggers table lists the user intents and example prompts that call for it."
+        "reason": "The skill lists clear trigger intents and example prompts for Functions plan changes, Redis migrations and Java SDK modernization."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered Steps section runs identify, assess, pre-migrate, upgrade, validate and hand off."
+        "reason": "A numbered Steps section runs identify, assess, pre-migrate, upgrade, validate, ask user and hand off."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The triggers table gives example prompts for each upgrade scenario."
+        "reason": "A triggers table gives concrete example prompts for each supported upgrade scenario."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states it is not for cross-cloud migration and requires approval before destructive or source-changing actions."
+        "reason": "Rules require confirmation of targets, approval before destructive actions and idempotent scripts, and the scope excludes cross-cloud migration."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It calls MCP tools and Azure CLI commands, though source-changing steps are gated by approval, so the breadth of access is wider than a read-only task would need."
+        "reason": "It relies on several Azure MCP tools and Azure command line calls, which is broad, though source changes are gated by approval."
       }
     }
   },

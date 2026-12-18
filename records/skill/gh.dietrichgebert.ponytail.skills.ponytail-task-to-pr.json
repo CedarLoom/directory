@@ -57,7 +57,7 @@
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3000,
+    "installs": 3800,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the worktree and branch setup, opening the pull request, and reviewing a diff in a fresh subagent with the reasoning hidden, and it adds a loop that answers and resolves review threads."
+    "reason": "It shares the review loop, PR opening and thread handling with the task-to-PR and watcher capabilities, and adds a single-task flow from ticket to worktree."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 87.39,
+    "total": 87.7,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.47,
+        "points": 4.78,
         "max": 10
       },
       {
@@ -217,17 +217,16 @@
   },
   "provenance": [
     "community-marketplace",
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Turns a task or open pull request into a reviewed GitHub pull request through a worktree, branch, code, tests and up to 10 rounds of fresh-agent review with fixes, replies and resolved threads. It runs only when the user calls it by name.",
+    "text": "Turns a task into a GitHub pull request, then runs up to 10 rounds of fresh-agent review, fixes, thread replies and resolution until the PR is clean. It pushes and posts on GitHub, so it runs only when called by name.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "adf0f10c09490a5c4e7c450a5325236d89381a1d3def510918a23229f5500a1f",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
   "instructionHash": "6531749a0f28b30ba215e1aa8b372af6c8f586859777c39242715ca9ad83fce0",
   "kind": "skill",
@@ -333,27 +332,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it runs only when the user calls it by name and never on its own, because it pushes and posts on GitHub."
+        "reason": "It states that it runs only when the user calls it by name, never on its own."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered sections covering the task, worktree, implementation, review loop and the judge, fix, answer and resolve order."
+        "reason": "It gives a numbered procedure from task intake through worktree, implementation, review rounds and thread handling."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a review prompt template and GraphQL and gh commands, but no worked example of a task from start to finish."
+        "reason": "It includes gh and GraphQL command snippets and a review prompt, but no worked example of a task and its outcome."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its requirements of git, gh and the ponytail-review skill, caps review at 10 rounds, asks before expanding scope and falls back to a non-independent review when no subagent exists."
+        "reason": "It names its requirements, asks before expanding scope, asks the user about unclear intent and falls back to a non-independent review."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs broad GitHub write access to push, post reviews and resolve threads, plus agent spawning, which its task requires but which is still wide."
+        "reason": "It needs git, gh and sub agents, and writes to GitHub, which fits posting reviews and replies but is broader than reading alone."
       }
     }
   },

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:05:00Z",
+    "pushedAt": "2026-12-18T18:38:54Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.2.0",
       "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "4c552f6070fa80aff053c34ff0b1f6c48c967581"
+    "headSha": "f8a9e6800fa51e23892a9f3616076d3a04334510"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "itemLastCommit": "2026-12-01",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 500000,
-    "starTrend": 0.05,
+    "starTrend": 0.06,
     "starsGained30d": 0,
     "adoption": 120000,
     "sentiment": 0.95,
@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares CedarLoom's audit of code and tests and its build and fix flow, but adds a CI-focused method for proving failures and measuring speed."
+    "reason": "It shares the audit of checks and code with CedarLoom's audit capability, but focuses on CI suites, fixtures and test runtime."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 77.07,
     "parts": [
@@ -229,14 +229,14 @@
     "github"
   ],
   "summary": {
-    "text": "Audits CI workflows and test suites for missed regressions, stale fixtures, false passes and runtime cost, then proposes or applies scoped fixes.",
+    "text": "Audits CI workflows and test suites for correctness, fixture drift, false passes and measured performance, guiding investigations and efficiency changes while keeping each check's protection intact.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "ec0c09054f42a5d04f91fb52ca6472dde42fe07bfde1414fcedea7931cb9139e",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "4c552f6070fa80aff053c34ff0b1f6c48c967581",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "f8a9e6800fa51e23892a9f3616076d3a04334510",
   "instructionHash": "a2f68d6141eedbf659723c1b563fca627d09193a6bcaee7b2744d98c9e844890",
   "kind": "skill",
   "frontmatterFields": [
@@ -274,32 +274,32 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/rea-ci-tests-audit",
-    "commit": "4c552f6070fa80aff053c34ff0b1f6c48c967581"
+    "commit": "f8a9e6800fa51e23892a9f3616076d3a04334510"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it applies to suite or workflow investigations and efficiency changes, and not to ordinary feature testing or a single test failure."
+        "reason": "It says to use it for suite or workflow investigations and efficiency changes, not ordinary feature testing or a single failure."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered procedure covering baseline, failure proof, efficiency assessment, fix and handoff."
+        "reason": "It sets out an ordered procedure covering baseline, failure proof, efficiency assessment, fixing and handoff."
       },
       "examples": {
         "answer": "no",
-        "reason": "It contains no worked examples, only brief illustrations of bad test patterns."
+        "reason": "It includes no worked examples of an audit or a finding."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that investigation alone does not authorize edits and that it grants no permission to push, publish or merge."
+        "reason": "It states that investigation does not authorize edits, that pushes and merges need user approval, and that failures must not be suppressed."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs git worktrees, test runs and possibly pushes and merges, though it says those require existing authorization."
+        "reason": "It involves running commands and editing in isolated worktrees, which fits its task, but it does not restrict which tools may be used."
       }
     }
   },

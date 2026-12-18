@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.docker.skills.skills.docker-build-strategies",
@@ -8,11 +8,11 @@
       "owner": "docker",
       "repo": "skills",
       "score": 74,
-      "stars": 686,
+      "stars": 687,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:17:51Z",
+      "pushedAt": "2026-12-18T10:42:49Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -28,14 +28,14 @@
         "gemini-cli-extension",
         "skills"
       ],
-      "summary": "Gives rules for writing, reviewing and optimizing Dockerfiles, including multi-stage builds, layer caching, build secrets and SSH mounts, ignore files and non-root users. It aims to cut image size and build time.",
+      "summary": "Guides writing, reviewing and tuning Docker build files with multi-stage builds, layer caching, dockerignore rules, non-root users, build secrets and smaller runtime images.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Covers container image build rules, which CedarLoom's workflow and review capabilities do not include."
+      "fitReason": "It adds Docker image build guidance that the repository audit and setup capabilities could apply, but it does not itself audit, set up, merge or run anything in a repository."
     },
     {
       "id": "gh.docker.skills.skills.docker-compose-patterns",
@@ -44,11 +44,11 @@
       "owner": "docker",
       "repo": "skills",
       "score": 74,
-      "stars": 686,
+      "stars": 687,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:17:51Z",
+      "pushedAt": "2026-12-18T10:42:49Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -64,14 +64,14 @@
         "gemini-cli-extension",
         "skills"
       ],
-      "summary": "Guides creating, reviewing and debugging Docker Compose files, covering service definitions, health checks, dependency ordering, volumes, networks, environment variables and development overrides. It also requires confirmation before commands that delete volumes.",
+      "summary": "Gives rules for Docker Compose service wiring, covering service definitions, health checks, dependency ordering, volumes, networks, environment variables and dev overrides. Warns before commands that delete volume data.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Docker Compose domain rules that none of the plugin's own capabilities provide, while the plugin's session rules and repository setup stay separate."
+      "fitReason": "Adds Docker Compose rules beside the directory's build, review and watcher workflows, sharing only the idea of asking the owner before destructive actions."
     },
     {
       "id": "gh.docker.skills.skills.docker-destructive-guardrails",
@@ -80,11 +80,11 @@
       "owner": "docker",
       "repo": "skills",
       "score": 74.76,
-      "stars": 686,
+      "stars": 687,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:17:51Z",
+      "pushedAt": "2026-12-18T10:42:49Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -100,14 +100,14 @@
         "gemini-cli-extension",
         "skills"
       ],
-      "summary": "Guardrail skill that makes the agent state what a destructive Docker command would delete and get confirmation first, with a narrow exception for low-risk container removal. It also indexes destructive commands owned by other Docker skills.",
+      "summary": "Guardrail skill that makes the agent state what a destructive Docker command would delete and get confirmation first, with a narrow exception for single container cleanup. It also points to destructive commands documented in other Docker skills.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a Docker-specific policy for destructive commands that CedarLoom's risk classes and owner confirmation rules do not cover."
+      "fitReason": "It adds Docker-specific policy for irreversible CLI commands beside the plugin's general risk classes and owner confirmation flow."
     },
     {
       "id": "gh.docker.skills.skills.docker-docs",
@@ -115,12 +115,12 @@
       "name": "docker-docs",
       "owner": "docker",
       "repo": "skills",
-      "score": 75.97,
-      "stars": 686,
+      "score": 76.08,
+      "stars": 687,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:17:51Z",
+      "pushedAt": "2026-12-18T10:42:49Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -136,14 +136,14 @@
         "gemini-cli-extension",
         "skills"
       ],
-      "summary": "Answers questions about Docker products by searching current Docker documentation instead of relying on memory, and cites the pages it reads. When no search tool is available, it falls back to the documentation index and per-page text pages.",
+      "summary": "Answers questions about Docker products from current Docker documentation, searching through a docs search tool or fetching documentation pages directly, and cites the pages it relies on.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds current Docker product documentation lookup, a function that none of the plugin's workflow, review, or watcher capabilities cover."
+      "fitReason": "Adds cited lookup of current Docker product documentation, which the plugin's capabilities do not cover, and points to other Docker skills for procedures."
     },
     {
       "id": "gh.docker.skills.skills.docker-project-foundations",
@@ -152,11 +152,11 @@
       "owner": "docker",
       "repo": "skills",
       "score": 74,
-      "stars": 686,
+      "stars": 687,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T15:17:51Z",
+      "pushedAt": "2026-12-18T10:42:49Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -172,14 +172,14 @@
         "gemini-cli-extension",
         "skills"
       ],
-      "summary": "Guides an agent in setting up a project for containerized local development, creating the build definition, the Compose stack and the build context ignore list, with databases and caches run as containers rather than host installs.",
+      "summary": "Guides setting up a project from scratch with a starter container image definition, ignore rules, and a Compose development stack that runs databases and caches as containers rather than host installs.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Docker-specific project scaffolding that the repository setup capability does not cover, while sharing its goal of preparing a repository for work."
+      "fitReason": "Sets up container files for a project on request, like the repository setup capability, but only for Docker files and dependencies."
     },
     {
       "id": "gh.nanocoai.nanoclaw._2eclaude.skills.add-anydoc",
@@ -188,11 +188,11 @@
       "owner": "nanocoai",
       "repo": "nanoclaw",
       "score": 81.5,
-      "stars": 31306,
+      "stars": 31310,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T18:21:39Z",
+      "pushedAt": "2026-12-18T13:26:55Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -207,14 +207,14 @@
         "opencode",
         "self-hosted"
       ],
-      "summary": "Adds local conversion of Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV and text-based PDF files to Markdown inside NanoClaw agent containers, using a pinned Firecrawl AnyDoc CLI. It installs one container skill, updates the container image and checks the install with a test conversion.",
+      "summary": "Adds local conversion of Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV and text-based PDF files to NanoClaw agent containers, using a pinned AnyDoc CLI and a container skill, with no hosted parser.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds document conversion inside agent containers, which none of the listed capabilities cover, though it works alongside the repository setup and maintenance features."
+      "fitReason": "Adds a document conversion tool and skill to another project's containers, which none of the listed capabilities cover beside its repository setup and release checks."
     },
     {
       "id": "gh.nanocoai.nanoclaw._2eclaude.skills.add-atomic-chat-tool",
@@ -223,11 +223,11 @@
       "owner": "nanocoai",
       "repo": "nanoclaw",
       "score": 74,
-      "stars": 31306,
+      "stars": 31310,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T18:21:39Z",
+      "pushedAt": "2026-12-18T13:26:55Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -242,14 +242,14 @@
         "opencode",
         "self-hosted"
       ],
-      "summary": "Adds a stdio MCP server that lets the container agent call models served by the Atomic Chat desktop app through its local OpenAI-compatible API. It also wires up registration, env forwarding and log lines in the agent-runner and host code.",
+      "summary": "Adds an MCP server that lets the container agent list and call models served by the Atomic Chat desktop app through its local OpenAI-compatible API, with setup steps and environment wiring.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a local model integration to the container agent runner, which none of the listed capabilities provide beside the repository setup and watcher features."
+      "fitReason": "It adds a local model bridge beside the listed capabilities, sharing only the container agent wiring and environment forwarding with the plugin's session setup."
     }
   ]
 }

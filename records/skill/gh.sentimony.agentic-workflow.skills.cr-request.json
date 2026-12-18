@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the review and verdict flow with the plugin's branch review capability, though it adds fingerprint pinning and a read-only reviewer launched through an owner adapter."
+    "reason": "Shares the branch diff review by a fresh subagent that never saw the change reasoning, the same core idea as the review capability."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 69.76,
     "parts": [
@@ -185,13 +185,13 @@
     "github"
   ],
   "summary": {
-    "text": "Pins a change and its tree fingerprint, then dispatches a read-only reviewer for separate verdicts and evidence-backed findings, without fixing anything. Its scope covers target selection, intent gathering, and intake of the reviewer's report.",
+    "text": "Pins a change and its tree fingerprint, then sends it to a read-only reviewer that returns separate verdicts and evidence-backed findings without fixing anything. Used when a finished task, branch or pull request needs an independent review.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "a7b293959db9810faef0f4e43fce450107c8a7e7e4ddd7f8086d866a35a8d724",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "fec49e9e646cfa6085ecf1a676ad83c348d1fb92",
   "instructionHash": "1c2befdb1a5c161df514b9e212d561acc2d2fa231be174b0baf37f1a47b9d19a",
   "kind": "skill",
@@ -745,27 +745,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the opening section state that it applies when a finished task, branch, pull request, uncommitted work or a spec or plan needs independent review."
+        "reason": "The description and body say when to use it, for finished tasks, branches, pull requests, uncommitted work or specs."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered workflow (target, intent, risk, brief, review, verdicts, record) and numbered adapter commands."
+        "reason": "The skill gives an ordered pipeline with numbered steps for pinning the target, stating intent, and running the review."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It shows command forms and argument patterns, but no worked end-to-end example appears in the visible text."
+        "answer": "no",
+        "reason": "The shown text includes no worked example, only command descriptions and argument formats."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that the reviewer reports and never fixes, that a run with a self-written brief stays external, and that missing adapters cannot count as a valid review."
+        "reason": "It states the reviewer reports and never fixes, refuses to review the whole repository, and asks when the boundary is ambiguous."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell and adapter commands to pin targets and run the launcher, a reasonable need for its task, but it also reaches for launcher and subagent dispatch."
+        "reason": "The reviewer is read-only, but the skill runs git commands, reads diffs and launches external agent CLIs, which is more than a pure review needs."
       }
     }
   }

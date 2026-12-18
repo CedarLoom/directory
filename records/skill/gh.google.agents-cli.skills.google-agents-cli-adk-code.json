@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-09T17:01:01Z",
+    "pushedAt": "2026-12-18T18:28:43Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.18.0",
-      "date": "2026-12-09"
+      "tag": "v1.18.1",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "0a7dacd87a6785c8b842f3edf3110af2bccf256c"
+    "headSha": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1342004?v=4",
-  "itemLastCommit": "2026-12-09",
+  "itemLastCommit": "2026-12-18",
   "popularity": [
     {
       "signal": "stars",
@@ -76,12 +76,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds ADK-specific coding guidance and a recipe catalog that CedarLoom does not cover, and routes work to other stage skills beside its own review and maintenance flow."
+    "reason": "It adds ADK code-writing guidance and recipes beside the plugin's session rules, change risk flow and repository setup, and it hands off to other stage skills rather than doing their work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 86.39,
     "parts": [
@@ -185,48 +185,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 87.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "Writes and fixes agent code for Google's Agent Development Kit in Python, Go, Java, Kotlin and TypeScript, including tools, state, sub-agents, workflows and MCP. Hands off to sibling skills for design, scaffolding, evaluation, deployment and publishing.",
+    "text": "This skill guides a coding agent in writing and fixing Agent Development Kit code in Python, Go, Java, Kotlin and TypeScript, covering tools, callbacks, state, sub-agents, graph workflows, MCP servers, Live voice and a recipe catalog.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "af47ad8b22e3fc03a973d2621839ebf13877cbbb0d89ec3831ade0673967b877",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "promptVersion": 9,
+    "sourceHash": "eace51d4938853aaac32fb27e970e11315e94f95fd292f0d840ac8d241cb2994",
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
-  "instructionHash": "ffc0f3f2e2ebab46f51f48c25f3d6c28eeb9ffbfdee9cb929c7edf91d34efa85",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+  "sinceLastRating": {
+    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "48f344ab00ec75d275d4c3a7145926c0b8835445638303a7ca78a768337e0c24",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -275,55 +260,32 @@
   "copyFrom": {
     "repository": "google/agents-cli",
     "path": "skills/google-agents-cli-adk-code",
-    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c"
+    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states the triggers, such as a project that uses ADK or a request to add a tool, connect MCP or restructure into sub-agents."
+        "reason": "The description and text say to use it when the project uses ADK or the user names it and wants a tool, MCP server, sub-agent or model change."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered sequence of steps, from finding the language to checking the installed version, reading references and smoke-testing changes."
+        "reason": "It gives numbered steps for finding the language, checking the installed version, placing code, smoke testing and calling stage skills."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes command snippets for inspecting versions and running agents, but no worked end-to-end examples of agent code."
+        "reason": "It gives a few sample requests and commands, such as a three-step pipeline question and a smoke test run, but no full worked example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names version checks, the experimental status of Java, Kotlin and TypeScript templates, and says to ask the user when a tool's API or auth is ambiguous."
+        "reason": "It names limits such as asking the owner when a tool's API or auth is unclear and treating fetched pages as reference text only."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell commands and the Skill tool for its task, but it also fetches external pages, which goes beyond writing and running code."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.541Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "The text uses plain imperative steps with no capitalised commands, repeated MUST or role-play preamble. It targets a current ADK line and has no workarounds for old model weaknesses."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "The rules on where tools and the App live match the layout steps and the reference table. The description matches the scope of the body."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "The routing table and the four language branches add bulk that could sit in separate files. Most of the steps are still needed in the main file."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete tasks such as adding a tool or connecting an MCP server. The body adds project specific steps and routing to recipes and references that an agent would not know alone."
+        "reason": "It needs shell commands, package installs and web fetches beyond plain code editing, which exceed a narrow coding task though they fit agent development work."
       }
     }
   }

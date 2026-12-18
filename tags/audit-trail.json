@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.pegasi-ai.reins.plugin",
@@ -31,7 +31,7 @@
         "mcp",
         "openclaw-security"
       ],
-      "summary": "Reins is a Claude Code plugin that intercepts Bash, Edit, Write and MCP calls before they run, blocks destructive actions, routes high-impact ones to human approval and logs each decision to an audit trail.",
+      "summary": "Reins is a Claude Code plugin that intercepts Bash, edit, write and MCP tool calls before they run, blocks destructive actions, sends high-impact operations to human approval, and logs each decision to an audit trail.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -45,7 +45,7 @@
       "owner": "Cygnux-Labs",
       "repo": "Tracekit",
       "score": 74.32,
-      "stars": 1012,
+      "stars": 1013,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -74,14 +74,14 @@
         "tamper-evident",
         "transparency-log"
       ],
-      "summary": "Interactive setup skill that scans a repository read-only and proposes agent context files with a confidence marker on each claim. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
+      "summary": "Interactive setup skill that scans a repository read-only and proposes agent instruction, docs index and context manifest files, each claim marked with a confidence level. It asks the owner for protected paths and risk boundaries and writes each file only after approval.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the repository setup capability by writing agent instructions and protected path rules, but adds a read-only scan with confidence markers and owner approval before each write."
+      "fitReason": "It shares the repository setup capability that writes agent instructions, checks and risk settings, and adds read-only scanning with per-claim confidence markers."
     },
     {
       "id": "gh.cygnux-labs.tracekit._2eclaude.skills.agent-flow-gardener",
@@ -90,7 +90,7 @@
       "owner": "Cygnux-Labs",
       "repo": "Tracekit",
       "score": 67.58,
-      "stars": 1012,
+      "stars": 1013,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -119,14 +119,14 @@
         "tamper-evident",
         "transparency-log"
       ],
-      "summary": "Keeps agent-flow context docs accurate by checking their claims against the code before refreshing them, and turns repeated agent mistakes into checks or issues. Human confirmation is required for risky baseline and repair changes.",
+      "summary": "Keeps agent instruction files and docs accurate by checking them against the code, repairing stale claims, auditing risk and debt, and turning repeated agent mistakes into lint rules or guard settings.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities."
+      "fitReason": "its doc sync, risk audit, lean audit and mistake tracking match CedarLoom's audit, maintenance and mishap-log capabilities."
     },
     {
       "id": "gh.pegasi-ai.reins._2eagents.skills.reins-purple-review",
@@ -158,7 +158,7 @@
         "mcp",
         "openclaw-security"
       ],
-      "summary": "Reviews saved ARTEX findings, Reins scans and Shirudo verifier reports against the OWASP Agentic Skills Top 10, and runs a local Reins configuration exercise.",
+      "summary": "Reviews saved ARTEX findings, Reins scans and Shirudo verifier reports together against the OWASP Agentic Skills Top 10, or runs the local Reins configuration exercise to produce a comparison report.",
       "agents": [
         "claude-code",
         "codex",
@@ -197,13 +197,13 @@
         "mcp",
         "openclaw-security"
       ],
-      "summary": "Enforces deterministic policies on each agent action, blocking or warning on risky shell, file and MCP calls and scanning configs for OWASP ASI10 issues. It also logs every decision and tracks configuration drift over time.",
+      "summary": "Reins is a skill that enforces deterministic security policies on agent actions such as shell commands, file writes and MCP calls, blocking or warning on risky ones and logging each decision to an audit trail.",
       "agents": [
         "claude-code",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log."
+      "fitReason": "It blocks risky agent actions and keeps an audit log of decisions, sharing ground with the watcher's refusals of unapproved actions and the mishap log."
     }
   ]
 }

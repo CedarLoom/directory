@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the diff review before commit and the one-task-per-worker split, but adds dispatch to an external Qoder CLI as the implementer."
+    "reason": "Shares the diff review and one-task-per-worker pattern with CedarLoom's fresh subagent review and per-issue workers, but hands the coding itself to an external CLI."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "Delegates a bounded coding task to the Qoder CLI as a background implementer, then has the orchestrator review the diff, re-run the gates and make the commit itself. Suited to queued coding tasks where the orchestrator keeps the review.",
+    "text": "Delegates a bounded coding task to the Qoder command line tool as a background implementer, then reviews its diff against the brief and commits the result itself. Used when the owner asks for delegated implementation while the orchestrator stays the reviewer.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "2467488c630d91acf0dad63557307ee7ca948c378d8459077d5717c27905101e",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "e2717c311a13588ee8b0cc277060ee28fbf62d7e592e8613e91c2d40218724f8",
   "kind": "skill",
@@ -375,27 +375,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and a dedicated section state when to delegate and when not to."
+        "reason": "The skill states when to use it and when not to, including tasks small enough to do inline."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a five-step loop from writing the brief through dispatch, waiting, review and landing."
+        "reason": "It gives a five-step loop covering the brief, dispatch, waiting, review and landing."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows relay command lines with flags but no worked example of a brief or a result."
+        "reason": "It shows relay command lines with flags, but no worked example of a complete task."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it lists when not to use, the permission modes and the untested native Windows launch."
+        "reason": "It names when not to use it, the permission modes and the unverified native Windows launch."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it needs only shell and file access, as the text itself states."
+        "reason": "It needs only shell and file access, and it bypasses permissions only when the caller explicitly requests it."
       }
     }
   },

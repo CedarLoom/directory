@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.blader.humanizer._.humanizer",
@@ -8,7 +8,7 @@
       "owner": "blader",
       "repo": "humanizer",
       "score": 86,
-      "stars": 81647,
+      "stars": 82128,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -30,13 +30,13 @@
         "prompt-engineering",
         "writing-tools"
       ],
-      "summary": "Editing skill that rewrites English prose to remove signs of AI-generated writing, checking 26 writing patterns and matching a sample voice when one is given.",
+      "summary": "Editing skill that rewrites English prose to remove common signs of AI-generated writing, checking 26 patterns and matching a sample voice when one is given.",
       "agents": [
         "claude-code",
         "codex",
         "copilot-cli"
       ],
-      "fitReason": "It is a writing editor with no overlap with the workflow, review, GitHub or configuration features, so it works alongside them."
+      "fitReason": "It adds a prose rewriting skill that the listed review, audit and documentation capabilities do not cover, sharing only the general idea of reviewing text."
     },
     {
       "id": "gh.mem0ai.mem0",
@@ -45,7 +45,7 @@
       "owner": "mem0ai",
       "repo": "mem0",
       "score": 72.73,
-      "stars": 70614,
+      "stars": 70684,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -68,11 +68,11 @@
         "rag",
         "state-management"
       ],
-      "summary": "Adds a persistent memory layer to AI assistants and agents, so they keep user preferences and past context across sessions. It is offered as a Python and Node library, a self-hosted server, a cloud service and a CLI.",
+      "summary": "Adds a memory layer that lets AI agents and apps store and search user preferences and context across sessions, with SDKs, a CLI and agent skills.",
       "agents": [
         "claude-code"
       ],
-      "fitReason": "It shares no capability with CedarLoom, which manages coding sessions, change risk and GitHub workflows, and it adds persistent memory storage and retrieval for agents beside them."
+      "fitReason": "CedarLoom handles repository workflow and agent rules, while this adds persistent memory of user facts and context that none of its capabilities cover."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack",
@@ -81,11 +81,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 62.37,
-      "stars": 5693,
+      "stars": 5719,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T01:04:05Z",
+      "pushedAt": "2026-12-17T16:36:10Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -110,7 +110,7 @@
         "opencode",
         "pstack"
       ],
-      "summary": "pstack is a Claude Code plugin that ports a set of agent skills for bug reproduction, design sketches, comparing candidate solutions, reviewing diffs and trimming prose. A session start hook routes each goal to a fitting workflow, and the agent reports what it checked.",
+      "summary": "Claude Code port of an opinionated skill stack for agent workflows, with skills for root-causing bugs, sketching designs, reviewing diffs and cutting prose. It also adds a session hook and local scripts for watching and shipping pull requests.",
       "agents": [
         "claude-code",
         "codex",
@@ -150,12 +150,12 @@
         "oauth",
         "quickbooks"
       ],
-      "summary": "MosoFin connects AI assistants such as Claude Code and ChatGPT to a user's MosoFin financial data through a remote MCP server. Access is read-only and limited to a workspace the user confirms, and sign-in runs in the host.",
+      "summary": "Connects AI assistants such as Claude Code and ChatGPT to MosoFin financial data over an MCP server, with browser sign-in and read-only access limited to one confirmed workspace.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "It shares only the plugin packaging and skill format, and adds a read-only financial data connector beside the repository workflow rules."
+      "fitReason": "It adds external financial data access that none of these repository workflow, review or session capabilities provide, though it shares the skill-based plugin format."
     },
     {
       "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian",
@@ -164,7 +164,7 @@
       "owner": "obsidianmd",
       "repo": "obsidian-skills",
       "score": 90.02,
-      "stars": 59107,
+      "stars": 59245,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -193,14 +193,14 @@
         "opencode",
         "skills"
       ],
-      "summary": "Skills that teach a coding agent to work with Obsidian vaults, Markdown, Bases, JSON Canvas, web extraction and templates. It adds no servers or hooks, and the CLI skill needs the desktop app running.",
+      "summary": "Skills that teach a coding agent to work with Obsidian vaults, covering Obsidian Markdown, Bases, Canvas, the Obsidian command line, Obsidian Headless sync and publishing, web page extraction and template rendering.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "copilot-cli"
       ],
-      "fitReason": "It adds file format and Obsidian skills beside the directory's workflow, review and maintenance capabilities, and shares none of them."
+      "fitReason": "Adds note, Canvas, web extraction and template skills that the workflow rules and watcher do not cover, sharing only the general session context."
     },
     {
       "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.codex-qa",
@@ -209,11 +209,11 @@
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
       "score": 60.93,
-      "stars": 71561,
+      "stars": 71577,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:09Z",
+      "pushedAt": "2026-12-18T18:39:06Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -233,14 +233,14 @@
         "tui",
         "typescript"
       ],
-      "summary": "This skill runs isolated QA against the omo Codex Light plugin, using a local mock model and a separate Codex home to prove hooks fire.",
+      "summary": "Runs isolated QA on the OmO Codex Light plugin using a separate Codex home and a local mock model, so the real setup is never touched. It proves hook firing through the app-server stream, checks installs, probes hooks and smoke tests the terminal UI.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a Codex plugin test harness with hook, install and TUI checks, which the audit and maintenance capability does not cover."
+      "fitReason": "Adds isolated end to end QA of a Codex plugin, with mock model hook proofs and TUI smoke tests, which CedarLoom does not offer beside its build and review flow."
     },
     {
       "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.get-unpublished-changes",
@@ -249,11 +249,11 @@
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
       "score": 69.16,
-      "stars": 71561,
+      "stars": 71577,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:09Z",
+      "pushedAt": "2026-12-18T18:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -273,14 +273,14 @@
         "tui",
         "typescript"
       ],
-      "summary": "Summarizes unpublished changes between the current commit and the latest published npm versions of three packages, grouping them into pure components, OpenCode and Codex layers, with suggested version bumps.",
+      "summary": "Compares the repository HEAD with the latest published npm versions of its packages and lists unpublished changes grouped by release layer, with a suggested version bump per layer and an overall release bump.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds release-layer analysis of unpublished changes and version bump suggestions, which the release setup and repository maintenance capabilities do not cover."
+      "fitReason": "It adds npm release gap reporting and per layer version bump suggestions, which none of the listed capabilities cover."
     },
     {
       "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.github-triage",
@@ -289,11 +289,11 @@
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
       "score": 72.92,
-      "stars": 71561,
+      "stars": 71577,
       "licenseClass": "none",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:09Z",
+      "pushedAt": "2026-12-18T18:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -313,14 +313,14 @@
         "tui",
         "typescript"
       ],
-      "summary": "github-triage is a read-only skill that analyzes every open GitHub issue and pull request in parallel and writes evidence-backed reports to a temporary folder. It takes no action on GitHub, so it posts no comments and makes no merges, closes or labels.",
+      "summary": "GitHub triage skill that fetches open issues and pull requests, then has a background subagent write an evidence-backed report for each one into a temp folder, with no GitHub actions taken.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the one worker per issue idea with CedarLoom but only reports and never acts on GitHub, adding a read-only triage pass beside its merge and fix flows."
+      "fitReason": "It shares the fresh subagent per item pattern and the reading of open issues and pull requests with the watcher, but it only writes reports and takes no action on GitHub."
     },
     {
       "id": "gh.code-yeongyu.oh-my-openagent._2eagents.skills.hyperplan",
@@ -328,12 +328,12 @@
       "name": "hyperplan",
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
-      "score": 82.04,
-      "stars": 71561,
+      "score": 82.06,
+      "stars": 71577,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T09:59:09Z",
+      "pushedAt": "2026-12-18T18:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -353,14 +353,14 @@
         "tui",
         "typescript"
       ],
-      "summary": "Adversarial planning skill that has five hostile team members critique each other's findings, keeps only the insights that survive, and hands them to a plan agent to produce an executable plan.",
+      "summary": "Five hostile team members critique each other's planning findings in a team-mode debate, then the surviving insights are handed to a plan agent that produces an executable plan.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a multi-agent debate stage for planning that CedarLoom does not offer, and it passes its output to a separate plan agent."
+      "fitReason": "It adds an adversarial multi-agent planning debate that CedarLoom does not offer, and its plan handoff sits beside the build and review flow."
     },
     {
       "id": "gh.mcp-use.mcp-use.skills.mcp-apps-builder",
@@ -369,11 +369,11 @@
       "owner": "mcp-use",
       "repo": "mcp-use",
       "score": 74,
-      "stars": 11081,
+      "stars": 11079,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T05:00:20Z",
+      "pushedAt": "2026-12-18T18:36:36Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -398,14 +398,14 @@
         "modelcontextprotocol",
         "skills"
       ],
-      "summary": "mcp-apps-builder guides Claude through building, debugging, migrating and verifying TypeScript MCP servers and MCP Apps with the mcp-use framework. It covers tools, resources, Views, authentication, Skills over MCP and scaffolding, and points to reference files for each area.",
+      "summary": "Guides coding agents to build, modify, debug, migrate, review and verify TypeScript MCP servers and MCP Apps with the mcp-use framework, covering tools, Views, authentication and Skills over MCP.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the build and review flow for code changes and checks against installed declarations, but it targets MCP server development rather than the CedarLoom workflow itself."
+      "fitReason": "Adds mcp-use specific guidance for building MCP servers and Apps, a domain CedarLoom does not cover beyond repository setup and review."
     },
     {
       "id": "gh.mem0ai.mem0.skills.mem0",
@@ -414,7 +414,7 @@
       "owner": "mem0ai",
       "repo": "mem0",
       "score": 81.6,
-      "stars": 70614,
+      "stars": 70684,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -437,14 +437,14 @@
         "rag",
         "state-management"
       ],
-      "summary": "Gives apps a persistent memory layer through the Mem0 Platform SDK and open-source Memory class, so they can store, search, update and delete user memories.",
+      "summary": "Guide for the Mem0 Platform Python and TypeScript SDKs, covering how to add long-term memory to chatbots and agents with add, search, update and delete calls, plus framework integration notes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Supplies a memory store for the apps a session builds, beside the working rules, change flow and repository tools this plugin provides."
+      "fitReason": "It teaches how to add a memory layer to apps through an SDK, which the plugin's session rules, reviews and repository workflows do not cover."
     },
     {
       "id": "gh.mem0ai.mem0.skills.mem0-cli",
@@ -452,10 +452,10 @@
       "name": "mem0-cli",
       "owner": "mem0ai",
       "repo": "mem0",
-      "score": 80.67,
-      "stars": 70614,
+      "score": 80.68,
+      "stars": 70684,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-16T11:30:24Z",
       "archived": false,
@@ -476,14 +476,14 @@
         "rag",
         "state-management"
       ],
-      "summary": "Mem0 CLI is a skill for running Mem0 memory operations from a terminal, covering adding, searching, listing, updating and deleting memories through the mem0 command.",
+      "summary": "Command-line guide for the Mem0 memory platform that adds, searches, lists, updates and deletes memories from a terminal, with JSON output for agents and scripts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It sits beside the Directory's memory-related capabilities by giving terminal and agent access to a memory platform, adding a separate CLI interface to memory operations."
+      "fitReason": "It adds a memory store tool for agents, which none of the plugin's session, review, repository or watcher capabilities cover."
     },
     {
       "id": "gh.mem0ai.mem0.skills.mem0-integrate",
@@ -492,9 +492,9 @@
       "owner": "mem0ai",
       "repo": "mem0",
       "score": 74,
-      "stars": 70614,
+      "stars": 70684,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-16T11:30:24Z",
       "archived": false,
@@ -515,14 +515,14 @@
         "rag",
         "state-management"
       ],
-      "summary": "Guides adding Mem0 memory to an existing backend repository through a test-first pipeline that writes failing tests before any code. It produces a feature branch and artifacts for a paired verification skill.",
+      "summary": "Guides an agent through adding the Mem0 memory library to an existing backend repository with a test-first pipeline, letting the owner choose a managed Platform or self-hosted Open Source setup. It writes a local feature branch with artifacts and hands off to a verification skill.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the branch based build and test flow and the repository setup work, but adds Mem0 specific integration rules, backend gating and delegation to published Mem0 skills."
+      "fitReason": "It adds a memory library to application code, which CedarLoom does not do, while sharing the repo setup and branch workflow of the directory's setup capability."
     },
     {
       "id": "gh.mem0ai.mem0.skills.mem0-test-integration",
@@ -531,9 +531,9 @@
       "owner": "mem0ai",
       "repo": "mem0",
       "score": 72.08,
-      "stars": 70614,
+      "stars": 70684,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-12-16T11:30:24Z",
       "archived": false,
@@ -554,14 +554,14 @@
         "rag",
         "state-management"
       ],
-      "summary": "mem0-test-integration is a skill that verifies a Mem0 integration made by a companion integrate skill. It installs dependencies, runs static checks and the repo's test suite in two passes, then runs a real smoke test against an API key and produces a scorecard.",
+      "summary": "Checks a Mem0 integration made by the companion integrate skill by installing dependencies, running the repo's tests with the feature flag off and on, and making a live API smoke call, then producing a scorecard.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It runs the repo's native test suite and reports results, which is close to the project's own test workflow, but adds Mem0-specific verification and scorecard output."
+      "fitReason": "It adds Mem0 specific static checks and live API smoke tests beside the build flow, which runs the repo's own tests and install steps."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.architect",
@@ -570,11 +570,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 74.63,
-      "stars": 5693,
+      "stars": 5719,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T01:04:05Z",
+      "pushedAt": "2026-12-17T16:36:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -599,14 +599,14 @@
         "opencode",
         "pstack"
       ],
-      "summary": "Sketches types, signatures and module boundaries before code is written, comparing two shapes and choosing one, then checks later implementation deviations against the saved sketch.",
+      "summary": "Sketches types, signatures and module boundaries before any code is written, comparing two shapes and picking the one with clear state ownership. Keeps the saved sketch current as accepted deviations arrive during implementation.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds up-front type and module design with a saved sketch that implementation is compared against, beside the build and review flow."
+      "fitReason": "Adds up front design sketching of types and module boundaries, a step none of the listed capabilities cover, though it points to an arena skill for contested designs."
     },
     {
       "id": "gh.michael-denyer.pstack-claude.plugins.pstack.skills.arena",
@@ -615,11 +615,11 @@
       "owner": "michael-denyer",
       "repo": "pstack-claude",
       "score": 79.73,
-      "stars": 5693,
+      "stars": 5719,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T01:04:05Z",
+      "pushedAt": "2026-12-17T16:36:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -644,14 +644,14 @@
         "opencode",
         "pstack"
       ],
-      "summary": "Runs several parallel candidate attempts at the same task, has a separate judge score them against a rubric, then picks the strongest as a base and grafts useful parts of the others into it.",
+      "summary": "Spawns several parallel candidate attempts at the same task, picks one as a base, grafts the strongest parts of the others into it, then verifies the result. Candidates are scored against a rubric derived from the task itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a parallel candidate, cross-judging and grafting workflow that the Directory's build, review and fix flows do not cover."
+      "fitReason": "it shares fresh subagent review and per candidate git worktree isolation with the review and worker capabilities, while adding parallel candidate fan out and grafting."
     },
     {
       "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian.skills.defuddle",
@@ -660,52 +660,7 @@
       "owner": "obsidianmd",
       "repo": "obsidian-skills",
       "score": 78.86,
-      "stars": 59107,
-      "licenseClass": "permissive",
-      "fit": "overlaps",
-      "listedOfficial": false,
-      "pushedAt": "2026-12-14T17:54:00Z",
-      "archived": false,
-      "flagCount": 0,
-      "tags": [
-        "agents",
-        "agentskills",
-        "bases",
-        "chatgpt",
-        "claude",
-        "claude-code",
-        "claude-skills",
-        "cli",
-        "codex",
-        "defuddle",
-        "grok-bot",
-        "hermes",
-        "jsoncanvas",
-        "knap",
-        "markdown",
-        "md",
-        "obsidian",
-        "openclaw",
-        "opencode",
-        "skills"
-      ],
-      "summary": "Extracts clean Markdown from web pages using the Defuddle CLI, removing navigation, ads and other clutter. It also reads page metadata and can save the output to a file.",
-      "agents": [
-        "claude-code",
-        "codex",
-        "antigravity",
-        "opencode"
-      ],
-      "fitReason": "Shares the skill-based, instruction-driven nature of the CedarLoom plugin but adds only web content extraction, a capability outside the listed working rules and repository tooling."
-    },
-    {
-      "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian.skills.json-canvas",
-      "kind": "skill",
-      "name": "json-canvas",
-      "owner": "obsidianmd",
-      "repo": "obsidian-skills",
-      "score": 88.78,
-      "stars": 59107,
+      "stars": 59245,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -734,14 +689,59 @@
         "opencode",
         "skills"
       ],
-      "summary": "Creates and edits JSON Canvas files with nodes, edges, groups and colors, following steps that check unique IDs and valid edge references.",
+      "summary": "Extracts the readable body of a web page as clean text in a lightweight note format, dropping navigation, ads and other clutter, using the Defuddle CLI.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a skill for writing Obsidian JSON Canvas files, a format none of the other capabilities cover."
+      "fitReason": "Adds web page reading that none of the CedarLoom capabilities cover, without overlapping the repository, session or watcher tooling."
+    },
+    {
+      "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian.skills.json-canvas",
+      "kind": "skill",
+      "name": "json-canvas",
+      "owner": "obsidianmd",
+      "repo": "obsidian-skills",
+      "score": 88.79,
+      "stars": 59245,
+      "licenseClass": "permissive",
+      "fit": "complements",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-14T17:54:00Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agents",
+        "agentskills",
+        "bases",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "claude-skills",
+        "cli",
+        "codex",
+        "defuddle",
+        "grok-bot",
+        "hermes",
+        "jsoncanvas",
+        "knap",
+        "markdown",
+        "md",
+        "obsidian",
+        "openclaw",
+        "opencode",
+        "skills"
+      ],
+      "summary": "Guides an agent through creating and editing JSON Canvas files, covering text, file, link and group nodes, edges, colors, layout tips and a validation checklist for Obsidian canvases.",
+      "agents": [
+        "claude-code",
+        "codex",
+        "antigravity",
+        "opencode"
+      ],
+      "fitReason": "It adds canvas file editing guidance that the listed capabilities do not cover, beside the repository and session tooling."
     },
     {
       "id": "gh.obsidianmd.obsidian-skills.plugins.obsidian.skills.knap",
@@ -750,7 +750,7 @@
       "owner": "obsidianmd",
       "repo": "obsidian-skills",
       "score": 84.4,
-      "stars": 59107,
+      "stars": 59245,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -779,16 +779,14 @@
         "opencode",
         "skills"
       ],
-      "summary": "This skill teaches the agent to render Markdown notes from templates and JSON or CSV data with the Knap command line tool, including batch output and piping Defuddle web page extracts into a note.",
-      "hotChange24h": 3,
-      "hotRank": 548,
+      "summary": "Renders note files from templates and structured data such as JSON or CSV using the Knap command line tool, covering single renders, batch output and Defuddle web page pipelines.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds template rendering and batch note generation, which the working rules, review flow and repository setup capabilities do not cover."
+      "fitReason": "It adds template rendering from data, which none of the listed capabilities provide, and sits beside the repository setup and maintenance work."
     }
   ]
 }

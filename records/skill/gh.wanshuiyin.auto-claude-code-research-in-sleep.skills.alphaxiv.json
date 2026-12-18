@@ -90,12 +90,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds single-paper reading of arXiv papers, which none of the listed capabilities cover, while the Directory's own capabilities handle sessions, repositories and audits."
+    "reason": "Adds quick single-paper reading, which none of the session, review, pull request, repository or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 87.62,
     "parts": [
@@ -231,13 +231,13 @@
     "github"
   ],
   "summary": {
-    "text": "Quick single-paper reader that fetches an AlphaXiv LLM-optimized summary of an arXiv paper, falling back to full markdown and then LaTeX source. Not meant for broad literature search.",
+    "text": "Looks up one arXiv paper through AlphaXiv summaries, falling back to the full text and then the LaTeX source when needed, and adds the paper to a research wiki if one exists.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "07863d6e69c8649bfed8f190708efb18e3af4b376813b11a7b2ff88e3eeb1a2d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "cc50a8d9471dc39dbda1c6487ffcb65deeda3e96",
   "instructionHash": "c700426bc53b1f121196c278dd4fa064b67654e0e7c165bf373db07e1fca4ee9",
   "kind": "skill",
@@ -458,27 +458,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names trigger phrases and input forms, and says when not to use it."
+        "reason": "The skill names trigger phrases and bare arXiv IDs, and it excludes broad literature search."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow from parsing the ID through fetching each tier to presenting results."
+        "reason": "It gives a tiered procedure with exact commands, escalation rules and a fixed answer shape."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It lists override invocations such as a bare arXiv ID, but shows no sample output."
+        "reason": "It shows accepted input formats and override directives, but no worked run with a finished answer."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says it is not for topic discovery or surveys, reads no raw PDFs, and reads only selected source files."
+        "reason": "It states it does not parse PDFs or survey topics, and that temporary source files are not kept."
       },
       "toolAccess": {
-        "answer": "no",
-        "reason": "It allows unrestricted Bash along with Write, although the task needs only curl, tar and a few file reads."
+        "answer": "partly",
+        "reason": "It grants unrestricted shell access plus write and glob rights, which is broader than a read-only paper lookup needs."
       }
     }
   },

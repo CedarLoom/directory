@@ -54,7 +54,7 @@
     "stepCount": 7,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 160000,
+    "installs": 170000,
     "testsShipped": false,
     "readMinutes": 159,
     "toolClasses": 0
@@ -66,18 +66,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Vercel cost and performance auditing, beside CedarLoom audits of instructions, docs and code."
+    "reason": "It shares the code audit idea with the audit capability, but adds Vercel metrics, usage and cost analysis beside it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 89.56,
+    "total": 89.64,
     "parts": [
       {
         "signal": "installs",
-        "points": 9.71,
+        "points": 9.79,
         "max": 10
       },
       {
@@ -208,13 +208,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Runs a metrics-first audit of a deployed Vercel project for cost and performance, collecting usage, metrics and code scan data, then investigating only flagged candidates to produce ranked suggestions.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Audits a deployed Vercel project for cost and performance, starting from production metrics and usage data, then gates which code is investigated and returns ranked suggestions for Next, SvelteKit, Nuxt and Astro apps.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "bdb35bcee6b96b3c1ec5ad6013f2a742526a271946564effcbda5041a5e20e3c",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
   "instructionHash": "e3cea45f0cca5f2a34f290683bbdea441f55a411e8ffca55e6fe88f33528192e",
   "kind": "skill",
@@ -504,28 +504,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists the frameworks it supports and trigger topics such as bill reduction, slow routes and caching."
+        "reason": "the description lists the cost, speed, caching and billing cases that should trigger it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a pipeline that collects signals, checks blockers, gates candidates and investigates them."
+        "reason": "the skill gives a numbered pipeline from signal collection through gating to ranked findings."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows commands and prompt templates but no sample report."
+        "reason": "it shows commands and prompt wording but no worked example of a finished report."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It stops on unsupported frameworks, unclear account scope, missing observability access and exhausted quotas."
+        "reason": "it names framework support tiers, Observability Plus requirements, quota stops and strict project scope rules."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs an authenticated Vercel CLI and shell scripts, though it forbids putting tokens in commands."
+        "answer": "yes",
+        "reason": "it needs the Vercel CLI and local scripts for this audit, and it forbids placing tokens in commands."
       }
     }
   },

@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 12000,
-    "starTrend": 0.06,
+    "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 760,
     "sentiment": 0.75,
@@ -57,7 +57,7 @@
     "stepCount": 28,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 2100,
+    "installs": 2300,
     "testsShipped": false,
     "readMinutes": 152,
     "toolClasses": 4
@@ -81,18 +81,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a visual reproduction workflow from screenshots and recordings that the rules and review flow do not cover, though its checks echo the change review steps."
+    "reason": "Builds new UI from a reference and extracts a design spec, which the plugin's rules and build flow do not cover, though both aim to keep UI work grounded rather than generic."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 82,
+    "total": 82.12,
     "parts": [
       {
         "signal": "installs",
-        "points": 4,
+        "points": 4.12,
         "max": 10
       },
       {
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "Reproduces a web UI pixel by pixel from screenshots, a live link or a screen recording, or extracts a measured design spec from them, with preflight checks and pixel and zoom checks along the way.",
+    "text": "Turns screenshots, screen recordings or live links into a pixel-matched web page or a measured design spec, with preflight checks and calibrated pixel, structure and zoom gates.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "5492700a240544566ea8681ae2c1761bbfcc3bb315bb4a30e599c96bd2a2de0e",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "823aa67efe896817bc6699769dd778f0dea04059",
   "instructionHash": "d1c4a305bed509b7e3def967cd419456ccbc92b6bacf1f1465b0c225e863946f",
   "kind": "skill",
@@ -504,27 +504,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "States when to use it for new pages and when not to use it for redesigns, and gives a redesign route."
+        "reason": "it states clearly to build new pages or sections, not to redesign existing sites in place."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Gives a numbered Step 0 preflight and a build, verify and gate procedure for each input mode."
+        "reason": "it gives a Step 0 preflight and a defined build and verify procedure for each input mode."
       },
       "examples": {
-        "answer": "no",
-        "reason": "Gives a mode table but no worked examples of inputs and outputs."
+        "answer": "partly",
+        "reason": "it has a mode table and a redesign route but no concrete worked example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "Names non-blocking warnings, blocking failures, the no-invention rule and the handling of incomplete screenshots."
+        "reason": "it names limits such as no redesign in place, no invented reference and blocking on unreadable input."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Requests Bash and WebFetch broadly for helper scripts and live pages, more than a screenshot-only task would need."
+        "reason": "Bash and WebFetch go beyond file reading, though its capture and script tasks need them."
       }
     }
   },

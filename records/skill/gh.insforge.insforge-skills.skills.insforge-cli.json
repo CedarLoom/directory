@@ -63,14 +63,14 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares project create, link, login and config steps with the setup and repository capabilities, and adds backend data, payments, analytics and agent memory areas beyond them."
+    "reason": "It runs InsForge backend work in cloud projects, which sits beside the workflow rules and change flow rather than repeating them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -206,13 +206,13 @@
     "github"
   ],
   "summary": {
-    "text": "InsForge CLI guides an agent through the InsForge command line tool for cloud backends, covering projects, SQL, migrations, storage, functions, payments, analytics, backups and agent memory. App-code work goes to a separate integration skill.",
+    "text": "Guides an agent through the InsForge command line tool to manage cloud backends, covering projects, SQL, migrations, storage, functions, backups, payments, analytics and agent memory.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "550d7ebe89b2e811b6abd3c72a1ffc7a47af69315db6835eec129617e58220a1",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "83cc02fb576c2936253aea4b85fe597dda49ea63",
   "instructionHash": "555f2276378e7635c3e9d0d2468291be22ee91330d2f641121a24c29a4939264",
   "kind": "skill",
@@ -283,27 +283,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists the backend tasks and the CLI areas it covers, and names the separate skill for app code."
+        "reason": "The description lists the backend tasks and says to use it whenever one comes up."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Core rules and connection setup give ordered steps for login, project linking and command routing."
+        "reason": "Core rules and connection setup give ordered steps such as login, create or link, then build against the real project values."
       },
       "examples": {
         "answer": "partly",
-        "reason": "Command lines appear inline, but the shown text has no worked end-to-end examples."
+        "reason": "Several concrete command lines appear, but the visible text gives no worked end-to-end example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "Core rules forbid raw HTTP calls, global binaries and feedback about user app code, and restrict local Docker use to explicit requests."
+        "reason": "It states rules such as keeping keys server-only, using a cloud project by default and reporting feedback only for InsForge faults."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "Work runs through the CLI via npx and its feedback and memory commands, which fits the task's needs."
+        "answer": "partly",
+        "reason": "It needs shell access and network reach to the backend host and can run destructive commands with confirmation skipped, which is broad for its task."
       }
     }
   },

@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T05:22:15Z",
+    "pushedAt": "2026-12-18T14:27:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "headSha": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 8000,
-    "starTrend": 0.37,
+    "stars": 8300,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 22000,
+    "installs": 23000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares none of the listed capabilities and adds a rule for building rerunnable tools for non-trivial work, which the plugin's other flows do not cover."
+    "reason": "It shares the rerunnable-check idea with the setup and audit capabilities but adds a working rule to build a script rather than work by hand."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 69.76,
+    "total": 69.88,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.09,
+        "points": 7.15,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.73,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Tells the agent to build a script, codemod or rerunnable check for any non-trivial task instead of doing it by hand, and to commit that file when the work outlives the session.",
+    "text": "Advises building a small rerunnable script, codemod or delegate skill for any non-trivial task instead of doing it by hand, so a reviewer can rerun the proof for edits, migrations, analyses and checks.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "62105dfd1f6e0666cfdb0d74f247a36a750a471a7813c4bc97ddc3620849c1ad",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "51534cf6ba81c69ebb734fb66478adc4409b9a31",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "9e96163f882f3d9450a116ad7567c189a986ac3a",
   "instructionHash": "2660914a28214b8c7a516ac5825ecadf9197913b09fa600ecad7ff1d2f7712a1",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,9 +264,35 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-build-the-lever",
-    "commit": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "commit": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it says to apply it to any non-trivial work such as edits, migrations, analyses and checks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives an ordered procedure of doing the first unit by hand, building the tool, then rerunning it to prove it."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "it names codemods and scripts as forms of tool but includes no worked example."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it says to skip the tool for a couple of obvious edits and to avoid frameworks, but names no other risks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it asks for no special tool grants and only expects a script or skill file to be written and committed."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

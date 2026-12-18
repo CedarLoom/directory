@@ -85,12 +85,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Gemini Notebook command rules and credential handling that CedarLoom does not cover, sharing only its approval gates for destructive actions."
+    "reason": "It adds Gemini Notebook operation that none of the CedarLoom capabilities cover, though it shares the agent habits of explicit IDs, isolated runs and confirmation before changes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 75.18,
     "parts": [
@@ -226,13 +226,13 @@
     "github"
   ],
   "summary": {
-    "text": "Operates Gemini Notebook through the notebooklm-py CLI or Python API, covering setup, authentication, notebook and source management, grounded chat, research, and artifact generation or download. It requires confirmation before destructive, costly or account-wide actions.",
+    "text": "Explains how an agent should install, authenticate, troubleshoot and operate Gemini Notebook through the notebooklm-py command line tool or Python API, covering notebooks, sources, grounded chat, research and artifact generation or download.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "ba95373d360650c8935ecba26c28a5e6680a857770e777f70cf2d6876d54866b",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f72b808af26004b34bf2e350470bdb48450c4535",
   "instructionHash": "d45334c5cfcf679744897f2072fe796d3f1e2f2f901de028a7dcdff9069f3abd",
   "kind": "skill",
@@ -748,27 +748,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the triggers, such as mentions of Gemini Notebook, notebooklm-py or its CLI, and excludes the generic Gemini API."
+        "reason": "The skill names its trigger terms and states when not to use it, such as the generic Gemini API."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered setup, authentication checks, recovery paths and operating invariants for each workflow."
+        "reason": "It gives ordered install, authentication check, command discovery and operating steps for each workflow."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a table of goals with matching commands and inline command samples, but few complete worked examples."
+        "reason": "It includes many command examples and a goal table, but the excerpt shows no complete end-to-end worked example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It sets authorization boundaries, warns about bearer credentials and states the conditions for background runs and downloads."
+        "reason": "It names authorization boundaries, credential handling rules, concurrency isolation and the need to confirm destructive or costly actions."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Shell access is needed to run the CLI, but the skill also directs package installs and handling of credential files beyond inspection tasks."
+        "reason": "It needs shell command runs and credential files, though it asks for confirmation before deletions, downloads and generation."
       }
     }
   },

@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-11-29T19:41:03Z",
+    "pushedAt": "2026-12-18T04:02:15Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "ad4ff203d9e7d09108e1891d6a77a39a87dd2d25"
+    "headSha": "4c995a689da165dc97dfd838b31f96df426933fd"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/41514916?u=17509d0a4bfb6d10baeed599c47fb5ccc4f3fd10&v=4",
   "itemLastCommit": "2026-11-29",
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 180,
-    "starTrend": 0.03,
+    "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 20,
+    "adoption": 21,
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes."
+    "reason": "It shares the repository setup capability of applying only the parts the owner picks, and adds fixed deny rules for secret files and a confirmation step for git push."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 62.11,
     "parts": [
@@ -218,14 +218,14 @@
     "github"
   ],
   "summary": {
-    "text": "The claude-ready skill audits a repository and then scaffolds a lean Claude Code setup with project instructions, path-scoped rules, permissions and hooks. It shows a gap report and waits for approval before writing any file.",
+    "text": "Audits a repository and sets up lean Claude Code configuration after the owner confirms a gap report, writing agent instructions, scoped rules, permission rules and hooks only for the parts chosen.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "b1c4eb78a75964b16ab7a3513c9a71aecde69372966c6c0afb8c1cb0b2eef868",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "ad4ff203d9e7d09108e1891d6a77a39a87dd2d25",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "4c995a689da165dc97dfd838b31f96df426933fd",
   "instructionHash": "a0c9dc0b5d568d204edc7f116d2df8ed1247c91e17593b6ad6691cc141674afa",
   "kind": "skill",
   "frontmatterFields": [
@@ -280,32 +280,32 @@
   "copyFrom": {
     "repository": "shifulegend/claude-ready",
     "path": "skills/claude-ready",
-    "commit": "ad4ff203d9e7d09108e1891d6a77a39a87dd2d25"
+    "commit": "4c995a689da165dc97dfd838b31f96df426933fd"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "partly",
-        "reason": "The description says what it audits and scaffolds, but no line states when a user should invoke it."
+        "answer": "yes",
+        "reason": "It states that it audits a repository and scaffolds the Claude Code configuration, so the trigger is clear."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill sets out four ordered phases, from read-only discovery to post-setup validation."
+        "reason": "It gives four ordered phases from read-only discovery through post-setup checks."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text gives no sample input, output or worked example of a run."
+        "reason": "The skill includes no worked examples of the gap report or the generated files."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It sets an approval gate, a line cap and a merge rule for existing files, but it does not list its risks or what it cannot detect."
+        "reason": "It has an approval gate before any writes, but it names no limits for unsupported stacks or the risks of running hooks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs shell commands for discovery and writes files on approval, which fits the task, but it declares no explicit tool list to limit that access."
+        "reason": "It runs shell commands and writes config and hook files, which goes beyond the read-only discovery it describes in Phase 1."
       }
     }
   },

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-08-12",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 7800,
+    "installs": 7900,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a document handling skill outside the listed workflow rules, calling an external commercial API rather than the repository tools."
+    "reason": "Adds document conversion, OCR and redaction tools that none of the listed capabilities cover, though it relies on an outside commercial API."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 82.23,
+    "total": 82.24,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.73,
+        "points": 5.74,
         "max": 10
       },
       {
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "Skill that sends documents to the Nutrient DWS API to convert formats, extract text and tables, run OCR, redact sensitive data, add watermarks, sign and fill PDF forms.",
+    "text": "Runs document tasks through the Nutrient DWS API, including format conversion, OCR, text and table extraction, PII redaction, watermarks, digital signatures and PDF form filling. It needs a Nutrient API key and sends files to a commercial service.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "05a9af672dfb7c0058d6792ae445fcb6f293c15e72b0a65e6a48783ee30cc47e",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
   "instructionHash": "4a431c2c30e530c5e1297bc66c52f0d1844402e3867fa0fc8372e782a9bdafb7",
   "kind": "skill",
   "frontmatterFields": [
@@ -414,32 +414,32 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/nutrient-document-processing",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill has a When to Use section listing the document tasks it covers."
+        "reason": "The skill lists clear trigger cases such as converting, OCRing, redacting, signing or filling documents."
       },
       "steps": {
         "answer": "partly",
-        "reason": "Each operation shows a single command, but there is no ordered procedure for a complete workflow."
+        "reason": "Each operation has a runnable command, but there is no ordered procedure for combining several operations."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Every operation includes a working curl example with its instructions."
+        "reason": "Each operation includes a concrete curl example, plus an MCP configuration example."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that the commercial API terms should be reviewed, but it names no file size, page or rate limits."
+        "reason": "It notes the commercial API terms and lists supported inputs, but it does not name failure cases or how uploaded files are handled."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs an API key and network calls to the Nutrient endpoint, plus the file paths it names, which fits the task."
+        "reason": "It needs only network calls to one API with an API key, plus an optional MCP server limited to a sandbox path."
       }
     }
   },

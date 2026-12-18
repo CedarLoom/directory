@@ -76,12 +76,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity."
+    "reason": "Shares the setup of agent instructions for a repository with CedarLoom's setup capability, though it writes only instruction files and Cursor rules rather than checks, release files and labels."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 68.74,
     "parts": [
@@ -217,13 +217,13 @@
     "github"
   ],
   "summary": {
-    "text": "Generates agent instruction files, Claude Code project instructions and Cursor scoped rules for a repository from codebase analysis. Updates existing files on request and keeps manually added sections.",
+    "text": "Generates AI assistant configuration for a repository, covering the AGENTS file, the CLAUDE file and Cursor MDC rules, all built from one analysis of the codebase. It keeps the three targets consistent and updates existing files while preserving hand-written sections.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "ae0aab3e3e2d162b76378724d9f267343903d99985b6edb3b7bb5548cc6fdcd2",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "bd3aba71a0c57aa43aef4020917989efc4507db3",
   "instructionHash": "1d9e7f387cd86eaf184392ce67b474be78c6f6a7b0d7ba67aa4840fc15b7fa8d",
   "kind": "skill",
@@ -265,6 +265,32 @@
     "commit": "bd3aba71a0c57aa43aef4020917989efc4507db3"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists the requests that trigger it, such as creating CLAUDE or AGENTS files, Cursor rules or onboarding AI tools."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Sections 1 to 4 give a numbered workflow covering data gathering, file generation, updating existing files and reporting."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows an MDC frontmatter template and sample commands, but gives no complete example of a generated file."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It sets line-count targets and asks for items it could not check to be reported, but has no explicit section on risks or boundaries."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It reads the repository and writes only its own configuration files, with no extra tool access requested."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

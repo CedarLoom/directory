@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T19:37:33Z",
+    "pushedAt": "2026-12-18T15:42:11Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "lavish-axi-v0.1.100",
       "date": "2026-11-29"
     },
     "archived": false,
-    "headSha": "105bd4bb2a443501ae328a699b57d5e2e576fef5"
+    "headSha": "6a03f33c0d4e932f601948aaf93a1ccb4180979d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/3233006?u=e75449df599483f43d86c0f499a6220ea0191c60&v=4",
   "itemLastCommit": "2026-09-29",
@@ -66,12 +66,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "it adds visual HTML review pages for plans and reports, which none of the listed capabilities provide, though it shares the idea of a review loop with the branch review flow."
+    "reason": "It adds a separate visual review loop for plans, diagrams and reports, which the plugin's branch review and watcher flows do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 78.28,
     "parts": [
@@ -204,18 +204,17 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Turns plans, comparisons, diagrams, tables, code diffs and reports from an agent into HTML pages that the user can annotate and send feedback on through the lavish-axi command line tool. Its current guidance is fetched from that tool at run time.",
+    "text": "Turns complex or visual agent answers into HTML pages the user can annotate and send feedback on, using the lavish-axi CLI to fetch current guidance and open each page.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "0281b96d67c165de3c78328fef56a02ace2da1c2cea1232b658a920bff26dd41",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "105bd4bb2a443501ae328a699b57d5e2e576fef5",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "6a03f33c0d4e932f601948aaf93a1ccb4180979d",
   "instructionHash": "8024e251b6983b51b646cb127cadcc92c78a729b73577a7b3ae66ebd79725652",
   "kind": "skill",
   "frontmatterFields": [
@@ -255,32 +254,32 @@
   "copyFrom": {
     "repository": "kunchenguid/lavish-axi",
     "path": "skills/lavish",
-    "commit": "105bd4bb2a443501ae328a699b57d5e2e576fef5"
+    "commit": "6a03f33c0d4e932f601948aaf93a1ccb4180979d"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it states clearly that it applies when a plan, comparison, diagram, table, code diff or report is easier to grasp visually."
+        "reason": "The skill file says when to use it, naming plans, comparisons, diagrams, tables, diffs and reports."
       },
       "steps": {
         "answer": "partly",
-        "reason": "it points to CLI help commands for the workflow but gives no procedure of its own."
+        "reason": "It points to CLI commands for the procedure but gives few steps itself, leaving the workflow to the external tool."
       },
       "examples": {
         "answer": "no",
-        "reason": "the skill text includes no worked examples."
+        "reason": "It includes no worked examples of inputs or resulting artifacts."
       },
       "limits": {
-        "answer": "no",
-        "reason": "it names no limits or risks, such as what happens when the CLI is unavailable or output is sensitive."
+        "answer": "partly",
+        "reason": "It warns that installed copies go stale, but it names no limits on scope, output or failure cases."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs a shell to run npx, which fetches and runs an npm package each time, beyond simply writing an HTML file."
+        "reason": "It needs npx to run an external package, which goes beyond reading files and writing HTML."
       }
     }
   },

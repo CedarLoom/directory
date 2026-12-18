@@ -71,14 +71,14 @@
     "solana"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the program, wallet and testing workflow with CedarLoom's build and review flow but adds deep Solana domain guidance that CedarLoom does not provide."
+    "reason": "It supplies Solana domain knowledge and tool references, while CedarLoom supplies the risk-classed build, review and pull request workflow that applies around any such change."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -215,13 +215,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "solana-dev is a Solana Foundation skill for building Solana dapps, Anchor and Pinocchio programs, wallet flows, v1 transactions, tests with Surfpool and LiteSVM, and gasless or server-side signing with Kora and Keychain.",
+    "text": "Gives agents Solana guidance for dApps, wallets, Anchor and Pinocchio programs, Kit clients, transaction v1, Surfpool testing and security review, with defaults and reference files for each area.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "ee698e67f55a1d064ab30302fadd42ef992f15276c4edb31cc97f52d5d54ec79",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a21c280e4e4175a496169fd8c63660da1ccf724d",
   "instructionHash": "84dd885c7242da72fcc38c2dfba62a4032e04160c92302f0e4c1c8de3adbb915",
   "kind": "skill",
@@ -329,27 +329,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists many explicit trigger phrases and a clear scope of Solana tasks."
+        "reason": "it lists many concrete request phrases that state when the skill applies."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "The shown text gives stack choices and setup snippets but the procedure is cut off before the full steps."
+        "answer": "yes",
+        "reason": "it sets out default stack choices and a decision order for the SDK, UI, legacy migration and programs."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code examples for client setup and signer usage."
+        "reason": "it includes a TypeScript client snippet that chains createClient with signer and RPC plugins."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It sets guardrails such as no signing without user approval and no storing private keys."
+        "reason": "it has guardrails that forbid signing without approval and storing private keys, and it prefers devnet by default."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The skill mostly guides coding and reads references, but the shown part does not state its tool permissions."
+        "reason": "it needs Node, Rust, Solana CLI and Anchor tooling, but the shown text does not state what permissions the skill itself is granted."
       }
     }
   },

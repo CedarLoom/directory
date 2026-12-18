@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:44:15Z",
+    "pushedAt": "2026-12-18T18:36:08Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.22.5",
-      "date": "2026-12-16"
+      "tag": "v0.22.6",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "a5d69c5cfdcbd14dc311e7f6d3e21151cbfefbcf"
+    "headSha": "ebfc8cb5f62a8da0c18804057b72d94b57748047"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/42239399?v=4",
   "itemLastCommit": "2026-12-10",
@@ -41,7 +41,7 @@
     "stars": 5800,
     "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 460,
+    "adoption": 470,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
@@ -86,12 +86,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Android emulator app driving, which none of the CedarLoom capabilities cover, while its validation help touches the owner's build and review flow only loosely."
+    "reason": "Adds on-device UI driving and emulator testing that CedarLoom lacks, while its build and review flow still covers the code changes beside it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.86,
     "parts": [
@@ -224,18 +224,17 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Guides an agent through launching, inspecting, tapping, typing, scrolling and debugging native, React Native, Expo or Flutter apps on an Android emulator with the separately installed agent-device tool, then closing the emulator according to who started it.",
+    "text": "Drives an Android emulator through the agent-device CLI to launch apps, inspect live UI, tap, type, scroll, validate code changes and collect failure evidence. The owner installs the CLI separately.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "17b60262deac4a8ec1423669e6fb983b6ecd87a1f133409df914b1e6da6088b9",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a5d69c5cfdcbd14dc311e7f6d3e21151cbfefbcf",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "ebfc8cb5f62a8da0c18804057b72d94b57748047",
   "instructionHash": "501a04de963b8d9a22acb9ef11c20985acbee2103bb91fb2628597402b8fb7a2",
   "kind": "skill",
   "frontmatterFields": [
@@ -314,7 +313,7 @@
   "copyFrom": {
     "repository": "callstack/agent-device",
     "path": "skills/android-emulator",
-    "commit": "a5d69c5cfdcbd14dc311e7f6d3e21151cbfefbcf"
+    "commit": "ebfc8cb5f62a8da0c18804057b72d94b57748047"
   },
   "flagLines": [
     {
@@ -325,27 +324,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening steps state clearly when to launch an app, inspect UI, validate a change or collect failure evidence on an emulator."
+        "reason": "The description and body list concrete triggers such as launching an app, inspecting its UI, validating a change and reproducing a workflow."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It gives an ordered open, snapshot and close sequence, but the middle of the workflow is left to the agent and the help topics."
+        "answer": "yes",
+        "reason": "It gives an ordered procedure, from opening the app with an explicit platform to running close and when to read the help topics."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It shows concrete command lines for opening an app and for the help topics, but no worked end-to-end session."
+        "answer": "yes",
+        "reason": "It includes runnable bash commands for opening an app, reading help topics and closing the emulator."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits clearly, including user-owned installation, no autonomous upgrades, daemon policy denials and the rule that plain close leaves externally started emulators running."
+        "reason": "It states that installation is user-owned, forbids unattended npx installs, and explains when close leaves or stops an emulator and when the daemon policy denies shutdown."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only shell access to the agent-device command, and it forbids autonomous installs and substitute package runners, which keeps access to what the task requires."
+        "answer": "partly",
+        "reason": "Its commands fit the device task, but the shutdown and close options can stop an emulator, a broader reach than some users may expect."
       }
     }
   },

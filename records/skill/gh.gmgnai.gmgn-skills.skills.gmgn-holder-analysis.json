@@ -35,8 +35,8 @@
     }
   ],
   "signals": {
-    "stars": 780,
-    "starTrend": 0.02,
+    "stars": 790,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 160,
     "sentiment": 0.5,
@@ -71,14 +71,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds on-chain token holder analysis from GMGN data, which none of the plugin's session, review, pull request, or repository maintenance capabilities cover."
+    "reason": "It adds on-chain token holder analysis through a separate CLI tool, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 74.33,
+    "total": 74.35,
     "parts": [
       {
         "signal": "installs",
@@ -87,7 +87,7 @@
       },
       {
         "signal": "stars",
-        "points": 6.26,
+        "points": 6.28,
         "max": 10
       },
       {
@@ -212,13 +212,13 @@
     "github"
   ],
   "summary": {
-    "text": "Analyzes a token's holder structure on Solana and EVM chains through gmgn-cli and a Python script. It reports chip distribution, entry cost, whale and risk wallet behavior, and gives a rating based only on token structure.",
+    "text": "Analyzes a token's holder structure on a given chain through the gmgn-cli tool, covering chip distribution, entry cost, whale and insider wallets, risky wallets and an AI rating based on token structure. It runs a Python script and prints the full report.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "0d95e38ebcc9148e9ba963f50bf127da9d0584d0a0d2c8f2439e8f6a5cbd6917",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a7aa99cc826962d833114aaa4a109772a9f070e6",
   "instructionHash": "e53c9c41d47ac7aa64d016e3bf1d71053f9ebdefc35461f1e2926c6d0326775b",
   "kind": "skill",
@@ -275,27 +275,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and trigger phrases state clearly when to run the analysis, such as holder, chip, or holding questions."
+        "reason": "The skill file states clearly that it applies when the user asks about holder analysis, chip structure or who holds a token."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives an ordered procedure covering config check, chain and address extraction, script run, and verbatim output."
+        "reason": "It gives a numbered configuration check, a run command with placeholders and an output rule for the printed report."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows a placeholder command and the chain and language options but no worked example of the output."
+        "reason": "It shows the run command format and a short Python function, but no worked example of the printed output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it documents float floors, no-data banners, unindexed buy counts, and the handling of the token's own contract address."
+        "reason": "It names its limits in detail, including float floors, no-data banners, degenerate float cases and the zero-cost caveat."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it confines itself to gmgn-cli and one local script and forbids curl, web fetching, and passing API keys as arguments."
+        "answer": "partly",
+        "reason": "It needs shell commands, a Python script and the gmgn-cli tool, and it asks the owner to run a key setup step themselves."
       }
     }
   },

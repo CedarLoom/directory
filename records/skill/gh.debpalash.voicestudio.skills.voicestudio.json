@@ -12,14 +12,14 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T07:49:55Z",
+    "pushedAt": "2026-12-18T12:52:39Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.6.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "a9855fc026b9344b87f33d2ed39dc3a520329451"
+    "headSha": "07019e86eaafb1e237281638906345c0bb77765b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/4178343?u=c3dadd2ebe429c753e2557c2c5c6dfcdb912969e&v=4",
   "itemLastCommit": "2026-10-11",
@@ -56,7 +56,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5400,
+    "installs": 5500,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -86,18 +86,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds local speech generation, transcription and dubbing against a separate audio backend, which the CedarLoom capabilities do not cover."
+    "reason": "Adds speech generation, transcription and dubbing through a separate local audio backend, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 88.24,
+    "total": 88.27,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.24,
+        "points": 5.27,
         "max": 10
       },
       {
@@ -198,18 +198,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Lets an agent use a running VoiceStudio backend to generate speech with saved or designed voices, transcribe audio, and run dubbing or narration jobs through its REST API or MCP server.",
+    "text": "Generates local speech with saved or designed voices, transcribes audio, and runs dubbing or narration jobs through the VoiceStudio backend REST API or MCP server.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "d57b8a9f4efe0b041c3d0216ead8d055ad6602f04b47ca939cc9995fc05482e5",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a9855fc026b9344b87f33d2ed39dc3a520329451",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "07019e86eaafb1e237281638906345c0bb77765b",
   "instructionHash": "586fab502fff11f379c61043b29fd037c6d112b503cb01dc4ed8259d06409576",
   "kind": "skill",
   "frontmatterFields": [
@@ -288,7 +287,33 @@
   "copyFrom": {
     "repository": "debpalash/voicestudio",
     "path": "skills/voicestudio",
-    "commit": "a9855fc026b9344b87f33d2ed39dc3a520329451"
+    "commit": "07019e86eaafb1e237281638906345c0bb77765b"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states plainly to use it when the user wants VoiceStudio audio work or an agent or automation connection."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered connection procedure and stepwise flows for generation, transcription and long-running jobs."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a sample speech request in JSON and curl commands for speech generation and transcription."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names missing models, authentication failures, unsupported capabilities, offline caveats and the rule against reporting unfinished output as complete."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It mostly uses curl, but it also allows launching the app and running install and development commands, which is wider than API calls alone need."
+      }
+    }
+  }
 }

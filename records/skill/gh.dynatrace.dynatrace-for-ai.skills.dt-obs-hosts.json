@@ -78,12 +78,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Dynatrace host and process query knowledge that none of the listed capabilities provides, though it could support the watcher or maintenance passes."
+    "reason": "It covers Dynatrace telemetry queries for host data, which the plugin's session, delivery and repository capabilities do not touch, though its host monitoring fits beside the plugin's watcher and maintenance work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -193,13 +193,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides queries on Dynatrace host and process metrics, such as CPU, memory, disk, network, containers and listening ports, for infrastructure health, inventory and cost reporting.",
+    "text": "Guides Dynatrace queries for host and process metrics such as CPU, memory, disk, network, containers and inventory, with alert thresholds and cost attribution for infrastructure analysis.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "31e213e4a94d8b7f5b019b2ac4c7442a23470d4a2fdc5d35bd69c0c7be8e3652",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "9d989322e1a9e9d84535322335b9a751ca3bfdee",
   "instructionHash": "b6c9cb28675e2026dcb6147f42147d64a392c378916a4398ede8cb333cb648f5",
   "kind": "skill",
@@ -244,27 +244,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists clear use cases and trigger phrases, and it names other skills for queries it does not cover."
+        "reason": "It lists concrete use cases and trigger phrases and names which neighbouring skills to use instead."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives query workflows for discovery, utilization, process and port analysis, but no step-by-step procedure for a task."
+        "reason": "It gives query workflows in order, but they are reference lookups rather than a full procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes several working query examples for hosts, processes, ports, containers and cost attribution."
+        "reason": "Each workflow includes a working DQL query example for the stated task."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names exclusions such as product documentation and Kubernetes workloads, but states no risks or data limits."
+        "reason": "It sets alert thresholds and notes that container image data is missing, but it does not cover query cost or data retention limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The visible text requests no tool access beyond running read queries for its task."
+        "reason": "The text asks for no tool access beyond running telemetry queries for the stated analysis tasks."
       }
     }
   }

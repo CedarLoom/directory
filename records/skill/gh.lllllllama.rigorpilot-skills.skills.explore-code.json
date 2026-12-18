@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 470,
-    "starTrend": -0.13,
+    "starTrend": -0.12,
     "starsGained30d": 0,
     "adoption": 23,
     "sentiment": 0.5,
@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds isolated experimental model code changes beside CedarLoom, whose worktrees serve issue workers rather than research experiments."
+    "reason": "CedarLoom's worker worktrees and diff reviews overlap in part, but this skill adds research-specific candidate code changes with migration-focused outputs beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.25,
     "parts": [
@@ -212,13 +212,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Applies exploratory code changes in deep learning repositories on an isolated branch or worktree, such as module transplants, backbone adaptation or adapter layers, with rollback notes and candidate-only change records.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Guides exploratory code changes on an isolated branch or worktree, such as module transplants, backbone adaptation or LoRA layers, and records them as rollback-aware candidates rather than conclusions.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "89035ecb86bef757d1eac10a17c58184263bf742b73aedf79a01c2bfdf05baf0",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "47036640f38e06095a97fa35ffefb699df76288b",
   "instructionHash": "f390748a7a788f84ea739672d7085d24bb6b6b93501dc4d677cb1cb252a3e046",
   "kind": "skill",
@@ -261,28 +261,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "Its apply and do not apply lists require explicit approval for exploratory work and exclude baselines and debugging."
+        "reason": "The skill states clearly when to apply it and when not to, with explicit authorization required for exploratory changes."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It states boundaries and outputs but gives no ordered procedure."
+        "reason": "It names output files and helper scripts and describes a recording flow, but gives no step-by-step procedure for making the changes."
       },
       "examples": {
         "answer": "no",
-        "reason": "No examples are given."
+        "reason": "The text includes no worked examples of a candidate change, its records or its rollback."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It requires isolation from the baseline and rollback notes, and treats results as candidates only."
+        "reason": "It names exclusions, keeps work isolated from the baseline and states that results remain candidates, not confirmed contributions."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It edits code on an isolated branch and may hand off runs to other skills."
+        "answer": "partly",
+        "reason": "Writing code on a branch and running helper scripts is implied as needed for the task, but the text does not state which tools it may use or restrict."
       }
     }
   },

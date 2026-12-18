@@ -52,7 +52,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -65,18 +65,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It covers Convex data seeding, a topic none of the plugin's capabilities address, though it shares the idea of a repeatable setup step with repository setup."
+    "reason": "It adds Convex database seeding, which none of the listed capabilities cover, though its idempotent seeding rule echoes the repository setup and maintenance work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 60.54,
+    "total": 60.56,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -206,13 +206,13 @@
     "github"
   ],
   "summary": {
-    "text": "Seeds or imports sample and bulk data into a Convex database, using a repeatable internal mutation or the import command while matching the schema and checking row counts.",
+    "text": "Seeds or imports sample data into a Convex database, using a re-runnable internal mutation or a bulk import, then checks the row counts.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "e1c65712f97708b69da955bdf64f21e69c22b9698b0d93e389ae95aa0559c7f7",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "642fcfb65baeb170838305f2d0128df8d13dd1064415be3ce34ac877f199be88",
   "kind": "skill",
@@ -262,27 +262,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "The description says what it does, seed or import data, but gives no situations that call for it."
+        "reason": "The description names the task of seeding or importing data but does not say when to choose it over other Convex work."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered workflow covers fixtures, bulk import, idempotence and verifying row counts."
+        "reason": "The workflow gives numbered steps from writing a seed function through making it idempotent to verifying row counts."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no sample code, commands with sample data or worked cases."
+        "reason": "The skill gives no sample code or example runs beyond the names of the commands."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It warns against seeding secrets or personal data into a shared deployment, but names no other limits."
+        "reason": "The rules warn against seeding secrets or personal data into a shared deployment but name no other limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only runs Convex commands for seeding and importing, which the task requires."
+        "reason": "It only uses the Convex run and import commands, which match the seeding task."
       }
     }
   },

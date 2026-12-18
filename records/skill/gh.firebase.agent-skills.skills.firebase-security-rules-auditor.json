@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:53:47Z",
+    "pushedAt": "2026-12-17T20:28:41Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "2b37ae267308d9d608b61ee04de775442c6e6560"
+    "headSha": "6bacac67107360520b53232f54c1cd44e373a813"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1335026?v=4",
   "itemLastCommit": "2026-12-02",
@@ -65,12 +65,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the audit step with the capability that audits instructions, docs and code, but targets only Firebase rule files and scores them against a fixed checklist."
+    "reason": "Like CedarLoom's code audits, it reviews code for risks and ranks findings by severity, but it applies only to Firebase rules."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -207,14 +207,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Audits Firebase Firestore and Cloud Storage security rules for privilege escalation, role bypasses, create versus update gaps, resource exhaustion and type checks, then scores them on a one to five scale.",
+    "text": "Audits Firebase Firestore and Cloud Storage security rules for privilege escalation, role bypasses, create versus update gaps, type checks, size limits and ownership checks, then scores each finding from 1 to 5.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "020f1ff1dce9ad6fb0dc1fca36341545d4f249117648abbbf520b82fffd36a76",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "2b37ae267308d9d608b61ee04de775442c6e6560",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "6bacac67107360520b53232f54c1cd44e373a813",
   "instructionHash": "98ae70bc63cc190bb9e8c2e6cea5dfd91e0e521d96290008ddb720da88d29007",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,9 +264,35 @@
   "copyFrom": {
     "repository": "firebase/agent-skills",
     "path": "skills/firebase-security-rules-auditor",
-    "commit": "2b37ae267308d9d608b61ee04de775442c6e6560"
+    "commit": "6bacac67107360520b53232f54c1cd44e373a813"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly that it applies when auditing or reviewing rules and lists the Firebase areas it does not cover."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives a checklist and scoring scale to apply in order, but no explicit step-by-step procedure."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It shows only an empty JSON output template and no worked example of a rule or finding."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names excluded Firebase areas and an admin email exemption, but says nothing about the limits of its own findings."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for web fetching to read documentation, which goes beyond the audit itself, though it is related to the task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 43000,
+    "stars": 44000,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 5800,
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a game design analysis skill beside the plugin's coding workflow rules, covering balance data rather than code review or repository setup."
+    "reason": "it covers game balance analysis, while the listed capabilities cover session rules, change reviews and repository watching."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 79.34,
     "parts": [
@@ -194,13 +194,13 @@
     "github"
   ],
   "summary": {
-    "text": "Checks game balance in data files and design documents for outliers, broken progressions, degenerate strategies and economy imbalances, then reports a health verdict and offers fixes.",
+    "text": "Checks game balance by comparing data files and design targets for outliers, degenerate strategies, progression gaps and economy loops, then offers to fix the issues or save a report. It reports NOT ASSESSED when the inputs are missing.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "3233e61b86ce7a69583c763b96c93ca907da3f33af2601778fb06c4c8073aca1",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
   "instructionHash": "757ec3378a51997576f18abc93fe025710609b1e984f98b8b6518c02b644bad6",
   "kind": "skill",
@@ -264,27 +264,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and argument hint name the trigger phrase and the system or data file to check."
+        "reason": "the description and argument hint state that it runs when asked to check game balance or given a system or data file."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill sets out six phases from identifying the domain through reading data, analysis, report output and fix cycle."
+        "reason": "it sets out six phases from identifying the domain through reading data and design targets to analysis, reporting and a fix or save choice."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "the report layout is shown as a template with headings and tables, but no worked example with real values is given."
+        "answer": "no",
+        "reason": "the shown text includes no worked example of an input, a finding or a report."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it requires an explicit NOT ASSESSED verdict when inputs are missing and says a value with no stated target is not judged."
+        "reason": "it requires FOUND or ABSENT checks on inputs and reports NOT ASSESSED rather than guessing when targets or data are missing."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it uses Read, Glob, Grep and AskUserQuestion, with Write for saving the report and a narrow helper script for reading config."
+        "reason": "it reads and searches files, writes only when the owner chooses to save a report, and uses Bash only for the config helper."
       }
     }
   }

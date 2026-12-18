@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:54:08Z",
+    "pushedAt": "2026-12-18T15:28:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.5.18",
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It covers a legacy remote Bazel build and simulator install path that the plugin's build flow does not, and it points other Bazel work to a separate skill."
+    "reason": "It adds remote Xcode builds, simulator installs and asset uploads, which none of the plugin's capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -220,13 +220,13 @@
     "github"
   ],
   "summary": {
-    "text": "Legacy skill for building a Bazel iOS app through lim xcode rbe on a remote Xcode sandbox and installing it on an attached remote iOS simulator.",
+    "text": "Legacy skill that builds a Bazel iOS app remotely with lim xcode rbe on a Limrun Xcode sandbox, then installs it on an attached remote iOS simulator.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "7640d6846cfb44af847da6bc8bd15ee6e272258241e3b70ed6138efe8363e999",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757",
   "sinceLastRating": {
     "commit": "dd6586e5ca8464d65082b776a78050e901f96195",
@@ -314,27 +314,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies only to workspaces already on lim xcode rbe, or when the user asks, and names the skill to use otherwise."
+        "reason": "the skill says to use it only for workspaces already on lim xcode rbe or on explicit request, and names the replacement skill otherwise."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered build procedure from the workspace root, followed by the simulator attach and upload steps."
+        "reason": "it gives numbered build steps and a separate procedure for attaching and running a simulator."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete bazelisk and lim command lines for building, attaching a simulator and uploading."
+        "reason": "it shows the exact build command, simulator attach commands and upload commands."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names gotchas such as the digest flag, cache hits masking remote execution and the missing local ipa file."
+        "reason": "it names gotchas such as the digest function flag, the missing local ipa file and the one-app-per-invocation rule."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs lim commands and can read a key from the environment and send feedback reports, which go beyond the build task itself."
+        "reason": "it needs shell and CLI access plus instance permissions for tunnels and uploads, which goes beyond what a plain build needs."
       }
     }
   },

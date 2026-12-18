@@ -55,7 +55,7 @@
     "stepCount": 14,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3400,
+    "installs": 3700,
     "testsShipped": false,
     "readMinutes": 10,
     "toolClasses": 0
@@ -63,20 +63,20 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It installs and wires up the external bmad-loop tool that drives the dev loop, which goes beyond the general repository setup capability."
+    "reason": "Shares the repository setup role of writing agent config, policy templates and gitignore entries, and it installs the same orchestrator tool that drives the loop."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 79.27,
+    "total": 79.38,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.63,
+        "points": 4.74,
         "max": 10
       },
       {
@@ -177,17 +177,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Sets up or upgrades the bmad-loop orchestrator tool in a project, runs its init to add hooks, bundled skills and a policy file, and refreshes the module's help entries.",
+    "text": "Sets up the BMad Loop module in a project by installing or upgrading its Python orchestrator tool, running the tool's init and validate steps, and refreshing the module's help entries.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "1a3f2c231d1ebde0f275591485bc111d097a7121ab34dae02a093c4b2e15e0fa",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "1bb0c431bc7ce9d629a757ec05f52d44dc3cb29c",
   "instructionHash": "81d594490341edf0a2a2eb8ff15905929dfc795e22b6a45099d277916ab79986",
   "kind": "skill",
@@ -294,5 +293,31 @@
     "path": "skills/bmad-loop-setup",
     "commit": "1bb0c431bc7ce9d629a757ec05f52d44dc3cb29c"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and activation section name the trigger phrases and explain when it runs as a fresh install or an upgrade."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered activation, tool install or upgrade, and bootstrap steps with the exact commands to run."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows the commands and sample status messages, but it has no full worked example from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names skip conditions, warns about a shadowing install, and says help entries appear only after the BMAD installer runs."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell and package install rights plus writes under the BMAD folder, which fits setup but is broader than a read-only task."
+      }
+    }
+  }
 }

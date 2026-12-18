@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-10-02",
@@ -57,7 +57,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 910000,
+    "installs": 920000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Azure deployment execution with prerequisite gates and error recovery, which the listed capabilities do not cover beside their own build, review and release flow."
+    "reason": "It adds Azure deployment execution, which none of the listed capabilities cover, though it expects the azure-prepare and azure-validate steps to run first."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -213,14 +213,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Runs Azure deployments such as azd up, azd deploy, terraform apply and az deployment for an app that is already prepared and validated, with error recovery and checks before and after. It does not create new applications or infrastructure code.",
+    "text": "Runs Azure deployments for already prepared applications using azd up, azd deploy, terraform apply and az deployment commands, with error recovery and checks that the plan is validated first. It does not create new applications.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "47827ed4c902eff702be7e362010cc7ed28ce9c0047d099eab66a86b3f472fb1",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "5f2aa29b180805553bc8fbd50e00590e8b8ee575d588530404465fdef70784e5",
   "kind": "skill",
   "frontmatterFields": [
@@ -276,32 +276,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-deploy",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states when to use the skill and names the cases to hand to another skill instead."
+        "reason": "the skill names clear trigger phrases and says when to use azure-prepare instead."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered table walks through plan check, pre-deploy checklist, recipe loading, execution, verification and reporting."
+        "reason": "a numbered table lists the checks, the deploy step, error handling and verification in order."
       },
       "examples": {
         "answer": "partly",
-        "reason": "Trigger phrases such as run azd up and go live show usage, but no worked example of a full deployment is included."
+        "reason": "it gives trigger phrases and command names but no worked example of a full deployment."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It sets prerequisites, forbids manual status changes, requires asking the owner before destructive actions and limits its scope to execution."
+        "reason": "it names its prerequisites, forbids setting the plan status by hand and excludes creating applications."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The deployment commands and MCP tools fit the task, but subscription listing and role queries reach beyond what deployment strictly needs."
+        "reason": "it needs shell deployment commands plus subscription and role listing, which fits the task but is broad."
       }
     }
   },

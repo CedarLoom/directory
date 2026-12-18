@@ -56,7 +56,7 @@
     "stepCount": 17,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 8700,
+    "installs": 8800,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds keyword research and page mapping for SEO, which none of the listed capabilities cover, though it reuses project context and report delivery like the setup and audit flows."
+    "reason": "It shares with the watcher only the habit of asking before applying changes, since keyword mapping for SEO is outside its development scope."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 77.83,
+    "total": 77.85,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.87,
+        "points": 5.89,
         "max": 10
       },
       {
@@ -190,16 +190,17 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Clusters keywords by search intent and maps each cluster to an existing or proposed page, using project context, Search Console data and SERP checks. It produces a report with a cluster map, page briefs and cannibalization risks.",
+    "text": "Groups search keywords into page-level clusters by intent and maps each cluster to an existing or proposed page, using project context, Search Console data and SERP checks. It delivers the result as a report and asks before applying tags.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "508cdab45a23a03abed40b8ba71fc540f371aaad76e8358fa482ebfd44a3d013",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246",
   "instructionHash": "5736b86fff8968f89f8f9e10493d8a12b4baff9a1d21eaf4266be6a1c4c0d826",
   "kind": "skill",
@@ -249,27 +250,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill names its trigger inputs, a keyword list, saved tag, seed topic or target domain, and says which tool to start from."
+        "reason": "it states its required inputs and names the cases for saved keywords, seed topics and target domains."
       },
       "steps": {
         "answer": "yes",
-        "reason": "a numbered workflow runs from gathering candidate keywords through SERP checks and cluster assignment to a cannibalization review and a confirmation before tags are saved."
+        "reason": "it gives a numbered workflow from gathering keywords through clustering, SERP checks, page assignment and tagging."
       },
       "examples": {
-        "answer": "no",
-        "reason": "the text gives no sample inputs, sample clusters or sample report output to follow."
+        "answer": "partly",
+        "reason": "it describes the report layout and a title pattern but gives no worked example of inputs or output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "the guardrails cover small keyword sets, reliance on lexical similarity, unconfirmed tag changes and proposed labels when no URL data is supplied."
+        "reason": "its guardrails cover small keyword sets, reliance on SERP intent over word similarity, tag replacement and missing URL data."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it uses many OpenSEO tools including writes to project context and tags, though tag saves wait for user confirmation and the write-back stays within the project."
+        "reason": "it uses several read tools and some write tools such as saving tags and updating project context, though the write steps match its mapping task."
       }
     }
   }

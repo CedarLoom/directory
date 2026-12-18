@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:19:33Z",
+    "pushedAt": "2026-12-18T11:21:32Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "28fe93318e5017f51b8e867afd8236745be93db5"
@@ -53,7 +53,7 @@
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1300,
+    "installs": 1400,
     "testsShipped": false,
     "readMinutes": 17,
     "toolClasses": 0
@@ -72,18 +72,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the capability of reading changelogs and reporting what a dependency upgrade must handle, but it is limited to Sanity Studio packages."
+    "reason": "It shares the reading of dependency changelogs and reporting what a repository must handle, narrowed to one Sanity Studio upgrade path."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 73.75,
+    "total": 73.84,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.37,
+        "points": 3.46,
         "max": 10
       },
       {
@@ -187,13 +187,13 @@
     "github"
   ],
   "summary": {
-    "text": "Produces a tailored upgrade plan for a Sanity Studio by inspecting installed versions, config and source, then reporting only the breaking changes that apply to the repository. Covers version 3 and later; version 2 projects are identified and redirected.",
+    "text": "Plans an upgrade of a Sanity Studio by reading the repository's installed versions, config and source, and reports only the breaking changes that apply, for Studio v3 and later. It does not edit files, and it stops at v2 projects.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "5b88b5341476ce7d6533a366b517c30d0008c63d9014fc3b2e222cff632dd90c",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "28fe93318e5017f51b8e867afd8236745be93db5",
   "instructionHash": "95113435430568660e0f46067211735f7d1e90fa2d3392f757c07436b5620e73",
   "kind": "skill",
@@ -244,27 +244,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names trigger phrases and a clear list of cases where it applies, plus cases where it must not load."
+        "reason": "The text lists specific trigger phrases and says when to load it, and also says when not to load it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered procedure starting with ground truth and a version floor check, with reference files for each step."
+        "reason": "It gives a numbered procedure with a detection step, a version floor check and reference files for each stage."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It lists many trigger phrases as sample requests, but the visible text has no worked example of a finished plan."
+        "reason": "It gives trigger phrases as examples of requests, but the shown text includes no worked plan or sample output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states its scope, a hard stop for version 2 projects, and rules that forbid writing to the repository and guessing versions."
+        "reason": "It names its hard stop for v2, its read-only rule, its verification rules and its handling of unverifiable versions."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs network reads and read-only shell commands, and it explicitly forbids editing files, installing packages or changing the lockfile."
+        "reason": "It needs only file reads, read-only shell commands and registry lookups, and it forbids installs and edits inside the repository."
       }
     }
   }

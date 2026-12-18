@@ -14,7 +14,7 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T17:29:03Z",
+    "pushedAt": "2026-12-17T21:38:31Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "c82f95bc9d46711013adb11f692bcd915f559ce0"
@@ -37,10 +37,10 @@
   ],
   "signals": {
     "stars": 210000,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 24000,
-    "sentiment": 0.3,
+    "adoption": 25000,
+    "sentiment": 0.4,
     "release": false,
     "nameValid": true,
     "descriptionLength": 950,
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds spreadsheet-specific rules for formulas, recalculation and openpyxl pitfalls, which CedarLoom's session rules, risk classes and build flow do not cover."
+    "reason": "Adds spreadsheet file handling that the CedarLoom plugin does not cover, while its review and build flow could check the workbooks it produces."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -212,13 +212,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Creates, edits, reads and analyses spreadsheet files such as xlsx, xlsm, csv and tsv, using openpyxl and pandas, with formula recalculation, error checks and guidance on common pitfalls.",
+    "text": "Guides an agent through creating, editing, reading, cleaning and converting spreadsheet files such as xlsx, xlsm, csv and tsv, using openpyxl and pandas, with a LibreOffice recalculation check for formulas. It applies when a spreadsheet is the main input or output.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "7c06c207120ac86168e977afb6c60478e75e91282cce0aa13c541be651947799",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
   "instructionHash": "2fecb84f1a3c660058247a016d43a3ca2b5beb5d7ee6710f6ec83905dc600781",
   "kind": "skill",
@@ -324,27 +324,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states clear trigger conditions for spreadsheet tasks and names deliverables that should not trigger it."
+        "reason": "The description states clearly when to trigger the skill, gives example phrasings and lists the deliverables it should not handle."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a tool table, a required recalculation command and a sequence for checking formulas before building a grid."
+        "reason": "It gives a tool choice table, a mandatory recalculation procedure and a numbered set of requirements to follow for each output."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a few short formula and citation examples, but no complete worked task."
+        "reason": "It includes formula snippets, a citation format and a legend example, but no complete worked task from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names many limits, including unsupported functions, formulas that stay uncomputed, dropped drawings and macro loss."
+        "reason": "It names unsupported functions, data loss on save, macro handling and cases where the recalculation result can still be wrong."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs bundled scripts and may install missing Python packages, which goes beyond reading files but fits the spreadsheet task."
+        "reason": "It runs bundled scripts and may install missing packages, which the spreadsheet task needs, though the install step is broader than reading and writing files."
       }
     }
   },

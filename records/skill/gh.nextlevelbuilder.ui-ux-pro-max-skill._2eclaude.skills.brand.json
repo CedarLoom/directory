@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T04:04:59Z",
+    "pushedAt": "2026-12-18T16:04:35Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.15.0",
       "date": "2026-08-13"
     },
     "archived": false,
-    "headSha": "b8120d26abb98dd435d8fdc47f780e44475b357b"
+    "headSha": "babcba7506f82f64221d38b2899698dcd046bced"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/246974152?v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-18",
   "popularity": [
     {
       "signal": "stars",
@@ -39,7 +39,7 @@
     }
   ],
   "signals": {
-    "stars": 160000,
+    "stars": 170000,
     "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 17000,
@@ -57,9 +57,9 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 70000,
+    "installs": 71000,
     "testsShipped": false,
-    "readMinutes": 72,
+    "readMinutes": 71,
     "toolClasses": 0
   },
   "flags": [
@@ -89,18 +89,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds brand identity and design token tooling beside the session rules, change review and repository setup capabilities."
+    "reason": "It adds brand voice, design token sync and asset and color checks that none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 84.62,
+    "total": 84.64,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.62,
+        "points": 8.64,
         "max": 10
       },
       {
@@ -231,26 +231,27 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Provides brand voice, visual identity, messaging and asset guidance for consistent branded content. It syncs a brand guidelines document into design token files and checks assets and colors against the palette.",
+    "text": "Brand skill that defines brand voice, visual identity and messaging, syncs brand guidelines into design tokens, and checks assets and colors against the palette.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f629b8848aa416510d95f9c6bfaf2dcdb41fab54380769107f03a8617dd79c5a",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "b8120d26abb98dd435d8fdc47f780e44475b357b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "babcba7506f82f64221d38b2899698dcd046bced",
   "sinceLastRating": {
-    "commit": "0bf07719b412086693192540fadcb6a25da4cea3",
+    "commit": "b8120d26abb98dd435d8fdc47f780e44475b357b",
+    "newAuthors": 1,
     "files": [
       {
-        "path": "scripts/validate-asset.cjs",
+        "path": "scripts/sync-brand-to-tokens.cjs",
         "added": 4,
-        "removed": 2,
+        "removed": 12,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "c2cd1ac60d167ecc210d867f6311e2b698d1ebad9894415b44b5b38bd7ac9d97",
+  "instructionHash": "f147897caccd10d628ea9661f0c17a44c918d78e054e8708f07183bb68329072",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -260,7 +261,7 @@
   ],
   "bodyLines": 100,
   "words": 489,
-  "scriptLines": 1374,
+  "scriptLines": 1368,
   "instructions": {
     "counts": {
       "command": 7,
@@ -312,12 +313,12 @@
       {
         "type": "file-write",
         "path": "scripts/sync-brand-to-tokens.cjs",
-        "line": 392
+        "line": 384
       },
       {
         "type": "file-write",
         "path": "scripts/sync-brand-to-tokens.cjs",
-        "line": 393
+        "line": 385
       }
     ]
   },
@@ -340,32 +341,32 @@
   "copyFrom": {
     "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
     "path": ".claude/skills/brand",
-    "commit": "b8120d26abb98dd435d8fdc47f780e44475b357b"
+    "commit": "babcba7506f82f64221d38b2899698dcd046bced"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists its use cases and its description says when to activate it."
+        "reason": "The skill file lists its use cases and names the triggers for branded content, tone of voice and style guides."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Quick Start and Brand Sync Workflow give numbered commands to run in a fixed order."
+        "reason": "A numbered sync workflow edits the guidelines, syncs them to design tokens and verifies the result."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "Bash command examples show how to run each script with its options."
+        "answer": "partly",
+        "reason": "It gives command lines for the scripts but no worked example of input and output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that the sync stops on existing token files and needs a forced re-run, but it names no other limits."
+        "reason": "It warns when existing token files are detected and requires a force flag to replace them, but names no other limits."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "Running its Node scripts and writing project files needs shell and file access that matches the task."
+        "answer": "partly",
+        "reason": "It runs local scripts and reads and writes project brand files, but it declares no tool list, so the access it needs is not stated."
       }
     }
   },

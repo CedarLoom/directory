@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T04:35:02Z",
+    "pushedAt": "2026-12-18T16:43:00Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v3.2.9",
       "date": "2026-12-08"
     },
     "archived": false,
-    "headSha": "6c75c9c64d93325548f2c2affa98aa404bceba37"
+    "headSha": "d2fc26449ee511a2aa83912621902193a0d64e17"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/86160567?v=4",
   "itemLastCommit": "2026-08-13",
@@ -56,7 +56,7 @@
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5100,
+    "installs": 5200,
     "testsShipped": false,
     "readMinutes": 18,
     "toolClasses": 0
@@ -72,20 +72,20 @@
     "reactjs"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "complements; Adds migration guidance for a single UI library, which is a separate purpose from the plugin's workflow, risk and repository management capabilities, though it could run inside its build flow."
+    "reason": "It adds a library-specific migration workflow beside the listed audit and maintenance passes, sharing only the habit of checking code against current documentation."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 76.15,
+    "total": 76.17,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.17,
+        "points": 5.19,
         "max": 10
       },
       {
@@ -186,17 +186,18 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "HeroUI v2 to v3 migration guide that helps agents upgrade React apps by fetching migration docs, component guides and styling and hooks guides. It covers full and incremental strategies, one of the sets that the reader should follow.",
+    "text": "Guides an agent through migrating a React app from HeroUI v2 to v3, covering compound components, removed providers, onPress handlers, styling and hook changes, with the migration docs fetched by bundled scripts.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "986bc32be9e1ff5e6aed568d290f33b88c09b750cb4c88991694c6d53cb5a938",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "6c75c9c64d93325548f2c2affa98aa404bceba37",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "d2fc26449ee511a2aa83912621902193a0d64e17",
   "instructionHash": "c5c00b4c4e6e98e2a6e93cf972ad6db51637c6676b7fdf0e5e3543a50ebd6779",
   "kind": "skill",
   "frontmatterFields": [
@@ -311,32 +312,32 @@
   "copyFrom": {
     "repository": "heroui-inc/heroui",
     "path": "skills/heroui-migration",
-    "commit": "6c75c9c64d93325548f2c2affa98aa404bceba37"
+    "commit": "d2fc26449ee511a2aa83912621902193a0d64e17"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states it is for migrating HeroUI v2 apps to v3, upgrading components or accessing migration docs."
+        "reason": "The skill states it applies when migrating HeroUI v2 apps to v3, upgrading components or accessing migration documentation."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered migration workflow summary and fetch commands in order."
+        "reason": "It gives an ordered migration workflow, from creating a branch and analyzing imports through fetching guides, switching dependencies and applying styling updates."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes script invocations and a JSON MCP configuration example."
+        "answer": "partly",
+        "reason": "It shows script commands and an MCP configuration snippet, but it gives no before and after code examples of migrated components."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes v2 patterns break and that placeholder URLs must not be fetched, but names no clear limits on scope or risk."
+        "reason": "It notes the preview status, the staging docs branch and the breaking changes, but it does not clearly state what the skill cannot cover."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks for shell script execution, network fetches and an MCP server, which go beyond pure reading, though they fit the migration task."
+        "reason": "It runs local scripts, fetches remote docs and points to an MCP server, which goes beyond reading the project and is broader than a pure migration guide needs."
       }
     }
   }

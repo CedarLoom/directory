@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds carbon footprint report cards that none of the listed capabilities cover, running beside the rules, workflow and watcher features."
+    "reason": "It reports carbon footprint figures for sessions, a topic none of the listed capabilities cover, and only adds a card export beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 61.76,
     "parts": [
@@ -230,13 +230,13 @@
     "github"
   ],
   "summary": {
-    "text": "Generates shareable PNG report cards of the carbon footprint of your Claude Code sessions. It saves the cards to a folder and opens that folder, falling back to an HTML page when no browser can draw the PNGs.",
+    "text": "Generates shareable PNG report cards of the carbon footprint of your Claude Code sessions, using a headless browser on the machine, then opens the export folder for you.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "be87694a675f759e9d0955a0a0f8a01f7c2714bfddcdb3a1a8adecd4d728a24d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8181431c1311a9bd839eb45ddea284821bf7e3a3",
   "instructionHash": "dba9adac696200969896cd2c487f7a590435099c0b3a334b47c4d226948f730c",
   "kind": "skill",
@@ -501,27 +501,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "The text says what the cards show but gives no explicit trigger for when to run the skill."
+        "reason": "The description says it makes report cards, but the body gives no explicit trigger conditions for when to run it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It runs one bash script and then relays the printed lines in a defined order."
+        "reason": "It runs a bash script, presents the exported paths, relays notes and explains the fallback when no browser can draw the PNGs."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no worked example of the output beyond the script itself."
+        "reason": "The skill includes no example inputs, outputs or sample conversations beyond the script itself."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, such as no PNG when no browser can draw the cards and the note on cache-read token counts."
+        "reason": "It covers the case with no browser, the January period note and the Windows path handling, so its edge cases are named."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs bash and reads the settings and plugin folders for the report, but it also opens the file manager, which goes beyond reporting."
+        "reason": "It runs a bash script that reads the settings file, may launch a browser and opens a file manager, which goes beyond reporting alone."
       }
     }
   },

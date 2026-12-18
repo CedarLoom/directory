@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:44:15Z",
+    "pushedAt": "2026-12-18T18:36:08Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.22.5",
-      "date": "2026-12-16"
+      "tag": "v0.22.6",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "a5d69c5cfdcbd14dc311e7f6d3e21151cbfefbcf"
+    "headSha": "ebfc8cb5f62a8da0c18804057b72d94b57748047"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/42239399?v=4",
   "itemLastCommit": "2026-12-10",
@@ -41,7 +41,7 @@
     "stars": 5800,
     "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 460,
+    "adoption": 470,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
@@ -86,12 +86,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds live simulator control and UI inspection that the plugin lacks, while its build and review flow could call it to check runtime behavior."
+    "reason": "Adds simulator driving for checking app changes, which CedarLoom's build and review flow does not cover, while CedarLoom itself does not control devices."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 73.01,
     "parts": [
@@ -224,18 +224,17 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Drives native, React Native, Expo and Flutter apps on iOS Simulators through the separately installed agent-device CLI, covering launch, UI inspection, taps, typing, scrolling, failure evidence and clean session shutdown.",
+    "text": "Drives and debugs native, React Native, Expo or Flutter apps on an iOS Simulator through the agent-device command line tool, covering launch, live UI inspection, taps, typing, scrolling and failure evidence.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "a803c74b2cba2727abad63c9877d74f94a44ff4e36dae3e9317a730916d4f87f",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a5d69c5cfdcbd14dc311e7f6d3e21151cbfefbcf",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "ebfc8cb5f62a8da0c18804057b72d94b57748047",
   "instructionHash": "3b30aa9ec7760c6f6b6feb4ae28eaba3b6519caa27d59bed6cb08380c8ed3265",
   "kind": "skill",
   "frontmatterFields": [
@@ -314,7 +313,7 @@
   "copyFrom": {
     "repository": "callstack/agent-device",
     "path": "skills/ios-simulator",
-    "commit": "a5d69c5cfdcbd14dc311e7f6d3e21151cbfefbcf"
+    "commit": "ebfc8cb5f62a8da0c18804057b72d94b57748047"
   },
   "flagLines": [
     {
@@ -325,27 +324,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening lines state the tasks it fits, such as launching an app, tapping through a workflow, or collecting failure evidence on a simulator."
+        "reason": "It names the cases to use it, such as launching an app, inspecting live UI, tapping, typing or reproducing a workflow on an iPhone or iPad Simulator."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It gives an ordered procedure covering install, opening the app with an explicit platform, following snapshots and closing the session."
+        "answer": "partly",
+        "reason": "It gives the startup, close and help commands in order, but no full end-to-end procedure for a typical task."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes command lines for open, close and help topics, but no complete worked scenario from start to finish."
+        "reason": "It shows command lines for opening an app and reading help topics, but no worked example of a complete session."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, including the separate user-owned install, stopping when the CLI is missing, and daemon policy denials on shutdown."
+        "reason": "It names limits such as a separate install requirement, stopping when the tool is missing, shutdown policy denials and boot ownership warnings on close."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only shell access to run the agent-device CLI and explicitly forbids autonomous installs or unpinned invocations."
+        "reason": "It needs only the agent-device tool and bars autonomous installs or unpinned npx runs, which fits a task that drives simulators."
       }
     }
   },

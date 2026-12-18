@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-10-02",
@@ -57,7 +57,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 910000,
+    "installs": 920000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Azure resource listing and query skills that CedarLoom does not provide, beside its own change workflow and repository tools."
+    "reason": "It adds Azure resource inventory and lookup queries, which CedarLoom does not cover, and shares no review, release or repository upkeep tasks with its capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 90.06,
     "parts": [
@@ -211,14 +211,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Lists, finds and shows Azure resources across subscriptions and resource groups, using Azure Resource Graph queries when no dedicated tool covers the resource type. It also covers orphaned resource discovery, tag audits and resource inventories.",
+    "text": "Lists, finds and shows Azure resources across subscriptions and resource groups using Azure Resource Graph queries, with dedicated per-type tools checked first where they exist.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f20221876b1998878458a9dbcbc5996f35ef31efa0b1b003d54c12aca4bf1339",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "64f8beaa11a80f6eaa95a7b89dbcd4ab7990fbf7ec7ab2e5d82e01030b01b96f",
   "kind": "skill",
   "frontmatterFields": [
@@ -269,32 +269,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-resource-lookup",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "Names clear trigger phrases such as list web apps and a USE FOR list of query types."
+        "reason": "It lists clear trigger phrases, use cases and a not-for list that points to other skills."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Gives three steps, from checking for a dedicated MCP tool through generating and running the query."
+        "reason": "It gives three ordered workflow steps with the tool choice, the query generation and the execution command."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Includes sample user prompts and a concrete az graph query command with JMESPath output shaping."
+        "reason": "It includes sample user prompts and a concrete CLI query example with output shaping."
       },
       "limits": {
         "answer": "yes",
-        "reason": "Has DO NOT USE FOR scope lines, a constraints list and a note that the query data has a slight delay."
+        "reason": "It names constraints such as read-only use, no real-time monitoring, scoping for large tenants and the exclusion of cost analysis."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "The task is read-only, but it asks for shell execution of the az CLI along with several MCP tools."
+        "answer": "yes",
+        "reason": "It relies on read-only listing and query tools, and its constraints forbid mutations through the query tool."
       }
     }
   },

@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 4700,
     "sentiment": 0.85,
@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a single-page SEO review, which none of the listed capabilities cover; they focus on coding workflow, repository setup, maintenance and session control."
+    "reason": "It adds single-page SEO analysis, which none of the listed capabilities cover, though its audit style loosely parallels the instruction and code audits."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 76.6,
     "parts": [
@@ -216,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "Reviews one supplied web page for on-page, content, technical, schema, image and performance issues, running a script for the mechanical checks and adding judgment to each finding. Produces a score card, a prioritized issue list and schema code.",
+    "text": "Analyzes one supplied web page across on-page SEO, content, metadata, schema, images and performance, using a deterministic check script and then adding judgment on each finding, with a score card and prioritized issue list.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "452bd2b331d30e3b07c8203648b30c1740f79db229f3ff764dd57f7014f9c1eb",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
   "sinceLastRating": {
     "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
@@ -281,27 +281,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it is for a single-page review of one supplied URL, and says to use it only for that."
+        "reason": "The text states it is for a single-page review only and names the single supplied URL as the input."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered first step that runs the bundled script, then describes how to read the JSON result and apply judgment."
+        "reason": "Step 1 gives a numbered procedure that runs the check script, interprets its JSON output and then applies judgment to each finding."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows exact command invocations for live, saved and rendered pages, but gives no sample output or worked finding."
+        "reason": "It gives concrete command lines and a sample score card, but no worked example of an analyzed page or finding."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits, such as length thresholds being display heuristics, checks that could not run, and non-Latin word counts not being reliable."
+        "reason": "It notes that length thresholds are display heuristics, that some checks cannot run, and that Core Web Vitals cannot be measured from HTML alone."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "Running the bundled script and fetching the page fit the task, but the excerpt does not declare which tools are allowed, so the scope cannot be confirmed."
+        "answer": "yes",
+        "reason": "It needs shell execution of its bundled script and page fetching or image probing, which fits a page analysis task."
       }
     }
   },

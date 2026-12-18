@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:53:11Z",
+    "pushedAt": "2026-12-18T10:19:14Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.9.1",
       "date": "2026-12-12"
     },
     "archived": false,
-    "headSha": "c1dc3d441b9639b4492c804afbf071b2520827db"
+    "headSha": "3e3de7812a5e553f346b5a391c8ed39d341cdea1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6962987?v=4",
   "itemLastCommit": "2026-11-18",
@@ -57,7 +57,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 7000,
+    "installs": 7100,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -74,18 +74,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Slack platform documentation lookup, which sits beside CedarLoom's reading of changelogs and dependency releases rather than repeating them."
+    "reason": "It adds Slack platform documentation lookup, which none of CedarLoom's listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 82.53,
+    "total": 82.55,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.58,
+        "points": 5.6,
         "max": 10
       },
       {
@@ -215,14 +215,14 @@
     "github"
   ],
   "summary": {
-    "text": "Gives an agent a way to find Slack platform documentation pages through a search API or the Slack CLI, then read them as clean markdown so answers come from the live docs rather than memory.",
+    "text": "Lets an agent find and read Slack platform documentation pages as clean markdown, via the Slack CLI or a public search endpoint, so answers come from the live docs rather than memory.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "e9238926ab92512b83f50c1d46c3d54e7793f9f585c1523243528dd9d594c1c1",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c1dc3d441b9639b4492c804afbf071b2520827db",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "3e3de7812a5e553f346b5a391c8ed39d341cdea1",
   "instructionHash": "61fc775bf2cf07f1793abc8e8ae64d85ccc34daf6eb965b7361bcadc83931dc1",
   "kind": "skill",
   "frontmatterFields": [
@@ -342,32 +342,32 @@
   "copyFrom": {
     "repository": "slackapi/slack-skills-plugin",
     "path": "skills/slack-docs",
-    "commit": "c1dc3d441b9639b4492c804afbf071b2520827db"
+    "commit": "3e3de7812a5e553f346b5a391c8ed39d341cdea1"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names the conceptual questions and page links that trigger it, and says Web API method pages belong to a different skill."
+        "reason": "It clearly names conceptual and how-to Slack questions and pasted docs links as triggers, and it sends method reference pages elsewhere."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Step 1 searches by category and Step 2 fetches the page as markdown, each with a stated fallback if the first route fails."
+        "reason": "It gives a numbered discovery path with search categories, then a procedure for fetching and reading the page."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It gives worked examples, such as turning a socket mode concept into a categorized search query."
+        "reason": "It shows a sample search query, a sample JSON response and a table of categories."
       },
       "limits": {
         "answer": "yes",
-        "reason": "Critical and DO NOT rules forbid invented URLs and answers from memory, and a failed fetch must be reported rather than filled in."
+        "reason": "It sets critical rules, DO NOT rules and fallbacks for failed fetches, errors and throttled searches."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "Web fetching covers the core task, but the skill also runs terminal commands through the Slack CLI, which the docs lookup does not strictly need."
+        "answer": "yes",
+        "reason": "It needs only web fetches and the optional Slack CLI to read public documentation, with no workspace access."
       }
     }
   },

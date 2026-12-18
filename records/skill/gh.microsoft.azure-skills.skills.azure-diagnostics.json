@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-11-20",
@@ -57,7 +57,7 @@
     "stepCount": 14,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 910000,
+    "installs": 920000,
     "testsShipped": false,
     "readMinutes": 82,
     "toolClasses": 0
@@ -72,12 +72,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Azure troubleshooting guides and diagnostic procedures beside the plugin's own working rules, risk classes and GitHub workflow capabilities."
+    "reason": "It adds Azure production triage guidance beside the plugin's repository, branch and pull request workflow, which covers none of Azure diagnostics."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -214,14 +214,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides debugging of Azure production issues across App Service, Container Apps, Functions, AKS, virtual machines and messaging, using AppLens, Azure Monitor and resource health checks. It can also diagnose from supplied evidence alone, without live Azure access.",
+    "text": "Guides debugging of Azure production issues across App Service, Container Apps, Functions, AKS, VMs and messaging, using AppLens, Azure Monitor and resource health checks, and can diagnose from supplied evidence without live access.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "d67c37cf96eb1e488aab8a9688f16a9d67691dd18392a026b705b897fd59a5c1",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "7d1f1993d48f62b86e1bf341857abb660042266fc03ad2aa5c40931603d5d094",
   "kind": "skill",
   "frontmatterFields": [
@@ -402,32 +402,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-diagnostics",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists specific trigger phrases and service scenarios that tell the reader when to activate it."
+        "reason": "The triggers list names specific Azure symptoms such as high CPU, RDP failures and crash loops."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A quick diagnosis flow sets out ordered steps from identifying symptoms through checking recent changes."
+        "reason": "A quick diagnosis flow gives five ordered steps from symptoms to recent changes, then routes to service guides."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes Azure CLI commands and sample MCP tool calls for health checks, logs and KQL queries."
+        "answer": "partly",
+        "reason": "Command and MCP call templates are shown, but they are placeholders rather than worked examples with real output."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It states that evidence-only requests forbid live Azure access and routes AKS, VM and messaging incidents to dedicated guides."
+        "answer": "partly",
+        "reason": "Rules forbid live Azure access when evidence-only analysis is requested, but no other risks or limits of live remediation are named."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks for MCP tools, Azure CLI and bundled scripts that can query live resources, which is broader than read-only diagnosis needs."
+        "reason": "It calls Azure CLI, AppLens and monitoring tools across many services, though live queries are skipped when the owner prohibits them."
       }
     }
   },

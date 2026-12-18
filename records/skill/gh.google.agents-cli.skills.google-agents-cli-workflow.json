@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-09T17:01:01Z",
+    "pushedAt": "2026-12-18T18:28:43Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.18.0",
-      "date": "2026-12-09"
+      "tag": "v1.18.1",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "0a7dacd87a6785c8b842f3edf3110af2bccf256c"
+    "headSha": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1342004?v=4",
-  "itemLastCommit": "2026-12-09",
+  "itemLastCommit": "2026-12-18",
   "popularity": [
     {
       "signal": "stars",
@@ -57,7 +57,7 @@
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 640000,
+    "installs": 650000,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -80,12 +80,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a stage-by-stage workflow for building Google ADK agents, which sits beside CedarLoom's own build, review and fix flow."
+    "reason": "It covers the agent build lifecycle from design to observability, which CedarLoom's repository setup and maintenance capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -189,48 +189,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 62.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides an assistant through planning, building, evaluating, deploying and publishing a new AI agent with the agents-cli tool on Google Cloud. It runs in ordered stages and calls companion skills for each one.",
+    "text": "Guides an agent through planning, scaffolding, building, evaluating, deploying and publishing a new AI agent on Google Cloud with the agents-cli tool, starting from a design interview and a spec the user must confirm.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "d218091a2625e570c383093a6e9ced3d1b39856c3333a7d021819adb71ca9277",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "promptVersion": 9,
+    "sourceHash": "ee24c2ffa1c38591afc8ab14e0529982130c1164db5374b0c3b5ceaf1944ccb8",
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
-  "ratedCommit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
-  "instructionHash": "03c538c5c26298d5e2908a46db905b5c12a9b8c423f3d91ff379c4d0f64bd8fd",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+  "sinceLastRating": {
+    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 3,
+        "removed": 3,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "36d2fac0492166327b5f868a4c89556cdca7402115802b2d280fb89a58990a3b",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -279,7 +264,7 @@
   "copyFrom": {
     "repository": "google/agents-cli",
     "path": "skills/google-agents-cli-workflow",
-    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c"
+    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
   },
   "flagLines": [
     {
@@ -290,50 +275,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists the situations that trigger it, such as building a new agent, adding memory or OAuth, and resuming from a spec file."
+        "reason": "the description and trigger list state when to build, extend or resume an agent."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives eight ordered stages, each with a named skill to call and a clear done condition."
+        "reason": "the skill sets out numbered stages with a clear done condition for each."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows sample commands such as agents-cli run with a prompt, but it gives no full worked example of an agent build."
+        "reason": "it shows a few command lines such as agents-cli run with a prompt, but no fuller worked examples."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It sets rules such as keeping the existing model and changing only what is asked, but it does not state clearly what the skill cannot do."
+        "reason": "it sets some rules such as code preservation and model fallback, but has no dedicated limits section."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs the agents-cli binary, the Skill tool and file writes, which match the building and deploying work it describes."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.542Z",
-    "answers": {
-      "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written for current models with plain steps. An all caps NEVER rule and a few heavy emphasis phrases remain."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Some tension remains between the stage two shortcut for single-tool agents and the rule to load nothing else. Non-interactive runs decide on their own yet still wait for spec sign off."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Most parts are dense and task-specific. The long trigger list and repeated done when lines add bulk that a reference file could hold."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete task phrases and the stage flow gives agents-cli specific procedure. An agent would likely miss these conventions without it."
+        "reason": "it needs the agents-cli binary and Skill tool calls, and its install step goes beyond what a read-only task needs."
       }
     }
   }

@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:53:47Z",
+    "pushedAt": "2026-12-17T20:28:41Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "2b37ae267308d9d608b61ee04de775442c6e6560"
+    "headSha": "6bacac67107360520b53232f54c1cd44e373a813"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1335026?v=4",
   "itemLastCommit": "2026-10-05",
@@ -63,12 +63,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It covers iOS dependency setup inside Xcode projects, a narrow task the repository setup and maintenance capabilities do not touch, though both concern project configuration."
+    "reason": "Adds Swift Package dependencies to iOS projects, a setup task that sits beside the repository and workflow tools listed here."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 85.37,
     "parts": [
@@ -205,14 +205,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Adds Swift Package dependencies such as Firebase or Alamofire to an Xcode project, links the chosen modules and config files to the target through a bundled Swift script, and bars hand edits to the project file.",
+    "text": "Adds Swift Package dependencies and links their products and config files to an Xcode project by running a bundled Swift script, with rules against hand-editing project files.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "78665776a02bc1e54e7864b2acff2d65767d25f94d65ee9c24e5834b4685e36d",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "2b37ae267308d9d608b61ee04de775442c6e6560",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "6bacac67107360520b53232f54c1cd44e373a813",
   "instructionHash": "f6375aedcedc18003f355991d49eadc4a5f0f88634b60c2d4f26ce9463057789",
   "kind": "skill",
   "frontmatterFields": [
@@ -298,32 +298,32 @@
   "copyFrom": {
     "repository": "firebase/agent-skills",
     "path": "skills/xcode-project-setup",
-    "commit": "2b37ae267308d9d608b61ee04de775442c6e6560"
+    "commit": "6bacac67107360520b53232f54c1cd44e373a813"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the opening rules say when to use it, namely when an iOS project needs dependencies installed."
+        "reason": "It states it applies when an iOS project needs dependencies installed, with Firebase and Alamofire given as examples."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered usage steps, a toolchain check and a fixed command signature for running the bundled script."
+        "reason": "It gives a procedure to find the script path and run the Swift package command with its arguments."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes two worked commands, one for a generic package and one for Firebase with a config file."
+        "reason": "Two worked commands cover a generic package and a Firebase setup that also links a plist file."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names the Swift toolchain requirement, the Firebase linker flag risk and the ban on Ruby, but it does not state a clear scope boundary."
+        "reason": "It states the Swift and macOS requirements and forbids Ruby, but says little about handling failures beyond a few notes."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs a shell to run Swift and may install a toolchain, which goes beyond running the one bundled script its task needs."
+        "reason": "Running commands and editing project files fit the task, but it also allows writing Swift or Node scripts for project changes."
       }
     }
   },

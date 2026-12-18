@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 3800,
-    "starTrend": 0.06,
+    "stars": 3900,
+    "starTrend": 0.07,
     "starsGained30d": 0,
-    "adoption": 390,
+    "adoption": 400,
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5900,
+    "installs": 6000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -62,23 +62,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds game specific debugging and frame time profiling, beside CedarLoom flows that fix failing checks on pull requests."
+    "reason": "Adds Three specific debugging and profiling steps that the general build, review and fix flow does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 72.9,
+    "total": 72.96,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.36,
+        "points": 5.38,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 8.58,
+        "points": 8.62,
         "max": 10
       },
       {
@@ -203,13 +203,13 @@
     "github"
   ],
   "summary": {
-    "text": "Finds root causes of defects in Three JS browser games, such as blank canvases, bloom blackouts and loading or resize bugs, and profiles draw calls, memory, shader cost and bundle size. It follows a reproduce, fix and retest routine.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Diagnoses and profiles Three browser games, covering blank canvases, NaN bloom blackouts, loading errors, animation and mobile input bugs, draw calls, memory and bundle size. Not for building new features.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "b740dfe939aac4ba2843b934bcd74961476e4590f200ce0681bf255eb7ce6e29",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "def2d5b2525bde4cfc1a4f4be33049f7a09c60c9",
   "instructionHash": "7b48c7461f85998209aa34ba4a137d113b7be3c06e28d3442185828ab734163c",
   "kind": "skill",
@@ -252,28 +252,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It says to use it when diagnosing defects or optimizing frame times, and not for new features."
+        "reason": "The description and Debug and Profile sections state when to diagnose defects or optimize frame times, and when not to use it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives reproduce, fix and retest steps and a baseline, change and re-measure profiling loop."
+        "reason": "The Debug, Profile and Report sections give ordered steps such as reproduce first, baseline one scenario and change one thing."
       },
       "examples": {
         "answer": "no",
-        "reason": "It gives no worked examples and leaves detail to a playbook."
+        "reason": "The text names no concrete examples and only points to a separate playbook reference for detail."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It excludes greenfield work and asks to name residual risks, but lists few other limits."
+        "answer": "yes",
+        "reason": "It states it is not for greenfield feature authoring and requires confirming visuals and playability held after changes."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It asks only for reading errors, running the game and measuring, which matches the task."
+        "answer": "partly",
+        "reason": "It runs commands, reads console and network errors and reads a reference file, but it never lists the tools it needs."
       }
     }
   },

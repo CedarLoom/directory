@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T13:07:44Z",
+    "pushedAt": "2026-12-18T15:19:56Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.13.3",
       "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "e8899cb6a552d985b551452fe7aa645cd70ebd54"
+    "headSha": "60d2c56f3e46aa269658980ee10f4fc39167540a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/311489559?v=4",
   "itemLastCommit": "2026-11-27",
@@ -43,7 +43,7 @@
     "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 1300,
-    "sentiment": 0.85,
+    "sentiment": 0.8,
     "release": true,
     "nameValid": true,
     "descriptionLength": 389,
@@ -92,12 +92,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds browser control through the Chrome DevTools Protocol, which none of the listed capabilities cover, for reusing login sessions and running page scripts."
+    "reason": "It adds browser control and login reuse, which the plugin's repository, watcher and review flows do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -233,14 +233,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill controls a Chrome browser through the Chrome DevTools Protocol so it can reuse existing login sessions. It opens pages, runs JavaScript, takes snapshots and extracts text or auth tokens.",
+    "text": "Drives a Chrome browser through the DevTools Protocol to reuse existing login sessions, open pages, run JavaScript, take snapshots and extract auth tokens. A setup script starts debug Chrome and asks before closing running windows.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "e3e87a5f46eb5770974e4beedf5a51b04dec2874553ebc1043dff82f60aecb86",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "e8899cb6a552d985b551452fe7aa645cd70ebd54",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "60d2c56f3e46aa269658980ee10f4fc39167540a",
   "instructionHash": "d268f53cb3aa67b93b844c9410311f72a7678a6cde921c9c4561e2547a43482e",
   "kind": "skill",
   "frontmatterFields": [
@@ -420,7 +420,7 @@
   "copyFrom": {
     "repository": "zenstory-ai/oh-story-claudecode",
     "path": "skills/browser-cdp",
-    "commit": "e8899cb6a552d985b551452fe7aa645cd70ebd54"
+    "commit": "60d2c56f3e46aa269658980ee10f4fc39167540a"
   },
   "flagLines": [
     {
@@ -431,27 +431,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states the use case and lists trigger phrases for browser automation and login reuse."
+        "reason": "the description and trigger phrases state clearly which situations call for it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The body gives an ordered startup flow, branch rules for Chrome state and the commands to run."
+        "reason": "a numbered startup flow covers detection, branching on the result and the consent process."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes bash examples for opening a URL, evaluating JavaScript, taking snapshots and clicking elements."
+        "reason": "ready to run commands cover opening pages, evaluating JavaScript, snapshots and clicks."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names prerequisites, a consent step before ending Chrome, exit codes, timeouts and the experimental Windows support."
+        "reason": "it names the consent rule, timeouts, the Chrome 127 cookie limit and experimental Windows support."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs a setup script and shell commands that can end Chrome processes, which is broader than reading pages alone."
+        "reason": "it runs launch scripts and process kill commands beyond plain browsing, so its process control is wider than the task needs."
       }
     }
   },

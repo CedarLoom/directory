@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 160,
-    "starTrend": 0.06,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 27,
     "sentiment": 0.6,
@@ -56,7 +56,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 700,
+    "installs": 730,
     "testsShipped": false,
     "readMinutes": 168,
     "toolClasses": 3
@@ -80,18 +80,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds topic-based YouTube video suggestions with ranked reasons and feedback, a area the listed capabilities do not cover, and hands chosen picks to a separate video summary skill."
+    "reason": "It adds YouTube video discovery and topic feeds, which the CedarLoom plugin does not cover, so it works beside it rather than duplicating it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 61.7,
+    "total": 61.76,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.55,
+        "points": 2.61,
         "max": 10
       },
       {
@@ -221,13 +221,13 @@
     "github"
   ],
   "summary": {
-    "text": "Suggests YouTube videos on a topic you choose, drawn from your subscribed channels and beyond, ranked with a reason for each and skipping videos you have already watched or summarised. Works alongside the video-lens skill, which summarises the picks you select.",
+    "text": "Suggests YouTube videos on a chosen topic from subscribed channels and beyond, ranked with short reasons and skipping videos already watched or summarised.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "4792d9e0c14bd34e2689c685892cae2722ccb7e66930a4f4cd490b6b9925a2e8",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d89286fb2d7db49b307d2ab3b015f4f1054370d4",
   "instructionHash": "473acc0a22a32a9a1a462e3bcd5c9ef3012533aa3528197ecdc1151e52a28f85",
   "kind": "skill",
@@ -484,6 +484,32 @@
       "line": 694
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists many example requests, such as what to watch about a topic and syncing subscriptions."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The skill gives numbered steps for running the candidate script, judging each candidate, writing picks and rendering the page."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a sample picks array and example requests for topics, feedback and follow-up commands."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names requirements such as Python 3, yt-dlp and a logged-in browser, and notes that Windows support is limited."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for Bash, Read and Write, which the scripts and file output need, though Bash is a broad permission."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

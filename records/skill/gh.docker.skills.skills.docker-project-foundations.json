@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T15:17:51Z",
+    "pushedAt": "2026-12-18T10:42:49Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.3.1",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 690,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 45,
     "sentiment": 0.5,
@@ -80,14 +80,14 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds Docker-specific project scaffolding that the repository setup capability does not cover, while sharing its goal of preparing a repository for work."
+    "reason": "Sets up container files for a project on request, like the repository setup capability, but only for Docker files and dependencies."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -223,13 +223,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent in setting up a project for containerized local development, creating the build definition, the Compose stack and the build context ignore list, with databases and caches run as containers rather than host installs.",
+    "text": "Guides setting up a project from scratch with a starter container image definition, ignore rules, and a Compose development stack that runs databases and caches as containers rather than host installs.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "81c3820414cfe157e0eb160b52c10046913211999b2cd84d960ca2a869352eb6",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8dda0341f9789928a2bc94d76b5fa822500ad830",
   "instructionHash": "27fb09f024f40d8141c77d2f29edd45dbf33a1327857c057904dc14fb284a2f1",
   "kind": "skill",
@@ -306,27 +306,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists clear activation cases, including Dockerizing a project, adding a service dependency and running a project locally with Docker available."
+        "reason": "the text lists clear triggers for setting up or containerizing a project and clear cases where the skill should not be used."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered procedure covering the build context ignore list, the Docker build file, the Compose file, file placement and a verification script."
+        "reason": "it gives an ordered set of files to create and commands to build and check the setup."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It includes a BuildKit secret command and a Compose override snippet, and points to asset files for the rest, but the assets are not shown here."
+        "answer": "yes",
+        "reason": "it includes a Compose override snippet and a build command that passes a credential file as a build secret."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names cases where the skill should not be used and points to other skills for optimization, debugging and destructive commands."
+        "reason": "it has a do not use list and warns that dependency install scripts can read the mounted credential."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs to run Docker builds, Compose commands and a shell script, which goes beyond file editing but fits the setup task it describes."
+        "reason": "it runs Docker builds and a bundled script, which fits the task, but builds can reach registry credentials."
       }
     }
   },

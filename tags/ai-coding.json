@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.faizkhairi.claude-code-blueprint.plugins.blueprint-guards",
@@ -10,7 +10,7 @@
       "score": 71.58,
       "stars": 74,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-17T09:57:21Z",
       "archived": false,
@@ -37,10 +37,12 @@
         "reference-architecture",
         "windsurf"
       ],
+      "summary": "Plugin that bundles four PreToolUse guard hooks; it blocks git pushes to listed domains, blocks commits that contain leaked secrets, and asks before edits to lint, build or Claude settings files.",
       "agents": [
         "claude-code",
         "copilot-cli"
-      ]
+      ],
+      "fitReason": "It shares the refusal of repository host actions outside the owner's own steps, since it blocks pushes to listed domains and asks before config edits."
     },
     {
       "id": "gh.haydenschmitty.floorplan._.floorplan",
@@ -48,10 +50,10 @@
       "name": "floorplan",
       "owner": "haydenschmitty",
       "repo": "floorplan",
-      "score": 66.69,
-      "stars": 8418,
+      "score": 66.71,
+      "stars": 8475,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-11-16T16:57:59Z",
       "archived": false,
@@ -70,13 +72,13 @@
         "openai",
         "vibe-coding"
       ],
-      "summary": "Floorplan is a plugin for Claude Code and Codex that reads your codebase and draws an interactive, plain-English map of its parts, files, connections and web requests. It also offers a health check for common security mistakes, a view of recent AI changes and blueprints for planned apps.",
+      "summary": "Floorplan is a plugin that has Claude or Codex read your codebase and draw a zoomable, plain-English map of its parts, files, endpoints and the connections between them. It also flags common security problems in AI-built apps, such as exposed keys.",
       "agents": [
         "claude-code",
         "codex",
         "copilot-cli"
       ],
-      "fitReason": "Shares the Health check idea with the security alert and checks parts of the CedarLoom Directory plugin, but its main job is mapping and diagrams, which CedarLoom does not cover."
+      "fitReason": "It shares only a code check for common mistakes with the audit capability, while its main job of mapping app structure and connections is new."
     },
     {
       "id": "gh.joetawil7.first-pass._.first-pass",
@@ -114,7 +116,7 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "Adds rules to Claude Code sessions that make the agent check the code around a change, asking ten questions before coding and having a fresh reviewer agent check the diff. Work counts as done only after a test that failed before the change and CI checks pass in a clean checkout.",
+      "summary": "A Claude Code plugin that makes the agent examine the code around a change, answering ten questions before coding, having a fresh-context reviewer read each diff, and requiring a failing test and clean CI before calling work done.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -127,12 +129,12 @@
       "name": "zh-skills",
       "owner": "laolaoshiren",
       "repo": "claude-code-skills-zh",
-      "score": 51.88,
-      "stars": 944,
+      "score": 51.9,
+      "stars": 945,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T14:34:25Z",
+      "pushedAt": "2026-12-18T16:07:33Z",
       "archived": false,
       "flagCount": 2,
       "tags": [
@@ -157,7 +159,7 @@
         "skills",
         "zh-cn"
       ],
-      "summary": "The zh-skills plugin installs 22 original Chinese-language skills for Claude Code, covering translation of English skills into Chinese, read-only code review, Chinese README writing, API test generation, refactoring advice and performance profiling.",
+      "summary": "The plugin zh-skills installs 22 original Chinese language skills for Claude Code, covering writing and code review, and links to a catalog of more than 450 other listed skills.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -186,7 +188,7 @@
         "developer-tooling",
         "dotfiles"
       ],
-      "summary": "Factory Kit is a portable playbook of about 47 skills, commands and specialist agents for Claude and Codex, covering stack knowledge, Linear ticket flows, pull request submission, releases and repository conformance checks.",
+      "summary": "Factory Kit is a portable playbook of skills, commands and subagents for Claude and Codex, covering stack principles, Linear ticket flows and specialist engineering tasks, installed through an npm bootstrap or plugin marketplaces.",
       "agents": [
         "claude-code",
         "codex",
@@ -229,7 +231,7 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Pro Workflow is a Claude Code plugin that stores coding corrections and decisions in a searchable local database and adds wiki search, session handoffs and daily workflow commands.",
+      "summary": "Saves corrections and coding decisions to a local database so later Claude Code sessions can search and replay them, and adds commands for planning, commit review, handoffs and a searchable project wiki.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -268,11 +270,11 @@
         "postgresql",
         "skills"
       ],
-      "summary": "Claude Code plugin that gives coding assistants curated PostgreSQL practice skills and semantic search over PostgreSQL, TimescaleDB and PostGIS manuals. It is also served through a public MCP server that other AI coding agents can use.",
+      "summary": "Gives Claude Code PostgreSQL skills and semantic search over the PostgreSQL, TimescaleDB and PostGIS manuals, so generated Postgres code follows current patterns and constraints.",
       "agents": [
         "claude-code"
       ],
-      "fitReason": "adds PostgreSQL skills and manual search for coding assistants, which none of the listed session, review or repository capabilities cover."
+      "fitReason": "It shares only the plugin mechanism of loading guidance into sessions, and adds PostgreSQL reference knowledge and search that none of these capabilities provide."
     },
     {
       "id": "gh.video-db.pair-programmer._.pair-programmer",
@@ -299,11 +301,11 @@
         "real-time",
         "videodb"
       ],
-      "summary": "Pair Programmer is a skill that records the screen, microphone and system audio during a coding session, makes the recordings searchable through a VideoDB account, and lets the agent answer questions about them or act on what was said.",
+      "summary": "Records your screen, microphone and system audio into a searchable VideoDB account, so your coding assistant can answer questions about past moments and act on spoken requests.",
       "agents": [
         "claude-code"
       ],
-      "fitReason": "it adds live screen, voice and audio capture with plain English search, which none of the CedarLoom capabilities cover."
+      "fitReason": "Adds screen and voice capture with search and recaps, which none of the listed rules, review, watcher or repository setup capabilities cover."
     },
     {
       "id": "gh.wrg32786.operator-kit._.operator-kit",
@@ -341,7 +343,7 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "Adds five Claude Code subagents; Echo maps code, Newton researches with sources, Hypatia challenges plans, Iris writes design specs, and Lyra builds changes. Only Lyra may write files, and an optional hook adds project file hints.",
+      "summary": "A plugin of five Claude Code subagents where Echo maps code, Newton researches with sources, Hypatia challenges plans, Iris writes design specs and Lyra builds, plus an optional context-loader hook.",
       "agents": [
         "claude-code",
         "codex",
@@ -385,7 +387,7 @@
         "vibe-coding",
         "workflow-automation"
       ],
-      "summary": "This Claude Code plugin sets up a role-driven workflow in which product, lead, developer and QA roles pass work along, with commands, skills, agents, rules and hooks that block risky commands. It also includes an auto-learning pipeline.",
+      "summary": "This Claude Code plugin adds a role-based development workflow with product, lead, developer and QA roles, plus commands, skills, agents, rules, hooks and a learning loop for autonomous task runs.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -417,14 +419,14 @@
         "security",
         "typescript"
       ],
-      "summary": "Guides building Progressive Web Apps with service workers, caching strategies, offline support and Workbox, plus web app manifests with install criteria, checklists and code examples.",
+      "summary": "Gives reference guidance for building Progressive Web Apps, covering web app manifests, service worker code, caching strategies, offline support and Workbox setup. It loads when manifest or service worker files are edited.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds PWA domain guidance that the setup and audit capabilities could apply to a repository, a subject the plugin does not cover itself."
+      "fitReason": "It adds PWA reference material beside the plugin's working rules and risk flow, sharing none of its repository, review, watcher or configuration features."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-accessibility",
@@ -461,14 +463,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides building accessible Three scenes with keyboard controls, screen reader support, reduced motion handling and non-3D fallbacks for loading and unsupported devices.",
+      "summary": "Guides building accessible Three scenes with keyboard controls, screen reader support, reduced motion handling, focus management and text fallbacks for loading or unsupported devices.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a focused accessibility guide for Three scenes, a topic none of the plugin's capabilities covers, though its review flow could apply the guidance."
+      "fitReason": "It adds accessibility guidance for 3D web views, a separate area from the plugin's session rules, change risk classes, and pull request and issue workflows."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-animation",
@@ -505,14 +507,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Teaches agents to implement Three js animation with clips, skeletal mixers, crossfades, scroll timelines and frame-independent motion. It checks the installed revision first and covers reduced-motion handling and clip timing checks.",
+      "summary": "Guides Three animation work with clip mixing, skeletal blending, scroll timelines, frame-independent timing and reduced-motion handling. It flags version-specific Timer and Clock changes and says to check the installed revision first.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Three js animation guidance that none of the workflow, review, or repository setup capabilities cover."
+      "fitReason": "It adds Three animation know-how that the repository workflow capabilities do not cover, such as clip transitions and scroll-driven timing."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-assets",
@@ -549,14 +551,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides a Three based app through loading, validating, compressing, caching and releasing glTF models, textures, HDR environments and user supplied 3D files. It also covers loader changes across revisions and glTF Transform optimization.",
+      "summary": "Covers loading, validating, compressing, caching and releasing glTF models, textures, HDR environments and uploaded 3D files for Three, with glTF-Transform optimization and loader changes by revision.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Three asset handling guidance, while CedarLoom's audit and maintenance passes could apply similar checks to a repository's code."
+      "fitReason": "It covers Three asset pipelines, which none of the CedarLoom capabilities do, and it shares only the general idea of checking and releasing work."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-audio",
@@ -593,14 +595,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Skill for adding Three js spatial audio, covering user-started playback, listener placement that follows the camera, positional sources, and cleanup of audio when pages, routes or XR sessions change.",
+      "summary": "Adds guidance for Three audio; starting playback from user interaction, handling autoplay rejection, positioning the listener, setting distance and cone rolloff, loading buffers asynchronously, and stopping sources on pause or route changes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It covers Three js audio in depth, while the plugin covers session rules, risk-based change flows and repository setup, so it adds domain guidance beside them."
+      "fitReason": "It covers Three audio coding and lifecycle, which none of the plugin's repository, session or agent workflow capabilities provide."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-debugging",
@@ -608,7 +610,7 @@
       "name": "threejs-debugging",
       "owner": "cesartevisual",
       "repo": "threejs-skills",
-      "score": 56.53,
+      "score": 56.62,
       "stars": 33,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -637,14 +639,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Diagnoses Three JS rendering problems such as black canvases, missing meshes, wrong colors, flicker, picking bugs and context loss, using a symptom tree and isolating one variable at a time.",
+      "summary": "Diagnoses Three black canvases, missing meshes, wrong colors, flicker, picking bugs and context loss by isolating one variable at a time and checking results against the installed source.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a debugging skill for Three JS rendering bugs, which the listed capabilities do not cover, and sits beside sibling Three JS skills for scene, upgrade and deployment work."
+      "fitReason": "It adds Three rendering troubleshooting that none of the listed capabilities cover, though it points to the upgrade and deployment skills for related problems."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-deployment",
@@ -681,14 +683,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Prepares and verifies Three JS web builds, covering asset hosting, decoder paths, caching, CORS and deployment checks before a build goes live.",
+      "summary": "Guides preparing and checking Three web builds, covering asset hosting, decoder paths, caching, CORS, base paths and deployment compatibility before release.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Three JS build, hosting and decoder checks that none of the plugin's session, review, GitHub or repository setup capabilities cover."
+      "fitReason": "Covers Three build and delivery details that the plugin's setup, review and watcher capabilities do not, so it adds to them rather than repeating them."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-game",
@@ -696,7 +698,7 @@
       "name": "threejs-game",
       "owner": "cesartevisual",
       "repo": "threejs-skills",
-      "score": 53.77,
+      "score": 54.07,
       "stars": 33,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -725,14 +727,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides building playable Three game loops, with states, input actions, character controllers, cameras, collisions, spawning, HUD, pause handling and playtests.",
+      "summary": "Guides agents through building playable Three games, covering the fixed-step loop, state flow, character controllers, follow cameras, object pooling, HUD and playtest checks.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Three game development guidance that none of the plugin's workflow, repository setup or session capabilities cover."
+      "fitReason": "It adds game development guidance for Three scenes, which the plugin's session, review and repository workflow capabilities do not cover."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-geometry",
@@ -769,14 +771,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Gives guidance on choosing Three js primitives, BufferGeometry, InstancedMesh and BatchedMesh, plus authoring dimensioned static GLB meshes with Forma and checking Three js revision changes.",
+      "summary": "Guides choosing built-in Three geometry, BufferGeometry, InstancedMesh or BatchedMesh for 3D scenes, and authoring dimensioned static GLB meshes with Forma.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Three js geometry and instancing know-how beside the directory's workflow capabilities, sharing only the idea of checking results after changes."
+      "fitReason": "It adds Three geometry and instancing guidance that the repository workflow capabilities do not cover."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-html",
@@ -813,14 +815,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides Three JS integration with responsive HTML, Next JS and other frameworks, covering canvas layout, overlay pointer routing, scroll sections, scene labels and multiple views.",
+      "summary": "Guides integrating Three scenes with HTML layout, Next frameworks, scroll sections, overlays, pointer routing and multiple views, with checks for renderer revision changes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds domain guidance for Three JS web integration that the plugin's session rules and build flow do not cover, and it changes none of how changes are made."
+      "fitReason": "It covers web and framework integration of 3D scenes, which none of the listed session, repository or maintenance capabilities address."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-interaction",
@@ -828,7 +830,7 @@
       "name": "threejs-interaction",
       "owner": "cesartevisual",
       "repo": "threejs-skills",
-      "score": 56.53,
+      "score": 56.62,
       "stars": 33,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -857,14 +859,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides building Three js pointer picking, orbit, first-person and follow cameras, pointer lock, gamepad and touch input, object dragging and HTML controls kept in sync.",
+      "summary": "Gives agents rules for Three picking, orbit, first-person and follow cameras, pointer lock, gamepad and touch input, dragging, selection and synchronized HTML controls, covering coordinate conversion, raycasting and input cleanup.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Three js interaction know-how that none of the listed capabilities covers, beside the repository workflow tools."
+      "fitReason": "It adds 3D input-handling know-how, while the directory's capabilities cover agent workflow, repository upkeep and watcher automation rather than Three interaction."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-lighting",
@@ -901,14 +903,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides lighting and shadow work in Three JS scenes, covering environment maps, direct and baked lights, cascaded sun shadows, shadow map tuning and fixes needed after renderer upgrades.",
+      "summary": "Guides Three scene lighting with environment maps, direct and baked lights, cascaded sun shadows and shadow map tuning, including fixes needed after upgrades or renderer switches.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Three JS lighting know-how beside the plugin's session, review and GitHub workflow duties, which it does not cover."
+      "fitReason": "It covers Three rendering work that none of the listed capabilities touch, though it shares the idea of checking changes against installed versions and release notes."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-materials",
@@ -945,14 +947,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides agents through Three js PBR materials, texture mapping, transparency and color management fixes, with rules for color spaces, blending, material cloning and API changes across recent revisions.",
+      "summary": "Gives Three material, texture, transparency and color management guidance, with notes on revision changes and WebGPU material slots.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Three js material and color rules that the plugin's session, review and GitHub workflow capabilities do not cover, so it works beside them rather than duplicating them."
+      "fitReason": "It adds Three material and texture guidance that none of the listed capabilities cover, so it sits beside them rather than duplicating them."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-particles",
@@ -960,7 +962,7 @@
       "name": "threejs-particles",
       "owner": "cesartevisual",
       "repo": "threejs-skills",
-      "score": 56.53,
+      "score": 56.62,
       "stars": 33,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -989,14 +991,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Explains how to build Three particle systems, point clouds and Gaussian splats, with guidance on buffer reuse, GPU simulation, WebGPU compute, splat loader versions and performance checks.",
+      "summary": "Guides building Three particle systems, point clouds, Gaussian splats and CPU or GPU simulations, covering buffer reuse, ID tracking, WebGPU compute and splat sorting limits.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Three rendering guidance for particles and large datasets, which none of the workflow, review, or maintenance capabilities cover."
+      "fitReason": "It adds Three particle and splat guidance that none of the listed workflow capabilities cover."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-performance",
@@ -1033,14 +1035,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides profiling and optimizing Three JS frame time, shader compile stalls, draw calls, GPU workload, asset memory and resource leaks, with steps to measure before and after each change.",
+      "summary": "Guides profiling and optimizing Three frame time, shader compile stalls, draw calls, GPU workload, asset memory and resource disposal, with notes on recent Three releases.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Three JS performance guidance, while CedarLoom covers session rules, change review and audits rather than frame time or GPU profiling."
+      "fitReason": "It adds Three specific performance and memory guidance, which none of the CedarLoom capabilities cover, beside its audit and maintenance passes."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-physics",
@@ -1048,7 +1050,7 @@
       "name": "threejs-physics",
       "owner": "cesartevisual",
       "repo": "threejs-skills",
-      "score": 56.42,
+      "score": 56.53,
       "stars": 33,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -1077,14 +1079,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides integration of a physics engine such as Rapier with Three js scenes, covering colliders, character controllers, fixed timesteps and render synchronization.",
+      "summary": "Guides integration of the Rapier physics engine or another physics engine with Three, covering colliders, fixed timesteps, character controllers and render synchronization for 3D scenes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Three js physics integration guidance beside the plugin's workflow rules, which cover risk classes, reviews and GitHub steps rather than engine integration."
+      "fitReason": "It adds physics integration guidance for Three scenes, which none of the listed workflow capabilities cover."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-postprocessing",
@@ -1121,14 +1123,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guidance skill for adding or debugging Three postprocessing pipelines, covering bloom, antialiasing, ambient occlusion, depth effects and render target composition across WebGL and WebGPU renderers, with version-specific API changes to check.",
+      "summary": "Guides adding or debugging Three postprocessing, such as bloom, antialiasing, ambient occlusion and depth effects, including render-target composition and disposal.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds domain knowledge about Three postprocessing passes that the plugin's workflow and review capabilities do not cover, and it can guide work the plugin's flows perform."
+      "fitReason": "It covers Three rendering passes, which none of the rule, review, watcher or setup capabilities address, so it adds a separate domain."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-product-viewer",
@@ -1136,7 +1138,7 @@
       "name": "threejs-product-viewer",
       "owner": "cesartevisual",
       "repo": "threejs-skills",
-      "score": 56.42,
+      "score": 56.53,
       "stars": 33,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -1165,14 +1167,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides building Three product viewers with option-to-material mapping, camera presets, hotspots, saved configuration state and image export, plus checks for changes between Three revisions.",
+      "summary": "Guides building 3D product viewers and configurators in Three with material options, camera presets, hotspots, URL state and image export across Three revisions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Three-specific guidance for product configurators, which shares little with the session rules, risk-based review and repository tooling listed beside it."
+      "fitReason": "It adds Three product viewer guidance that none of the plugin capabilities covers, alongside its review, branch and repository workflows."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-r3f",
@@ -1209,14 +1211,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides building and fixing React Three Fiber 3D scenes, covering Drei helpers, Suspense loading, events, React lifecycle rules and renderer setup for Fiber 9 or 10, including WebGPU and legacy WebGL entries.",
+      "summary": "React Three Fiber and Drei guidance for building or fixing 3D scenes, covering Suspense loading, events, React lifecycle, demand rendering, and Fiber 9 or 10 renderer setup for WebGL or WebGPU.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds domain guidance for React Three Fiber scenes, which sits beside the plugin's working rules and review flow rather than repeating them."
+      "fitReason": "It adds React Three Fiber domain rules that none of the listed capabilities cover, though an audit pass could apply them."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-scene",
@@ -1224,7 +1226,7 @@
       "name": "threejs-scene",
       "owner": "cesartevisual",
       "repo": "threejs-skills",
-      "score": 56.53,
+      "score": 56.62,
       "stars": 33,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -1253,14 +1255,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides building and fixing Three scene hierarchies, camera framing, coordinate transforms, and responsive renderer lifecycles, with notes on version-specific APIs and deprecations.",
+      "summary": "Gives guidance for building or fixing Three scene hierarchies, camera framing, coordinate transforms and responsive renderer lifecycles, noting API changes across recent releases.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the agent-instruction focus of the plugin but adds Three-specific rendering guidance beside the plugin's general working rules and review flow."
+      "fitReason": "It adds Three scene and rendering know-how that none of the directory's workflow, review or maintenance capabilities provide."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-shaders",
@@ -1297,14 +1299,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides an agent in writing and debugging GLSL shaders, custom material effects, uniforms and vertex deformation in Three JS scenes, with checks on renderer choice, precision and standard material fallbacks.",
+      "summary": "Guides writing and debugging Three GLSL shaders, custom material effects, uniforms and vertex deformation, with checks for renderer choice, revision changes and fallbacks.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Three JS shader authoring guidance that the listed capabilities do not cover, and points WebGPU ports to a separate skill."
+      "fitReason": "It adds shader authoring guidance for Three scenes, which none of the session workflow, repository setup or maintenance capabilities cover."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-spatial-data",
@@ -1341,14 +1343,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides Three work on BIM and IFC models, GIS and CAD data, streamed 3D Tiles, vector tiles, sectioning and measurement, and very large coordinates. It covers local origin transforms, tile memory budgets, resource disposal and checks against known distances.",
+      "summary": "Guides Three based 3D work with BIM or IFC, GIS, CAD, 3D Tiles, measurements, clipping and large coordinate datasets, covering coordinate frames, tile budgets, sectioning and checks.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds domain guidance for geospatial and BIM rendering, while the plugin's capabilities cover session rules, review, GitHub workflow and repository upkeep rather than rendering formats."
+      "fitReason": "Adds domain guidance for Three spatial data formats and coordinate handling, which the working rules, review flow and repository tooling do not cover."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-testing",
@@ -1356,7 +1358,7 @@
       "name": "threejs-testing",
       "owner": "cesartevisual",
       "repo": "threejs-skills",
-      "score": 56.53,
+      "score": 56.62,
       "stars": 33,
       "licenseClass": "permissive",
       "fit": "complements",
@@ -1385,14 +1387,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Teaches an agent how to test Three JS features with browser checks, seeded visual fixtures, lifecycle tests and device-specific evidence, including backend logging and baseline review on upgrades.",
+      "summary": "Teaches agents how to test Three scenes with browser checks, seeded visual fixtures, lifecycle tests, backend logging and device-specific evidence, and how to handle visual baselines across upgrades.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a Three JS testing playbook beside the plugin's risk-based review and build flow, covering visual and GPU checks that those capabilities do not describe."
+      "fitReason": "Adds visual QA and browser testing guidance for Three scenes, which CedarLoom does not cover, while sharing its focus on checking changes before they ship."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-upgrade",
@@ -1400,10 +1402,10 @@
       "name": "threejs-upgrade",
       "owner": "cesartevisual",
       "repo": "threejs-skills",
-      "score": 53.77,
+      "score": 54.07,
       "stars": 33,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "not-assessed",
       "listedOfficial": false,
       "pushedAt": "2026-12-15T02:32:13Z",
       "archived": false,
@@ -1429,14 +1431,13 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides upgrades of Three JS and React Three Fiber by reading migration notes, fixing deprecation warnings and renamed APIs, and checking renders, builds and frame times after a version bump.",
+      "summary": "Guides Three and React Three Fiber version upgrades, fixing deprecation warnings, renamed APIs and removed addons, then comparing renders and checking the build after a version bump.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ],
-      "fitReason": "It shares the change review and verification work of CedarLoom's maintenance passes, but focuses on Three JS version migrations."
+      ]
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-web",
@@ -1473,14 +1474,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Plans and builds complete Three web experiences from scratch, or points to focused Three skills for changes to an existing 3D feature. It covers sizing, resource ownership, motion preferences, fallbacks and browser testing.",
+      "summary": "Plans and builds complete Three web experiences from a small working slice, or routes a focused 3D feature change to a matching specialist skill.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Three web building guidance beside the owner's normal workflow, sharing only the build and test steps and nothing on GitHub, review or the watcher."
+      "fitReason": "It adds Three-specific planning and implementation guidance beside the build, review and fix flow and the dependency reading that CedarLoom already provides."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-webgpu",
@@ -1517,14 +1518,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides building or migrating WebGPURenderer and TSL node materials, GLSL ports, GPU compute, and first-frame or parity issues, with notes on revision changes, disposal and fallbacks.",
+      "summary": "Guides building or migrating Three WebGPU renderer code, TSL node materials, GLSL ports, GPU compute, and first-frame or backend parity issues, with notes for recent revisions.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds Three WebGPU and TSL domain guidance that none of the listed workflow capabilities provides, though its disposal and fallback checks sit beside the review flow."
+      "fitReason": "It shares only the general audit idea with the repository upkeep capabilities and adds Three rendering and migration guidance that none of them cover."
     },
     {
       "id": "gh.cesartevisual.threejs-skills.skills.threejs-xr",
@@ -1561,14 +1562,14 @@
         "webgpu",
         "webxr"
       ],
-      "summary": "Guides building VR or AR sessions in Three with WebXR, covering session entry, reference spaces, controller and hand input, AR hit testing, session teardown and emulation-based testing.",
+      "summary": "Guides building WebXR VR and AR sessions in Three with entry checks, controller and hand input, hit testing, reference spaces, and clean session exit and re-entry.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Three WebXR implementation guidance that none of the listed workflow capabilities covers, such as session entry, input and teardown."
+      "fitReason": "It adds Three-specific WebXR implementation guidance that none of the listed capabilities covers, alongside the session rules and repository setup."
     },
     {
       "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-foundry-setup-catalyst",
@@ -1579,7 +1580,7 @@
       "score": 50.02,
       "stars": 21,
       "licenseClass": "none",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-09-29T10:24:16Z",
       "archived": true,
@@ -1596,14 +1597,14 @@
         "context-engineering",
         "token-optimization"
       ],
-      "summary": "Diagnoses a Catalyst local install and fixes what it can, covering tools, database, config, OTel, direnv and the cloud replica mirror. The repository is marked as deprecated in favour of two newer repositories.",
+      "summary": "Diagnoses a local Catalyst install with a health check, then automatically fixes directories, database setup, config drift and similar issues before re-running the check. This repository is deprecated, and its description points to newer repositories for the same work.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds environment diagnosis and automatic repair for Catalyst installs, which the repository setup and audit capabilities do not cover."
+      "fitReason": "It diagnoses and repairs a repository's environment, which overlaps with the capability that sets up a repository's checks and config and the one that audits and maintains them."
     },
     {
       "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-meta-validate-frontmatter",
@@ -1631,14 +1632,14 @@
         "context-engineering",
         "token-optimization"
       ],
-      "summary": "Checks the frontmatter of plugin skill and agent files against a project standard, covering required fields, invocation settings, tool field names and fields that must not appear. It reports drift and proposes fixes.",
+      "summary": "Checks the frontmatter of skill and agent files in plugin folders against the repository's standard, reporting missing fields, wrong invocation flags and leaked skill-only fields, and proposing mechanical fixes that apply after confirmation.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It checks instruction files for drift, much as CedarLoom's audit pass does, but only for plugin frontmatter."
+      "fitReason": "Shares the audit of agent instruction files and their metadata with the audit capability, adding a field-level check that the audit capability does not describe."
     },
     {
       "id": "gh.dceoy.speckit-agent-skills.skills.speckit-taskstoissues",
@@ -1647,7 +1648,7 @@
       "owner": "dceoy",
       "repo": "speckit-agent-skills",
       "score": 69.67,
-      "stars": 182,
+      "stars": 183,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
@@ -1667,14 +1668,14 @@
         "specifications",
         "workflow-automation"
       ],
-      "summary": "Deprecated skill that turns each task in the feature task list into a GitHub issue, skipping tasks that already have one, and points users to the bundled github extension instead.",
+      "summary": "Deprecated skill that turns a feature's tasks file into dependency-ordered GitHub issues, skipping tasks that already have one, and points users to the bundled github extension instead.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Creates GitHub issues from Spec Kit task lists with deduplication, a task the Directory's listed capabilities do not cover, and it runs only inside Spec Kit projects."
+      "fitReason": "It handles GitHub issues for planned tasks, while the watcher starts and tracks issues and pull requests, so they share only the issue host."
     },
     {
       "id": "gh.dpearson2699.swift-ios-skills.skills.ios-accessibility",
@@ -1683,7 +1684,7 @@
       "owner": "dpearson2699",
       "repo": "swift-ios-skills",
       "score": 82.64,
-      "stars": 1362,
+      "stars": 1363,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
@@ -1712,14 +1713,14 @@
         "widgetkit",
         "xcode"
       ],
-      "summary": "Guides building and reviewing SwiftUI, UIKit and AppKit accessibility for VoiceOver, Switch Control, Voice Control, Dynamic Type and related settings, with code patterns and App Store accessibility label guidance.",
+      "summary": "Guides building and auditing accessibility in SwiftUI, UIKit and AppKit apps for VoiceOver, Switch Control, Dynamic Type and related settings, plus App Store accessibility labels.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Apple platform accessibility know-how beside the general review and maintenance capabilities, while keyboard focus mechanics are routed to a separate focus-engine skill."
+      "fitReason": "It adds Apple platform accessibility know-how that the plugin's workflow, review and repository capabilities do not cover."
     },
     {
       "id": "gh.haydenschmitty.floorplan.skills.floorplan",
@@ -1727,8 +1728,8 @@
       "name": "floorplan",
       "owner": "haydenschmitty",
       "repo": "floorplan",
-      "score": 55.14,
-      "stars": 8418,
+      "score": 55.21,
+      "stars": 8475,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1749,14 +1750,14 @@
         "openai",
         "vibe-coding"
       ],
-      "summary": "Draws an interactive node-graph map of a codebase, with named subsystems, files and HTTP routes linked by imports and calls, saved as a self-contained index page in the floorplan folder. It can also draw a planned blueprint from a PRD or spec before any code exists.",
+      "summary": "Draws an interactive node-graph map of a codebase, or a planned blueprint from a spec, with plain-English names and one-line descriptions for each subsystem, file and HTTP route, saved as a self-contained page.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It maps code structure visually, while the directory's capabilities cover rules, workflow, reviews and maintenance, so it adds architecture mapping beside them."
+      "fitReason": "It adds architecture mapping that CedarLoom lacks, while sharing its focus on reading and documenting codebases."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.fix-the-class",
@@ -1794,14 +1795,14 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
+      "summary": "Bug-fix routine that repairs the whole class of a bug, not only the reported instance. It reproduces the bug with a failing test, searches for the same pattern, then adds a helper, check or rule to stop it returning.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
+      "fitReason": "It shares the pre-mortem, ship-check finish and code audit capabilities, and adds a reproduce-then-search routine for bug classes."
     },
     {
       "id": "gh.joetawil7.first-pass.skills.habit-words",
@@ -1812,7 +1813,7 @@
       "score": 73.12,
       "stars": 107,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-10-17T22:25:59Z",
       "archived": false,
@@ -1839,14 +1840,14 @@
         "code-reviews",
         "developer-tools"
       ],
-      "summary": "Finds the habit words a user writes to their coding agent that make its answers worse, then maps each one to the checks it should trigger.",
+      "summary": "Finds the phrases a user habitually types to a coding agent that worsen its answers, such as demands for certainty, and maps each one to the checks it should trigger. It reads recent Claude Code prompts and writes a block so those checks run without the words.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It maps the user's words onto the plugin's own working rules, such as Evidence and Done means proven, and adds a reader of the user's recent prompts that the rules alone do not have."
+      "fitReason": "It learns from the user's own prompts, which none of the listed capabilities does, and maps the phrases onto the existing working rules."
     },
     {
       "id": "gh.juanandresgs.claude-ctrl.skills.context-preservation",
@@ -1857,7 +1858,7 @@
       "score": 47.19,
       "stars": 192,
       "licenseClass": "none",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-08-07T00:05:50Z",
       "archived": true,
@@ -1874,14 +1875,14 @@
         "software-engineering",
         "unmaintained"
       ],
-      "summary": "context-preservation is a skill that generates structured summaries of a session's goal, active files, decisions and next steps so work can resume after context compaction. It is marked deprecated and unmaintained in its repository.",
+      "summary": "Generates structured context summaries covering the objective, active files, constraints and a resume handoff so a session can continue after compaction. The repository is marked unmaintained, so it serves as a historical reference only.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the session continuity purpose of the CedarLoom context rules that load at session start, clear or compact, but adds a fixed summary template for handoffs."
+      "fitReason": "It supplies a compaction summary format that CedarLoom does not provide, while its session start rules cover a related compaction moment."
     },
     {
       "id": "gh.juanandresgs.claude-ctrl.skills.decide",
@@ -1909,14 +1910,14 @@
         "software-engineering",
         "unmaintained"
       ],
-      "summary": "Generates an interactive decision configurator in the browser from a research folder, the plan file or recent conversation, with option cards, filters, live cost totals and a confirm step that saves the chosen decisions to a JSON file. The repository is marked as deprecated and unmaintained.",
+      "summary": "Builds an interactive browser configurator from research, a plan or conversation, with option cards, filters, live costs and saved choices. The repository is marked deprecated and unmaintained.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds an interactive decision configurator that turns research or plan trade-offs into a browser form, which the other listed capabilities do not cover."
+      "fitReason": "It shares the plan and decision-gathering idea with the Planner flow but adds a browser-based option configurator for choosing among alternatives."
     },
     {
       "id": "gh.laolaoshiren.claude-code-skills-zh.skills.ai-video-producer",
@@ -1924,12 +1925,12 @@
       "name": "ai-video-producer",
       "owner": "laolaoshiren",
       "repo": "claude-code-skills-zh",
-      "score": 67.53,
-      "stars": 944,
+      "score": 67.55,
+      "stars": 945,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T14:34:25Z",
+      "pushedAt": "2026-12-18T16:07:33Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1954,14 +1955,14 @@
         "skills",
         "zh-cn"
       ],
-      "summary": "Turns a topic or script into a publishable AI video in Chinese, covering research, proposal, script, storyboard, assets, editing, subtitles and multi-platform export. It covers talking-head, explainer, product demo and short drama formats.",
+      "summary": "Turns a topic or script into a publishable Chinese-first AI video through research, script and storyboard, asset generation, editing, burned-in subtitles and multi-platform export. Covers talking head, narration, product demo and short drama formats.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It runs a staged video production pipeline for Chinese short-form content, which none of the CedarLoom capabilities cover, though its stage gates resemble the review flow of a change."
+      "fitReason": "It adds a video content production pipeline that none of the coding workflow capabilities cover."
     },
     {
       "id": "gh.laolaoshiren.claude-code-skills-zh.skills.api-tester",
@@ -1969,12 +1970,12 @@
       "name": "api-tester",
       "owner": "laolaoshiren",
       "repo": "claude-code-skills-zh",
-      "score": 70.53,
-      "stars": 944,
+      "score": 70.67,
+      "stars": 945,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T14:34:25Z",
+      "pushedAt": "2026-12-18T16:07:33Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -1999,14 +2000,14 @@
         "skills",
         "zh-cn"
       ],
-      "summary": "API tester skill for designing and running HTTP, REST, GraphQL and gRPC interface tests and contract checks from OpenAPI specs, route code and existing tests. It separates test generation from running against local or remote environments, and leaves pure logic tests to another skill.",
+      "summary": "Writes and runs API tests and contract checks for HTTP, REST, GraphQL and gRPC endpoints, based on OpenAPI specs, route code and existing tests. It requires explicit authorization before running against shared or remote environments.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a focused API contract testing procedure that the plugin does not provide, while its build, review and fix flow stays separate."
+      "fitReason": "It adds a focused API testing procedure beside the plugin's build, review and fix flow, which covers code changes in general."
     },
     {
       "id": "gh.leonardomso.rust-skills",
@@ -2014,8 +2015,8 @@
       "name": "rust-skills",
       "owner": "leonardomso",
       "repo": "rust-skills",
-      "score": 78.01,
-      "stars": 863,
+      "score": 78.03,
+      "stars": 866,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -2037,14 +2038,14 @@
         "rust-lang",
         "rust-language"
       ],
-      "summary": "Rule set of 268 Rust guidelines for writing, reviewing and refactoring Rust code, covering ownership, errors, memory, unsafe code, async and performance.",
+      "summary": "Rust coding rules in many categories that agents can open while writing, reviewing or refactoring Rust code, aimed at idiomatic, fast and robust results.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds Rust-specific coding rules and review checks, which the session rules and reviews of CedarLoom do not cover by language."
+      "fitReason": "It supplies a body of Rust coding rules for the review and fix flow, which the plugin does not provide on its own."
     },
     {
       "id": "gh.obendidi.skills.skills.ambition",
@@ -2053,7 +2054,7 @@
       "owner": "obendidi",
       "repo": "skills",
       "score": 64,
-      "stars": 2,
+      "stars": 1,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -2078,14 +2079,14 @@
         "technical-writing",
         "ui-design"
       ],
-      "summary": "Read-only pre-flight skill that reframes a task, spec or research goal through three lenses (goal beyond the goal, expert depth and methods borrowed from adjacent fields), then lets the owner pick how far to stretch scope before handing off.",
+      "summary": "Skill that runs a read-only pre-flight check on a task, spec or research goal, reframing it through altitude, depth and range lenses until the owner picks a option, then hands off to other skills.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It hands off to the feature and lab workflows but adds a read-only brief reframe that the owner chooses before any build begins."
+      "fitReason": "It adds a pre-work brief reframing step that none of the listed capabilities perform, and it hands off to other skills rather than building, reviewing or merging anything."
     },
     {
       "id": "gh.obendidi.skills.skills.pr",
@@ -2094,7 +2095,7 @@
       "owner": "obendidi",
       "repo": "skills",
       "score": 67.24,
-      "stars": 2,
+      "stars": 1,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -2119,14 +2120,14 @@
         "technical-writing",
         "ui-design"
       ],
-      "summary": "Opens, comments on and babysits GitHub pull requests, covering filing rules, prefixed agent comments, CI watching and limits on merging. Works through T3 Code tools or the gh command line.",
+      "summary": "Guides an agent through opening, commenting on and babysitting GitHub pull requests, including the comment attribution prefix, replies to review threads and watching CI until checks pass.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares pull request filing, CI watching and review thread handling with the GitHub capabilities, and adds comment prefix rules and fork-specific filing steps."
+      "fitReason": "It shares the PR filing, review reply and CI babysitting work of the CedarLoom pull request and watcher capabilities, while adding the comment attribution prefix rule."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.agent-teams",
@@ -2134,7 +2135,7 @@
       "name": "agent-teams",
       "owner": "rohitg00",
       "repo": "pro-workflow",
-      "score": 77.7,
+      "score": 77.76,
       "stars": 2994,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -2163,14 +2164,14 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Explains how to run several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks, plus guidance on team size and when to use teams instead of subagents or worktrees.",
+      "summary": "Guide for coordinating several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks. It covers team sizing, task splitting, and when to pick teams over subagents or worktrees.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "shares CedarLoom's parallel session and worktree ideas, but adds a lead with teammate messaging and shared task lists beyond its per-issue workers."
+      "fitReason": "It shares the idea of splitting work across several sessions in separate worktrees, like CedarLoom starting one worker per issue, but adds shared task lists, mailbox messaging and file-lock claiming."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
@@ -2207,14 +2208,14 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
+      "summary": "Detects the project type of a new codebase and sets up lint, typecheck, test and format commands plus a settings file, asking before overwriting existing settings and reporting missing tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels."
+      "fitReason": "Like the repository setup capability, it configures checks for a project and leaves changes to the owner's approval."
     },
     {
       "id": "gh.shifulegend.claude-ready.skills.claude-ready",
@@ -2223,11 +2224,11 @@
       "owner": "shifulegend",
       "repo": "claude-ready",
       "score": 62.11,
-      "stars": 181,
+      "stars": 182,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-11-29T19:41:03Z",
+      "pushedAt": "2026-12-18T04:02:15Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2246,14 +2247,14 @@
         "claude-code-skills",
         "developer-tools"
       ],
-      "summary": "The claude-ready skill audits a repository and then scaffolds a lean Claude Code setup with project instructions, path-scoped rules, permissions and hooks. It shows a gap report and waits for approval before writing any file.",
+      "summary": "Audits a repository and sets up lean Claude Code configuration after the owner confirms a gap report, writing agent instructions, scoped rules, permission rules and hooks only for the parts chosen.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the repository setup capability by scaffolding agent instructions and checks, but adds a read-only audit with a gap report and an approval gate before any writes."
+      "fitReason": "It shares the repository setup capability of applying only the parts the owner picks, and adds fixed deny rules for secret files and a confirmation step for git push."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.00-andruia-consultant",
@@ -2262,11 +2263,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 78.2,
-      "stars": 51643,
+      "stars": 51732,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:17:14Z",
+      "pushedAt": "2026-12-18T17:34:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2291,14 +2292,14 @@
         "mcp",
         "skill-library"
       ],
-      "summary": "Diagnoses a new or existing AI project in Spanish, proposes existing skills, and drafts a task backlog and implementation plan for the owner to review.",
+      "summary": "Guides the start or improvement of an AI project in Spanish by diagnosing existing code and constraints, then proposing existing skills and drafting a task list and implementation plan.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It plans a project from its code and constraints, while the plugin's setup and audit capabilities handle repository files, checks and maintenance passes."
+      "fitReason": "Shares repository setup and the audit of code and instructions with the plugin's capabilities, but adds project diagnosis and task planning in Spanish."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.007",
@@ -2307,11 +2308,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 59.35,
-      "stars": 51643,
+      "stars": 51732,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:17:14Z",
+      "pushedAt": "2026-12-18T17:34:23Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -2336,14 +2337,14 @@
         "mcp",
         "skill-library"
       ],
-      "summary": "Security audit skill covering threat modeling with STRIDE or PASTA, OWASP checks, hardening, code review, incident response and infrastructure security, limited to authorized targets.",
+      "summary": "Guides security audits, hardening, threat modeling with STRIDE and PASTA, OWASP checks, code review and incident response for a project, starting with read-only analysis of explicitly authorized targets.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the code audit and branch review capabilities, but adds a security focus on threat modeling, hardening and incident response."
+      "fitReason": "Shares code and docs auditing and security handling with CedarLoom, but adds threat modeling, red team and blue team work and incident response beside them."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.10-andruia-skill-smith",
@@ -2352,11 +2353,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 77.61,
-      "stars": 51643,
+      "stars": 51732,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:17:14Z",
+      "pushedAt": "2026-12-18T17:34:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2381,14 +2382,14 @@
         "mcp",
         "skill-library"
       ],
-      "summary": "Drafts or improves a reusable agent skill by defining its inputs and outputs, writing the skill file with examples and limits, running the repository checks and preparing a pull request.",
+      "summary": "Guides an agent in creating or improving a skill by defining its inputs and outputs, drafting the skill file with examples and limits, running the repository's own checks and preparing a pull request without installing or publishing it.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds drafting of new skill files with inputs, outputs and examples, which the setup and audit capabilities do not cover."
+      "fitReason": "It shares repository setup with agent instructions, checks and pull request preparation, but it covers only new or revised skill files rather than whole repositories."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.bash-linux",
@@ -2397,11 +2398,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 86.87,
-      "stars": 51643,
+      "stars": 51732,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:17:14Z",
+      "pushedAt": "2026-12-18T17:34:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2426,14 +2427,14 @@
         "mcp",
         "skill-library"
       ],
-      "summary": "Gives a quick reference of Bash terminal patterns on macOS or Linux, covering command chaining, file and process handling, text processing, environment variables, networking, script templates and error handling.",
+      "summary": "Gives Bash and Linux terminal patterns for chaining commands, file and process handling, text processing, environment variables, networking and script templates with error handling, aimed at interactive work on macOS or Linux systems.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It is a general shell reference with no agent rules, workflow, review or GitHub actions, so it adds knowledge the plugin's flows do not cover."
+      "fitReason": "Supplies a shell command reference and script patterns beside the plugin's agent workflow rules, without repeating its review, watcher or repository setup steps."
     },
     {
       "id": "gh.sickn33.agentic-awesome-skills.skills.interactive-portfolio",
@@ -2442,11 +2443,11 @@
       "owner": "sickn33",
       "repo": "agentic-awesome-skills",
       "score": 72.56,
-      "stars": 51643,
+      "stars": 51732,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T08:17:14Z",
+      "pushedAt": "2026-12-18T17:34:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2471,14 +2472,14 @@
         "mcp",
         "skill-library"
       ],
-      "summary": "Guides the building of portfolios for developers, designers and creatives that present work clearly and turn visitors into job or client leads. The full procedure sits in a separate reference file.",
+      "summary": "Provides guidance for building portfolios aimed at landing jobs and clients, covering developer, designer and creative portfolios, and points to a detailed guide for the full procedure.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds portfolio design advice that none of these capabilities cover, though the repository setup and audit features touch on documentation."
+      "fitReason": "It adds portfolio design guidance that none of the repository, session, or watcher capabilities cover."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgis-tables",
@@ -2512,14 +2513,14 @@
         "postgresql",
         "skills"
       ],
-      "summary": "Reference skill for designing PostGIS spatial tables. It covers geometry and geography types, coordinate systems, spatial indexing and performance patterns for location-based applications.",
+      "summary": "Skill that guides the design of PostGIS spatial tables, covering geometry types, SRID choice, GiST indexing and performance patterns for location data in PostgreSQL 15 or later.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds PostgreSQL spatial table design guidance, which none of the session rules, risk classes, review, repository setup or maintenance capabilities provide."
+      "fitReason": "Adds PostGIS schema guidance that none of CedarLoom's capabilities cover, beside its repository setup, review and watcher flows."
     },
     {
       "id": "gh.timescale.pg-aiguide.skills.design-postgres-tables",
@@ -2553,14 +2554,14 @@
         "postgresql",
         "skills"
       ],
-      "summary": "Offers general PostgreSQL table design guidance covering data types, constraints, indexes, JSONB, partitioning and row-level security. It applies when creating or changing tables and choosing indexes.",
+      "summary": "Reference guide for PostgreSQL table design covering data types, constraints, indexes, JSONB patterns, partitioning and row-level security.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds PostgreSQL schema design rules that CedarLoom does not cover, and its audit capability could apply such rules to a repository."
+      "fitReason": "It adds PostgreSQL table design guidance, while the plugin's capabilities cover workflow, risk checks, repository setup and maintenance rather than database schema rules."
     },
     {
       "id": "gh.uizze.uizze.skills.anti-ui-slop",
@@ -2568,12 +2569,12 @@
       "name": "anti-ui-slop",
       "owner": "uizze",
       "repo": "uizze",
-      "score": 72.89,
-      "stars": 416,
+      "score": 72.95,
+      "stars": 423,
       "licenseClass": "none",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T18:47:50Z",
+      "pushedAt": "2026-12-17T20:33:04Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2598,14 +2599,14 @@
         "ui-slop",
         "web-design"
       ],
-      "summary": "Guides coding agents to build product-specific web and iOS interfaces by grounding them in real screens, defining a design contract, covering required states and running a counted finish check before shipping.",
+      "summary": "Guides coding agents to build product-specific web and iOS interfaces by grounding work in real screen references, defining a design contract, covering required states, and running a count and critique finish gate.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "shares the fresh-context review of a change and the pre-ship checks, but adds design-specific screen research and UI state rules beside them."
+      "fitReason": "It adds UI design guidance and a finish gate that the plugin's audit and review flows do not cover, while its critique step uses a fresh subagent like the plugin's branch review."
     },
     {
       "id": "gh.uizze.uizze.skills.image-to-ui",
@@ -2613,12 +2614,12 @@
       "name": "image-to-ui",
       "owner": "uizze",
       "repo": "uizze",
-      "score": 70.97,
-      "stars": 416,
+      "score": 71.06,
+      "stars": 423,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T18:47:50Z",
+      "pushedAt": "2026-12-17T20:33:04Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2643,15 +2644,16 @@
         "ui-slop",
         "web-design"
       ],
-      "summary": "Recreates a screenshot, mockup or image as a one to one interface build in the project's own stack. It renders the result at the same viewport, compares it with the reference and fixes visible differences.",
-      "installs": 153394,
+      "summary": "Recreates a screenshot, mockup or other image as a one to one user interface built with the project's own stack, then renders it and corrects visible differences against the reference.",
+      "installs": 158813,
+      "installs24h": 4094,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a visual build and render compare step for matching a reference image, which the working rules and the build, review and fix flow do not cover."
+      "fitReason": "It adds a visual reference workflow that none of the listed capabilities cover, though its render and compare step resembles the build and fix flow."
     },
     {
       "id": "gh.uizze.uizze.skills.uizze-ui",
@@ -2660,11 +2662,11 @@
       "owner": "uizze",
       "repo": "uizze",
       "score": 76.35,
-      "stars": 416,
+      "stars": 423,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T18:47:50Z",
+      "pushedAt": "2026-12-17T20:33:04Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -2689,15 +2691,16 @@
         "ui-slop",
         "web-design"
       ],
-      "summary": "UIZZE UI skill that builds or improves screens using the project's own code and assets, and can pull design systems, app examples, licensed fonts and icons from the Uizze service when available.",
-      "installs": 408895,
+      "summary": "Guides agents in building and improving UI and UX with a project's own code and assets, optionally drawing on Uizze design systems, real app examples, licensed fonts and icons.",
+      "installs": 424803,
+      "installs24h": 11976,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds design-focused UI and UX work with reference libraries and licensed assets, beside the session rules and review flow rather than replacing them."
+      "fitReason": "It adds UI building and design resource lookup that none of the listed capabilities cover, though it can run alongside them in the same sessions."
     }
   ]
 }

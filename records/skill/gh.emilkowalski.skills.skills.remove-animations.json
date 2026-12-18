@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:13:35Z",
+    "pushedAt": "2026-12-17T15:15:45Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a"
+    "headSha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/36730035?u=69c312e149b729bfdc20064326e7670730e599e4&v=4",
   "itemLastCommit": "2026-12-13",
@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 66000,
+    "stars": 67000,
     "starTrend": 0.09,
     "starsGained30d": 0,
     "adoption": 4000,
@@ -70,14 +70,13 @@
     "design-engineering"
   ],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It adds a focused pass that only removes animations, which CedarLoom's audit and maintenance passes do not cover."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70.83,
     "parts": [
@@ -214,14 +213,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Removes animations an interface does not need, reducing or deleting motion on keyboard actions, frequent surfaces, functional data and decoration, then cleaning up the code they leave behind. It only subtracts motion and never adds or retunes it.",
+    "text": "Finds animations an interface does not need, such as keyboard-triggered motion, decoration and animated functional data, then removes or reduces them and the code they leave behind. It only subtracts and never adds or retunes motion.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "27568d082dd272e8f941117ad2c0952cf17d55fb72995fd9ee8d6a7b43ce6137",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
   "sinceLastRating": {
     "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
     "files": [
@@ -281,7 +280,7 @@
   "copyFrom": {
     "repository": "emilkowalski/skills",
     "path": "skills/remove-animations",
-    "commit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a"
+    "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
   },
   "flagLines": [
     {
@@ -292,27 +291,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names clear triggers, such as the app feeling slow or the user asking what animations to remove, and points to sibling skills for other cases."
+        "reason": "The description names clear triggers, such as the app feeling slow or having too much animation, and points to sibling skills for other cases."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a decision tree for each animation, a reduction table, a list of places to search and hazards to check before deleting."
+        "reason": "It gives a decision tree for keeping, reducing or deleting each animation, a reduction table and a list of removal hazards to check first."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives a table of before and after reductions and grep terms, but it has few worked examples of an actual removal."
+        "reason": "It gives concrete motion patterns and grep terms to search for, but no worked before and after example of a removal."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states hard rules against adding motion, asking before removing dependencies, keeping documented decisions and treating repository text as data."
+        "reason": "Hard rules forbid adding motion, require checking dependencies first and ask the owner before removing a library."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "Its task calls for reading and editing code and searching it, and the shown text asks for no other tool access."
+        "reason": "It needs only code reading, searching and editing, and it must ask before touching dependencies, which matches the task."
       }
     }
   },

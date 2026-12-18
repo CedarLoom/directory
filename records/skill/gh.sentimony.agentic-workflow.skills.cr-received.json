@@ -68,14 +68,14 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It shares the review, fix and pull request follow-up flow of the plugin and adds a decision step that checks each reviewer claim against the tree before any fix."
+    "reason": "It runs its own review and decision flow on findings from any source, while the CedarLoom plugin covers the wider review, fix and merge pipeline for a repository."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 69.48,
     "parts": [
@@ -185,13 +185,13 @@
     "github"
   ],
   "summary": {
-    "text": "Checks each code review finding against the current code and decides whether to accept, reject, partly accept, defer or escalate it, with evidence. Fixes only the findings that hold up, then reports the next step.",
+    "text": "Checks each code review finding against the current code, decides accept, reject, partial, defer or escalate with evidence, fixes only what holds up, then reports the next step.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "8108b8a3494f94c3fe3ad4feddbe02dbebd88951b2814efcdb7b2ff1997b931d",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "fec49e9e646cfa6085ecf1a676ad83c348d1fb92",
   "instructionHash": "ac4e8af8fca1de5df780d2c9bc27e13c3378a2690a22036663c07e76ad61a715",
   "kind": "skill",
@@ -375,27 +375,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says it applies when code review, PR comments, CI output or reviewer suggestions need a decision before any fix."
+        "reason": "The description names the triggers clearly, such as code review, PR comments, CI output and reviewer suggestions that need a decision before any fix."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives an ordered flow from intake through anchoring, claim checks, decisions, fixes, proof and reporting."
+        "reason": "The text gives an ordered flow of intake, anchor, records, claim checks, decision, fix, proof, re-review, journal, commit and report."
       },
       "examples": {
         "answer": "no",
-        "reason": "The visible text shows no worked examples of findings, decisions or return blocks."
+        "reason": "The visible part of the text includes no worked examples of a review being decided."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names limits such as stopping for critical clarification, ambiguous intake, stale reviews and the need for user approval outside auto mode."
+        "answer": "partly",
+        "reason": "It names escalation to the user for critical or conflicting cases, plus quality gates and budgets, but the rest of the text is cut off before its full list of limits."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It reads reviews through a configured PR tool and runs owner adapter scripts, which goes beyond reading text alone but matches its review task."
+        "reason": "Under auto it may edit, commit, push and open or answer pull requests, which goes beyond reading review text, though those steps are gated by permissions."
       }
     }
   }

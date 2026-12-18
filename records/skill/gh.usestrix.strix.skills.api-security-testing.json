@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T16:19:53Z",
+    "pushedAt": "2026-12-18T16:41:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.8.1",
       "date": "2026-12-11"
     },
     "archived": false,
-    "headSha": "9ae36aca3a71f78928dac840468d507785d843b3"
+    "headSha": "352d8da049f565b261fb0d9c90e52542358e51be"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/187630752?v=4",
   "itemLastCommit": "2026-09-17",
@@ -89,12 +89,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds API penetration testing through Strix, which CedarLoom does not do, while its audit and fix flow could take the findings alongside its own checks."
+    "reason": "It runs an external Strix penetration test of an API, which none of the listed capabilities do, though its fix step resembles the risk-based build and fix flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -204,14 +204,14 @@
     "github"
   ],
   "summary": {
-    "text": "API security testing with Strix agents, starting from the API schema and test tokens to check OWASP API Top 10 flaws such as broken authorization. Each finding comes with a proof request you can replay.",
+    "text": "Guides an agent through security testing a REST, GraphQL or gRPC API with Strix, using schemas and two sets of tokens to exploit authorization, data exposure, resource limit, SSRF, injection and token flaws, with each finding backed by a proof request.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "7121dfd560e20f22743652db4d2103d9f6d3525109831a7363ed0ff44abf52fb",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "9ae36aca3a71f78928dac840468d507785d843b3",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "352d8da049f565b261fb0d9c90e52542358e51be",
   "instructionHash": "5b7896c60dc6765fb2077bd580b453a264576830fd2a545d7fe5277419c162cf",
   "kind": "skill",
   "frontmatterFields": [
@@ -307,32 +307,32 @@
   "copyFrom": {
     "repository": "usestrix/strix",
     "path": "skills/api-security-testing",
-    "commit": "9ae36aca3a71f78928dac840468d507785d843b3"
+    "commit": "352d8da049f565b261fb0d9c90e52542358e51be"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It says to use it when the user asks to pentest, security-test, audit or find vulnerabilities in an API, endpoint or backend service."
+        "reason": "It states it applies when the user asks to pentest, security-test, audit or find flaws in an API, endpoint or backend service."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a sequence from gathering schema and tokens through running the scan, verifying findings, and fixing and re-testing."
+        "reason": "It gives a numbered workflow covering input gathering, running the scan, verifying findings by replaying requests, and fixing and re-testing."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a full strix command with tokens, focus areas and out-of-scope routes, plus Postman and gRPC variants."
+        "reason": "It includes a full Strix command with token placeholders, an out-of-scope list, and Postman, gRPC and GraphQL target variants."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names scope limits, requires APIs the owner controls, and notes rate limits and gRPC target restrictions that shape testing."
+        "reason": "It names out-of-scope routes, rate limits, the need for owned targets, and the rule to confirm real cross-tenant data rather than empty responses."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs test tokens, a Postman key, Docker or an LLM key and the Strix binary, which goes beyond reading the API schema alone."
+        "reason": "It needs Docker, an LLM key or the managed platform, shell access and live tokens, which is broader than a plain read of the API for this task."
       }
     }
   }

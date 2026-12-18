@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -66,14 +66,14 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds Lark Tasks management through the lark-cli tool, which none of the listed capabilities cover, since they focus on GitHub repositories, issues and pull requests."
+    "reason": "Shares task creation, task list queries and my-tasks or related-task lookups with the CedarLoom watcher and workflow, but adds Lark platform task management beyond what the plugin covers."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 90,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Lark task skill that creates and tracks Lark Tasks, task lists, subtasks, attachments and task agents through the lark-cli tool. It also guides command discovery and handles the user's own identity for task queries.",
+    "text": "Manages Lark (Feishu) tasks, task lists and task agents through the lark-cli tool, covering creating and updating tasks, subtasks, sections, members, attachments and agent records.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f7c2e58a05d2a6fecfd8a1295d6c6863312ed46d77bb93b09ffd84aed19b051b",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "ce7c042aa31d1ec712546adc62434c34bcb6f415564531edfefba580de49a1cc",
   "kind": "skill",
@@ -283,27 +283,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and routing rules state clearly when to create todos, review task lists, track progress or assign work."
+        "reason": "The description lists clear triggers such as creating todos, viewing task lists, tracking progress, assigning tasks and registering task agents."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a numbered command discovery procedure that runs help, then schema, then the resource method."
+        "reason": "It gives an ordered discovery procedure that checks shortcut tables and help output before running any task command."
       },
       "examples": {
         "answer": "partly",
-        "reason": "the visible text names schema-first examples in a reference file but shows few inline examples."
+        "reason": "Command names such as the create shortcut and help calls appear, but the shown text includes few complete worked examples and the rest is cut off."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it states rules such as due dates being required for repeat rules and reminders, start times preceding due times, and tenant tokens being unable to add cross-tenant members."
+        "reason": "It names rules on due dates and reminders, start before due, tenant token limits on cross-tenant members, and a split from meeting todos handled by another skill."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it needs only the lark-cli binary and a Read of its shared guide, which fits a task-management skill."
+        "answer": "partly",
+        "reason": "It needs the lark-cli binary and acts under the user identity across tasks, task lists and contacts, which is broader than a single read-only lookup."
       }
     }
   },

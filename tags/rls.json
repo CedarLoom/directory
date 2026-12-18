@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.mariostosic0806.billing-watchdog.plugins.billing-watchdog",
@@ -34,12 +34,12 @@
         "vercel-ai-sdk",
         "vibe-coding"
       ],
-      "summary": "Runs offline static checks on Stripe, Postgres, Supabase and Next js code for billing bugs, Row-Level Security gaps and unpinned MCP tool definitions.",
+      "summary": "Runs 20 offline static checks on billing code for Stripe, Postgres, Supabase and ORM projects, covering credit leaks, webhook double grants, permissive tenant read policies and unpinned MCP tool definitions. It runs locally and changes no repository files.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "It adds billing, webhook and tenant-security checks for database and MCP files, beyond the general audit of instructions, docs and code."
+      "fitReason": "It adds billing, row-level security and MCP manifest checks for Stripe and Postgres code, which CedarLoom's general audit does not cover."
     },
     {
       "id": "gh.wunderlandmedia.launchworthy._.launchworthy",
@@ -50,7 +50,7 @@
       "score": 70.82,
       "stars": 95,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-13T21:22:45Z",
       "archived": false,
@@ -67,12 +67,12 @@
         "supabase",
         "vibe-coding"
       ],
-      "summary": "Audits AI-built apps across five domains and produces a scored scorecard with a prioritized punch list and copy-paste fixes for each gap.",
+      "summary": "Checks an AI-built web app across five domains, from frontend and backend to auth, deployment and recovery, then gives a scored scorecard, a prioritized punch list and copy-paste fixes.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "Adds a production readiness audit covering code, data, security, deployment and recovery, which the session rules and branch review flows do not cover."
+      "fitReason": "It shares the audit of code and docs with the capability that audits instructions, docs and code, and adds a scored launch readiness check across five domains."
     }
   ]
 }

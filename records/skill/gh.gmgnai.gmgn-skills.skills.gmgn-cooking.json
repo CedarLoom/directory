@@ -35,8 +35,8 @@
     }
   ],
   "signals": {
-    "stars": 780,
-    "starTrend": 0.02,
+    "stars": 790,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 160,
     "sentiment": 0.5,
@@ -73,12 +73,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds on-chain token launch and launchpad statistics actions that none of the listed capabilities cover, beyond the repository workflow tools."
+    "reason": "It adds on-chain token launches and launchpad stats that none of the repository, pull request or watcher capabilities cover, though its API key setup resembles the config editing."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -89,7 +89,7 @@
       },
       {
         "signal": "stars",
-        "points": 6.26,
+        "points": 6.28,
         "max": 10
       },
       {
@@ -214,13 +214,13 @@
     "github"
   ],
   "summary": {
-    "text": "Creates and launches meme coins and tokens on launchpads such as Pump Fun and FourMeme through the GMGN CLI, and reports launchpad creation statistics. Each deployment is a real, irreversible on-chain transaction that spends funds from the user's wallet.",
+    "text": "Creates and launches meme coins on launchpads such as Pump, FourMeme and Bonk through a bonding curve, and reports token creation counts per launchpad, using the GMGN command line tool on Solana, BSC and Base.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "49940f3c4ecf085aa3624aea8828cb26d22c98415f3114255e3a8c3957b008d1",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a7aa99cc826962d833114aaa4a109772a9f070e6",
   "instructionHash": "125644bbb6b6903b95d2557c4b32911d713c048a72aaff15558e490ca7132409",
   "kind": "skill",
@@ -470,6 +470,32 @@
     "commit": "a7aa99cc826962d833114aaa4a109772a9f070e6"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names the trigger requests such as creating a token, launching a meme coin or checking launchpad stats on specific chains."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered flow of config checks, a required order of flags, and polling of the order status until confirmation."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows a command template and a currency conversion formula, but no complete worked example of a launch."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It has a financial risk notice, notes that deployments are irreversible, and lists per-chain launchpad limits, rate limits and an IPv6 restriction."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Create needs the private key for signing, which goes beyond what the stats query needs, although the skill bars web tools and curl."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

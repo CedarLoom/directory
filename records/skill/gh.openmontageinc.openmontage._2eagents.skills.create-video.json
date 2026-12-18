@@ -12,10 +12,10 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:25:28Z",
+    "pushedAt": "2026-12-18T17:19:47Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "headSha": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/332268629?v=4",
   "itemLastCommit": "2026-03-29",
@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 89000,
-    "starTrend": 0.06,
+    "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 12000,
     "sentiment": 0.5,
@@ -52,7 +52,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2500,
+    "installs": 2600,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 1
@@ -85,18 +85,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds outside video generation that none of the directory capabilities cover, though like the session workflow it hands a prompt to an agent and tracks the result to completion."
+    "reason": "It adds hosted prompt-to-video generation through the HeyGen service, which none of the directory's own workflow, review or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.23,
+        "points": 4.28,
         "max": 10
       },
       {
@@ -197,18 +197,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Creates a video from a plain-language prompt using HeyGen's Video Agent, which handles scripting, avatars, visuals, voiceover and captions, and can check status and fetch a download link through HeyGen tools or its API.",
+    "text": "Creates complete videos from a plain-language prompt using HeyGen's Video Agent, handling script, avatars, visuals, voiceover and captions, then polls the job until a download link is ready.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "39bf91e394e5edbb2aacdbad69da4ca6ddaa9a85113e75c3e1440ee1be6969c1",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "4daa0566053be270ee6109dee0b0c940bcce7301",
   "instructionHash": "5cfcb6e173b46d698747a97cf52415e745d6f5c9526bafbfb0c43cf508f1c1ef",
   "kind": "skill",
   "frontmatterFields": [
@@ -312,32 +311,32 @@
   "copyFrom": {
     "repository": "openmontageinc/openmontage",
     "path": ".agents/skills/create-video",
-    "commit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "commit": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists six concrete triggers, such as making a video from a description or a user asking to make a video about a topic."
+        "reason": "it lists six numbered triggers, including a user asking to make a video about a topic."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a default workflow with numbered steps for both the MCP tools and the direct API route."
+        "reason": "the default workflow gives numbered steps for both the MCP tool path and the direct API path."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a working curl request showing the endpoint, the key header and a sample prompt."
+        "reason": "it includes a curl request and points to ready-to-use prompt templates."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It points to the avatar-video skill for precise control, but it names no credit costs, failure cases or output limits, leaving quota to a separate file."
+        "reason": "it contrasts itself with the avatar video skill for precise control but names no failure modes or credit costs beyond a pointer to a quota file."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It grants a wildcard over all HeyGen tools, including delete, though the task needs only the generate and status calls."
+        "reason": "the wildcard grants every HeyGen tool including video deletion, which is more than generation and status checks need."
       }
     }
   }

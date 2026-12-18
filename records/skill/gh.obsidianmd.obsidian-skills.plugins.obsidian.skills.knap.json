@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds template rendering and batch note generation, which the working rules, review flow and repository setup capabilities do not cover."
+    "reason": "It adds template rendering from data, which none of the listed capabilities provide, and sits beside the repository setup and maintenance work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 84.4,
     "parts": [
@@ -226,17 +226,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "This skill teaches the agent to render Markdown notes from templates and JSON or CSV data with the Knap command line tool, including batch output and piping Defuddle web page extracts into a note.",
+    "text": "Renders note files from templates and structured data such as JSON or CSV using the Knap command line tool, covering single renders, batch output and Defuddle web page pipelines.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "b992222d396cee1c335fccc40a3b79114767e369aff00d0ebe30fc5182f78348",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
   "sinceLastRating": {
     "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
@@ -363,27 +362,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body say to use it for applying a Knap template, turning JSON or CSV into notes, batch generation, or formatting Defuddle output."
+        "reason": "The description lists clear triggers such as applying a template, turning JSON or CSV into notes, and formatting Defuddle output."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a clear sequence of checking availability, validating, rendering with data, piping web extracts and running batch output with dry runs."
+        "reason": "It gives a numbered flow of checking the tool, validating a template, rendering with data and running batch output."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete command examples for rendering, inline templates, overrides, stdin piping, validation, the Defuddle pipeline and batch rendering."
+        "reason": "It includes concrete command examples for rendering, inline templates, piping data, Defuddle and batch runs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as no Web Clipper variables, validation not checking runtime values, and rules for overwriting files and duplicate batch names."
+        "reason": "It states the Node 20 requirement, the overwrite and duplicate rules, the validation gaps and the missing browser-only variables."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell access to run Knap and Defuddle, but Defuddle fetches arbitrary web pages and the skill writes note files to chosen paths."
+        "reason": "Running the Knap and Defuddle commands fits the task, but offering global installs or npx execution asks for more than rendering needs."
       }
     }
   },

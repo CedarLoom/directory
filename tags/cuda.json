@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.debpalash.voicestudio.skills.voicestudio",
@@ -7,12 +7,12 @@
       "name": "voicestudio",
       "owner": "debpalash",
       "repo": "voicestudio",
-      "score": 88.24,
-      "stars": 129242,
+      "score": 88.27,
+      "stars": 129772,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T07:49:55Z",
+      "pushedAt": "2026-12-18T12:52:39Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -36,16 +36,14 @@
         "voicestudio",
         "workflow"
       ],
-      "summary": "Lets an agent use a running VoiceStudio backend to generate speech with saved or designed voices, transcribe audio, and run dubbing or narration jobs through its REST API or MCP server.",
-      "hotChange24h": 4,
-      "hotRank": 370,
+      "summary": "Generates local speech with saved or designed voices, transcribes audio, and runs dubbing or narration jobs through the VoiceStudio backend REST API or MCP server.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds local speech generation, transcription and dubbing against a separate audio backend, which the CedarLoom capabilities do not cover."
+      "fitReason": "Adds speech generation, transcription and dubbing through a separate local audio backend, which none of the listed capabilities cover."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix",
@@ -83,14 +81,14 @@
         "tree-sitter",
         "vector-search"
       ],
-      "summary": "The skill teaches an agent to find code by meaning with the cix index, preferring cheap lookups such as definitions and references when a symbol name is known. It also covers symbol and file search, indexing and named servers.",
+      "summary": "Teaches an agent when and how to use the cix self-hosted semantic index for searching code by meaning, jumping to definitions and references, and managing indexing and servers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares no capability with the list, since it adds semantic code search and navigation that CedarLoom does not provide."
+      "fitReason": "It adds semantic code search and cross-file navigation, which none of the listed capabilities cover, though its watcher and server settings touch on the watcher controls."
     },
     {
       "id": "gh.dvcdsys.code-index.skills.cix-workspace",
@@ -128,14 +126,14 @@
         "tree-sitter",
         "vector-search"
       ],
-      "summary": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
+      "summary": "Guides an agent through cross-project research across the repos of a cix workspace, finding which repos matter, which code is the entry point and what to change. It loads only on explicit request.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover."
+      "fitReason": "It adds multi-repo search guidance and a per-repo fan-out sub-agent, which none of the plugin's own capabilities provide, though it shares the idea of per-repo investigation with the watcher."
     }
   ]
 }

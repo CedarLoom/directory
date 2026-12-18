@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 470,
-    "starTrend": -0.13,
+    "starTrend": -0.12,
     "starsGained30d": 0,
     "adoption": 23,
     "sentiment": 0.5,
@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds diagnosis of deep learning failures, beside CedarLoom's flow for building, reviewing and fixing code changes."
+    "reason": "Diagnoses failures on demand and asks for approval before any patch, a step the plugin's risk classed fix flow does not cover, though it shares that approval idea."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.8,
     "parts": [
@@ -212,13 +212,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Diagnoses training and inference failures such as tracebacks, memory errors and shape mismatches before any code is changed. It proposes the smallest fix and asks for approval before editing.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Guides conservative diagnosis of research training or inference failures, such as tracebacks, CUDA out of memory errors, checkpoint load failures and NaN loss. It proposes minimal patches only after explicit approval and keeps debug fixes apart from research contributions.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "6f8eba069b3a0d071d052226c2c7ba51842e1b2d11bcdf1fdeacba8f4fc7c90a",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "47036640f38e06095a97fa35ffefb699df76288b",
   "instructionHash": "32cd4d65cc7024065649ae1cf31d9220473b2bfa91ac9b11b592a3f20aa37d4f",
   "kind": "skill",
@@ -282,28 +282,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists when to apply, such as a traceback or failure symptom, and when not to apply."
+        "reason": "it names the failure symptoms that trigger it and lists cases where it should not apply."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It says to diagnose first, propose a minimal fix and get approval, but gives no detailed procedure."
+        "reason": "it sets a diagnose first, then propose a minimal patch, then approve order and three output files, but gives no numbered procedure."
       },
       "examples": {
         "answer": "no",
-        "reason": "It gives no worked example, only a list of output files."
+        "reason": "it includes no worked examples or sample inputs and outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says no code changes by default, asks approval first and notes when a fix changes experiment meaning."
+        "reason": "it lists non-uses such as broad refactors and exploratory patching and states that code is not modified by default."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It avoids modifying code by default and requires explicit approval before any change."
+        "answer": "partly",
+        "reason": "it names no tools, and it writes debug output files while barring code changes by default, which suits a diagnosis task."
       }
     }
   },

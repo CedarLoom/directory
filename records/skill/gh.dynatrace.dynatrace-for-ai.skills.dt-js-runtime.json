@@ -78,12 +78,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares no capability with the plugin and adds reference material for Dynatrace runtime code beside the plugin's repository workflow tools."
+    "reason": "It documents a function runtime rather than the agent workflow, watcher or repository tasks CedarLoom performs, so it adds reference material beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70.42,
     "parts": [
@@ -193,13 +193,13 @@
     "github"
   ],
   "summary": {
-    "text": "Teaches agents to write server-side JavaScript or TypeScript for the Dynatrace AppEngine runtime, covering the function contract, limits, available APIs, fetch with credentials and the SDK packages.",
+    "text": "Reference guide for writing Dynatrace AppEngine functions in JavaScript or TypeScript, covering the default export contract, runtime limits, Web and Node modules, fetch with a credential vault, and SDK packages. It also shows how to run code with dtctl.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "391bc2fbf6f11a2edffbf921882050d367af360713c975543574c44331afdd98",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "9d989322e1a9e9d84535322335b9a751ca3bfdee",
   "instructionHash": "998147a3f35131bb05a09c1018754b9d1849a02559afe6b705e6fa2a78113998",
   "kind": "skill",
@@ -244,27 +244,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the file table state when each reference file should be loaded."
+        "reason": "The opening line and the references table state which file to load for each kind of question."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives the function contract and dtctl run commands but no step-by-step procedure for building a function."
+        "reason": "It gives the function contract and dtctl commands, but no step-by-step procedure for building or deploying a function."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code samples for the default export function and for running code with dtctl."
+        "reason": "It includes code samples for the export shape, inline and file runs, and reading a payload argument."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It points to a limits file and lists forbidden operations such as eval and sockets, but the main text does not state the quotas itself."
+        "reason": "It points to a limits file and lists forbidden features such as eval and sockets, but the quotas themselves sit in other files."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only uses dtctl to run a function and refers to another skill for authentication, which matches its task."
+        "reason": "It only asks the user to run dtctl exec function on runtime code, which fits a task about running functions."
       }
     }
   }

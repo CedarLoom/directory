@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:59:56Z",
+    "pushedAt": "2026-12-18T18:38:35Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.4.312",
-      "date": "2026-12-16"
+      "tag": "v1.4.314",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "fc5e319567bacd73b22ba57d5e7d19768f65ca6c"
+    "headSha": "aeb336c0e1c8bb8cf15a683f68a10e260a97deb5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/127256420?v=4",
   "itemLastCommit": "2026-11-27",
@@ -39,9 +39,9 @@
   ],
   "signals": {
     "stars": 190000,
-    "starTrend": 0.19,
+    "starTrend": 0.23,
     "starsGained30d": 0,
-    "adoption": 12000,
+    "adoption": 13000,
     "sentiment": 0.8,
     "release": true,
     "nameValid": true,
@@ -85,14 +85,14 @@
     "yc-backed"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It shares worktree handling and starting agent sessions in separate worktrees with the plugin, and adds terminal reading, agent messaging and browser control through the Orca CLI."
+    "reason": "It shares worktree and terminal control with the CedarLoom session and worker capabilities, and adds the embedded browser and agent handoff messaging beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 84.6,
     "parts": [
@@ -229,14 +229,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides an agent to operate the Orca app from the command line, covering worktrees, terminals, repos, automations, worktree comments and Orca's embedded browser. It first picks the right executable, then loads the version-matched guide.",
+    "text": "This skill drives Orca through its command line tool to manage worktrees, terminals, repos, automations, comments and the embedded browser, and it loads a version-matched guide before acting.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "92ebf6f5636f5a5f9cd2e21b825bbc8854d01fa474634917bd64077387f20848",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "fc5e319567bacd73b22ba57d5e7d19768f65ca6c",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "aeb336c0e1c8bb8cf15a683f68a10e260a97deb5",
   "instructionHash": "6585ebea45afe591161928a54a9bf44c8123f069ff89b250e746b0cb5227ace3",
   "kind": "skill",
   "frontmatterFields": [
@@ -274,32 +274,32 @@
   "copyFrom": {
     "repository": "stablyai/orca",
     "path": "skills/orca-cli",
-    "commit": "fc5e319567bacd73b22ba57d5e7d19768f65ca6c"
+    "commit": "aeb336c0e1c8bb8cf15a683f68a10e260a97deb5"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists the trigger phrases and the situations where the skill applies, and says when a different tool should be used instead."
+        "reason": "It lists the exact trigger phrases and the situations where the Orca browser should or should not be used."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It gives steps for choosing the executable and loading the guide, but the operational steps are left to the downloaded guide."
+        "answer": "yes",
+        "reason": "It gives a clear sequence for choosing the executable, loading the guide and retrying or stopping on errors."
       },
       "examples": {
-        "answer": "no",
-        "reason": "It includes no worked examples; the only command shown is a template with a placeholder."
+        "answer": "partly",
+        "reason": "It shows one command for loading the guide and quotes trigger phrases, but it has no worked examples of full tasks."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names clear limits, such as never running the open command to retry, never falling through to another executable and stopping on unknown commands."
+        "reason": "It names limits such as never running bare orca on Linux, never using open to retry, and stopping rather than falling back to another executable."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell access to run the Orca executable and may request escalated permissions after sandbox errors, which goes beyond what a read-only task would need."
+        "reason": "It needs shell access to run the CLI, but it may escalate permissions and open Orca's window, which goes beyond read-only use."
       }
     }
   },

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:34:06Z",
+    "pushedAt": "2026-12-18T17:14:13Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.152",
-      "date": "2026-12-16"
+      "tag": "v1.2.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "headSha": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "itemLastCommit": "2026-12-01",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 500000,
+    "installs": 510000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Azure deployment planning and infrastructure scaffolding beside the repository setup and pull request flow, which it does not cover."
+    "reason": "It shares the owner approval step with the question flow but adds Azure service selection and deployment, which the plugin does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -213,14 +213,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Orchestrates the path from an app idea or existing app to a running Azure deployment, covering service selection, cost estimates, infrastructure code and a pre-deploy approval gate. It runs discovery, architecture, scaffolding and deployment phases, with the owner approving each gate.",
+    "text": "Guides an app from idea or existing code to a running Azure deployment, choosing services, writing infrastructure code, estimating costs and deploying only after the owner approves each gate.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "d61309399f0009bbf5bbb8c34e869eb2f6f07d320dfc067bae29a0a64e85e14d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "c41c3addb1be8594bdc092ec192dfbafcfa67994",
   "instructionHash": "5b78bf7ed30c57756393878f69cde7b6e9e99e103db156ce655a170203a2648e",
   "kind": "skill",
   "frontmatterFields": [
@@ -281,32 +281,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-app-onboard",
-    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe"
+    "commit": "c41c3addb1be8594bdc092ec192dfbafcfa67994"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill lists clear use cases and a set of trigger phrases for when to invoke it."
+        "reason": "It gives explicit WHEN trigger phrases and a When to Use section listing concrete situations."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a ten-step sequence with an action and a reference for each step."
+        "reason": "A ten-step workflow table runs from session check through handoff, with a reference for each step."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it lists trigger phrases but includes no worked example of a session."
+        "reason": "It lists sample trigger phrases and questions but gives no worked example of a complete run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it has a DO NOT USE list and a When NOT to use table that names the alternative skill for each case."
+        "reason": "It has a When NOT to Use table, halts on blocked prereqs and an error handling table for failures."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "deploying resources needs broad Azure CLI and subscription rights that go beyond reading the code."
+        "reason": "It needs Azure CLI login and deploy rights and writes infrastructure, which goes beyond what planning alone would need."
       }
     }
   },

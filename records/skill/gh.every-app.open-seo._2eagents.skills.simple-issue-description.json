@@ -56,7 +56,7 @@
     "stepCount": 6,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 5100,
+    "installs": 5200,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds issue drafting from notes and pull requests, which none of the listed capabilities cover, though it could feed the worker flow that starts from issues."
+    "reason": "It drafts issue text from notes or a PR, which sits beside the Directory's workflow steps, but it runs no build, review, merge or repository setup of its own."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 89.67,
+    "total": 89.69,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.17,
+        "points": 5.19,
         "max": 10
       },
       {
@@ -193,13 +193,13 @@
     "github"
   ],
   "summary": {
-    "text": "Turns a rough bug report, feature request, support note or pull request into a short, plain-language issue that focuses on the problem and the desired behavior.",
+    "text": "Turns rough bug reports, feature requests, notes or pull requests into a short, plain-language issue focused on the problem and the desired behavior. It asks one clarifying question when the problem is unclear.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "7206b0c1d71615cd0306d07587fad5b3d1821469902bf3547523e38aaec75dcc",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246",
   "instructionHash": "66d07f7a934c7ce7e1590aa4d1df1d1197b994929503368b1094cdb6ddd835f4",
   "kind": "skill",
@@ -243,27 +243,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names clear triggers such as simplifying an issue, explaining a pull request or invoking the command."
+        "reason": "It names clear triggers, such as a request to simplify an issue, explain a PR, create a matching issue or invoke its command."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a six step workflow for reading the source, finding the concrete problem and drafting the issue."
+        "reason": "It gives a numbered workflow running from reading the source to drafting the issue and handling bundled problems."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a full example issue with a title, TL;DR and sections for the current and desired behavior."
+        "reason": "It includes a full sample issue showing the expected layout, tone and length."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It forbids inventing impact or reproduction steps and says to report unpublished security weaknesses privately instead of publicly."
+        "reason": "It sets rules such as one issue per problem, no invented impact, and private reporting for unpublished security weaknesses."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks for no tools at all and works only on the text the user supplies."
+        "reason": "It needs no tools of its own and works from the supplied text, so it asks for no more access than its task needs."
       }
     }
   }

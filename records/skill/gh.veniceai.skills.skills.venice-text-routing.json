@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds model selection for Venice API calls, which none of the plugin's capabilities cover, and sits beside its session and review workflow."
+    "reason": "It adds model routing for the Venice API, which none of the listed capabilities cover, though its privacy tiers resemble the change classes in the working rules."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74.5,
     "parts": [
@@ -211,13 +211,13 @@
     "github"
   ],
   "summary": {
-    "text": "This skill helps a local agent decide whether to answer a prompt itself or send it to Venice, and if so which Venice text model to call. It filters by privacy tier, input type, required capabilities, uncensored needs and cost, using a cached model snapshot that refreshes after 30 days.",
+    "text": "Helps a local agent choose which Venice text model to call, weighing privacy tier, input type, required capabilities, uncensored needs and cost, and refreshing a cached model snapshot when it is stale. It sits above the Venice chat and model discovery skills.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "c6b0d114a82711c287b4138b8a6d84df695f39cdda89245a51a4456d61f1df4a",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8c2c26b101fb1f366fd5e1b20241cf277c05bb2a",
   "instructionHash": "0a85dac10e04a3ae472eece44e928081e38e7002a665c71bd3a49b0c0bff02af",
   "kind": "skill",
@@ -325,6 +325,32 @@
     "commit": "8c2c26b101fb1f366fd5e1b20241cf277c05bb2a"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and opening section list clear triggers, such as picking a model from a prompt, deciding privacy tier, or building a local-first agent that escalates."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered procedure, starting with reading the snapshot, refreshing it when older than 30 days, then choosing the least restrictive privacy tier that fits."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It names concrete model IDs and endpoints, but the shown text includes no worked example of a routing decision from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names E2EE trade-offs, unsupported features, key restrictions, small context limits and the warning that beta models may change or disappear."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It reads a local snapshot and runs a script that calls public endpoints and rewrites files, which goes somewhat beyond pure routing but matches its refresh task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

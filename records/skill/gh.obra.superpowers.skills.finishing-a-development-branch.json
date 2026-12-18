@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:56:55Z",
+    "pushedAt": "2026-12-18T17:52:18Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v7.1.0",
@@ -57,7 +57,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 260000,
+    "installs": 270000,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -76,12 +76,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares with the directory's pull request and worktree capabilities the steps for opening a pull request and cleaning up worktrees, and adds a menu for choosing how to integrate finished work."
+    "reason": "It shares pull request creation and worktree handling with the per-issue workers, and the rule that the owner decides any merge or discard."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 88.42,
     "parts": [
@@ -220,13 +220,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides an agent through finishing a development branch once its tests pass. It runs the suite, detects the git worktree state, offers merge, pull request or keep options, and removes only worktrees it created itself.",
+    "text": "Guides an agent to finish a branch once tests pass; it reruns the suite, detects the git setup, offers merge, pull request or keep options, waits for the owner's choice and cleans up only its own worktrees.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "64884f3c933126845e16b4333241c166abf9b975c5fb1a472bb73f9892373116",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "6a2138485aace173d660616c910e7b6bde2a8986351ee191aaf202c2cbfab6f7",
   "kind": "skill",
@@ -356,27 +356,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It opens with a clear trigger, saying to use it once implementation is complete, all tests pass and the work needs an integration decision."
+        "reason": "It states clearly that it applies once implementation is complete, tests pass and the integration decision is still open."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives six numbered steps, from running the test suite through detecting the environment, presenting options, executing the choice and cleaning up."
+        "reason": "It gives six numbered steps from verifying tests through cleanup, with commands for each integration option."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes shell commands and menu text for each case, but no complete worked run from start to finish."
+        "reason": "It shows menu text and command snippets but no complete worked example from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, such as stopping on failing tests, never force removing worktrees on its own and deleting branches only after an explicit typed confirmation."
+        "reason": "It names clear limits, such as stopping on failing tests, never force removing worktrees and deleting discarded work only on the typed word discard."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs git, the test runner and forge tooling for its task, and it gates destructive actions behind the owner's explicit request."
+        "answer": "partly",
+        "reason": "It needs shell, git and forge tooling plus branch and worktree deletion, which fits the task but is broad."
       }
     }
   },

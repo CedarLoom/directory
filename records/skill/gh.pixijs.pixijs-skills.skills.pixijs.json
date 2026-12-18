@@ -38,7 +38,7 @@
     "stars": 410,
     "starTrend": 0,
     "starsGained30d": 0,
-    "adoption": 25,
+    "adoption": 24,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -63,12 +63,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds PixiJS API guidance that none of these capabilities provides, though its read-the-files-first routine is similar to the working rules."
+    "reason": "It shares no capability with the CedarLoom plugin's workflow and adds a PixiJS coding reference beside its rules."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 77.67,
     "parts": [
@@ -175,17 +175,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Reference skill for PixiJS version 8 that tells coding agents which topic files to read and which silent pitfalls to avoid before writing, fixing or porting code.",
+    "text": "PixiJS v8 reference skill that routes coding tasks to topic files and lists silent-failure pitfalls to check code against before writing, fixing or porting.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "95bf041096ee1beaf1da60ea81f5088933b826c98036b2e0f1e66322e70e657b",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d87a2c50b5ab022e60365827854923bd9d1de48f",
   "instructionHash": "b807b66d8e31343f735ff57c3b546369c64de94cda4706b03147f228590aed9a",
   "kind": "skill",
@@ -236,27 +235,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly that it should be read before writing, fixing or porting any PixiJS code, from a one-line fix to a whole app."
+        "reason": "It states clearly that it should be read before writing, fixing or porting any PixiJS code."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered procedure; list the matching topic files, open each one, then check the code against the pitfall groups."
+        "reason": "It gives a numbered read-first procedure, listing the relevant topic files and then checking code against the pitfalls."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Its pitfall lines include concrete code, such as Application init, Graphics chaining and Assets load calls."
+        "reason": "It includes concrete code snippets for app setup, textures, graphics, blend modes and common option fixes."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It points to fallback docs and API pages for uncovered cases, but it never states its own limits, and the shown text is cut short."
+        "reason": "It names common silent-failure pitfalls and a type-check step, but it does not state explicit scope boundaries for the skill."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It asks for web fetches and a TypeScript compile check, which suit coding work but reach beyond reading project files."
+        "answer": "yes",
+        "reason": "It asks only to read local skill files, fetch PixiJS API pages and run a type check, which fits its task."
       }
     }
   }

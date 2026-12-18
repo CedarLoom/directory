@@ -63,12 +63,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the failing-check fixing flow with CedarLoom's pull request handling, but adds an explicit approval gate before any change and reports external checks only by link."
+    "reason": "Shares with CedarLoom the handling of red checks on pull requests, but adds log reading and a plan step that waits for the owner's approval before any change."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.14,
     "parts": [
@@ -204,13 +204,13 @@
     "github"
   ],
   "summary": {
-    "text": "Inspects failing GitHub Actions checks on a pull request with the gh CLI, summarizes the log failures, then drafts a fix plan and implements it only after explicit approval. Other providers are only reported by link.",
+    "text": "Helps debug failing GitHub Actions checks on a pull request by reading the logs with gh, summarizing the failure, drafting a fix plan and implementing it only after explicit approval.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "29d67e53f1c252a286dc880a7a07c77deefaacabee8db6f3f9921651b773be1d",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49f948faa9258a0c61caceaf225e179651397431",
   "instructionHash": "b39d531dcf49c92fb5be319eca85bf6437d01346506947e59c030155c6cdf1bc",
   "kind": "skill",
@@ -260,27 +260,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "Its description names the trigger, debugging or fixing failing GitHub pull request checks."
+        "reason": "It states the trigger plainly, a user asking to debug or fix failing GitHub PR checks."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The workflow gives numbered steps from verifying authentication through to rechecking the pull request status."
+        "reason": "It gives an eight step workflow from checking authentication to rechecking the status after changes."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes sample invocations of its bundled inspection script with different options."
+        "answer": "partly",
+        "reason": "It gives command lines for the bundled script and its flags, but no sample output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It limits scope to GitHub Actions, leaves other providers out, requires authentication and waits for approval before implementing."
+        "reason": "It limits scope to GitHub Actions, leaves other providers out and requires explicit approval before any change is made."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs the gh CLI with repository and workflow scopes plus script execution, and implementing fixes needs write access beyond inspection alone."
+        "reason": "It needs gh authentication with repo and workflow scopes and can edit code, which is broader than inspecting checks alone."
       }
     }
   },

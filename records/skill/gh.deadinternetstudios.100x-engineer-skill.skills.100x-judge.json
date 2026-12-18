@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T13:10:51Z",
+    "pushedAt": "2026-12-18T15:02:50Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.1.8",
-      "date": "2026-12-09"
+      "tag": "v0.1.9",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "b0a22784465d96e3d5548e0da5ad5b31af48edea"
+    "headSha": "69939cc8455c2474b6df0d66a1779a5d7e9cda85"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
-  "itemLastCommit": "2026-12-09",
+  "itemLastCommit": "2026-12-17",
   "popularity": [
     {
       "signal": "stars",
@@ -39,10 +39,10 @@
     }
   ],
   "signals": {
-    "stars": 7600,
-    "starTrend": 0.36,
+    "stars": 7800,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 540,
+    "adoption": 550,
     "sentiment": 0.65,
     "release": true,
     "nameValid": true,
@@ -51,13 +51,13 @@
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 63,
-    "bodyTokens": 2800,
+    "bodyTokens": 2741,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 10,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 940,
+    "installs": 970,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -88,23 +88,23 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the fresh reviewer and review and fix flow of the change review capability, adding a set number of judge rounds and triage of findings."
+    "reason": "It shares the fresh subagent review and the fix and recheck flow with the branch review capability, and adds repeated judge rounds over a finished build."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 79.3,
+    "total": 79.38,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.94,
+        "points": 2.98,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.6,
+        "points": 9.64,
         "max": 10
       },
       {
@@ -197,47 +197,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 62.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Runs a second model as a judge over work already built, in rounds of review, triage and fixes, without building anything new. Stage 6 of a normal build runs the same rounds.",
+    "text": "Runs repeated judge rounds in which a second model reads what 100x already built, then triages and fixes the findings. It builds nothing new and works in solo runs too, where the owner's own model writes the challenges.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
-    "sourceHash": "905db4656bfd2280f18edc8778d04b4f9d831d12598f91c05038e93aa3a4f968",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "promptVersion": 9,
+    "sourceHash": "87138f1a0731b9cd149597ea9dec2b1d6f7b69114d2c2dcd7926b498bbe72a19",
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "b0a22784465d96e3d5548e0da5ad5b31af48edea",
-  "instructionHash": "6db91f495e77de172e180aedc47162094641ddce7bbd2c56d5f59b994cfe0e6a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "69939cc8455c2474b6df0d66a1779a5d7e9cda85",
+  "sinceLastRating": {
+    "commit": "b0a22784465d96e3d5548e0da5ad5b31af48edea",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 3,
+        "removed": 3,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "f9c43a0127ea962d16df0f9de34bcd54b5d84c5d2436e8bfceb72b2428f96b95",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -247,7 +233,7 @@
     "metadata"
   ],
   "bodyLines": 57,
-  "words": 2115,
+  "words": 2076,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -276,7 +262,7 @@
   },
   "tokens": {
     "metadata": 232,
-    "body": 2800
+    "body": 2741
   },
   "allowedTools": [],
   "agents": [
@@ -293,55 +279,32 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-judge",
-    "commit": "b0a22784465d96e3d5548e0da5ad5b31af48edea"
+    "commit": "69939cc8455c2474b6df0d66a1779a5d7e9cda85"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it applies when the owner asks for a judge or asks whether the work is ready to ship."
+        "reason": "The description names the trigger, the slash command and phrases such as judge it and is this ready to ship."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered procedure for each round, from setup and commits through the reviewer start, wait and triage."
+        "reason": "It gives numbered steps for each round, from the review call through the brief, the reviewer start, the wait and the triage."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It quotes sample owner phrases and a sample log command, but it has no worked example of a full run."
+        "reason": "It gives trigger phrases and sample wording for the owner, but no worked example of a full round."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as solo mode with no second model, round deadlines, owner helper limits, and the UNREVIEWED outcome when review cannot run."
+        "reason": "It names limits such as owner set helper caps, the deadline clock, the solo mode behaviour and the unreviewed outcome when a judge cannot start."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell commands and subagent starts for judging, which fits its task, but it also edits config and writes logs, so the access is broader than review alone."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.541Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly written for current models with a clear procedure. It still leans on heavy Never and Do not rules and on tool specific workarounds such as the sleep 240 polling and the one minute wait limit."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Mostly consistent across steps and sections. It is unclear whether rounds must always go on, since a never skip rule sits beside a stop when there is no room for another round."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Much of the text is dense and long for a context window. The Cursor helper details and the settings and fallback paragraphs could move to a separate reference file read on demand."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names trigger phrases a user would say, such as judge it. The skill adds a round procedure and triage rules that an agent would not apply as well unaided."
+        "reason": "It starts background shell commands and second model subagents across several apps, which the judging task needs but is broad."
       }
     }
   }

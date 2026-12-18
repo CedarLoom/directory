@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:21:39Z",
+    "pushedAt": "2026-12-18T13:26:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2026.11.0",
       "date": "2026-11-20"
     },
     "archived": false,
-    "headSha": "9acb292ed3e78b5a38beb55bd201ace5d3521d58"
+    "headSha": "e0a2a3d3e0e3e6e1d135bf69113fd67a7cd66168"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/255066954?v=4",
   "itemLastCommit": "2026-08-07",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 31000,
-    "starTrend": 0.01,
+    "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 13000,
     "sentiment": 0.6,
@@ -56,7 +56,7 @@
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 23,
+    "installs": 24,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds document conversion inside agent containers, which none of the listed capabilities cover, though it works alongside the repository setup and maintenance features."
+    "reason": "Adds a document conversion tool and skill to another project's containers, which none of the listed capabilities cover beside its repository setup and release checks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.5,
     "parts": [
@@ -218,14 +218,14 @@
     "github"
   ],
   "summary": {
-    "text": "Adds local conversion of Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV and text-based PDF files to Markdown inside NanoClaw agent containers, using a pinned Firecrawl AnyDoc CLI. It installs one container skill, updates the container image and checks the install with a test conversion.",
+    "text": "Adds local conversion of Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV and text-based PDF files to NanoClaw agent containers, using a pinned AnyDoc CLI and a container skill, with no hosted parser.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "71e09cc469edb8af2c5dda63b94e9241a6306f2078d391eead45f89ad9c19128",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "9acb292ed3e78b5a38beb55bd201ace5d3521d58",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "e0a2a3d3e0e3e6e1d135bf69113fd67a7cd66168",
   "instructionHash": "bfba1a9e2e9bb3af78121f072ce6f64808c22e421f56cd4a72f417d7cdd921b2",
   "kind": "skill",
   "frontmatterFields": [
@@ -614,32 +614,32 @@
   "copyFrom": {
     "repository": "nanocoai/nanoclaw",
     "path": ".claude/skills/add-anydoc",
-    "commit": "9acb292ed3e78b5a38beb55bd201ace5d3521d58"
+    "commit": "e0a2a3d3e0e3e6e1d135bf69113fd67a7cd66168"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states that agents need it to read attached office and text-based PDF files without a hosted parser."
+        "reason": "The skill states that it applies when agents need to read attached office documents and text PDFs without a hosted parser."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered preflight, install, validation, restart and smoke test procedures with exact commands."
+        "reason": "It gives numbered preflight, install, validation, build, restart and smoke test procedures with commands."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes the manifest entry to add and a CSV test command, but no full worked conversion example."
+        "reason": "It includes shell commands and a manifest entry, but no worked example of a converted document."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names scanned PDFs needing OCR, incomplete embedded visuals, non-authoritative spreadsheet Markdown and the lack of a container memory limit."
+        "reason": "It names scanned PDFs needing OCR, incomplete embedded visuals, non-authoritative spreadsheet Markdown and the memory limit advice for unknown senders."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Installing requires Docker, service restarts, database queries and package manager runs, which is broad though tied to the install task."
+        "reason": "It needs Docker, container image rebuilds, service restarts and registry checks, which go beyond the conversion task itself."
       }
     }
   },

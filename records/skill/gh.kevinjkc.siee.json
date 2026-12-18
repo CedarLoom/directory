@@ -56,7 +56,7 @@
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 8,
+    "installs": 9,
     "testsShipped": false,
     "readMinutes": 208,
     "toolClasses": 0
@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares skill routing, gap checks, run logging and workflow reuse with several capabilities, but works on the skill catalog rather than the working rules or the review flow."
+    "reason": "The skill shares skill routing, usage reports and capability gap audits with the Directory's own capabilities, but it focuses on choosing skills rather than watching repositories or reviewing diffs."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72,
     "parts": [
@@ -196,13 +196,13 @@
     "github"
   ],
   "summary": {
-    "text": "SIEE plans which installed agent skills a task needs, scores and routes them, records run outcomes and audits capability gaps and overlaps. It uses the Python 3 standard library only and needs no network.",
+    "text": "SIEE plans, scores and tracks which installed skills a task needs, using a local registry, a routing graph and run telemetry, with no network access.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "92b7a4a0f7f2974267452bd511285b3dc042d60a8ba528ad03a57d0b4df4f875",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "1aea183f6a9796abdae09a15e27a1a667827b2e8",
   "sinceLastRating": {
     "commit": "dd976123e186435e280e96d38adf5f2e7a371a79",
@@ -764,27 +764,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly when to use it, before multi-step tasks, when skills overlap, after runs and for gap audits."
+        "reason": "It states clear triggers, such as before multi-step tasks, when choosing between overlapping skills and after a run to record outcomes."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered commands and a clear sequence for planning, recording and auditing."
+        "reason": "It gives ordered commands and a numbered procedure for adding a capability, from gap check through build, verify and selftest."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes many command examples with sample requests and run arguments."
+        "reason": "It includes concrete command lines with sample requests, run flags and outcome recording."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It notes evidence levels, no invented costs and no automatic routing changes, but has no dedicated section on what it cannot do."
+        "answer": "yes",
+        "reason": "It states honesty rules, evidence levels, that routing never changes automatically and that native tools win over skills."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It runs a local Python script and writes state files under its own home folder, which fits the stated task."
+        "answer": "partly",
+        "reason": "It runs a local Python script and writes state files under the agents folder, which goes beyond read-only planning and may need a check."
       }
     }
   }

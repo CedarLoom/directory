@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-11-16",
@@ -57,7 +57,7 @@
     "stepCount": 5,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 9200,
+    "installs": 9300,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds database migration guidance that none of the plugin's workflow, review, risk or repository setup capabilities cover, though its rules could apply to changes the plugin builds and reviews."
+    "reason": "Adds database migration guidance that none of the listed capabilities cover, while the audit and setup capabilities could apply it to a repository."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.94,
+        "points": 5.96,
         "max": 10
       },
       {
@@ -193,14 +193,14 @@
     "github"
   ],
   "summary": {
-    "text": "Gives patterns and per-tool workflows for writing database schema and data migrations in PostgreSQL, Prisma, Drizzle, Kysely, Django and golang-migrate, covering forward-only releases, expand-contract renames, concurrent indexes and batched backfills.",
+    "text": "Guides schema and data migrations for production databases, covering forward-only changes, expand-contract renames, concurrent indexes, batched backfills and per-tool workflows for PostgreSQL, Prisma, Drizzle, Kysely, Django and golang-migrate.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "22163e344479cfdbfab207a183d67b6d412e57e56b2238a2479118662b652ea8",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
   "instructionHash": "d4e7065925e7d241184586b50a3c4cf0be2eb362276ca8af390b264a253f80f3",
   "kind": "skill",
   "frontmatterFields": [
@@ -365,7 +365,33 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/database-migrations",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and activation list say when to apply it, such as writing a migration, adding a column or index, or planning a rollback."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a migration checklist and numbered expand-contract steps, plus commands for each tool."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes SQL blocks, bad and good comparisons, and bash commands for each tool."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names lock behavior, the rule that concurrent indexes cannot run in a transaction, and the risks of stale data during backfills and rollbacks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It declares no tool permissions and only shows psql and npx commands for the owner to run, which fits a migration task."
+      }
+    }
+  }
 }

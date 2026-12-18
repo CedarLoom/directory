@@ -78,13 +78,14 @@
     "claude-skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "It shares the hooks, skills, CLAUDE file templates and lint configs that the repository setup capability covers, but adds an audit-first merge flow for existing codebases."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 62.1,
     "parts": [
@@ -220,13 +221,13 @@
     "github"
   ],
   "summary": {
-    "text": "Adds agent-starter patterns to an existing project by auditing it first, then applying only the hooks, skills, instruction files and lint configs the developer approves, merging rather than overwriting.",
+    "text": "Retrofits agent-starter patterns onto an existing project by auditing it first, then applying only the components the developer picks, merging into existing files rather than overwriting them.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f86fe4ae47e8614908ce5e5c786118752e11aea612f38504144ba0c9ed13d35d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f9c1707c9bec60fa5c8220f3b7c520adb92b2600",
   "instructionHash": "70cc68b3041cb800d0101acaf040ec546714dac089c23cef49b1f74d722f566f",
   "kind": "skill",
@@ -318,27 +319,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body name the trigger phrases and state that it is for existing codebases, not new projects."
+        "reason": "It says it applies to existing projects, lists trigger phrases and says it is never for a new project."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The body gives a phased procedure covering interview, read-only audit, grouped proposals and tiered application."
+        "reason": "It gives an ordered interview, read-only audit, tiered proposal and per-item apply procedure."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives sample paths and shell commands for the audit and merge steps, but no complete worked example of an adoption run."
+        "reason": "It shows sample paths and commands, but no complete worked adoption run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It sets guardrails such as branching before writes, stopping on red tests, defaulting to non-invasive changes when no tests exist, and surfacing convention conflicts."
+        "reason": "It sets rails such as a new branch, merge-only edits, test gates and a stop on any red suite."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Bash, Write and Edit are broad, but they are needed to run installers, git commands and merges that the task requires."
+        "reason": "It requests Write, Edit and Bash, which is broader than an audit alone needs, though writes wait for developer approval."
       }
     }
   },

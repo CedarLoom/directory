@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T05:22:15Z",
+    "pushedAt": "2026-12-18T14:27:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "headSha": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 8000,
-    "starTrend": 0.37,
+    "stars": 8300,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 22000,
+    "installs": 23000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds design guidance for reruns after crashes that the lifecycle hooks and worker flows could follow, without running any workflow itself."
+    "reason": "It adds a design principle for retry-proof operations, which none of the listed capabilities covers, beside the audit and maintenance passes that also look for reliability gaps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 75.76,
+    "total": 75.88,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.09,
+        "points": 7.15,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.73,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides the design of commands, lifecycle steps and processing loops so that repeated or interrupted runs reach the same correct end state. It asks each step to be derived from the current state and leftovers such as locks to be recognizable as stale.",
+    "text": "Guidance for designing commands and processing loops so repeated or interrupted runs converge to the same correct state. Each step reads current state, applies only the difference, and writes to temporary paths before renaming.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "054fcc6c1f8eb6b16c8f43d0cc2d2d24e50f619277b56bae84208dfe75015748",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "51534cf6ba81c69ebb734fb66478adc4409b9a31",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "9e96163f882f3d9450a116ad7567c189a986ac3a",
   "instructionHash": "9ba09d5e58a45aec149a11ec67487d61115947d30a84e472c20f4ae0e0e668be",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,32 +264,32 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-make-operations-idempotent",
-    "commit": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "commit": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it states that it applies when designing commands, lifecycle steps or loops that run amid crashes, restarts and retries."
+        "reason": "The description clearly states it applies when designing commands, lifecycle steps or loops that run amid crashes, restarts and retries."
       },
       "steps": {
         "answer": "partly",
-        "reason": "it gives a read, compare and apply-the-difference procedure and a test question, but no numbered steps."
+        "reason": "It gives a read, compare and apply approach plus a write-then-rename rule, but no numbered procedure."
       },
       "examples": {
         "answer": "no",
-        "reason": "it includes no examples."
+        "reason": "It includes no examples of an idempotent operation or of a reconciliation step."
       },
       "limits": {
         "answer": "no",
-        "reason": "it names no limits or risks and only says to add a reconciliation step when needed."
+        "reason": "It names no limits or costs of its own, only a test for what happens after a crash."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it requests no tool access, since it is written as guidance only."
+        "reason": "It asks for no tool access, since it is plain guidance text."
       }
     }
   },

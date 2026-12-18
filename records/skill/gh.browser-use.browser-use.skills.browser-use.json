@@ -42,7 +42,7 @@
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 14000,
-    "sentiment": 0.75,
+    "sentiment": 0.8,
     "release": true,
     "nameValid": true,
     "descriptionLength": 248,
@@ -87,12 +87,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds live web browser control, which none of the plugin's capabilities cover, and runs beside its worker sessions."
+    "reason": "Adds browser interaction through CDP, which none of the Directory's capabilities cover, while sharing only the tool-level setup and daemon handling."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 83.93,
     "parts": [
@@ -203,13 +203,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Lets an agent drive a web browser over CDP for clicks, forms, scraping, testing and screenshots, on local Chrome or hosted cloud browsers. Sets rules for tabs, captchas and login walls.",
+    "text": "Gives an agent direct control of a browser over CDP for clicking, typing, screenshots, scraping and testing, including hosted cloud browsers and helper functions. Tabs are kept apart by owner, and logins and passwords are left to the person.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "36c6503576de13388e1b724bebabe992a64171fce324cd0d63aa6a17dab1e36b",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "68dd14f0b5203a086dac0f50acee6b3322e4bd7f",
   "instructionHash": "f9720aefbdda79c660294be89c3dbf1b78155d79c627323c77bfedc7961b455a",
   "kind": "skill",
@@ -333,5 +333,31 @@
     "path": "skills/browser-use",
     "commit": "68dd14f0b5203a086dac0f50acee6b3322e4bd7f"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill says when to use the browser and when a plain fetch is enough."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a usage flow, a page workflow and setup steps for connecting the browser."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a heredoc command example and CDP call snippets for finding elements and clicking."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names stop points for login walls, captchas, tab ownership and daemon idle timeouts."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs shell commands and attaches to the person's Chrome session, which is broad but needed for browser work."
+      }
+    }
+  }
 }

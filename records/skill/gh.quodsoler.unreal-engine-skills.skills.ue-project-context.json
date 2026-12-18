@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 520,
-    "starTrend": 0.07,
+    "starTrend": 0.08,
     "starsGained30d": 0,
     "adoption": 89,
     "sentiment": 0.5,
@@ -60,14 +60,14 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It is specific to Unreal Engine and writes a project document, which sits beside CedarLoom's own repository setup and instruction audit flows."
+    "reason": "it shares the setup of agent instructions for a repository, since both scan a project and write a context document that agents read before working."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.57,
     "parts": [
@@ -203,13 +203,13 @@
     "github"
   ],
   "summary": {
-    "text": "Creates and repairs the project context document for an Unreal Engine project by scanning its project and config files, then filling gaps through a short interview with the user. Other Unreal skills read this document first.",
+    "text": "Creates and maintains the project context document that other Unreal Engine skills read first, by scanning project files for the engine version, modules, plugins and config, then confirming gaps with the user.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "e5720baa55d17dfb97857a78f29b2595d2e3f7eef510db26a434a3eb6201a8ce",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f3742d7b688690810df369802b90430324e380b9",
   "instructionHash": "ce4ccf9747922a6c21042825abf6e76fd8b791844566d9096e6ad85cc85e745d",
   "kind": "skill",
@@ -265,27 +265,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states its triggers clearly, including file creation, refresh and repair requests and the user phrases that call for it."
+        "reason": "the description and opening section name clear triggers, including a missing context file and phrases such as set up context or scan my project."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered scan, correct and save procedure with clear ordering between the steps."
+        "reason": "the skill gives numbered steps for scanning, drafting, correcting the draft and saving the result."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows a table of files and an example field value, but it has no full worked example of a finished context file."
+        "reason": "it lists trigger phrases and the fields to pull from each file, but the output template and a worked example are cut from the shown text."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says it reads project files only, never guesses, marks unknown fields and sends gaps to the user."
+        "reason": "it reads project files only, calls no engine API and marks fields it cannot prove as unknown instead of guessing."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only reads project files and calls no engine API, which matches the task."
+        "reason": "it needs only to read project files and write one context file, which matches its task."
       }
     }
   },

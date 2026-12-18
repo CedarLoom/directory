@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 140,
+    "installs": 170,
     "testsShipped": false,
     "readMinutes": 65,
     "toolClasses": 0
@@ -80,20 +80,20 @@
     "skills-sh"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Shares the one-implementer-per-task idea with the per-issue worker, but adds delegation to the external Devin CLI with its own permission modes and relay script."
+    "reason": "It shares CedarLoom's diff review and per-task worker delegation, but hands the implementation to Devin instead of a git worktree worker."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 67.51,
+    "total": 67.76,
     "parts": [
       {
         "signal": "installs",
-        "points": 0.44,
+        "points": 0.69,
         "max": 10
       },
       {
@@ -223,13 +223,13 @@
     "github"
   ],
   "summary": {
-    "text": "Hands a bounded coding task to the Devin CLI as a background implementer, then has the orchestrating agent review the diff and make the commit itself. Includes a helper script that runs Devin and writes a structured result file.",
+    "text": "Delegates a bounded coding task to the Devin CLI as a background implementer, then reviews its diff and commits the result itself.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "a46979873d97bd167574a084ed92430603aeafd78eca517a8d5d4f3e6b9c670d",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "ca2ab6ec6c20217bc6b0a3f5f27d4a7bf36110452eb94ff8b96b8935a3ef05f1",
   "kind": "skill",
@@ -340,6 +340,32 @@
     "commit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names trigger phrasings and also lists when not to use the skill, such as small inline tasks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a five-step loop covering the brief, dispatch, waiting, review and commit."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes shell command examples with flags for read-only, dangerous and resumed runs."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as no OS sandbox on the default path, rejected tool calls and after-the-fact change detection."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell and file reads, but its default write-capable mode and dangerous opt-in reach beyond what a review-only task needs."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:59:56Z",
+    "pushedAt": "2026-12-18T18:38:35Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.4.312",
-      "date": "2026-12-16"
+      "tag": "v1.4.314",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "fc5e319567bacd73b22ba57d5e7d19768f65ca6c"
+    "headSha": "aeb336c0e1c8bb8cf15a683f68a10e260a97deb5"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/127256420?v=4",
   "itemLastCommit": "2026-11-27",
@@ -39,9 +39,9 @@
   ],
   "signals": {
     "stars": 190000,
-    "starTrend": 0.19,
+    "starTrend": 0.23,
     "starsGained30d": 0,
-    "adoption": 12000,
+    "adoption": 13000,
     "sentiment": 0.8,
     "release": true,
     "nameValid": true,
@@ -87,12 +87,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the idea of isolated worker agents and worktrees with the plugin's worker and watcher features, but runs work through Orca's own CLI and workers."
+    "reason": "It shares worker dispatch, per-worktree isolation and tracking of agent results with CedarLoom's worker and watcher capabilities, and adds terminal control and worktree management."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 84.5,
     "parts": [
@@ -229,14 +229,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Starts and tracks separate Orca worker agents for split or parallel code changes and for work that needs another agent such as Codex, then returns their results. It also covers hand offs and terminal control through the Orca command line.",
+    "text": "Runs work in separate Orca worker agents, including other agents such as Codex, and returns their results. It also covers handing work to another worktree, supervising workers and reading or waiting on terminals.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "e01b3d682dd9970adaaea12fc899295c6f21f8acd4a776cc2f87bf5d32862e6f",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "fc5e319567bacd73b22ba57d5e7d19768f65ca6c",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "aeb336c0e1c8bb8cf15a683f68a10e260a97deb5",
   "instructionHash": "8aa64ccbe24ffc03460d7651e8b0ba3d425e23be6dae1d0e41f61baef48c3e65",
   "kind": "skill",
   "frontmatterFields": [
@@ -274,35 +274,9 @@
   "copyFrom": {
     "repository": "stablyai/orca",
     "path": "skills/orchestration",
-    "commit": "fc5e319567bacd73b22ba57d5e7d19768f65ca6c"
+    "commit": "aeb336c0e1c8bb8cf15a683f68a10e260a97deb5"
   },
   "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "It names the triggers clearly, including the slash command, requests for parallel or other-agent work, and hand-off phrasing."
-      },
-      "steps": {
-        "answer": "partly",
-        "reason": "It gives ordered steps for choosing the CLI and loading the guide, but leaves the orchestration steps to the loaded guide."
-      },
-      "examples": {
-        "answer": "partly",
-        "reason": "It shows command lines for loading the guide and reading help, but includes no worked example of a task."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It states limits such as not substituting other subagent tools, not reopening the window to retry, and stopping when the CLI cannot run."
-      },
-      "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs shell access to the Orca CLI, but it also asks for escalated permissions in some cases, which goes beyond what a routine call needs."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

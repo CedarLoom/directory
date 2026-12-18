@@ -62,12 +62,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a domain-specific skill for Renesas debug setup, which the CedarLoom plugin does not cover beside its repository setup, change flow and agent rules."
+    "reason": "It configures debug targets for Renesas hardware, which none of the listed capabilities cover, and adds no workflow or repository management."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 47.18,
     "parts": [
@@ -177,13 +177,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an AI assistant in creating and editing hardware debug configurations for Renesas devices in the VS Code launch file. It routes each request to debugger-specific rules for J-Link, E1, E2 or E2Lite, E20, EZ, IECUBE, COMPORT and the Simulator.",
+    "text": "Creates, updates and fixes hardware debug configurations for Renesas devices and debuggers in the VS Code launch configuration file, routing each debugger such as J-Link, E1 or Simulator to its own rules.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "fb5347c21f2c2dcdad1b7d65ca33179427deed57a69fe506d8f8a6e1f6d3ed5d",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d1b3d18b26664be9040b23092ade02f3bd78e3e2",
   "instructionHash": "4e7f8592ec4f3ac21e1e24f9e661072a0e1b4c014470cb04c1bb15eb8d7c9413",
   "kind": "skill",
@@ -227,27 +227,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists clear triggers, such as mentions of launch files, debug configuration or named debuggers, and names the supported device families."
+        "reason": "It names clear triggers such as debug configuration, specific debuggers and target or server settings, and lists the supported device families."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It routes each request to debugger-specific files that hold the rules, but it gives no step-by-step procedure in its own text."
+        "reason": "It routes each debugger to its own file for the steps, but gives no procedure of its own."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill text includes no examples of configurations or requests."
+        "reason": "The text includes no example configurations or sample requests."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It states its scope by listing the supported device families and debuggers, but it names no other limits or risks."
+        "reason": "It notes that debugger-specific files hold the constraints, but names no limits or risks itself."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill asks for no tool access in its text, and its task only needs to read and edit the debug configuration file."
+        "reason": "It asks for no tool access beyond editing the launch configuration file, which its task needs."
       }
     }
   }

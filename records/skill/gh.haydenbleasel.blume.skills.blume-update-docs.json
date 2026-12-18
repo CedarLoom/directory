@@ -12,13 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T02:23:13Z",
+    "pushedAt": "2026-12-18T08:33:20Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "475c0ce78c9447a7a1e175a60d640d5c8f83dd4e"
+    "headSha": "901b79d01de1e89cb70c79073a86635be162a14e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/4142719?u=2271ee0201b40d7ea8d939b3e72090797a461a0f&v=4",
-  "itemLastCommit": "2026-09-25",
+  "itemLastCommit": "2026-12-18",
   "popularity": [
     {
       "signal": "stars",
@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 690,
+    "installs": 730,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -66,18 +66,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares changelog reading and the pull request opening and fix flow with the capabilities that read releases and open pull requests, but it only maintains docs content."
+    "reason": "It shares auditing docs and changelogs, running maintenance passes and opening pull requests with the CedarLoom capabilities for auditing docs and delivering changes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 74.03,
+    "total": 74.11,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.53,
+        "points": 2.61,
         "max": 10
       },
       {
@@ -181,14 +181,14 @@
     "github"
   ],
   "summary": {
-    "text": "Keeps a Blume documentation site in sync with its product by auditing recent merged changes, changelogs, configs and APIs against the docs, editing only stale pages, verifying the build and opening a maintenance pull request or reporting a no-op.",
+    "text": "Keeps a Blume documentation site in step with the product it describes by auditing recent merged pull requests, changelogs, config schemas and CLI help, editing only stale pages, running the build checks, and opening a maintenance pull request or reporting that no change is needed.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "0b7ce57653a97487b12c1aa3fe007571db460d3072f96f8f32765914b5366761",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "475c0ce78c9447a7a1e175a60d640d5c8f83dd4e",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "901b79d01de1e89cb70c79073a86635be162a14e",
   "instructionHash": "27c8e9ec088bdfb15fe221c177cfaa71ec159c6970fdfa02bc53d44a67c2b43c",
   "kind": "skill",
   "frontmatterFields": [
@@ -226,32 +226,32 @@
   "copyFrom": {
     "repository": "haydenbleasel/blume",
     "path": "skills/blume-update-docs",
-    "commit": "475c0ce78c9447a7a1e175a60d640d5c8f83dd4e"
+    "commit": "901b79d01de1e89cb70c79073a86635be162a14e"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names clear triggers such as checking docs for drift, refreshing stale pages, running scheduled audits and updating docs after a release."
+        "reason": "The description and body list clear triggers such as checking for drift, a scheduled docs audit, and keeping docs current after a release."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow from establishing context and finding drift through editing, verifying and delivering the result."
+        "reason": "A numbered workflow covers context, branch reuse, finding drift, updating, verifying and delivering."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no worked examples or sample outputs, only descriptive guidance and a pointer to a reference file."
+        "reason": "The skill gives no worked examples of edits, reports or commands."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states ground rules such as documenting only shipped behavior, keeping the diff small and preferring a no-op over a noisy pull request."
+        "reason": "Ground rules forbid inventing features and skip subjective rewording, and a clean run ends as a no-op without a branch or pull request."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs branch, commit, push and pull request actions plus build commands, which go beyond reading docs, though they fit the maintenance task."
+        "answer": "yes",
+        "reason": "It needs git, pull request and build access, which its maintenance task requires, and it asks for nothing beyond that."
       }
     }
   }

@@ -12,10 +12,10 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:25:28Z",
+    "pushedAt": "2026-12-18T17:19:47Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "headSha": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/332268629?v=4",
   "itemLastCommit": "2026-06-29",
@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 89000,
-    "starTrend": 0.06,
+    "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 12000,
     "sentiment": 0.5,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2200,
+    "installs": 2300,
     "testsShipped": false,
     "readMinutes": 39,
     "toolClasses": 0
@@ -86,18 +86,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds media asset generation for video compositions, a separate domain from the agent working rules, change review and repository tooling that CedarLoom provides."
+    "reason": "It adds audio and caption generation for video compositions, which none of the plugin's session, review, repository or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 71.38,
+    "total": 71.44,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.06,
+        "points": 4.12,
         "max": 10
       },
       {
@@ -198,18 +198,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Creates voiceover, background music, sound effects, transcripts and captions for HyperFrames video compositions through one shared audio engine. It uses a HeyGen account when one is signed in and falls back to local engines and a bundled sound library otherwise.",
+    "text": "Creates voiceover, background music, sound effects, transcription, captions and background removal for HyperFrames video compositions through one shared audio engine that uses HeyGen, ElevenLabs, Kokoro or local fallback options.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "65e1d90cb6cc3b07d152941e8ee732625995aa782d3f114b2229acdf967a9bd5",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "4daa0566053be270ee6109dee0b0c940bcce7301",
   "instructionHash": "9f0fa22180eb65cdc0f0a1c7489933d5cb849b358a6a61fa0eb56ba88f40d357",
   "kind": "skill",
   "frontmatterFields": [
@@ -308,32 +307,32 @@
   "copyFrom": {
     "repository": "openmontageinc/openmontage",
     "path": ".agents/skills/hyperframes-media",
-    "commit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "commit": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and routing table name concrete tasks such as voiceover, background music, sound effects, transcription and captions."
+        "reason": "the description and routing name specific tasks such as voiceover, BGM, SFX, transcription and captions."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a sign-in preflight, a request file format, one engine command and a wait step before assembly."
+        "reason": "it gives a preflight sign-in procedure, a command to run the audio engine and a request format with output fields."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows the engine command and the request and output fields, but no complete worked example."
+        "reason": "it shows one command and a request and output shape, but no complete worked example from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names the offline fallbacks, detached music generation, the strict retrieve mode and the CLI build that silently uses local voice."
+        "reason": "it names the fallback when no HeyGen credential exists, detached BGM generation, missing word timestamps on some providers and the local-only CLI build."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs local scripts and npx commands and reads a key from the home folder, which audio generation needs but goes beyond the media files alone."
+        "reason": "it runs Node and npx commands, writes assets and can start a browser sign-in, which is broader than a media task strictly needs."
       }
     }
   }

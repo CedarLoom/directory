@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T15:56:14Z",
+    "pushedAt": "2026-12-18T11:18:07Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.14.14",
-      "date": "2026-12-15"
+      "tag": "v1.14.15",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "539d12b532b8eab995ed6ca3b1027f83fc0d5d92"
+    "headSha": "fcfc49ce916aaae2c85f9a775db40e652c2aff16"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1961952?v=4",
   "itemLastCommit": "2026-12-14",
@@ -81,7 +81,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "Runs Alibaba's open code review CLI on workspace changes, commits, branch comparisons or GitHub pull requests, using a separately configured model provider. It returns line-level findings and behavior analysis, and fixes code only when asked.",
+    "text": "Reviews workspace changes, commits, branches or GitHub pull requests with the OCR command line tool, using its own configured model provider. It produces line-level findings and a behavior and impact analysis, and changes code only when asked.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "b5c93d1b3877432f7c4722437944b610a585828dd2eee590f5bac08e3ca44244",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "539d12b532b8eab995ed6ca3b1027f83fc0d5d92",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "fcfc49ce916aaae2c85f9a775db40e652c2aff16",
   "sinceLastRating": {
     "commit": "d924178d2637413fbf924d138922a59a778c2c5a",
     "files": [
@@ -377,32 +377,32 @@
   "copyFrom": {
     "repository": "alibaba/open-code-review",
     "path": "skills/open-code-review",
-    "commit": "539d12b532b8eab995ed6ca3b1027f83fc0d5d92"
+    "commit": "fcfc49ce916aaae2c85f9a775db40e652c2aff16"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it states when to use the skill and when to choose the delegate variant instead."
+        "reason": "The description states when to use it and points to the delegate skill when no separate provider is wanted."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives three numbered steps covering context gathering, running the review and verifying and reporting the findings."
+        "reason": "It gives a numbered workflow covering context gathering, running the review, verifying findings and reporting results."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes a table mapping common user requests to exact commands."
+        "reason": "It includes a table that maps user phrases to the exact commands to run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names its requirements, timeouts, concurrency limits, Python and gh needs, and policy stops for MCP servers and filter metadata."
+        "reason": "It names the provider requirement, snapshot capture limits, policy stops, excluded files and the rule to keep the snapshot until the owner decides."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs shell, git, gh and Python plus file writes for output, which is more than reading a diff alone would require."
+        "reason": "It asks for shell, Python 3 and authenticated GitHub CLI access, more than a plain review needs, though these serve the pull request mode."
       }
     }
   },

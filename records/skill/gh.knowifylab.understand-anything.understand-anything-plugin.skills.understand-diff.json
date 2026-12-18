@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:20:47Z",
+    "pushedAt": "2026-12-18T12:38:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.10.6",
       "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "c5dc2102ca98d3e244d8b0e1ec12cfc5853571c2"
+    "headSha": "de4f1c1d7c726d721026dc7bbdd189a8e2d4fa2f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/369397582?v=4",
   "itemLastCommit": "2026-12-16",
@@ -85,12 +85,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the branch diff review capability, though it assesses impact through a code graph rather than a fresh subagent review."
+    "reason": "Like the branch diff review, it reads a change to judge what it affects and what risks it carries, but it builds impact from a code graph rather than a fresh subagent."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 88.14,
     "parts": [
@@ -200,14 +200,14 @@
     "github"
   ],
   "summary": {
-    "text": "Analyzes git diffs or pull requests by mapping changed files onto a code knowledge graph, listing the changed and affected components, layers and risks, and optionally writing an overlay for the dashboard.",
+    "text": "Analyzes git diffs or pull requests by mapping changed files to graph nodes, then reports the changed and affected components, layers and risks, with an optional overlay file for the dashboard.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "9ffa61192157c964a5c316c67a2a359825f539a75de75a83c49f80e9b4cd233e",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c5dc2102ca98d3e244d8b0e1ec12cfc5853571c2",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "de4f1c1d7c726d721026dc7bbdd189a8e2d4fa2f",
   "sinceLastRating": {
     "commit": "8a7c81be75d4a25b39c5c403f8de51a62f77c9a2",
     "files": [
@@ -312,32 +312,32 @@
   "copyFrom": {
     "repository": "KnowifyLab/Understand-Anything",
     "path": "understand-anything-plugin/skills/understand-diff",
-    "commit": "c5dc2102ca98d3e244d8b0e1ec12cfc5853571c2"
+    "commit": "de4f1c1d7c726d721026dc7bbdd189a8e2d4fa2f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening line state plainly when to analyze diffs or pull requests."
+        "reason": "The description clearly says to use it to analyze git diffs or pull requests for changes, affected components and risks."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered procedure from resolving roots through running the helper to explaining the impact."
+        "reason": "The skill gives numbered steps covering setup, the helper command, scope choice, investigation and reporting."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives command lines for each scope but no worked example of the input or the resulting report."
+        "reason": "It shows command lines and scope options, but it includes no worked example of input and output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It says to stop on Git, graph or argument failures and to report freshness and completeness warnings, but it does not list its general limits."
+        "reason": "It says failures stop the command and unmapped files must be reported, but it has no dedicated section on its limits."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs shell, Node and write access for the overlay and scratch files, which suits analysis but goes beyond reading the diff alone."
+        "answer": "yes",
+        "reason": "It needs shell, git and the bundled Node helper to read diffs and graph data, and the overlay write happens only when requested."
       }
     }
   }

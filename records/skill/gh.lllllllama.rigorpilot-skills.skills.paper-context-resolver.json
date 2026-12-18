@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 470,
-    "starTrend": -0.13,
+    "starTrend": -0.12,
     "starsGained30d": 0,
     "adoption": 23,
     "sentiment": 0.5,
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds paper-source lookup for reproduction gaps, which the Directory's repository setup, audit and maintenance capabilities do not cover."
+    "reason": "It adds paper-source lookup for narrow reproduction gaps, which the plugin's repository setup, audits and release reading do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.39,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Resolves one narrow reproduction-critical paper detail, such as dataset split or evaluation protocol, from primary paper sources and records any conflict with the README. It does not summarize whole papers or scan repositories.",
+    "text": "Helper skill that resolves one narrow reproduction-critical paper detail, such as dataset split, preprocessing, evaluation protocol or checkpoint mapping, from primary paper sources when a repository README leaves a gap, and records any conflict with the README.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "a332ca8c8027555e86dca7ddccee1a0485199d26f140b836f0b38a8065f040d2",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "47036640f38e06095a97fa35ffefb699df76288b",
   "instructionHash": "868b5080e8397b21114c4efe5c3e2fa592109a1b88bf04dec56b11cba615216b",
   "kind": "skill",
@@ -260,27 +260,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text lists the gaps that call for it and the cases where it should not be applied."
+        "reason": "The skill states clearly that it applies only when the README and repository files leave a narrow, reproduction-critical gap."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It names inputs and outputs and points to a reference file, but gives no step-by-step procedure."
+        "reason": "It lists expected inputs and outputs and points to a reference file, but gives no step-by-step procedure in the skill file itself."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text includes no worked example or sample input and output."
+        "reason": "The skill file includes no worked examples of a question, a source lookup or a conflict note."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The text states it is optional, helper-tier, and not a replacement for README guidance or the main orchestration flow."
+        "reason": "It names when not to apply, says it is optional and helper-tier, and states it does not replace the main orchestration flow."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The text names no tools, so it cannot be confirmed that access is limited to what the task needs."
+        "reason": "It names no tools or access scope, though finding primary paper sources implies some web lookup that the skill never states or limits."
       }
     }
   },

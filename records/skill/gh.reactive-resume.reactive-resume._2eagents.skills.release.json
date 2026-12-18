@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T08:46:39Z",
+    "pushedAt": "2026-12-18T07:13:11Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v6.1.2",
-      "date": "2026-11-30"
+      "tag": "v6.1.3",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "2e2dccdffc662312d84fa1fb33d19e37d9a691c2"
+    "headSha": "0d44d18061487c6138e8aa2365212b64f58ab83c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/245328954?v=4",
   "itemLastCommit": "2026-11-04",
@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the pull request, check-waiting and owner-confirmation steps of the release flow, but applies them only to this project's release pipeline."
+    "reason": "Opens pull requests and runs a release flow, which CedarLoom also does through its pull request handling and release file setup."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 83,
     "parts": [
@@ -218,14 +218,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides a new release of Reactive Resume through a version bump, changelog entry, pull request, squash-merge, tag and GitHub release. It also covers the Cloudron package update and waits for the owner's explicit yes before merging or publishing.",
+    "text": "Guides a release of Reactive Resume; bumping the root version, writing the changelog entry, running checks, merging a pull request, tagging and publishing the GitHub release. It waits for the owner's yes before publishing.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f5f37e5382ea00e464ea7c918a2cb795d7b51c2e761753b587084eff15d50f51",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "2e2dccdffc662312d84fa1fb33d19e37d9a691c2",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "0d44d18061487c6138e8aa2365212b64f58ab83c",
   "instructionHash": "9a8596f9110ff3d47202e01678722cb4f1f96503a7c06b4ed3872f9d0fed9a46",
   "kind": "skill",
   "frontmatterFields": [
@@ -299,32 +299,32 @@
   "copyFrom": {
     "repository": "reactive-resume/reactive-resume",
     "path": ".agents/skills/release",
-    "commit": "2e2dccdffc662312d84fa1fb33d19e37d9a691c2"
+    "commit": "0d44d18061487c6138e8aa2365212b64f58ab83c"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill names the triggers clearly, such as cutting a release, releasing a version or bumping the version for a changelog entry."
+        "reason": "The description and opening lines say when to apply it, such as cutting a release or writing the changelog entry."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps from scoping the release through checks, pull request, tag, GitHub release and Cloudron update."
+        "reason": "It gives numbered steps with exact commands for scoping, bumping, checking, merging, tagging and publishing."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a changelog entry template and git and gh commands but no fully worked sample release."
+        "reason": "It includes a changelog template and release commands, but no full worked example of a finished entry."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "A Common Mistakes table names the risks, and the skill requires the owner's explicit yes before merging, tagging or publishing."
+        "answer": "partly",
+        "reason": "It notes the separate mobile store version and the need for an explicit yes, but names no failure or rollback handling."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "The git, gh, pnpm and Cloudron commands match the release task, but the skill also pushes tags and creates public releases, which needs the owner's gate."
+        "answer": "yes",
+        "reason": "It uses git, the GitHub CLI and the project check commands, which fit the release task."
       }
     }
   },

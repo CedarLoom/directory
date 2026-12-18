@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:56:55Z",
+    "pushedAt": "2026-12-18T17:52:18Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v7.1.0",
@@ -76,12 +76,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the parallel delegation and subagent dispatch behavior of the watcher and per-issue workers, but is a standalone guide for one batch of independent tasks."
+    "reason": "Shares the idea of starting isolated, parallel workers with a fresh context, as the per-issue worker and fresh subagent review do, though it targets ad hoc failures rather than repository flows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 94.5,
     "parts": [
@@ -220,13 +220,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "dispatching-parallel-agents is a skill that guides Claude Code to split two or more independent failures or tasks across separate subagents, each given a focused scope and its own isolated context, and then to review and integrate their results.",
+    "text": "Teaches an agent to split two or more independent failures or tasks into focused subagent dispatches that run concurrently, then review and merge their results.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "48ac6f439a22e20ba4cb257bc7d832c5aec64ef44cbac4df7d6b1c2ca8b0a3ff",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "22f0b463e7a5e579904dd6211a520321035526f7",
   "instructionHash": "273cf1a49df67299c61a97a0d1838039ee3db63a8ef10824de7a5ddcf90864df",
   "kind": "skill",
@@ -270,27 +270,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states plainly that it applies when facing two or more independent tasks without shared state or sequential dependencies."
+        "reason": "the description and the Use when and Don't use when lists state clearly when the skill applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered pattern covering identifying domains, creating focused tasks, dispatching in parallel, and reviewing and integrating."
+        "reason": "a four step pattern covers grouping, scoping, dispatching in parallel and reviewing results."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes an agent prompt template and a real session example with dispatch and results."
+        "reason": "it includes a worked real session and a sample agent prompt template."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It lists when not to use the skill, such as related failures, needed full context, exploratory debugging, and shared state."
+        "reason": "it lists cases where parallel dispatch should not be used and common mistakes to avoid."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It relies on subagent dispatch, which needs tool access, but the text does not state which tools are required or limit them."
+        "answer": "yes",
+        "reason": "it asks for no tool permissions and needs only subagent dispatch plus running the test suite."
       }
     }
   },

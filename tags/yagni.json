@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.dietrichgebert.ponytail._.ponytail",
@@ -8,7 +8,7 @@
       "owner": "DietrichGebert",
       "repo": "ponytail",
       "score": 85.85,
-      "stars": 215010,
+      "stars": 215943,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -27,7 +27,7 @@
         "prompt-engineering",
         "yagni"
       ],
-      "summary": "Ponytail is a Claude Code plugin that makes the agent write only the code a task needs, and adds review and audit commands that rank problems and suggest fixes. It also works with other coding agents.",
+      "summary": "Ponytail is a Claude Code plugin that makes the agent write only the code a task needs, with review and audit commands that rank findings and point to what to cut or fix first. It also adds a task to pull request flow.",
       "agents": [
         "claude-code",
         "codex",
@@ -41,8 +41,8 @@
       "name": "ponytail",
       "owner": "DietrichGebert",
       "repo": "ponytail",
-      "score": 86.79,
-      "stars": 215010,
+      "score": 86.86,
+      "stars": 215943,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -61,16 +61,16 @@
         "prompt-engineering",
         "yagni"
       ],
-      "summary": "Ponytail is a skill that makes the agent write the smallest change that fully solves a coding task, reusing existing code and dependencies before adding new ones. It keeps replies short and ends each one with a note of what was skipped and what risk remains.",
-      "installs": 173964,
-      "installs24h": 1397,
+      "summary": "Ponytail is a skill that pushes an agent toward the smallest complete change and a short reply, with lite, full and ultra levels. It ends each reply with a note on what was skipped and any risk.",
+      "installs": 175760,
+      "installs24h": 1321,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the minimal-change and reply-style rules with the CedarLoom session rules, and adds a standing lazy-developer mode with lite, full and ultra levels."
+      "fitReason": "Both set working rules for coding changes, but Ponytail focuses on minimal code and terse replies, while CedarLoom adds risk classes, a review flow and session rules."
     },
     {
       "id": "gh.dietrichgebert.ponytail.skills.ponytail-audit",
@@ -78,10 +78,10 @@
       "name": "ponytail-audit",
       "owner": "DietrichGebert",
       "repo": "ponytail",
-      "score": 85.81,
-      "stars": 215010,
+      "score": 85.83,
+      "stars": 215943,
       "licenseClass": "permissive",
-      "fit": "not-assessed",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-14T17:44:57Z",
       "archived": false,
@@ -98,16 +98,14 @@
         "prompt-engineering",
         "yagni"
       ],
-      "summary": "Audits a whole repository for bugs, security holes, scale problems, missing tests, slow paths and code that could be deleted, merged or split. Produces a ranked one-shot report and changes no code.",
-      "installs24h": 664,
-      "hotChange24h": 5,
-      "hotRank": 178,
+      "summary": "Audits a whole repository for bugs, security holes, scale problems, missing tests, slow paths and code to delete or merge, then gives a ranked plain English report. It changes no code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
-      ]
+      ],
+      "fitReason": "it shares repo-wide review and cleanup findings with CedarLoom's audit and maintenance passes, and adds a read-only one-shot report that never edits files."
     },
     {
       "id": "gh.dietrichgebert.ponytail.skills.ponytail-debt",
@@ -115,8 +113,8 @@
       "name": "ponytail-debt",
       "owner": "DietrichGebert",
       "repo": "ponytail",
-      "score": 80.73,
-      "stars": 215010,
+      "score": 80.74,
+      "stars": 215943,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -135,14 +133,14 @@
         "prompt-engineering",
         "yagni"
       ],
-      "summary": "ponytail-debt lists every shortcut comment in a repository as a debt ledger, flagging those with no upgrade trigger. It only reports and changes nothing.",
+      "summary": "Lists every shortcut comment and older ponytail comment in a repository as a one-shot debt ledger, showing each limit and upgrade trigger and flagging entries with no trigger. It changes no files.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a one-shot report on deferred shortcut comments, which sits beside the Directory's audit and maintenance passes and its mishap log rather than duplicating any of them."
+      "fitReason": "It adds a read-only ledger of deferred code shortcuts beside the audit and maintenance passes, without repeating their fixes."
     },
     {
       "id": "gh.dietrichgebert.ponytail.skills.ponytail-gain",
@@ -150,8 +148,8 @@
       "name": "ponytail-gain",
       "owner": "DietrichGebert",
       "repo": "ponytail",
-      "score": 83.69,
-      "stars": 215010,
+      "score": 83.71,
+      "stars": 215943,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -170,16 +168,14 @@
         "prompt-engineering",
         "yagni"
       ],
-      "summary": "Displays a one-shot scoreboard of benchmark savings in code, output tokens, cost and time for the ponytail skill, without changing any mode or saving state. The figures are averages from a published benchmark, not measurements of the current repository.",
-      "hotChange24h": 3,
-      "hotRank": 500,
+      "summary": "Displays a one-time scoreboard of benchmark averages for code lines, output tokens, cost, time and test results against the same agent without the skill, changing no mode and saving no state.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shows benchmark savings figures for a separate ponytail skill and points to its debt and audit commands, which CedarLoom does not list among its own features."
+      "fitReason": "It adds a read-only benchmark scoreboard that the plugin's audit and maintenance passes do not provide, and it points to the debt and audit commands for per-repo figures."
     },
     {
       "id": "gh.dietrichgebert.ponytail.skills.ponytail-help",
@@ -187,8 +183,8 @@
       "name": "ponytail-help",
       "owner": "DietrichGebert",
       "repo": "ponytail",
-      "score": 86.73,
-      "stars": 215010,
+      "score": 86.74,
+      "stars": 215943,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -207,14 +203,14 @@
         "prompt-engineering",
         "yagni"
       ],
-      "summary": "Shows a one-shot reference card for the ponytail plugin's levels, skills, band display, default mode settings and update steps, without changing any mode or saving state.",
+      "summary": "Shows a one-shot reference card listing ponytail levels, skills, commands and configuration options, without changing the mode or saving anything.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It lists the review and pull request skills that overlap with CedarLoom's review and PR flows, but it only describes them and adds no behavior of its own."
+      "fitReason": "It adds no capability that CedarLoom already has, only a read-only reference card for another plugin's commands and settings."
     },
     {
       "id": "gh.dietrichgebert.ponytail.skills.ponytail-review",
@@ -222,8 +218,8 @@
       "name": "ponytail-review",
       "owner": "DietrichGebert",
       "repo": "ponytail",
-      "score": 86.03,
-      "stars": 215010,
+      "score": 86.05,
+      "stars": 215943,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -242,9 +238,9 @@
         "prompt-engineering",
         "yagni"
       ],
-      "summary": "Reviews a change for logic bugs, security risks, load problems, missing tests, slow code and unneeded code, reading the connected code and explaining each finding in plain English. It lists ranked findings with fixes and changes no code.",
-      "installs": 96268,
-      "installs24h": 829,
+      "summary": "Reviews a code change for logic bugs, security holes, scale problems, missing tests, slowness and unneeded code, then gives a plain English report with numbered findings and a verdict. It reads the connected code, not only the diff, and changes no code.",
+      "installs": 97276,
+      "installs24h": 748,
       "agents": [
         "claude-code",
         "codex",
@@ -259,8 +255,8 @@
       "name": "ponytail-task-to-pr",
       "owner": "DietrichGebert",
       "repo": "ponytail",
-      "score": 87.39,
-      "stars": 215010,
+      "score": 87.7,
+      "stars": 215943,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -279,16 +275,14 @@
         "prompt-engineering",
         "yagni"
       ],
-      "summary": "Turns a task or open pull request into a reviewed GitHub pull request through a worktree, branch, code, tests and up to 10 rounds of fresh-agent review with fixes, replies and resolved threads. It runs only when the user calls it by name.",
-      "hotChange24h": 7,
-      "hotRank": 117,
+      "summary": "Turns a task into a GitHub pull request, then runs up to 10 rounds of fresh-agent review, fixes, thread replies and resolution until the PR is clean. It pushes and posts on GitHub, so it runs only when called by name.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the worktree and branch setup, opening the pull request, and reviewing a diff in a fresh subagent with the reasoning hidden, and it adds a loop that answers and resolves review threads."
+      "fitReason": "It shares the review loop, PR opening and thread handling with the task-to-PR and watcher capabilities, and adds a single-task flow from ticket to worktree."
     }
   ]
 }

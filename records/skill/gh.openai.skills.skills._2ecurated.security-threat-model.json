@@ -59,14 +59,13 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
-    "tags": [],
-    "reason": "It adds threat modeling of abuse paths and mitigations, which none of the plugin's capabilities cover, though it touches the code audits and security alerts."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.65,
     "parts": [
@@ -202,13 +201,13 @@
     "github"
   ],
   "summary": {
-    "text": "Builds a repository-grounded threat model of security risks, listing component boundaries, assets, attacker goals and abuse paths, then ranks each risk and suggests mitigations. Runs only on explicit requests to threat model code.",
+    "text": "Builds a security threat model grounded in a repository, covering system edges, assets, attacker goals, abuse paths and mitigation ideas, and writes it as a concise report. It runs only on explicit threat modeling requests.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "0270a90688ccf387307904b2bbad09ab58ec3c994db2b2926d0de4f39750a70c",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49f948faa9258a0c61caceaf225e179651397431",
   "instructionHash": "93ebdc50bce3351d6e9c5c2d8c90b9af69816894742a05f000586b33742b175f",
   "kind": "skill",
@@ -256,6 +255,32 @@
     "commit": "49f948faa9258a0c61caceaf225e179651397431"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clear triggers for explicit threat modeling requests and names the cases to skip, such as architecture summaries and code review."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered eight-step workflow from scoping through a final quality check."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows example phrasing for specific mitigations but includes no complete worked example of a threat model."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It requires stating assumptions, marking unresolved items as conditional, and avoiding claims without repository evidence."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It names no tool list, but its task only needs reading the repository, asking the user questions and writing one report file."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

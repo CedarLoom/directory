@@ -72,16 +72,16 @@
     "opencode-skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It turns the repository's own instruction files into a per-edit checker rubric, a step the session rule loading and audit features do not cover, and it reads the same files as input."
+    "reason": "It shares with the instruction audit and repository setup capabilities, since it reads the same agent instruction files and turns their rules into enforceable checks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 69.73,
+    "total": 68.23,
     "parts": [
       {
         "signal": "installs",
@@ -100,7 +100,7 @@
       },
       {
         "signal": "itemAge",
-        "points": 6,
+        "points": 4.5,
         "max": 6
       },
       {
@@ -215,13 +215,13 @@
     "github"
   ],
   "summary": {
-    "text": "Compiles a repository's agent instruction files into a rubric of checkable rules, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
+    "text": "Compiles a repository's agent instruction files into a rubric of checkable rules for an outside judge, then validates and calibrates it. Each rule is sorted into lint, model, deferred or unenforceable buckets.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "27a03a7fba20c264cc45a892ae13226d118f49b7cd9cc8f7a224a42b67e19693",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f68770de8af8bb885f94d513c8989e5bb67e6b7f",
   "instructionHash": "88582a070eeeb3cbca315529f2e35407dd72d6bfbaa4123ae29934150d3b6c7b",
   "kind": "skill",
@@ -271,27 +271,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The skill names its trigger, a hook that lists instruction files and a rubric location, and says what it does with them."
+        "answer": "partly",
+        "reason": "The shown text gives the trigger only as a hook that lists instruction files, with no explicit list of situations where the skill applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives five numbered steps covering reading sources, extracting rules, classifying them, writing questions and setting when each runs."
+        "reason": "Five numbered steps run from reading the sources through extracting rules, classifying them, writing questions and setting when each rule runs."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It includes short inline examples of lint mappings, question types and a criteria block, but no complete worked run from start to finish."
+        "answer": "yes",
+        "reason": "Step 4 gives worked examples of boolean, choice and score questions, with a sample criteria block for a hand-written retry loop."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states limits such as never adding unlisted rules, deferring rules that need the wider repository and noting that the judge cannot count lines."
+        "reason": "It states that zero rules stay zero, that deferred and unenforceable rules are not checked on a diff, and that lint rules are recorded but never run."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The frontmatter names no tools, so the access it needs to read files and write the rubric cannot be confirmed from the shown text."
+        "reason": "It reads the listed instruction files and writes a rubric file, but the shown text does not state which tools it may use or limit them."
       }
     }
   },

@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Lark event streaming beside CedarLoom's own capabilities, which do not subscribe to Lark events or read their payloads."
+    "reason": "It streams Lark events to subprocess consumers, a new domain beside the repository watching and worker features, sharing only the idea of long-running background monitoring."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 92.74,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Streams real-time Lark or Feishu events as NDJSON through the lark-cli event consume command, covering chat messages, approvals, tasks, meetings and documents. It explains bounded runs, ready markers and exit codes for AI agents running as subprocesses.",
+    "text": "Streams real-time Lark or Feishu events, such as chat messages, approvals, tasks and meeting updates, as NDJSON for AI agents running as subprocesses, with bounded runs and a readiness marker.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "9da3e4ac07723de529110dec1071697d3b094c1d4073eab66573950939b58e10",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "5848dfef4bf714ac787383c0ac1215cc1d898839a766f137421895d050e19acf",
   "kind": "skill",
@@ -306,6 +306,32 @@
     "commit": "ed1250820a5838b150a94488a8ecde50a0bdf009"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly that it suits Lark bots, real-time message processing, long-running subscribers and streaming handlers."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a call flow of listing keys, reading each key's schema, then consuming events with optional jq filters."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes several bash examples covering default streams, sample events, timed runs and concurrent consumers."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It documents exit codes, the kill -9 hazard, stdin EOF behavior and a warning against quiet mode, though the text is cut off."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the lark-cli binary and a bot or user identity, and creates server-side subscriptions, which fits its streaming task but is broad access."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

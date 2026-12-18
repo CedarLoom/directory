@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It delegates coding work to a separate agent and reviews the diff before committing, which shares ground with the worker-per-issue and pull request flow."
+    "reason": "Shares the build, review and fix flow and the fresh-diff review of a branch, and adds delegation to the Mistral Vibe CLI as the implementer."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "vibe-delegate hands a bounded coding task to the Mistral Vibe CLI as a background implementer, then reviews its diff and commits the result itself. It covers the brief, dispatch, polling, review and landing steps for each task.",
+    "text": "Hands a bounded coding task to the Mistral Vibe command line agent as a background implementer, then reviews its diff and commits the result itself. The orchestrator writes the brief, reruns the project checks and decides what lands.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "712bf0b4949e73d7d5bdf6f601b66da67c4338d4bc34fb17a7f9ef2bd46b9dd0",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "9cc3055b417e11af5c0a907c579a379e22ded8c440a52a6eaad46553d7770ae8",
   "kind": "skill",
@@ -353,32 +353,6 @@
     "commit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb"
   },
   "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The description lists trigger phrases and states clearly when not to use it, such as for small inline tasks."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It gives a numbered five-step loop with dispatch commands and review actions."
-      },
-      "examples": {
-        "answer": "partly",
-        "reason": "It shows command lines for the relay script, but gives no worked example of a full run."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It names limits such as the lack of headless shell approval, the timeout and aborted states, and that the relay is not a sandbox."
-      },
-      "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs a shell and file access, and --full-access is opt-in, but the default relay still grants Vibe file edits."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

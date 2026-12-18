@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T03:40:40Z",
+    "pushedAt": "2026-12-18T08:58:58Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.32.1",
       "date": "2026-11-29"
     },
     "archived": false,
-    "headSha": "25e58b6c916ff0c38d9e43dbf6dd8225363ec3d0"
+    "headSha": "22d07d45ed2a1cc2e52d45f0971a8865b96fe190"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/267137399?u=5b59c64e7face0a5677c923afc4a1a5b5120a6d7&v=4",
   "itemLastCommit": "2026-11-19",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 10,
-    "starTrend": 0.45,
+    "starTrend": 0.41,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.4,
@@ -87,12 +87,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Shares the text-checking step of document audits, but adds a style rewrite that keeps every claim while removing stock AI phrasing."
+    "reason": "It edits prose for AI writing tells rather than auditing docs or code, so it adds a writing-style check that the Directory's audit flow does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 65.64,
     "parts": [
@@ -228,14 +228,14 @@
     "github"
   ],
   "summary": {
-    "text": "Rewrites AI-sounding prose so it reads like its writer while keeping every fact and claim. It flags patterns such as contrasts, stock closers, forced triads and bold labels, then returns a revised text.",
+    "text": "The humanizer skill rewrites AI-sounding prose so it reads like the writer while keeping every fact, using a ranked list of patterns to find and fix in drafts.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "2068d1c5d43f8f313353bec6556e2660642241d683874ba7696ba6a348a0054e",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "25e58b6c916ff0c38d9e43dbf6dd8225363ec3d0",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "22d07d45ed2a1cc2e52d45f0971a8865b96fe190",
   "instructionHash": "a37d97ac915052b7fe2d423ea1d857a3ac3eb6d78bfdbba755bda54dd3d2543c",
   "kind": "skill",
   "frontmatterFields": [
@@ -281,32 +281,32 @@
   "copyFrom": {
     "repository": "wrg32786/aigent-talking-head",
     "path": "skills/humanizer",
-    "commit": "25e58b6c916ff0c38d9e43dbf6dd8225363ec3d0"
+    "commit": "22d07d45ed2a1cc2e52d45f0971a8865b96fe190"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening section clearly state when to rewrite prose for AI tells."
+        "reason": "The description lists the triggers, such as not-X-but-Y contrasts, one-line closers, stock AI words and bold labels, and when to apply them."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The how to work section gives numbered steps from marking tells through to writing the final version."
+        "reason": "A numbered how-to-work section marks tells, drafts a rewrite, checks that no facts were lost and writes the final version."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Several before and after pairs show how each pattern is rewritten."
+        "reason": "Several before and after pairs show the not-X-but-Y and clipped-tail patterns being rewritten."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It requires keeping facts and leaves informal text alone, but the visible part names few other risks or limits."
+        "answer": "yes",
+        "reason": "It names limits, including keeping every supported claim, leaving informal text alone when tells are weak, and ignoring instructions embedded in the text being edited."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "File mode needs only reading and writing the named file, and the visible text asks for no other tools."
+        "answer": "partly",
+        "reason": "Only file mode needs file reads and writes, and the rest of the task works on pasted text, so the access requested is proportionate."
       }
     }
   },

@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a spend-focused view of Convex data reads and a confirm-before-paying gate beside the code audits and fix findings the Directory already covers."
+    "reason": "It adds a money-focused read of Convex usage that the code audit and maintenance passes do not cover, and its confirm-cost gate suits the owner-gated steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 62.54,
+    "total": 62.56,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Previews Convex spending by ranking functions on data read per call times call volume, projects how each cost driver grows with data, names the cheapest fix for each, and requires an explicit yes before any paid action.",
+    "text": "Previews Convex spend by ranking functions on data read per call times call volume, projects how each cost driver grows with traffic and data, names the cheapest fix for each, and requires an explicit owner yes before any paid action.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "91fcb1f751c825bd35249810b09a2a5864dddc122a2e7d39b710891d7839ade2",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "23a1833acdeddc75557f04c9af8f9ea04af8a0518dd0d6ce29d29784b10b5254",
   "kind": "skill",
@@ -261,27 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and workflow state clearly when to preview spend and when to confirm paid actions."
+        "reason": "The description and workflow state clearly that it runs for cost previews, spend questions and before any metered or paid action."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives seven numbered steps from guarding the deployment through gathering evidence, ranking, projecting, naming fixes, confirming cost and reporting."
+        "reason": "It gives a numbered workflow from guard through gathering evidence, attribution, projection, fixes, cost confirmation and reporting."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives illustrative cases such as a full-table collect growing with data and a messages query being indexed, but it has no separate examples section."
+        "reason": "It gives short illustrative phrases, such as a full-table read on a message list, but no separate worked examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states it is read-only over dev and prod, that insights needs cloud and user auth, and that it gives curves rather than absolute dollar figures."
+        "reason": "It names its limits; read-only over development and production, insights available only on cloud with user auth, and no invented dollar totals."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs read-only queries through the MCP tools and gates any metered action behind an explicit yes, which fits its task."
+        "reason": "It uses only read-only insight, table and function-spec lookups and never performs a metered action without an explicit owner yes."
       }
     }
   },

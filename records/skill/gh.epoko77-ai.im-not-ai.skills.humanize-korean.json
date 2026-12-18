@@ -86,12 +86,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a Korean prose rewriting skill that none of the listed session, repository or GitHub workflow capabilities cover."
+    "reason": "It edits Korean prose for style and rhythm and works on text rather than repositories, so it adds a language editing step beside the audit and maintenance capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74.08,
     "parts": [
@@ -201,13 +201,13 @@
     "github"
   ],
   "summary": {
-    "text": "Rewrites Korean text that reads as AI-written so it sounds more like human writing, changing style, rhythm and wording while keeping the content. It detects many AI tell patterns and picks a light, standard or heavy path based on the text.",
+    "text": "Rewrites Korean text produced by AI tools so it reads like human writing, detecting translationese and AI tells while keeping the content intact. It picks a light, standard or heavy pass from a size and severity score.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "00bc0fd002933d616c258e015f41a2818664f71bf9df436abee48978b0b86651",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "2b38e63cbb48ac23d2909bce6d8206e214f90b20",
   "sinceLastRating": {
     "commit": "06e8c3d63007343b04bc2640420b551dce3d27c0",
@@ -280,27 +280,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists trigger phrases and states which neighbouring tasks, such as spelling fixes, translation and new writing, belong to other skills."
+        "reason": "The description lists the trigger phrases and the follow-up requests that should route to this skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill sets out phases, a run identifier and explicit rules for choosing the route from the user's request and the routing hint."
+        "reason": "It sets out a routing rule, a run folder setup and phased passes from diagnosis through rewrite to a final check."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The shown text lists trigger phrases but gives no worked input and output example of a rewrite."
+        "answer": "partly",
+        "reason": "It lists many trigger phrases but the shown text has no worked input and output example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The skill states that content must not change, that adding or removing content is out of scope, and that a rewrite is rolled back when a key idea is lost."
+        "reason": "It states what is excluded, such as simple spelling fixes, translation and rewrites that add or remove content."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The skill runs shell commands and writes run folders, which the rewriting itself needs only in part, since the core task is text editing."
+        "reason": "It runs shell commands, Python scripts and file searches to create run folders, which goes beyond plain text editing but fits its scripted pipeline."
       }
     }
   }

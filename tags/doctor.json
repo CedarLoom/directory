@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.millionco.react-doctor.skills.improve-react",
@@ -8,7 +8,7 @@
       "owner": "millionco",
       "repo": "react-doctor",
       "score": 58.29,
-      "stars": 15329,
+      "stars": 15334,
       "licenseClass": "none",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -22,14 +22,14 @@
         "react",
         "skill"
       ],
-      "summary": "Surveys a React codebase using React Doctor scan results as evidence, then produces a ranked audit and self-contained fix plans for other agents to carry out. It does not edit source code itself.",
+      "summary": "Surveys a React codebase using React Doctor scan results and writes a prioritized audit with self-contained fix plans for other agents to carry out. It is read-only and never edits source code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the code audit capability, but stays read-only and writes plans for other agents rather than applying the chosen findings."
+      "fitReason": "It shares the codebase audit capability, since it surveys code and ranks findings, but it only writes plans and never applies fixes."
     },
     {
       "id": "gh.millionco.react-doctor.skills.improve-threejs",
@@ -37,10 +37,10 @@
       "name": "improve-threejs",
       "owner": "millionco",
       "repo": "react-doctor",
-      "score": 68.6,
-      "stars": 15329,
+      "score": 68.67,
+      "stars": 15334,
       "licenseClass": "none",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-14T16:21:18Z",
       "archived": false,
@@ -59,7 +59,7 @@
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the audit-then-fix flow of the Audit and maintenance passes, but targets Three js rendering and frame-loop code rather than general instructions and code."
+      "fitReason": "Shares the audit, fix and maintenance pass pattern with the audit and maintenance capability, and adds a Three js specific rendering rubric beside the general code checks."
     },
     {
       "id": "gh.millionco.react-doctor.skills.react-doctor",
@@ -68,7 +68,7 @@
       "owner": "millionco",
       "repo": "react-doctor",
       "score": 72.81,
-      "stars": 15329,
+      "stars": 15334,
       "licenseClass": "none",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -82,14 +82,14 @@
         "react",
         "skill"
       ],
-      "summary": "Scans React code for lint, accessibility, bundle size and architecture issues and gives a 0 to 100 health score. It checks changed code for regressions, and it can run a focused UI design audit or a runtime performance trace.",
+      "summary": "Scans React code for lint, accessibility, bundle size and architecture issues and gives a 0 to 100 health score. Guides regression checks, design audits, runtime tracing and a full fix workflow.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the code audit and fix loop with the audit and maintenance capability, but adds React specific lint, accessibility, bundle and runtime performance scans."
+      "fitReason": "Shares code auditing, fixing of findings and checking a branch's changes for new problems with CedarLoom's audit and review capabilities."
     }
   ]
 }

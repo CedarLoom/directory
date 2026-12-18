@@ -84,12 +84,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the fix flow that the risk class sets and adds a search for the same bug pattern across the scope."
+    "reason": "It shares the pre-mortem, ship-check finish and code audit capabilities, and adds a reproduce-then-search routine for bug classes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70.13,
     "parts": [
@@ -225,13 +225,13 @@
     "github"
   ],
   "summary": {
-    "text": "Bug-fix routine that repairs the whole class of a bug rather than only the reported instance. It reproduces the bug with a failing test, searches the task's scope for the same pattern, fixes or records each hit, and adds a check or rule to prevent its return.",
+    "text": "Bug-fix routine that repairs the whole class of a bug, not only the reported instance. It reproduces the bug with a failing test, searches for the same pattern, then adds a helper, check or rule to stop it returning.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f5149b01532e5b71d00d1340226f7056f7532adf474c303d7759a3889a4f5ae2",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "09925bf379bf6c2cd960dee544361e2db26921b0",
   "instructionHash": "61adc751c93d8b1a8b0227d4d18f906766d6bfffddc28e505c444fb6908f98fd",
   "kind": "skill",
@@ -275,27 +275,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it states that it applies to bug reports, monitoring alerts, audit and review findings that cause real harm, and repeated bug kinds."
+        "reason": "It names the bug reports, alerts and findings that trigger it, and when it applies even without a report."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives seven numbered steps from reproduction through the closing ship-check run."
+        "reason": "It gives seven numbered steps from reproduction through the final ship-check report."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it lists searchable patterns and example search targets for each bug class."
+        "reason": "It lists searchable patterns and example hits for each bug class."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it sets scope rules, requires a pre-mortem of the fix, and sends out-of-scope hits to a recorded line rather than editing them."
+        "reason": "It sets the search scope, stops when a bug cannot be reproduced, and records out-of-scope hits instead of editing them."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it needs only searching, editing, running tests and the ship-check skill, which match its task."
+        "reason": "It needs only the search, test and edit work the bug fix requires, with no extra access named."
       }
     }
   },

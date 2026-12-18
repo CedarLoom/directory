@@ -12,14 +12,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-07T12:19:45Z",
+    "pushedAt": "2026-12-18T14:55:31Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "2.8.1",
       "date": "2026-12-07"
     },
     "archived": false,
-    "headSha": "dd029146e280247526089c5e4150415211974332"
+    "headSha": "3fbdc32ffb61660f61a685aff219a2d5b6785295"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/545988?v=4",
   "itemLastCommit": "2026-11-05",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 120,
-    "starTrend": 0.03,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 8,
     "sentiment": 0.5,
@@ -56,7 +56,7 @@
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 4100,
+    "installs": 4700,
     "testsShipped": false,
     "readMinutes": 12,
     "toolClasses": 2
@@ -70,18 +70,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Reports SonarQube quality gate results for a project, a code quality check that the plugin's review and pull request flow does not cover on its own."
+    "reason": "It adds SonarQube quality gate reporting beside the CedarLoom capabilities, which do not read static analysis gates, though it shares the idea of checking changes against set bounds."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 69.29,
+    "total": 69.47,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.88,
+        "points": 5.06,
         "max": 10
       },
       {
@@ -212,14 +212,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Reports the SonarQube quality gate result for a project, with pass or fail status, each condition's metric key, threshold and actual value, and worst-offender breakdowns for failing conditions.",
+    "text": "Reports the SonarQube quality gate result for a project, listing pass or fail, each condition with its threshold and actual value, and worst-offender breakdowns for failing conditions.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "ddaa1e00c338b5b20b2be1533f9a391ce0002162fabf9584ef5a685931e58ef9",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "dd029146e280247526089c5e4150415211974332",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "3fbdc32ffb61660f61a685aff219a2d5b6785295",
   "instructionHash": "868921308844ba481def564fd45c9b6d9f03e6c8a26c24a5e7d78d52c45c3fc1",
   "kind": "skill",
   "frontmatterFields": [
@@ -313,32 +313,32 @@
   "copyFrom": {
     "repository": "sonarsource/sonarqube-agent-plugins",
     "path": "skills/sonar-quality-gate",
-    "commit": "dd029146e280247526089c5e4150415211974332"
+    "commit": "3fbdc32ffb61660f61a685aff219a2d5b6785295"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it says it reports only the gate evaluation and points to a separate measures tool for other metrics."
+        "reason": "The description and usage section say when to call it and which optional project, branch and pull request arguments apply."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives five numbered steps covering project key resolution, filter parsing, running the command, formatting and breakdowns."
+        "reason": "The instructions give numbered steps from resolving the project key through running the status command to formatting the parsed result."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it shows usage lines for several invocations and a sample JSON response shape."
+        "reason": "The usage block lists several command forms and a sample JSON response shows the expected shape."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it covers mutually exclusive flags, input validation, fallback behaviour and what to do when the CLI or MCP server is unavailable."
+        "answer": "partly",
+        "reason": "It names prerequisites, mutually exclusive flags and fallback paths but says little about the risks of misreading gate results."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it allows reading files and grep plus narrowly scoped runtime and sonar commands, which fits a read-only status check."
+        "reason": "The allowed tools cover reading files, checking container status and running the sonar CLI, which matches what the task needs."
       }
     }
   },

@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It covers Lark CLI identity, auth and output rules, while CedarLoom's risk classes and refusals are general workflow controls."
+    "reason": "it adds Lark CLI identity, login and confirmation rules that none of the listed capabilities cover, beside the CedarLoom repository workflow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -211,13 +211,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Shared base rules for the lark-cli skills, covering user and bot identity, login and scopes, the JSON output contract, and confirmation before high-risk writes. It points to reference files for each topic.",
+    "text": "Shared base rules for the lark-cli tool covering identity, login and permissions, the JSON output contract, and confirmation gates for high-risk writes, with pointers to reference files.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "ad5b0ec905388392e1234917d0cdd986f39e42eb3c13521593839e38be80c954",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "f41d0b663a6625d9c7722376c01695c516a2c824afff72bd27f570bcb6ff31ed",
   "kind": "skill",
@@ -263,27 +263,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the reference trigger table name the situations where the skill applies."
+        "reason": "The description names setup, login, identity, permission and notice handling tasks clearly."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives general rules and a reference lookup order, but no step-by-step procedure for a task."
+        "reason": "It gives general rules and a reference lookup table, but no step-by-step procedure for carrying out a task."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill includes no worked examples of commands or responses."
+        "reason": "It includes no worked examples, only brief inline flag mentions."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It names risks such as high-risk writes, unsafe file paths and key exposure, but does not state its own limits."
+        "answer": "yes",
+        "reason": "It states the high-risk confirmation gate, the relative path only rule and the rule against silently adding confirmation flags."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requires only the lark-cli binary, which matches the task of running Lark CLI commands."
+        "reason": "It requires only the lark-cli binary, which matches its task."
       }
     }
   },

@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 87000,
+    "installs": 88000,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares CedarLoom's repository setup of checks and its fix-on-failure flow for pull request checks, but adds deployment strategy guidance such as feature flags and rollback plans."
+    "reason": "It shares pipeline and check setup with the repository setup capability and failure feedback with the pull request follow-up flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.9,
+        "points": 8.92,
         "max": 10
       },
       {
@@ -218,13 +218,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides the setup and change of CI and deployment pipelines, covering quality gates for lint, types, tests, build and audit, plus feature flags, staged rollouts and rollback plans. It also explains how to feed CI failures back to an agent for fixing.",
+    "text": "Sets up CI and CD pipelines with quality gates for lint, types, tests, builds and deployments, plus a loop that feeds CI failures back to coding agents.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "d88788927ddb82f0b54f6cd62222a2906820068335c81a662cea6b041e7563e5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
   "instructionHash": "0aab4f38e9a65d1e720e2485e2e463c5bfb8aac5bfed84ad87e41e2c51075083",
   "kind": "skill",
@@ -268,27 +268,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text states it applies when setting up or modifying build and deployment pipelines, and lists concrete triggers such as debugging CI failures."
+        "reason": "The description and the When to Use section list clear triggers, such as setting up pipelines and debugging CI failures."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered gate pipeline and a numbered feedback loop from CI failure to agent fix and push."
+        "reason": "It gives ordered quality gates, workflow YAML and a procedure for feeding CI failures back to an agent."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes complete GitHub Actions workflows for CI, integration tests, end-to-end tests and rollback."
+        "reason": "It includes complete GitHub Actions workflows for basic CI, integration tests, E2E tests and rollback."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It sets rules such as never skipping a gate and keeping production secrets out of CI, but it does not name limits of its own approach."
+        "reason": "It says no gate can be skipped and CI should not hold production secrets, but it names no limits of its own."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The skill declares no tool grant, but its examples use deployment tokens and CLI commands that go beyond reading the repository."
+        "reason": "Examples call deploy and rollback commands with a deployment token, more than a setup task needs, so access should be reviewed."
       }
     }
   },

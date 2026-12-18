@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-11T18:52:39Z",
+    "pushedAt": "2026-12-18T03:24:54Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "bessemer-v0.1.2",
@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares repository setup, checks and audits with the Directory's setup and audit capabilities, while adding Rust-specific lint, MSRV, testing and supply-chain rules."
+    "reason": "It shares repository setup with checks and release files, and the maturity review, but it is a Rust reference guide rather than a running watcher or session tool."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 75.62,
     "parts": [
@@ -192,13 +192,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides Rust crate and workspace setup, lints, tests, MSRV policy, supply-chain checks, CI and release automation, and maturity measurement with the bessemer CLI for Rust Edition 2024 projects.",
+    "text": "Guides production Rust crate setup, lints, testing, MSRV policy, dependency supply chain hardening, CI and release automation for Rust Edition 2024, and maturity measurement with the bessemer CLI.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "be30f65d22bf2158f6b22caf442a07680598dd47fe3474527b6254a3e94f9a9a",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "44ffa5a2b7374efafebee4185ada89f967d3ce46",
   "instructionHash": "47db7c2a20db8df1247f1fd17e022135ed62a26d81aef9439af715e8dcc9a70b",
   "kind": "skill",
@@ -322,5 +322,31 @@
     "path": "skills/rust-dev",
     "commit": "44ffa5a2b7374efafebee4185ada89f967d3ce46"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description lists clear triggers such as scaffolding a crate, configuring lints, or building CI workflows."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "Core principles and a command sequence are given, but the procedure is spread across sections and the rest of the text is cut off."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a lint configuration block and a bash block of quality check commands."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes some caveats such as lint levels and the Cargo version needed, but has no dedicated limits section."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for no tool access and is only guidance for writing and checking Rust code."
+      }
+    }
+  }
 }

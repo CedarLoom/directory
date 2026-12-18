@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:23:59Z",
+    "pushedAt": "2026-12-18T14:01:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "61703f8f71d668e40369940cc95e0d758d02e67b"
+    "headSha": "349eb107553f051004ac8fb48323ba4e0e804193"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "itemLastCommit": "2026-10-07",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 980000,
+    "installs": 990000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Runs the build, review and fix flow for a change, similar to the CedarLoom build and review capability, but it lacks the risk classes, fresh-subagent review and pull request handling."
+    "reason": "It runs a build and review flow on a ticket, much like the build, review and fix flow CedarLoom sets by risk class."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -211,13 +211,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Implement is a skill that takes a spec or ticket, fetches it when a reference is given, and carries out the work with test-driven steps, typechecks, a final full test run, a code review pass and a commit to the current branch.",
+    "text": "Implements work from a spec or ticket by fetching the ticket, running test driven development at agreed seams, checking types and tests, requesting a code review and committing to the current branch.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "84615db01b522e82f722c8e818179635d40aae1f493dc7fe9f63a1535afc93cb",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "13ce97610a5653c978467fcc7ca13aac595a555424d6e1520de437f64c74c3ce",
   "kind": "skill",
@@ -262,27 +262,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "The description says it implements a spec or set of tickets, but it gives no clear conditions for when to pick it over other skills."
+        "reason": "It names its input as a spec or tickets, but it does not say when to choose it over other skills."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It lists an ordered procedure covering ticket fetch, tdd, typecheck, tests, code review and commit."
+        "reason": "It gives an ordered procedure covering ticket fetch, tests, typechecking, review and commit."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text includes no worked examples or sample inputs."
+        "reason": "The text includes no example invocations or sample inputs."
       },
       "limits": {
         "answer": "no",
-        "reason": "It names no limits or risks, such as what to do when tests fail or when the branch is shared."
+        "reason": "It names no limits or risks, such as what happens when tests fail or a review finds problems."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It calls the Skill tool and implies issue tracker access and commits, which fit the task, but it does not restrict these tools."
+        "answer": "yes",
+        "reason": "It needs the issue tracker, the Skill tool and commit rights, which fit the task of implementing and committing a ticket."
       }
     }
   },

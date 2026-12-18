@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-10T09:24:16Z",
+    "pushedAt": "2026-12-18T12:36:39Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "8a32a12164573d44d67eac4d999b9b5592303c3e"
@@ -52,7 +52,7 @@
     "stepCount": 20,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 160,
+    "installs": 170,
     "testsShipped": false,
     "readMinutes": 36,
     "toolClasses": 0
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Covers Metabase data modeling and metadata readiness for AI, which CedarLoom does not, though both guide an agent through checklist style work."
+    "reason": "It adds Metabase data readiness coaching that none of the listed capabilities cover, though it shares the habit of checking outcomes before reporting them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 61.5,
+    "total": 61.58,
     "parts": [
       {
         "signal": "installs",
-        "points": 0.61,
+        "points": 0.69,
         "max": 10
       },
       {
@@ -179,13 +179,13 @@
     "github"
   ],
   "summary": {
-    "text": "Coaches a Metabase user through data groundwork for AI features, covering Transforms, table and field metadata, the Glossary, saved Metrics and canonical content. It checks what it can through Metabase tools and asks about the rest.",
+    "text": "Coaches Metabase users through preparing their data for AI features such as Metabot and the MCP server, covering Transforms, table and field metadata, the Glossary, saved Metrics and canonical content. Access and governance questions go to a separate skill.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "07735a19e45e0d93b7b1fa49cd9dad9a7fd3350e2be6d050281df7523a6eb9ba",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8a32a12164573d44d67eac4d999b9b5592303c3e",
   "instructionHash": "c7508a66b795283a460253d26bb997750dfa3601b0ae3eff7de0cad5a3c6c57d",
   "kind": "skill",
@@ -234,5 +234,31 @@
     "path": "skills/ai-readiness-checklist",
     "commit": "8a32a12164573d44d67eac4d999b9b5592303c3e"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names clear triggers such as checking whether data is AI ready and sets out what falls outside its scope."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It lays out six groundwork areas and a checklist pass, though it presents them as tips rather than a fixed sequence."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives sample user phrases that should trigger the skill, but the shown text has no worked example of a full run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states clear limits, including no governance or spend questions, no troubleshooting hunts, and no claims beyond what the tools can check."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It can run queries and read entities, but its tool list also includes write tools such as creating dashboards and executing SQL, which go beyond what readiness checks need."
+      }
+    }
+  }
 }

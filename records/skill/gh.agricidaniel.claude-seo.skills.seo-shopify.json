@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 4700,
     "sentiment": 0.85,
@@ -57,7 +57,7 @@
     "stepCount": 4,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 1600,
+    "installs": 1700,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a Shopify-specific crawl step beside the SEO audit pipeline, reusing its scoring and reports without changing them."
+    "reason": "It replaces only the crawl step of the SEO audit flow, so it adds a signed, uncapped crawl beside the plugin's own audit and maintenance work rather than repeating it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.64,
+        "points": 3.72,
         "max": 10
       },
       {
@@ -218,13 +218,13 @@
     "github"
   ],
   "summary": {
-    "text": "Extends the SEO audit for Shopify storefronts the user administers by running an uncapped crawl that covers the full sitemap, using a Crawler Access signature kept in a local env file. Without a valid signature, it falls back to the plain SEO audit.",
+    "text": "Crawls a Shopify store the user administers without a page cap, using a Crawler Access signature from a local env file, then feeds the results into the standard SEO audit. Otherwise it falls back to a plain capped audit.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "940e78d2214ef97612beaae75e7a0321ac029599c8a8bff7aca29f562ec6f017",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
   "sinceLastRating": {
     "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
@@ -310,6 +310,32 @@
     "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it names the trigger phrases and the condition of a host listed in the env file."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a precheck, a crawl, exit code handling and an audit hand-off in order."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it lists command forms and flags, but it has no worked example of a full run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "a section lists hard limits such as the single-host signature, the roughly 90 day expiry and the robots txt rules."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it runs its own scripts and crawls public storefront pages, which matches the task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

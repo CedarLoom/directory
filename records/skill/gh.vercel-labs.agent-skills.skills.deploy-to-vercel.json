@@ -65,14 +65,14 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Covers the git push and link steps that the repository setup capability also handles, but adds Vercel preview deploys and a no-login temporary deploy path."
+    "reason": "It deploys projects to Vercel, which none of the plugin's capabilities do, and only shares the idea of linking a repository to a hosting service with the setup capability."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -209,13 +209,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Deploys a project to Vercel as a preview by default, choosing between git push, direct CLI deploy, linking first or a temporary no-login deploy depending on the repository and CLI state.",
+    "text": "Deploys a project to Vercel as a preview by default, choosing between git push, the Vercel CLI and a temporary no-login deploy based on the project's link and login state. It asks for team choice and push approval first.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "eb8b4488348ec8309cf236cc73fa334cd0d4f89753f70d94a8ed16bf173c5951",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
   "instructionHash": "6e804164e2218904491c4f3823d84d4a3fae1d5452a916b6c48822f485f7b3d5",
   "kind": "skill",
@@ -402,27 +402,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names trigger phrases such as deploy my app and create a preview deployment."
+        "reason": "Names clear trigger phrases such as deploy my app or create a preview deployment."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a four-check project state gathering step and a decision flow for choosing the deploy method."
+        "reason": "Gives a decision flow with exact CLI commands for each project state."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes CLI command examples and a message template to show the user."
+        "answer": "partly",
+        "reason": "Shows command lines and a message to give the user, but no full worked deployment example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It notes that temporary deploys do not work in CI or linked directories and that network escalation applies only when sandboxing blocks the call."
+        "reason": "Names limits of temporary deploys, such as no use in CI, expiry and the claim link."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs a shell, global npm install, browser login and possibly escalated network access, which goes beyond a plain deploy."
+        "reason": "Needs shell access and CLI installation and login, which goes beyond a plain deploy only in the install and auth steps."
       }
     }
   },

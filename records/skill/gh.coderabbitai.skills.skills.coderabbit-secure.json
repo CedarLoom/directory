@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:53:16Z",
+    "pushedAt": "2026-12-18T06:15:23Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.0",
@@ -69,14 +69,14 @@
     "orca-plugin"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds CodeRabbit Deep Scan finding triage and scan management through hosted tools, which the plugin's own capabilities do not cover."
+    "reason": "Shares the security alert handling of the watcher on repositories, but this skill ranks CodeRabbit findings and manages CodeRabbit scans rather than merging or starting pull request work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 69.71,
     "parts": [
@@ -212,13 +212,13 @@
     "github"
   ],
   "summary": {
-    "text": "Ranks CodeRabbit Deep Scan findings and secrets by exposure, drafts tickets, and manages scans, schedules, exports and learnings through hosted tools.",
+    "text": "Triages CodeRabbit Deep Scan security findings and secrets for a repository, ranks fixes by exposure, drafts tickets and manages scans, schedules, exports and learnings through hosted MCP tools.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "d8158eb864af5cf3494116dea6de5e49b5bcf2e4e3d686f2e1101e3c806fc1bd",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "049134b886992864a8e398221b3d6a43df093698",
   "instructionHash": "c4b24c8fe8a74d9c10dfc8f300804c109a5ad2b7c9cf068daa10e75889d0d07c",
   "kind": "skill",
@@ -263,27 +263,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it handles backlog triage, single-finding questions, tickets, fixes, exports and scan operations, and it routes capability questions to a guide."
+        "reason": "It states that it covers triage of backlogs, ticket previews, fixes, scan operations and capability questions, and names the reference guides for each."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered triage procedure from scan resolution through ranking and reporting, plus a section on acting on results."
+        "reason": "It gives a numbered triage procedure from resolving the scan through paging findings, ranking, investigating and reporting."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives one ranking example about a cross-tenant read versus an undeployed example, but no full worked walkthroughs."
+        "reason": "It gives one ranking example about a cross-tenant read, but no worked sample output or sample commands."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as read-only triage, partial reads, missing scopes, no invented endpoints, and keeping secret values out of responses."
+        "reason": "It says triage is read-only, changes need explicit targets, partial reads limit confidence and secret values stay out of responses."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It restricts itself to advertised tools, reads by default, and applies changes only to identified targets when the user requests them."
+        "answer": "partly",
+        "reason": "Triage needs only read tools, but the skill also covers ticket, fix and scan changes that need write access, applied only when the user asks."
       }
     }
   },

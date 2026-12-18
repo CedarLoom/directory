@@ -11,14 +11,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:59:09Z",
+    "pushedAt": "2026-12-18T18:39:06Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v5.1.139",
-      "date": "2026-12-17"
+      "tag": "v5.1.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "d932d291a35ee3c0317f9860225f9cf369bd99b0"
+    "headSha": "b63b593cf7ad0cb94c18099b180379008dc3add0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11153873?u=568c08de254b942a8ec466fcba17f2a02cb68802&v=4",
   "itemLastCommit": "2026-11-22",
@@ -85,12 +85,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a Codex plugin test harness with hook, install and TUI checks, which the audit and maintenance capability does not cover."
+    "reason": "Adds isolated end to end QA of a Codex plugin, with mock model hook proofs and TUI smoke tests, which CedarLoom does not offer beside its build and review flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 60.93,
     "parts": [
@@ -226,14 +226,14 @@
     "github"
   ],
   "summary": {
-    "text": "This skill runs isolated QA against the omo Codex Light plugin, using a local mock model and a separate Codex home to prove hooks fire.",
+    "text": "Runs isolated QA on the OmO Codex Light plugin using a separate Codex home and a local mock model, so the real setup is never touched. It proves hook firing through the app-server stream, checks installs, probes hooks and smoke tests the terminal UI.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "3c4533a74473846a9804dd9baad619f7b19848daeeefc55f7cb65e5681303669",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "d932d291a35ee3c0317f9860225f9cf369bd99b0",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "b63b593cf7ad0cb94c18099b180379008dc3add0",
   "instructionHash": "fb4dd9c1f8456c90f20f5f466925628ef574352636560e453935430b4125757c",
   "kind": "skill",
   "frontmatterFields": [
@@ -772,7 +772,7 @@
   "copyFrom": {
     "repository": "code-yeongyu/oh-my-openagent",
     "path": ".agents/skills/codex-qa",
-    "commit": "d932d291a35ee3c0317f9860225f9cf369bd99b0"
+    "commit": "b63b593cf7ad0cb94c18099b180379008dc3add0"
   },
   "flagLines": [
     {
@@ -783,27 +783,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names its triggers and says to use it whenever the Codex plugin, its hooks, installer or TUI changes."
+        "reason": "it names the situations and trigger phrases in which to use it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a setup command, a router table that maps each need to a script, and a sequence for matching QA to the change scope."
+        "reason": "it gives a setup step and a router that maps each need to a script."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes shell commands for running the scripts and capturing evidence files."
+        "reason": "it includes shell commands for running the scripts and capturing evidence."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states golden rules that keep the real Codex home untouched, notes the version it was checked against and names a fallback for systems without Docker."
+        "reason": "it states golden rules, a tested Codex version and a fallback for Windows."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell, Codex, tmux and a browser-based terminal helper, which is broader than a plain test run but matches the QA it performs."
+        "reason": "it runs shell scripts, starts Codex, tmux and a browser and writes evidence files, which goes beyond reading."
       }
     }
   },

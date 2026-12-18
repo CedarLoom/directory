@@ -66,12 +66,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Sets up sign-in inside a Convex app, a job the plugin's session rules and review flows do not cover, so it adds to them rather than repeating them."
+    "reason": "It adds a focused Convex sign-in setup, while the Directory's own capabilities cover repository setup, audits and workflow automation rather than auth code."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 62.86,
     "parts": [
@@ -181,13 +181,13 @@
     "github"
   ],
   "summary": {
-    "text": "Adds Convex Auth sign-in to a new or existing Convex app, defaulting to username and password, by mounting its components, writing the auth config and users table, and wiring the React or HTTP client.",
+    "text": "Adds Convex Auth sign-in to a Convex app, with username and password by default, by mounting components, writing the auth config, schema and user callbacks, and wiring the client.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "003cb2988ed22e92a1d0d7ad3e48e4a6013a947d143e8fcae4dd7151c1c4fa49",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "sinceLastRating": {
     "commit": "13849038a4d674250dceac448da2ae1a846d4d28",
@@ -296,27 +296,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies to adding sign-in to a new or existing Convex app, and it says to ask the user before replacing any existing auth."
+        "reason": "It says to use it when adding Convex Auth sign-in to a new or existing Convex app, with username and password by default."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow from checking existing auth through install, mounting components, config files and client wiring."
+        "reason": "It gives a numbered workflow from checking existing auth through install, components, config, schema, method and client wiring."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code for the config files, the auth module, the createUser mutation and the React provider."
+        "reason": "It includes code blocks for the components file, auth config, auth setup, user creation and the client provider."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, including no password reset in the default method, the need for a browser for passkeys, and old API code that must not be written."
+        "reason": "It names limits such as no password reset by default, asking before replacing existing auth, and no passkeys without a browser client."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks to run package installs and set deployment secrets through an MCP tool or CLI, which goes beyond file edits but is tied to the setup task."
+        "reason": "It installs packages and sets deployment secrets, which the setup needs, but it also covers changes beyond reading code."
       }
     }
   }

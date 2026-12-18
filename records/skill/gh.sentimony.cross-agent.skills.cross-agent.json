@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the fresh-subagent review idea and the tracking of worker runs, but adds delegation to other agent CLIs and resumable sessions across them."
+    "reason": "Shares the delegation of a review to a separate agent with the review capability, and adds cross-CLI session handling and installed skill runs."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 75.72,
     "parts": [
@@ -184,13 +184,13 @@
     "github"
   ],
   "summary": {
-    "text": "Delegates a consultation, second opinion or installed skill run to another agent CLI such as Claude Code or Codex, keeping compatible sessions and returning structured results. Review policy comes from an owner adapter.",
+    "text": "Delegates one consultation, second opinion or installed skill run to another agent CLI such as Claude Code or Codex, keeping compatible sessions across runs.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "d219fc53401ed024e6cfad56d1da76c64e700875beffb23d8e7c3a0e3a30d936",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "048bb129a11e421a6880b389686e314b00ed27bb",
   "instructionHash": "b1bec8065b19822c0badc5974283567b1eb157c1f192c19c495a999e2f4d8718",
   "kind": "skill",
@@ -739,27 +739,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies when the user asks a different agent CLI for a consultation, second opinion or installed skill run."
+        "reason": "The description and the first steps state that it applies when the user asks a different agent CLI for a consultation, second opinion or skill run."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered preparation and dispatch steps covering configuration, host JSON, preview, run and session handling."
+        "reason": "It gives numbered prepare and dispatch steps, covering configuration, the assignment, host JSON, dry runs and session identity."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete command lines for dry runs, read-only runs and skill assignments with brief files."
+        "reason": "It shows concrete run and dry-run commands with agent, model and effort selectors, plus a skill assignment example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names compatibility requirements, experimental status, mode narrowing rules and the BLOCKED and UNAVAILABLE outcomes."
+        "reason": "It names limits such as read-only review, the no-network narrowing, the git requirement for most agents and unavailable unverified resources."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs one launcher script, and the default full profile grants the recipient network, git write and Bash access, though read-only and no-network profiles narrow that."
+        "reason": "The default full profile grants network, git writes, Bash and file tools, which exceeds what a read-only review needs, though reviews are set to read-only."
       }
     }
   }

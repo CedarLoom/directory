@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 4700,
     "sentiment": 0.85,
@@ -57,7 +57,7 @@
     "stepCount": 14,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 9400,
+    "installs": 9500,
     "testsShipped": false,
     "readMinutes": 16,
     "toolClasses": 0
@@ -75,18 +75,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds image SEO audits and file conversion, which none of the listed capabilities cover, though it shares the audit-style checks of the maintenance passes."
+    "reason": "It adds page image analysis and file conversion, which the plugin's repository, release and maintenance capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 88.44,
+    "total": 88.46,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.97,
+        "points": 5.99,
         "max": 10
       },
       {
@@ -216,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "Image SEO skill that audits alt text, file sizes, formats, responsive images and lazy loading, and can convert images to WebP or AVIF and inject IPTC or XMP metadata.",
+    "text": "Audits image SEO and performance on a page, checking alt text, file sizes, served formats, responsive images, lazy loading and layout shift, and can convert images to WebP or AVIF and add IPTC or XMP metadata.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "771c182be8d33d31f709ce8c92c669acce8c7009e87f856e34b71a6a2c1968b6",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
   "sinceLastRating": {
     "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
@@ -392,27 +392,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists the trigger phrases such as image audit, alt text and convert to webp."
+        "reason": "the description lists trigger phrases and the text states the situations where the skill applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "each check gives ordered rules, a probe command and thresholds to apply."
+        "reason": "each check gives an ordered procedure, including a probe command that confirms the served format before reporting."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes good and bad alt text examples and HTML patterns for picture elements and lazy loading."
+        "reason": "it gives good and bad alt text examples and HTML patterns for picture, responsive and lazy-loaded images."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it states that the size and URL rules are heuristics and that small meaningful images may be misclassed as decorative."
+        "reason": "it notes that size and URL rules are heuristics and that formats which cannot be probed must be reported as unverified."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it runs a local parser script with network probes and optional DataForSEO lookups, which goes beyond reading files but fits an image audit."
+        "reason": "the probe and conversion fit the task, but metadata injection rewrites image files beyond a pure analysis."
       }
     }
   },

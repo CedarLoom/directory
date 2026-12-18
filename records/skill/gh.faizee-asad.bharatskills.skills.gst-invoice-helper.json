@@ -71,14 +71,14 @@
     "whatsapp-business"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Adds working rules and checks to sessions, similar to the CedarLoom checks, but its domain is GST invoice content, which CedarLoom does not cover."
+    "reason": "It adds a GST invoice skill, which none of the session, risk, review, worker or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70,
     "parts": [
@@ -214,13 +214,13 @@
     "github"
   ],
   "summary": {
-    "text": "GST Invoice Helper is a skill that helps Indian businesses build or check a GST tax invoice. It covers the CGST, SGST or IGST split by place of supply, GSTIN format, the HSN or SAC summary, invoice numbering and common errors.",
+    "text": "GST invoice helper that prepares or checks a tax invoice, covering the CGST and SGST or IGST split by place of supply, GSTIN format, HSN or SAC summary and invoice numbering. It does not file returns or issue e-invoices.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "98b08e5030e06804eedc517c62b7db0382749ff5f6bf3767814240e1bc7d5596",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "1acaa9c60256b9671d008e1876ea19d7a712992c",
   "instructionHash": "c9642171f5a53efbe60d80dd7c79832b6e17a144181c3c49d90c2322c1bd3da4",
   "kind": "skill",
@@ -262,6 +262,32 @@
     "commit": "1acaa9c60256b9671d008e1876ea19d7a712992c"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names clear trigger requests, such as making a GST bill or checking an invoice before sending it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered workflow covering the tax split, mandatory fields, the HSN or SAC summary and payment details."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes an invoice template and shows which tax lines apply to intra-state and inter-state sales."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that it gives general information only, cannot issue e-invoices or e-way bills, and that rates must be checked."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for no tools and no portal login details, working only on the invoice content the user supplies."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

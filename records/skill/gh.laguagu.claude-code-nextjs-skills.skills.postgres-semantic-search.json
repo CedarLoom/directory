@@ -75,13 +75,14 @@
     "vercel-ai-sdk"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It covers database retrieval design and tuning, which none of the plugin's workflow, review or repository watching capabilities address."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70.03,
     "parts": [
@@ -217,13 +218,13 @@
     "github"
   ],
   "summary": {
-    "text": "Explains how to build and tune PostgreSQL search with pgvector, full-text search, hybrid fusion and reranking, including silent failure modes and measured findings. Not for general schema or query tuning.",
+    "text": "Guides building and tuning PostgreSQL search with pgvector, full-text search, hybrid fusion, BM25 and reranking, covering measured findings, silent failure modes and tested SQL building blocks.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "a6cbaed079874c5bce92894ee16ebadcbbeb1f693e66321fdb7aacf5dcf4a410",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "216b42512f811c1a7d52ac94168497f4af60a89f",
   "instructionHash": "a84343a236d4bc5eeaa2e93f90adf5226357d9f33d28d2e4c5f92f482e938e39",
   "kind": "skill",
@@ -281,6 +282,32 @@
     "commit": "216b42512f811c1a7d52ac94168497f4af60a89f"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly when to use it, such as pgvector columns, search implementation and weak results, and points unrelated schema work elsewhere."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered build order from inspecting queries through evaluation, hybrid fusion and a final reranker."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It cites measured corpus results and SQL script references, but the shown text has few worked examples of the queries themselves."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names silent failure modes and says the numbers are corpus-specific observations, not universal performance promises."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The shown text requests no tool access and only points to bundled reference files and SQL scripts."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

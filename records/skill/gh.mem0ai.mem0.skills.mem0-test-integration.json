@@ -82,14 +82,14 @@
     "state-management"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "It runs the repo's native test suite and reports results, which is close to the project's own test workflow, but adds Mem0-specific verification and scorecard output."
+    "reason": "It adds Mem0 specific static checks and live API smoke tests beside the build flow, which runs the repo's own tests and install steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.08,
     "parts": [
@@ -226,13 +226,13 @@
     "github"
   ],
   "summary": {
-    "text": "mem0-test-integration is a skill that verifies a Mem0 integration made by a companion integrate skill. It installs dependencies, runs static checks and the repo's test suite in two passes, then runs a real smoke test against an API key and produces a scorecard.",
+    "text": "Checks a Mem0 integration made by the companion integrate skill by installing dependencies, running the repo's tests with the feature flag off and on, and making a live API smoke call, then producing a scorecard.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "0bfe4dba93ecc7c7021ded8b82ea90a147e9fdacf89fb5978d6f64fca9619f2b",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "54a03cc7217c22afdc6153a9e61cc6413416001f",
   "instructionHash": "9fc5d5a57e49d7c5031e970426d5059e3daf0db13f9ccd86957a9c1ae3eaeb16",
   "kind": "skill",
@@ -324,27 +324,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states clear trigger and do-not-trigger conditions, including when a prior integration run exists on the branch."
+        "reason": "the description lists clear trigger and do-not-trigger conditions tied to a prior integrate run."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered pipeline with install, static, test and smoke stages."
+        "reason": "the skill gives a numbered pipeline covering preconditions, dependency install, static checks, two test passes and a smoke test."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes command tables and code-level import examples, but the smoke test section is cut off before full examples appear."
+        "reason": "the visible text has no full examples and the smoke test call shapes are cut off, though it refers to example blocks in delegated skills."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states it catches only compile and runtime bugs and leaves logical errors to human reviewers."
+        "reason": "it states it only catches compile and runtime bugs and that logical integration errors are left to the human reviewer."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell, git and web fetch for canonical sources and an API key, which fits its task, though the broad access is not fully justified in the visible text."
+        "reason": "it needs web fetching, package installs, test runs and a live API key, which goes beyond reading files but fits its verification task."
       }
     }
   },

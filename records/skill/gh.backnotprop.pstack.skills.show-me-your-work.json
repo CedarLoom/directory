@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T05:22:15Z",
+    "pushedAt": "2026-12-18T14:27:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "headSha": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 8000,
-    "starTrend": 0.37,
+    "stars": 8300,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 22000,
+    "installs": 23000,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -77,25 +77,25 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a per-decision trail with transcript audit and cross-model review, beside CedarLoom's mishap log and fresh-subagent diff review."
+    "reason": "Its cross-model review and transcript audit resemble the capability that reviews a branch diff in a fresh subagent, though it focuses on a decision log."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 73.64,
+    "total": 73.76,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.09,
+        "points": 7.15,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.73,
         "max": 10
       },
       {
@@ -221,14 +221,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Keeps a reviewable TSV log with one row per decision, its reason and evidence, for long unattended runs, then audits the log against the transcript and gets a cross-vendor review.",
+    "text": "Keeps a TSV decision log for long or unattended runs, one row per decision with its reason, evidence and result. It then audits the log against the session transcript and has a model from another vendor flag risky or unsupported choices.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "eae194ffcaa35dfca84c29311a8c8201efc44bf47ade2182a1317259be2c8e5e",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "51534cf6ba81c69ebb734fb66478adc4409b9a31",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "9e96163f882f3d9450a116ad7567c189a986ac3a",
   "instructionHash": "a4a12f2d27b50c5b2545fc08b9cc0b4128bad13a65371311d87a5f09e85622af",
   "kind": "skill",
   "frontmatterFields": [
@@ -288,32 +288,32 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/show-me-your-work",
-    "commit": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "commit": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body say when to use it, including the slash command, autonomous runs and work a human reviews later."
+        "reason": "The description and body say when to use it, such as autonomous runs and work a reviewer checks later."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives ordered steps for starting the log, logging rows, auditing against the transcript and running the cross-model review."
+        "reason": "It gives a numbered procedure for writing rows, logging with a helper, auditing against the transcript and reviewing."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a sample four-row TSV showing the expected columns and how evidence pointers look."
+        "reason": "It includes a sample TSV log with four plain-spoken rows showing the columns in use."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, including append-only rows, local-by-default storage, and that the audit covers only the current run's stretches."
+        "reason": "It states the log is append-only, stays out of git by default and audits only the current run's rows."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Logging needs only file writes, but the audit reads session transcript directories and the review spawns a subagent, which goes beyond logging alone though reads are scoped to one workspace."
+        "reason": "It reads session transcript folders across several agent tools and spawns subagents, which goes beyond what writing a log needs."
       }
     }
   },

@@ -65,12 +65,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a narrow Java to Kotlin conversion method with framework guides, which the plugin's build, review and fix flow does not cover."
+    "reason": "It adds a Java to Kotlin conversion method that none of the listed capabilities covers, though its git rename step is similar to the per-issue worktree tracking of the watcher."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 79.67,
     "parts": [
@@ -206,13 +206,13 @@
     "github"
   ],
   "summary": {
-    "text": "Converts Java source files to idiomatic Kotlin in four steps, loading framework guides for Spring, Lombok, Hibernate, Jackson and other libraries detected from imports. It preserves git history on renames and checks compilation and tests afterward.",
+    "text": "Converts Java source files to Kotlin in four steps, loading framework guides for Spring, Hibernate, Jackson and other libraries detected from imports, then compiling and running tests. It also covers batch conversion and git rename history.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "836c12dd3694a3549e3f11d77abd09849bc08edd597672cb1a11b210fd818c99",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "698af2dc51df8052a29284f14e6494805c23989d",
   "instructionHash": "15fccf8d6999cff4a4608287bfc9cf540a6f4d7239afccacaa3e3e8feafbc0de",
   "kind": "skill",
@@ -289,27 +289,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the Java to Kotlin cases and the trigger phrases that should load it."
+        "reason": "The description and the opening section state clearly when to use it, including the trigger phrases and file types."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a four-step conversion method, a workflow diagram and a batch procedure."
+        "reason": "It gives a four-step conversion method, a detection table, a git procedure, a verification step and a batch procedure."
       },
       "examples": {
         "answer": "partly",
-        "reason": "Git commands are shown for renames, but no before and after conversion example is included."
+        "reason": "It shows git commands for renaming and committing, but gives no example of a converted Java file."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It lists common pitfalls such as keyword conflicts, platform types and checked exceptions, with a reference file for each."
+        "answer": "partly",
+        "reason": "It lists common pitfalls in a separate reference file, but does not state the limits of its own conversion approach."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only file writes, git renames and the compile and test steps that a conversion requires."
+        "reason": "It needs file edits, git and a compiler, which the conversion and verification steps require."
       }
     }
   },

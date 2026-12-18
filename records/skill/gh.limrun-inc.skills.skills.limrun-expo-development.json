@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:54:08Z",
+    "pushedAt": "2026-12-18T15:28:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.5.18",
@@ -77,12 +77,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Expo-specific build and Metro tunnel steps for running apps on Limrun devices, a workflow the plugin's capabilities do not cover."
+    "reason": "It relies on the same Limrun build and device commands as the plugin's loop, but adds the Expo dev client and Metro workflow beside the plugin's own build, review and fix flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 75.87,
     "parts": [
@@ -215,17 +215,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Guides Expo and React Native apps through Limrun dev-client setup, reusable Debug builds, Metro tunnels and hot reload on remote iOS simulators and Android emulators.",
+    "text": "Guides an agent through preparing an Expo or React Native app on Limrun, building a Debug dev client, and running Metro through a tunnel for hot reload on a remote iOS simulator or Android emulator.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "1fc20e2dc556f62c2aa88c459a6b805079168125e0fca4bf5f28ece47d49d184",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757",
   "sinceLastRating": {
     "commit": "dd6586e5ca8464d65082b776a78050e901f96195",
@@ -693,27 +692,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening section name the Expo dev build, Metro tunnel and remote device situations where it applies."
+        "reason": "It names Expo dev builds, Metro tunnels, hot reload and running apps on remote simulators or emulators as the cases to use it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered steps for checking the app, building the Debug asset, creating devices and starting Metro."
+        "reason": "It gives a stepwise procedure covering app checks, asset reuse, device creation, fresh builds and starting Metro."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes runnable shell commands for each stage, such as lim ios create and expo start."
+        "reason": "It includes concrete shell commands for lim ios create, lim gradle build, lim xcode build and the Metro tunnel start."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names limits such as stale assets after native changes and the ban on local Xcode, simulators and emulators."
+        "answer": "partly",
+        "reason": "It states rules such as no local builds and stale assets after native changes, but the text is cut off before its later sections."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It calls the lim CLI, npx, git and adb, which fit the build and device task, though it also sends feedback reports to Limrun."
+        "answer": "yes",
+        "reason": "It needs shell commands for lim, npx, git and adb, which fit a task that builds and runs Expo apps on Limrun."
       }
     }
   },

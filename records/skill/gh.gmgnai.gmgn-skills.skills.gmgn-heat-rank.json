@@ -35,8 +35,8 @@
     }
   ],
   "signals": {
-    "stars": 780,
-    "starTrend": 0.02,
+    "stars": 790,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 160,
     "sentiment": 0.5,
@@ -53,7 +53,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 8200,
+    "installs": 8300,
     "testsShipped": false,
     "readMinutes": 54,
     "toolClasses": 0
@@ -69,25 +69,25 @@
     "trading"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the trending feed with gmgn-market trending and risk checks with gmgn-contract-dd, but adds a gated and scored shortlist."
+    "reason": "Adds a crypto token screening workflow that CedarLoom's coding and repository capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 69.59,
+    "total": 69.63,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.79,
+        "points": 5.81,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.26,
+        "points": 6.28,
         "max": 10
       },
       {
@@ -212,13 +212,13 @@
     "github"
   ],
   "summary": {
-    "text": "Screens GMGN trending data across seven chains and returns a short list of tokens that pass liquidity, volume, concentration and rug-risk gates, each with a 0-100 score.",
+    "text": "Builds a short, scored list of hot tokens across seven chains, filtered for liquidity, volume, concentration and rug risk, and returns fewer names when the market is weak.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "cfe6c03e8cdf3dbac404c7167fdd32aa4fb41808836a1ef98fbda38878c5d59c",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a7aa99cc826962d833114aaa4a109772a9f070e6",
   "instructionHash": "74057119604b44eb5644a1d9672902570e7d1a9b535b4f34063b4280f8ab79e5",
   "kind": "skill",
@@ -595,27 +595,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists trigger phrases in several languages and names the raw-ranking, new-launch and single-token requests that belong to other skills."
+        "reason": "the trigger phrases are listed and the split against the raw ranking, address and bonding-curve skills is spelled out clearly."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives four numbered steps with runnable code blocks and a clear two-pass flow for fetching creation times."
+        "reason": "four numbered steps with runnable commands and a clear two-pass run for the creation-time lookup."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows trigger phrases and a sample command, but it gives no sample output of a finished list."
+        "reason": "it lists trigger phrases in several languages but shows no sample output or worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states the ten-name cap, the score floor, the IPv6 restriction, the unsupported chain names and the rule against padding the list."
+        "reason": "it names the score floor, the fewer-than-ten rule, the IPv6 restriction and a known-limits section."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It only needs the gmgn-cli binary, but it also creates temporary directories, writes and runs a Python script and may prompt the owner to run a config command."
+        "reason": "it runs shell commands, writes and executes a script and calls the exchange API, though it never executes a trade."
       }
     }
   },

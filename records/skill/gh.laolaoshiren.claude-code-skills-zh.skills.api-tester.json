@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T14:34:25Z",
+    "pushedAt": "2026-12-18T16:07:33Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2026.11",
       "date": "2026-11-25"
     },
     "archived": false,
-    "headSha": "2c0b88e45c984ac2f3048e1cb00d5a0b4f6eb079"
+    "headSha": "2ba4f7b43451ce50b59a49b588b7a3f3fa665868"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/191546630?u=b6d3e4769c12ca1e0f12dd22a3d5387ccb9e9256&v=4",
   "itemLastCommit": "2026-11-25",
@@ -39,11 +39,11 @@
     }
   ],
   "signals": {
-    "stars": 940,
+    "stars": 950,
     "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 120,
-    "sentiment": 0.65,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 197,
@@ -57,7 +57,7 @@
     "stepCount": 15,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 100,
+    "installs": 110,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -88,23 +88,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a focused API contract testing procedure that the plugin does not provide, while its build, review and fix flow stays separate."
+    "reason": "It adds a focused API testing procedure beside the plugin's build, review and fix flow, which covers code changes in general."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 70.53,
+    "total": 70.67,
     "parts": [
       {
         "signal": "installs",
-        "points": 0,
+        "points": 0.12,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.53,
+        "points": 6.55,
         "max": 10
       },
       {
@@ -229,14 +229,14 @@
     "github"
   ],
   "summary": {
-    "text": "API tester skill for designing and running HTTP, REST, GraphQL and gRPC interface tests and contract checks from OpenAPI specs, route code and existing tests. It separates test generation from running against local or remote environments, and leaves pure logic tests to another skill.",
+    "text": "Writes and runs API tests and contract checks for HTTP, REST, GraphQL and gRPC endpoints, based on OpenAPI specs, route code and existing tests. It requires explicit authorization before running against shared or remote environments.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "46cddfa31a5f567609c8dc55a1338698be5793ba6193ea045f8f336cec616350",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "2c0b88e45c984ac2f3048e1cb00d5a0b4f6eb079",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "2ba4f7b43451ce50b59a49b588b7a3f3fa665868",
   "instructionHash": "dc65b9779f5d691c248e7b23cd048aa2f437575f8f64534be5805e4d779e6f3b",
   "kind": "skill",
   "frontmatterFields": [
@@ -274,32 +274,32 @@
   "copyFrom": {
     "repository": "laolaoshiren/claude-code-skills-zh",
     "path": "skills/api-tester",
-    "commit": "2c0b88e45c984ac2f3048e1cb00d5a0b4f6eb079"
+    "commit": "2ba4f7b43451ce50b59a49b588b7a3f3fa665868"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists clear triggers for API tests, contract checks, regression cases and compatibility work, and names the cases where another skill applies."
+        "reason": "The description and trigger section name the situations to use it in and the cases it leaves to other skills."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a seven step procedure from reading evidence and building a contract matrix through running and rechecking the tests."
+        "reason": "A seven-part workflow runs from reading contract evidence through test design, implementation and verification."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It uses tables and lists to show the expected structure, but it has almost no concrete worked examples beyond one note about PowerShell curl."
+        "reason": "It gives a contract table and status code patterns, but no complete worked test example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names out of scope cases, forbids guessing status codes, and requires explicit authorization before writes or remote environment access."
+        "reason": "It sets three environment tiers, forbids guessing status codes and bars write requests to unconfirmed environments."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "Running tests and reaching remote services are gated by owner authorization, which fits a task that must execute test commands."
+        "reason": "It runs existing test commands, and installing dependencies or changing shared state needs separate authorization."
       }
     }
   },

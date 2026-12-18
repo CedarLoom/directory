@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 4700,
     "sentiment": 0.85,
@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds website agent-readiness checks that CedarLoom does not cover, beside its repository build, review and pull request flow."
+    "reason": "It adds a website agent-readiness audit and fix drafts, which none of the repository rules, review, watcher or maintenance capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 87.48,
     "parts": [
@@ -216,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "Audits and fixes how well a website works for AI browsing agents, covering the Lighthouse Agentic Browsing score, accessibility tree, robots rules, bot blocking, llms text file, Markdown delivery and WebMCP tools.",
+    "text": "Audits a website for how well AI browsing agents can use it, covering the Lighthouse Agentic Browsing score, accessibility tree, robots rules, AI index files, page text formats and WebMCP tools, and drafts fixes for review.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "42333a4ce6890e85b08053eb8c7e5665a09475e80d081702990fdf919fd7b2c1",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
   "sinceLastRating": {
     "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
@@ -312,27 +312,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies when a user asks whether AI agents can use or browse the site, or about llms text files or WebMCP."
+        "reason": "the skill states that it applies when a user asks whether AI agents can use or browse the site or asks about the llms text file or WebMCP."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered audit process with named tool runs and a priority table for fixes."
+        "reason": "the audit process lists ordered steps with the script to run and the evidence to keep for each one."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows command lines for the fix mode, but the audit mode has few worked examples of its output."
+        "reason": "the command table shows invocation patterns, but there is no worked example of a finished report."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says WAF tests need authorization, third-party scanners are one method, and standards items are drafts."
+        "reason": "it requires authorization before sending agent-style requests, treats third-party scanners as one method, and keeps fixes as drafts that nothing deploys."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It runs local scripts against the site, and the sensitive user-agent test runs only when the user confirms authorization."
+        "answer": "partly",
+        "reason": "it runs local scripts and sends network requests to the target site, which fits the audit, but the optional agent-token probing needs explicit owner authorization."
       }
     }
   },

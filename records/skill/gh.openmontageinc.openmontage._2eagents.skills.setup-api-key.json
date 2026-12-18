@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:25:28Z",
+    "pushedAt": "2026-12-18T17:19:47Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "headSha": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/332268629?v=4",
   "itemLastCommit": "2026-03-29",
@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 89000,
-    "starTrend": 0.06,
+    "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 12000,
     "sentiment": 0.5,
@@ -52,7 +52,7 @@
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2300,
+    "installs": 2400,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -84,18 +84,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds ElevenLabs key setup, which none of the listed capabilities cover, and does not touch GitHub or repository setup."
+    "reason": "It shares the guided setup idea with the Directory's repository setup capability, but it configures one external service key rather than agent instructions, checks and labels."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.12,
+        "points": 4.17,
         "max": 10
       },
       {
@@ -196,18 +196,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Guides the user through checking for an existing ElevenLabs API key and, if needed, setting one up in the environment file for ElevenLabs tools.",
+    "text": "Walks the user through getting an ElevenLabs API key, first checking whether an existing key still works, then testing a new key and saving it to the local environment file.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "1dbc251fc09f6b820203183902db420d20bc1beb854077cb2184049b3d9c61ca",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "4daa0566053be270ee6109dee0b0c940bcce7301",
   "instructionHash": "6e5878f864dedd7600368fc8a4399424a25d0bea1249d6746741f4174c5cc03f",
   "kind": "skill",
   "frontmatterFields": [
@@ -273,32 +272,32 @@
   "copyFrom": {
     "repository": "openmontageinc/openmontage",
     "path": ".agents/skills/setup-api-key",
-    "commit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "commit": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names clear triggers such as a missing key, a tool failure or a user mention of needing ElevenLabs access."
+        "reason": "It states clearly when to use it, such as a missing key, failing ElevenLabs tools or a request for access."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps that check the existing key, request a new one, validate it and save it."
+        "reason": "It gives ordered steps for checking the existing key, requesting a new one, validating it and saving it."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a sample message for the user and the request format, but no worked examples of inputs and results."
+        "reason": "It includes sample wording for the user and request formats, but no complete worked example of input and output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It stops after a second failed validation and notes the key is shown once, but it does not discuss the risks of storing the key in a plain text file."
+        "reason": "It notes the need for internet access and a single retry before exiting, but it does not discuss the risks of storing the key in a plain file."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It reads the environment, reads and writes the environment file and calls the ElevenLabs service, which matches the setup task."
+        "reason": "It needs network calls to the ElevenLabs API and reading and writing the environment file, which is what the task requires and nothing more."
       }
     }
   }

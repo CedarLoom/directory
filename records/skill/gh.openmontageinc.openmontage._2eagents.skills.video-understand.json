@@ -12,10 +12,10 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:25:28Z",
+    "pushedAt": "2026-12-18T17:19:47Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "headSha": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/332268629?v=4",
   "itemLastCommit": "2026-03-29",
@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 89000,
-    "starTrend": 0.06,
+    "starTrend": 0.07,
     "starsGained30d": 0,
     "adoption": 12000,
     "sentiment": 0.5,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 3000,
+    "installs": 3100,
     "testsShipped": false,
     "readMinutes": 29,
     "toolClasses": 0
@@ -85,18 +85,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds video frame extraction and speech transcription, which none of the plugin's workflow, repository or session capabilities cover."
+    "reason": "It shares only the local command-line work of the session tools, while adding video frame extraction and transcription that none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.47,
+        "points": 4.51,
         "max": 10
       },
       {
@@ -197,18 +197,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Understands video content offline by extracting frames with ffmpeg in scene, keyframe or interval mode and transcribing audio with Whisper. It returns JSON with frame paths and a transcript, and needs no API keys.",
+    "text": "Extracts video frames with ffmpeg and transcribes audio with Whisper, offering scene, keyframe and interval modes with JSON output. It runs fully offline, needs no API keys, and lets an agent view the extracted frames.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "f8713f3673f8b314b53d2d5dfdf1e06c0c648fb75183bdab2f9bcd3f3533ad06",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "4daa0566053be270ee6109dee0b0c940bcce7301",
   "instructionHash": "76972b4962ee8295a0c428e86099755320cf842d23db61c83a4481c9fc5faabc",
   "kind": "skill",
   "frontmatterFields": [
@@ -312,32 +311,32 @@
   "copyFrom": {
     "repository": "openmontageinc/openmontage",
     "path": ".agents/skills/video-understand",
-    "commit": "ee02317c6c3e8eb63239dabbe304fecdfeed8987"
+    "commit": "4daa0566053be270ee6109dee0b0c940bcce7301"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The Use when list names four clear cases, covering understanding a video, transcribing its audio, extracting key frames and working without API keys."
+        "reason": "The skill names three clear use cases, each with a plain statement of what it is for."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It lists prerequisites and the commands for each mode, but gives no ordered procedure for reading the output and frames."
+        "reason": "It lists commands and prerequisites and explains the modes, but gives no step-by-step procedure for a typical run."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes many runnable command lines for each option and a sample JSON output."
+        "reason": "It includes many runnable command examples covering each mode and option."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes the fallback to interval mode and that Whisper is optional, but names no accuracy, file size or runtime limits."
+        "reason": "It names prerequisites and the fallback to interval mode, but gives no stated limits on video length, accuracy or model size."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only ffmpeg, ffprobe and Python to run its own script, with no network access or API credentials."
+        "reason": "It runs one local script and reads frame images with the Read tool, asking for no keys or network access, though it suggests installing ffmpeg and Whisper."
       }
     }
   }

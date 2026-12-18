@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:18:18Z",
+    "pushedAt": "2026-12-18T16:44:04Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.45.1",
       "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "879d395ebe80cb7f81d4725341d76e478bbc7844"
+    "headSha": "ed013c7919d514160a27a821e76874c12e7177ad"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/108547162?v=4",
   "itemLastCommit": "2026-11-13",
@@ -41,7 +41,7 @@
     "stars": 56000,
     "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 3900,
+    "adoption": 4000,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
@@ -69,12 +69,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds browser automation that the Directory's workflow, review and repository-setup capabilities do not cover, and it does not overlap with them."
+    "reason": "It drives web pages and desktop apps for testing, forms and data extraction, which none of the listed capabilities cover, though its QA use sits near the audit and maintenance passes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -211,14 +211,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "agent-browser is a skill that stubs out a browser automation CLI for AI agents, pointing to versioned workflow guides for web pages, Electron apps, Slack, QA testing and cloud browsers. It works through Chrome or Chromium over CDP using accessibility-tree element refs.",
+    "text": "Browser automation command line tool for AI agents that drives Chrome or Chromium pages through accessibility snapshots and element references, with extra guides for desktop apps and QA.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "f46f251c28b68a94b049893980a843afd2e99f1d1bfaac7982875d488f5cf845",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "879d395ebe80cb7f81d4725341d76e478bbc7844",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "ed013c7919d514160a27a821e76874c12e7177ad",
   "instructionHash": "f10341119cca9b2b8a330689eacfed46bc9000aa9cf4b25f8796c6fa4d9cb2a2",
   "kind": "skill",
   "frontmatterFields": [
@@ -316,32 +316,32 @@
   "copyFrom": {
     "repository": "vercel-labs/agent-browser",
     "path": "skills/agent-browser",
-    "commit": "879d395ebe80cb7f81d4725341d76e478bbc7844"
+    "commit": "ed013c7919d514160a27a821e76874c12e7177ad"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists many concrete triggers such as opening a site, filling forms and testing web apps."
+        "reason": "The description lists explicit trigger phrases and task types such as filling forms, taking screenshots and QA testing."
       },
       "steps": {
         "answer": "partly",
-        "reason": "The stub gives commands to load the core guide and specialized skills, but the actual procedure lives in another skill content."
+        "reason": "It points to a core guide loaded by command rather than giving its own procedure, so the steps live in another file."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows install and skills-get command lines, though no full task example appears in the stub."
+        "reason": "It shows install and load commands only, with no worked usage examples in the text itself."
       },
       "limits": {
-        "answer": "no",
-        "reason": "The text names no limits or risks of browser automation, such as sites that block automation or credential handling."
+        "answer": "partly",
+        "reason": "It says the installed CLI version governs the content, but names no risks or boundaries for actions taken on live websites."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The only tool granted is Bash limited to the agent-browser command, which matches its task."
+        "reason": "It asks only for shell commands through the agent-browser binary, which matches what its browser task needs."
       }
     }
   },

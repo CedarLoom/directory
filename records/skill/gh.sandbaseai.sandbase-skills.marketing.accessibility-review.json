@@ -44,7 +44,7 @@
     "stars": 210,
     "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 23,
+    "adoption": 22,
     "sentiment": 0.5,
     "release": true,
     "nameValid": true,
@@ -59,7 +59,7 @@
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5,
+    "installs": 6,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -95,7 +95,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 69.84,
     "parts": [
@@ -231,13 +231,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an accessibility review that inspects the project, sets a WCAG target, combines automated checks with keyboard and screen-reader review, and returns evidence-backed findings with fixes. It uses SandBase only for generated media.",
+    "text": "Guides a bounded accessibility review that inspects files, checks rendered output against a stated WCAG target using automated and keyboard or screen reader review, and reports findings with fixes. It calls external media services only when local tools cannot provide the needed output.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "81640b6e7606068abc26746b87ebdf7328d35c180cb3a27fec1b92d4f8928163",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "13c75611335bf7ceddd1b1f9349dcaaa277ff1da",
   "instructionHash": "7d2f78e609a1d95024b6fe57ab04be58b72a68fedda522aca47aa5149790393f",
   "kind": "skill",
@@ -281,27 +281,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "The description is generic, saying only that it applies when a deliverable depends on accessibility review."
+        "reason": "The description says to use it when a deliverable depends on accessibility review, which is broad and leaves the trigger vague."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The workflow lists five ordered steps running from inspection through verification to handoff."
+        "reason": "It gives a five-step workflow from inspection through verification to handoff."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text gives no worked examples or sample inputs and outputs."
+        "reason": "The skill includes no worked examples of inputs, outputs or review findings."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It covers SandBase fallback and unresolved limitations to report, but it names no explicit scope boundaries."
+        "answer": "yes",
+        "reason": "It sets quality gates, keeps authorization boundaries, requires cost confirmation before paid calls and lists unresolved limitations in the handoff."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Core work stays local, but it can call paid SandBase tools for media, and each paid call needs owner confirmation first."
+        "reason": "The core review is local, but the skill also grants paid media generation, account and run-management tools that a typical accessibility review does not need."
       }
     }
   },

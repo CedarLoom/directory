@@ -89,12 +89,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the audit and maintenance passes over instructions and docs, and the turning of repeated mistakes into fixes, with the Directory's audit and mishap-log capabilities."
+    "reason": "its doc sync, risk audit, lean audit and mistake tracking match CedarLoom's audit, maintenance and mishap-log capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 67.58,
     "parts": [
@@ -230,13 +230,13 @@
     "github"
   ],
   "summary": {
-    "text": "Keeps agent-flow context docs accurate by checking their claims against the code before refreshing them, and turns repeated agent mistakes into checks or issues. Human confirmation is required for risky baseline and repair changes.",
+    "text": "Keeps agent instruction files and docs accurate by checking them against the code, repairing stale claims, auditing risk and debt, and turning repeated agent mistakes into lint rules or guard settings.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "9dfa948c14b67d944c415f44e13acf2f3ed7e4a7fc29bf96e178281fa319c547",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "6aee805b50ac01ecbfbf7ee959ad44cde5c55856",
   "instructionHash": "448047aa3134ec44851dde52be9fc2b6a649f249a05b451ea17aa010a0458f1b",
   "kind": "skill",
@@ -287,27 +287,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the opening section say when to run it, on a schedule, after flagged merges or when asked about staleness."
+        "reason": "It names scheduled runs, flagged merges and questions about stale instructions or the risk baseline as triggers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Each command has numbered steps, and the repair flow sets a required order."
+        "reason": "It gives ordered steps for each command, with the repair order and the garden sequence spelled out."
       },
       "examples": {
-        "answer": "no",
-        "reason": "It names commands and tools but gives no worked example of a run or its output."
+        "answer": "partly",
+        "reason": "It lists CLI equivalents and a next-command example, but shows no sample output or worked case."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The scope section limits edits to markdown and the manifest, and the Never section lists forbidden actions."
+        "reason": "It limits scope to markdown and manifest edits, keeps secrets out of the baseline, and requires re-reading code before any timestamp refresh."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "Access is limited to context files and the manifest, with the guard blocking source and config edits and requiring confirmation for baseline changes."
+        "reason": "It limits edits to docs and the manifest and keeps source and config off-limits, though it runs git and CLI tools."
       }
     }
   },

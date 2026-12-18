@@ -41,7 +41,7 @@
     }
   ],
   "signals": {
-    "stars": 28000,
+    "stars": 29000,
     "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 3100,
@@ -74,14 +74,14 @@
     "openclaw-skills"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the owner-confirmation flow and the saved preference file with the owner-question switch and setup capabilities, but its image generation is a separate content task."
+    "reason": "It adds article illustration generation, which none of the listed capabilities cover, though it also asks the owner to confirm settings before work starts, much like the question mode switch does."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 93.51,
     "parts": [
@@ -217,13 +217,13 @@
     "github"
   ],
   "summary": {
-    "text": "baoyu-article-illustrator is a skill that analyzes an article's structure, picks spots for visual aids and generates raster illustrations from a type, style and palette choice, using a confirm-before-generate workflow with saved prompt files.",
+    "text": "Analyzes an article's structure, finds the spots that need visual aids, and generates illustrations for them using a type, style and palette approach. It asks you to confirm settings before any image is made and saves each prompt to a file for reproducibility.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "c59352e773dc1b0480c823974e14a689b9973edebe57a2cde21157765c3b30d0",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
   "instructionHash": "68d52a85fde2329917da2ccc9a7ecfcb10a89d79977aed5f349da3feb004f0a9",
   "kind": "skill",
@@ -278,6 +278,32 @@
     "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and trigger phrases state clearly when to use it, such as illustrate article or add images."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The workflow lists six numbered steps, from pre-check through finalizing, with linked procedures for each."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command flags such as type, style and palette options, but no full worked example appears in the visible text."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets clear rules, such as raster output only, no patching of text inside images, and confirmation before generation."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It relies on image backends and question tools that the task needs, but it may call several runtime tools and wrappers, and the visible text does not limit them."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

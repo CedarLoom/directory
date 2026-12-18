@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:35:16Z",
+    "pushedAt": "2026-12-18T06:00:16Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "03ee161f621d745fa84a4b88e935cebdbf446fd3"
@@ -38,7 +38,7 @@
     "stars": 50000,
     "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 5300,
+    "adoption": 5400,
     "sentiment": 0.55,
     "release": false,
     "nameValid": true,
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Discord chat channel setup, which the listed capabilities do not cover, since they focus on repository setup, session rules and GitHub workflows."
+    "reason": "It configures a Discord messaging channel rather than repositories or workflows, so it adds a setup step the listed capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 75.64,
     "parts": [
@@ -209,13 +209,13 @@
     "github"
   ],
   "summary": {
-    "text": "Sets up the Discord channel by saving a bot token and reviewing who may reach the assistant. It also reports token and access status.",
+    "text": "Sets up the Discord channel by saving a bot token, reporting status and steering the owner toward a locked allowlist of who may reach the assistant.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "d031d54e3fd94f7eba8da82d06a9ac0c9bb5bfb510d264b0b536006e834795f3",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "03ee161f621d745fa84a4b88e935cebdbf446fd3",
   "instructionHash": "1b547420a5aa7f2b5b12964d3367325a0b67064f6dc37e85df3bef267ad09705",
   "kind": "skill",
@@ -286,27 +286,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names the triggers, such as pasting a bot token, asking how to set up Discord or checking who can reach the bot."
+        "reason": "The description and body list clear triggers, such as a pasted bot token, a setup request or a question about who can reach the bot."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives numbered steps for saving the token, setting file permissions, reading access state and choosing the next action."
+        "reason": "The skill gives numbered steps for status checks, saving the token, clearing it and the lockdown conversation."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows sample commands and suggested replies inline, but it does not include full worked examples of a complete setup session."
+        "reason": "It quotes sample commands and suggested replies for each state, but gives no full worked session."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that the server reads the token only at boot and that policy changes apply immediately, but it names no broader risks or failure cases."
+        "reason": "It notes the restart needed after token changes and that pairing is temporary, but does not spell out risks of handling the token."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks only for Read, Write, and narrow ls and mkdir shell commands, which fit the task of writing a small configuration file."
+        "reason": "It requests Read, Write and two narrow Bash patterns, which fits saving a file and creating its folder."
       }
     }
   },

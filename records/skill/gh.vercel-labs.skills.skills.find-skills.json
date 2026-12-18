@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 44000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 4000,
     "sentiment": 0.8,
@@ -56,7 +56,7 @@
     "stepCount": 22,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 4800000,
+    "installs": 4900000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -66,12 +66,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds skill discovery and installation from an external ecosystem, which none of CedarLoom's listed capabilities cover."
+    "reason": "Adds a way to discover and install outside skills, while CedarLoom's changelog reading and usage reporting cover different ground."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 93,
     "parts": [
@@ -208,13 +208,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Helps the agent find and install agent skills from the open skills ecosystem through the npx skills command, with keyword or owner search and a check of install counts and source reputation before suggesting one.",
+    "text": "Helps the agent find and install agent skills from the open skills ecosystem using the Skills CLI, checking install counts and sources before suggesting one. Explains the search commands and what to do when no skill matches.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "51184d97e1d7bf7468779500b699ea8d4633787d602f43db20045dd07b935160",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "97dc068369c333513f644050f39315cb745d73d4",
   "sinceLastRating": {
     "commit": "5a6667828c196eb777dd1dc55189464b6f08a333",
@@ -303,6 +303,32 @@
     "commit": "97dc068369c333513f644050f39315cb745d73d4"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly when to use the skill and that ordinary how-to questions need no installable skill."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps from understanding the need through searching, checking quality, presenting options and offering to install."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes sample search queries, a sample reply to the user and a fallback message for when nothing is found."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names quality checks and a skip rule but does not state the risks of installing third-party code."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs package commands that install globally and skip confirmation, which goes beyond searching alone."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

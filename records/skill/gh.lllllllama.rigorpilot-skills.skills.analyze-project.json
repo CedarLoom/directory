@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 470,
-    "starTrend": -0.13,
+    "starTrend": -0.12,
     "starsGained30d": 0,
     "adoption": 23,
     "sentiment": 0.5,
@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Like CedarLoom's audits of code it inspects a repository for problems, but it is read-only and aimed at deep learning projects."
+    "reason": "Both audit a repository's code and docs and report findings, but this skill focuses on deep learning model structure and entrypoints, while the plugin's audit also applies the agreed fixes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.96,
     "parts": [
@@ -212,13 +212,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Reads a deep learning research repository without changing it, mapping model structure, training and inference entrypoints, configs and likely insertion points, and flagging suspicious patterns as heuristics. It writes a summary and a risk list to an analysis outputs folder.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Maps a deep learning repository's model structure, training and inference entrypoints and config links, and flags suspicious implementation patterns as heuristics. It is read-only and runs only lightweight static checks, with no code patches or heavy jobs.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "c7e6b249e4df737e2917510ef7822b16b1d6ae8fddd0b69b9806fa0fc76b138a",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "47036640f38e06095a97fa35ffefb699df76288b",
   "instructionHash": "107c77d1a478a95099a5433f05f94baabb42e4833a739c2fbefd799a2bcfba5e",
   "kind": "skill",
@@ -297,28 +297,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It has explicit lists of when to apply and when not to apply it."
+        "reason": "The description and body both state when to apply the skill and when not to, with clear lists."
       },
       "steps": {
-        "answer": "no",
-        "reason": "It lists a purpose and outputs but no steps or procedure for the analysis."
+        "answer": "partly",
+        "reason": "The skill lists its outputs and boundaries, but it gives no step-by-step procedure for doing the analysis."
       },
       "examples": {
         "answer": "no",
-        "reason": "No examples or sample outputs are given."
+        "reason": "The text includes no examples of inputs, outputs or findings."
       },
       "limits": {
         "answer": "yes",
-        "reason": "A boundaries section says it never patches code and marks findings as heuristics."
+        "reason": "It names its limits; read-mostly, no patching, no final reproduction outputs, and suspicious patterns are heuristics rather than confirmed bugs."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It is read-mostly and runs only lightweight static inspection helpers."
+        "reason": "It permits only read-mostly work and lightweight static inspection helpers, which fits a read-only analysis task."
       }
     }
   },

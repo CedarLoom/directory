@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:54:08Z",
+    "pushedAt": "2026-12-18T15:28:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.5.18",
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds remote Bazel builds for Limrun, which none of the plugin's own capabilities cover, alongside its repository setup and pull request flow."
+    "reason": "It adds remote Bazel builds and their setup, which none of the listed capabilities cover, beside the plugin's session rules and review flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -220,13 +220,13 @@
     "github"
   ],
   "summary": {
-    "text": "Builds iOS and Android targets of a Bazel workspace on Limrun's remote build plane, with a shared remote cache and a credential helper for authentication.",
+    "text": "Builds Bazel workspaces for iOS and Android targets on Limrun's remote build plane through a setup command and a Limrun build config, sharing one remote cache, and covers running the built app on a simulator or emulator.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "b0f63c5b6575542679f7aea26a0665871fd092c712404989912dc911db6a8749",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757",
   "sinceLastRating": {
     "commit": "dd6586e5ca8464d65082b776a78050e901f96195",
@@ -312,6 +312,32 @@
     "commit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names clear triggers, such as a Bazel workspace with Apple or Android rules, a wish to build remotely, or a failing Limrun build config."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives ordered steps for setup, building, CI use, running the app and fixing common failures."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete shell commands for setup, builds, CI and installing the app on a simulator or emulator."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as the legacy flow exclusion, Android module lines, regional caches, minimum Bazel and CLI versions and transient worker capacity."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell access, a global npm install and the Limrun key, which goes beyond reading files but fits a remote build task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
-  "itemLastCommit": "2026-09-27",
+  "itemLastCommit": "2026-12-02",
   "popularity": [
     {
       "signal": "stars",
@@ -47,17 +47,17 @@
     "release": true,
     "nameValid": true,
     "descriptionLength": 328,
-    "bodyLines": 177,
+    "bodyLines": 179,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 85,
-    "bodyTokens": 1673,
+    "bodyTokens": 1720,
     "whenToUse": true,
     "exampleBlocks": 9,
     "stepCount": 6,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 8700,
+    "installs": 8800,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a pre-coding search for existing packages and tools, which the other capabilities do not cover, and it is not a build or review pipeline."
+    "reason": "It adds a pre-coding search for existing packages and tools, which CedarLoom lacks, while its changelog reading only covers tools a repository already builds on."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 91.83,
+    "total": 91.85,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.87,
+        "points": 5.89,
         "max": 10
       },
       {
@@ -191,36 +191,54 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent to search npm or PyPI, MCP servers, skills and GitHub for existing tools before writing custom code, then adopt, extend, or build. Larger needs launch a researcher agent to compare candidates.",
+    "text": "Guides an agent to search npm, PyPI, MCP servers, skills and GitHub for existing tools before writing custom code, then adopt, extend, compose or build. Launches a researcher subagent for larger needs.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
-    "sourceHash": "050a1a83e0c7dfc63c31f1250946951f481fc157edc9cd86bf8b21fc936952a8",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "promptVersion": 9,
+    "sourceHash": "43c98973ee544db8cd152669fe6a528f290fa7914d1fa88f912f7da9ec698f2f",
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
-  "instructionHash": "261f68ee449afc5ea96781801bd22d1cf869494034ecc6bb1c872dd29de34e8b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+  "sinceLastRating": {
+    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+    "newAuthors": 1,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 7,
+        "removed": 5,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "748353fae00dfb4eda4666ad84910cd58be91d1391c38988d8e56b60763264a5",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description",
     "metadata"
   ],
-  "bodyLines": 177,
-  "words": 1013,
+  "bodyLines": 179,
+  "words": 1028,
   "scriptLines": 0,
   "instructions": {
     "counts": {
       "command": 0,
-      "url": 0,
+      "url": 1,
       "file-write": 0,
       "tool-request": 0
     },
-    "lines": []
+    "lines": [
+      {
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 168
+      }
+    ]
   },
   "tokens": {
     "metadata": 97,
-    "body": 1673
+    "body": 1720
   },
   "allowedTools": [],
   "agents": [
@@ -237,32 +255,32 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/search-first",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists clear triggers, such as starting a feature, adding a dependency or about to write a utility."
+        "reason": "The Trigger section names clear cases such as starting a feature, adding a dependency or before writing a utility."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow from preflight and need analysis through search, evaluation, decision and implementation, plus a quick mode checklist."
+        "reason": "It gives a five-step workflow, a decision matrix and a quick mode checklist."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes three worked examples showing a need, the search, the finding and the chosen action."
+        "reason": "It includes three worked examples that show a need, the searches run and the action taken."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names fallbacks for unavailable search channels and lists anti-patterns, but the rest of the file is cut off so any further limits cannot be confirmed."
+        "reason": "Step 0 says to report skipped search channels, but the visible text sets no limits on scope or on the risks of adopting third-party packages."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs shell checks, reads MCP config and skill directories, and launches a general-purpose agent, which is broader than a pure search task needs."
+        "reason": "It asks for shell checks such as rg, npm and gh auth status plus reads of skills directories, which goes beyond what a search alone needs."
       }
     }
   }

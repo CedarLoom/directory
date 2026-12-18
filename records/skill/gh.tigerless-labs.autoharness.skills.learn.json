@@ -15,6 +15,10 @@
   "maintenance": {
     "pushedAt": "2026-12-16T21:12:55Z",
     "recentCommits": "5+",
+    "latestRelease": {
+      "tag": "v0.2.5",
+      "date": "2026-12-17"
+    },
     "archived": false,
     "headSha": "1aed715ab143e5e1701b6d36ef2589f0cf18ffa5"
   },
@@ -36,11 +40,11 @@
   ],
   "signals": {
     "stars": 8800,
-    "starTrend": -0.18,
+    "starTrend": -0.17,
     "starsGained30d": 0,
     "adoption": 630,
     "sentiment": 0.65,
-    "release": false,
+    "release": true,
     "nameValid": true,
     "descriptionLength": 58,
     "bodyLines": 19,
@@ -71,14 +75,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a lesson-capture flow that proposes skill updates from session work, which sits beside the session rules and mishap log rather than duplicating them."
+    "reason": "It adds a learning step that turns session work into skill library updates, which the plugin's audits, mishap log and maintenance passes do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 71.81,
+    "total": 74.81,
     "parts": [
       {
         "signal": "installs",
@@ -107,7 +111,7 @@
       },
       {
         "signal": "release",
-        "points": 0,
+        "points": 3,
         "max": 3
       },
       {
@@ -212,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "Distills lessons from the current session into the skill library by staging proposed changes through the standard proposal chain instead of writing files. It favors patching existing skills over creating near-duplicates and retires rules that newer lessons supersede.",
+    "text": "Distills the current session into reusable lessons and stages them as skill changes through the standard proposal tool, never writing files directly. It skips one-off events and prefers updating existing skills over creating duplicates.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "691bd22d647fee4828bbacb94002f71bc387457bb2e9d5ffc85668aa367dc310",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "1aed715ab143e5e1701b6d36ef2589f0cf18ffa5",
   "instructionHash": "66052bb967301fc195a8bb97e4aff21af62b7ef048397f2f5e69e593e06450ec",
   "kind": "skill",
@@ -263,27 +267,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says to use it when users invoke learn, save, remember, or distill lessons."
+        "reason": "The description names the trigger words and says to use it when users learn, save, remember or distill lessons."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The body gives four numbered steps covering identification, comparison, reconciliation and staging."
+        "reason": "The skill gives four numbered steps from identifying lessons through staging changes with a reason and evidence quote."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text includes no worked examples of a lesson being identified or staged."
+        "reason": "The text includes no worked example of a lesson, proposal or staged change."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It says to skip one-off narratives and environment-specific failures and that rejects are reported later, but it does not state other risks."
+        "reason": "It says to skip one-off narratives and to stage nothing when no lesson qualifies, but it does not name other limits or risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It relies on the staging tool and reading the injected skill index, which fits a task that only proposes changes."
+        "reason": "It asks only for the stage skill tool plus reading the skill index and searching the managed skill trees, which matches its task."
       }
     }
   },

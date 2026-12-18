@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 680,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 100,
     "sentiment": 0.6,
@@ -91,12 +91,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds video analysis with a persisted index, a capability CedarLoom does not offer beside its session rules, risk classes and GitHub workflow."
+    "reason": "It adds video watching and indexing, which none of the listed capabilities cover, though it uses the same asking and reporting style."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 66.69,
     "parts": [
@@ -232,13 +232,13 @@
     "github"
   ],
   "summary": {
-    "text": "This skill lets an agent watch a video from a URL, a local file, a recording or a playlist by downloading it, extracting timestamped frames, running OCR and transcribing speech into one searchable index.",
+    "text": "Lets an agent watch a video from a URL, playlist, folder or local file by extracting timestamped frames, OCR text and a transcript, then indexes it for later questions and search.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "ab5af9b2b6d137716ea1f35a33ad780d0505e7cf34e8a9396fe574d092463a4a",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "26fcd6639d677255d7ccadd1778872fe7aeff5fbefecdda0f1f774362a812c88",
   "kind": "skill",
@@ -330,27 +330,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists the triggers, such as a shared video link, a recording or a request to summarize a video."
+        "reason": "The skill lists the triggers clearly, such as a shared video link, a recording or a request to watch or summarize one."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives ordered commands for checking the index, watching one video, batch processing and first-run setup."
+        "reason": "It gives a check-the-index step, then one-video, batch and first-run procedures with the commands to run."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows command templates with options, but no worked example of a full session or its output."
+        "reason": "It shows command templates with placeholders and a question example, but no worked example with real output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes a duration bound for live streams and a transcript-only shortcut, but does not state its risks or failure cases."
+        "reason": "It notes bounds for long streams and local transcription, but it gives no warning about large downloads or content rights."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks for Bash and Read, which its task needs, though Bash is broad and covers any shell command."
+        "reason": "It needs Bash to run the watch commands and Read to view frames, but Bash is broad and the doctor step installs software."
       }
     }
   },

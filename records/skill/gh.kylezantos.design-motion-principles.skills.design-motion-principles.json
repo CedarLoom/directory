@@ -38,8 +38,8 @@
     }
   ],
   "signals": {
-    "stars": 1700,
-    "starTrend": 0.02,
+    "stars": 1800,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 140,
     "sentiment": 0.55,
@@ -64,16 +64,16 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds motion design guidance for UI animation, a domain the plugin's audit and setup capabilities do not cover, and shares only the audit idea."
+    "reason": "Like the audit capability, it reviews existing code and reports findings, adding motion-specific checks for UI animations."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 71.67,
+    "total": 71.75,
     "parts": [
       {
         "signal": "installs",
@@ -82,7 +82,7 @@
       },
       {
         "signal": "stars",
-        "points": 7.4,
+        "points": 7.48,
         "max": 10
       },
       {
@@ -204,16 +204,17 @@
     }
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Motion design skill with a Create mode that builds UI components with purposeful motion and an Audit mode that reviews existing animations and writes an HTML report. It weights guidance from published work by Emil Kowalski, Jakub Krehel and Jhey Tompkins by project context.",
+    "text": "Motion design skill with a build mode for interactive UI components and an audit mode that flags AI slop motion patterns, weighting guidance from three designers by project context.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "28b7bf02da1fcb432d1cb4290b80af070846e290541d8d54c2a1ac035db47e8b",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "4a9ca879f24a361f4dca4174fe2da0f67b5ddee3",
   "instructionHash": "4f81ec7e47430d5e61b589f5a5aba0dcc9e624809717a8f2655d2792373b0833",
   "kind": "skill",
@@ -257,27 +258,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and Step 0 list the requests that call for each mode."
+        "reason": "It names trigger phrases for creating, adding, animating and reviewing UI motion, and says how to choose a mode when the request is unclear."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Step 0 detects the mode and the workflow file then gives the procedure to follow."
+        "reason": "It sets a mode detection step and points to workflow files that give the procedure for each mode."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The text gives no worked examples of requests, inputs or outputs."
+        "answer": "partly",
+        "reason": "It gives context mapping tables and duration guidance but no worked input and output examples in the text."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The scope section says other motion work may not suit the designer techniques, and accessibility handling is mandatory."
+        "reason": "It states its scope as web and app UI motion and notes that designer techniques may not carry over to other motion work."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks only for an optional question tool and otherwise reads its own reference files and writes a report."
+        "reason": "It may ask the owner a question when the mode is unclear and writes an audit report, which fits its task."
       }
     }
   },

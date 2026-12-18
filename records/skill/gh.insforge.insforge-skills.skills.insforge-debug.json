@@ -65,12 +65,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Shares failure diagnosis and proactive review ideas with CedarLoom's review and mishap log, but targets InsForge backend observability rather than repository changes or the working rules."
+    "reason": "It adds backend log, metrics and database diagnosis for InsForge projects, which CedarLoom does not cover, while its readiness reviews differ from CedarLoom's code and docs audits."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -206,13 +206,13 @@
     "github"
   ],
   "summary": {
-    "text": "Diagnoses InsForge backend problems by combining logs, metrics, database health, advisor scans, policies, metadata and error objects into step-by-step recipes for reactive errors and proactive reviews of security, performance and readiness.",
+    "text": "Diagnoses InsForge backend problems by combining logs, metrics, database health, policies, metadata and deploy state, with step recipes for common errors and reviews of security, performance and launch readiness.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "c217931e8db85a40058980a179806fb173040be4495d549470fa9df6e61d359f",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "83cc02fb576c2936253aea4b85fe597dda49ea63",
   "instructionHash": "1c51a92389e440d948afdd11534f44b8832ecbbf35345bfe254b4bc23116e484",
   "kind": "skill",
@@ -298,27 +298,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists specific failure symptoms and review types, and says to use the skill when the user has an error but does not know where to start."
+        "reason": "The description and the 'Fastest Path' section list the reactive symptoms and proactive reviews that trigger it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Each symptom recipe gives a numbered sequence of primitives to query, with a look-for note at each step."
+        "reason": "Each symptom recipe gives an ordered sequence of primitives with what to look for at each step."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "The recipes and the primary triage section include concrete CLI commands and SQL examples to run."
+        "answer": "partly",
+        "reason": "It gives command lines and a worked routing rule for RLS, but few full end-to-end examples appear in the shown text."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that AI triage output must be checked against cited primitives and that some checks only catch queries still running, but it names no general scope boundaries."
+        "reason": "It notes that AI output must be checked against cited primitives and explains the 403 versus empty-result difference, but has no dedicated limits section."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Most steps are read-only observability calls, but the db query step runs arbitrary SQL, which is broader than a diagnosis strictly needs."
+        "reason": "Most steps only read state, but db query runs arbitrary SQL and the CLI acts with the project's credentials, which goes beyond pure reading."
       }
     }
   },

@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -62,20 +62,19 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
-    "tags": [],
-    "reason": "shares the audit and fix-dispatch flow with the audit and maintenance capability, but adds a scored Convex readiness report across several audit passes."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 65.54,
+    "total": 65.56,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -205,13 +204,13 @@
     "github"
   ],
   "summary": {
-    "text": "Runs the Convex authz, reviewer, advisor and insights audits and merges their results into one deduplicated readiness score with an ordered fix plan. It lists skipped checks, fixes nothing itself and sends accepted fixes to the matching fixers.",
+    "text": "Runs the Convex authorization, code review, performance advisor and log insight audits together, merges their findings into one scored launch-readiness report, and lists a prioritized fix plan. It notes skipped passes and fixes nothing itself.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "f4b6ab27787a8570eb281cda59cca553af61e8ea627c90b11609f1285cf4d35f",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "3802ec8a71dfa09eec2ff87d607f8a6de392d5e26a5794d7654cf9e48745c26b",
   "kind": "skill",
@@ -261,27 +260,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and workflow state that it runs before launch to combine every Convex audit into one report."
+        "reason": "The name and description say it runs a readiness check before launch, and the text describes when to run it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives a numbered workflow covering scope, running passes, deduplication, scoring, reporting and dispatch."
+        "reason": "The text gives a numbered workflow covering scope, running passes, deduping, scoring, reporting and dispatching fixes."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill includes no worked examples of a report, score or fix plan."
+        "reason": "The text has no worked example of a readiness run or a sample report."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that skipped passes are reported as gaps, code-only scores are labeled, and it fixes nothing itself."
+        "reason": "It states that skipped passes are coverage gaps, that code-only runs get code-only scores and that it never claims more than it ran."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Read and aggregate work needs only code access, but deployment passes, log reads and dispatching fixers need broader access than a pure report."
+        "reason": "It reruns audits and dispatches fixer capabilities, and live checks need deployment access, which is broader than reading code alone."
       }
     }
   },

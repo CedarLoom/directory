@@ -12,14 +12,14 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T10:00:25Z",
+    "pushedAt": "2026-12-18T18:39:16Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.8",
       "date": "2026-12-10"
     },
     "archived": false,
-    "headSha": "d3533464038a46acf01b6abcaec75a57fedabc73"
+    "headSha": "73c9cfb7a582b1e3206fa08119a087e8bf46eaea"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/187777663?v=4",
   "itemLastCommit": "2026-11-16",
@@ -56,7 +56,7 @@
     "stepCount": 8,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 19,
+    "installs": 21,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -80,12 +80,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It runs deterministic system tests for one product in CI, which the plugin's classification, build and review flow does not provide, and it does not add any agent loop."
+    "reason": "It shares only GitHub Actions runs with the watcher and its follow-ups, and adds end to end regression testing of a desktop app that the listed capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 83,
     "parts": [
@@ -221,14 +221,14 @@
     "github"
   ],
   "summary": {
-    "text": "Runs Cherry Studio end-to-end regression tests through a repository-owned Playwright workflow on GitHub-hosted macOS and Windows runners. It covers critical product paths such as chat, agents, MCP, knowledge bases and code tools, using one driver-owned Electron process per platform.",
+    "text": "Runs Cherry Studio end to end regression tests through a repository owned Playwright workflow, with one driver controlled Electron process per platform on GitHub macOS and Windows runners. It collects case results into English reports and a pass or fail verdict.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "daf0c40e5b4a48514a9fbcca33fffbefbb00e64f7355c42ed7b93c8bbcb6c2f5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "d3533464038a46acf01b6abcaec75a57fedabc73",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "73c9cfb7a582b1e3206fa08119a087e8bf46eaea",
   "instructionHash": "5bdc85d6e3f6334ebf75477beff351412e3ba8a7aef8df852b16ab99414241d2",
   "kind": "skill",
   "frontmatterFields": [
@@ -297,32 +297,32 @@
   "copyFrom": {
     "repository": "CherryHQ/cherry-studio",
     "path": ".agents/skills/cherry-regression-test",
-    "commit": "d3533464038a46acf01b6abcaec75a57fedabc73"
+    "commit": "73c9cfb7a582b1e3206fa08119a087e8bf46eaea"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill names when to use it, including full regression, release acceptance, development-branch validation and a named task on the runners."
+        "reason": "the description and opening sections name full regression, release acceptance, development branch validation and a named task on GitHub runners."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered CI contract and the commands for running a single phase against an initialized run directory."
+        "reason": "the CI contract lists eight numbered stages and the focused section gives the exact run and list commands."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes a Playwright test registration snippet and shell commands for focused runs and case enumeration."
+        "answer": "partly",
+        "reason": "it shows code and shell commands for one case and one phase, but no worked run from start to verdict."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states limits such as no LLM tool loop, no trace for credential-bearing tests, and no cleanup of an Electron instance owned by another driver."
+        "reason": "it names limits such as no LLM tool loop, no second launch per test, no trace for credential tests and cleanup only for its own app record."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs a shell to run pnpm, Electron and cleanup commands, which fits its test task but is broader than reading files alone."
+        "reason": "it needs to launch Electron with debugging enabled and drive native dialogs through system automation helpers, which goes beyond running tests."
       }
     }
   },

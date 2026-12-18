@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.yannelli.be-concise.plugins.concise",
@@ -25,7 +25,7 @@
         "hooks",
         "omp-plugin"
       ],
-      "summary": "Be Concise is a plugin for Claude Code, Codex and omp that checks the agent's own writing before it is saved, denying overlong comments, oversized new files, padded PR bodies, em dashes and flagged phrases so the agent can rewrite them.",
+      "summary": "Be Concise is a plugin for Claude Code, Codex and omp that uses hooks to deny the agent's own verbose or machine-sounding writing before it reaches files or GitHub, so the agent can rewrite it first.",
       "agents": [
         "claude-code",
         "codex",
@@ -69,14 +69,14 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "Explains how Claude Code plugin parts work in this repository, covering manifests, skills, commands, agents, hooks and the marketplace registry. It serves as a reference for authoring or debugging plugins, not for operations.",
+      "summary": "Reference for how Claude Code plugin parts work in this repository, covering manifests, skills, commands, agents, hooks and the marketplace registry. Use it when writing or debugging plugins, not for operations.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It explains plugin mechanics that sit beside the session rules and repository setup capabilities, and it adds no actions of its own."
+      "fitReason": "It explains plugin machinery rather than performing any listed task, though it supports the setup and audit work."
     },
     {
       "id": "gh.athola.claude-night-market._2eclaude.skills.night-market-architecture-contract",
@@ -114,14 +114,14 @@
         "spec-driven-development",
         "test-driven-development"
       ],
-      "summary": "Records the load-bearing design decisions, enforced invariants and accepted weak points of the claude-night-market plugin repository, to read before proposing a design change. Gating questions are sent to a separate change control skill.",
+      "summary": "Records the load-bearing design decisions, enforced invariants and accepted weak points of a multi-plugin Claude Code repository, so that a proposed design change can be judged against them. Gating questions are left to a separate change-control skill.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It holds the repository's design rules, invariants and known weak points for judging a change, while gating and review stay with the change classification and review capabilities."
+      "fitReason": "It records design rules and their evidence rather than running audits, reviews or merges, though it touches the audit and version-bump areas the capabilities cover."
     }
   ]
 }

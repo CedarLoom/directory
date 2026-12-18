@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.firecrawl.firecrawl-claude-plugin._.firecrawl",
@@ -24,7 +24,7 @@
         "web-scraping",
         "web-search"
       ],
-      "summary": "This plugin connects Claude to Firecrawl's hosted MCP search tools to search the web, read pages, query structured data providers and research developer docs, government publications and scientific papers.",
+      "summary": "Firecrawl is a plugin that connects Claude to a hosted Firecrawl server for web search, page reading, structured data lookups and research across developer docs, government sources and papers. It adds slash commands for search, scrape, map, crawl and agent investigations.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -37,8 +37,8 @@
       "name": "designlang",
       "owner": "Manavarya09",
       "repo": "design-extract",
-      "score": 85.54,
-      "stars": 5345,
+      "score": 85.57,
+      "stars": 5351,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -67,12 +67,12 @@
         "tailwind",
         "web-scraping"
       ],
-      "summary": "designlang is a command line tool that reads a live website's design system and turns it into design tokens, Tailwind and shadcn themes, Figma variables and an MCP server so AI coding agents can build on-brand UI.",
+      "summary": "Extracts the design system of any live website, such as colours, type, spacing and components, into design tokens, Tailwind, shadcn, Figma and CSS files, plus an MCP server so AI coding agents can build matching UI.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "It shares little with CedarLoom, since it extracts design tokens from websites rather than managing agent rules, branches, pull requests or watcher tasks."
+      "fitReason": "It adds design token extraction from live sites and a design system server, a function none of the CedarLoom capabilities provide."
     },
     {
       "id": "gh.browser-use.browser-use.skills.browser-use",
@@ -81,7 +81,7 @@
       "owner": "browser-use",
       "repo": "browser-use",
       "score": 83.93,
-      "stars": 123726,
+      "stars": 123836,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -108,15 +108,15 @@
         "web-automation",
         "web-scraping"
       ],
-      "summary": "Lets an agent drive a web browser over CDP for clicks, forms, scraping, testing and screenshots, on local Chrome or hosted cloud browsers. Sets rules for tabs, captchas and login walls.",
-      "installs": 101588,
+      "summary": "Gives an agent direct control of a browser over CDP for clicking, typing, screenshots, scraping and testing, including hosted cloud browsers and helper functions. Tabs are kept apart by owner, and logins and passwords are left to the person.",
+      "installs": 101675,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds live web browser control, which none of the plugin's capabilities cover, and runs beside its worker sessions."
+      "fitReason": "Adds browser interaction through CDP, which none of the Directory's capabilities cover, while sharing only the tool-level setup and daemon handling."
     },
     {
       "id": "gh.firecrawl.firecrawl-claude-plugin.skills.brand-identity",
@@ -141,14 +141,14 @@
         "web-scraping",
         "web-search"
       ],
-      "summary": "Collects an organization's existing logo, color palette, fonts and homepage messaging from its website for use in a document. It reports sourced asset links and observed styling without inventing a brand.",
+      "summary": "Collects a named organization's existing logo, color hex codes, fonts and homepage messaging from its website, with source links, for use in a pitch deck, proposal or other document. It reports the observed identity without inventing a brand.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds website-based gathering of brand assets, which none of the listed capabilities provide."
+      "fitReason": "It adds website brand asset collection for documents, a task none of the listed capabilities covers."
     },
     {
       "id": "gh.firecrawl.firecrawl-claude-plugin.skills.business-contact-research",
@@ -173,14 +173,14 @@
         "web-scraping",
         "web-search"
       ],
-      "summary": "Finds published business email addresses, contact pages and shared phone numbers for companies using the Firecrawl MCP, citing each source and leaving unfound fields empty. It excludes named employees' private details and sends no outreach.",
+      "summary": "Finds published business email addresses, contact pages and listed phone numbers for companies and local services, using web search, page scraping and optional business-listing data, and notes the source of each contact.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds web research on business contacts beside CedarLoom, which focuses on code changes and pull requests rather than sourcing business information."
+      "fitReason": "It shares web retrieval and page reading with the watcher's workflow but adds business contact lookup, which none of the listed capabilities cover."
     },
     {
       "id": "gh.liarjsdev.liarjs-skills.skills.browser-fingerprint-audit",
@@ -215,16 +215,16 @@
         "skills",
         "web-scraping"
       ],
-      "summary": "Runs the liarjs CLI to scan a browser for contradictions between its canvas, WebGL, audio, font and WebRTC data and the network view of the same request. Launches a throwaway Chrome by default.",
-      "installs": 161676,
-      "installs24h": 1162,
+      "summary": "Runs the liarjs CLI to launch a throwaway Chrome and score a browser fingerprint for internal contradictions, checking canvas, WebGL, audio, fonts and timezone against the TLS and HTTP view of the request. It can also attach to a browser already running with a DevTools endpoint.",
+      "installs": 163198,
+      "installs24h": 1158,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a browser fingerprint scanner with its own scoring, which shares only the audit idea with the Directory's instruction, doc and code audit pass."
+      "fitReason": "It adds browser fingerprint testing, which none of the listed capabilities cover, alongside the repository's review, release and watcher flows."
     },
     {
       "id": "gh.liarjsdev.liarjs-skills.skills.fingerprint-ci-gate",
@@ -259,16 +259,16 @@
         "skills",
         "web-scraping"
       ],
-      "summary": "Gates a build on browser fingerprint regressions using liarjs by saving a baseline scan as JSON, diffing later runs against it, and failing the job when the score drops below a floor.",
-      "installs": 161524,
-      "installs24h": 1164,
+      "summary": "Adds a CI gate that runs the liarjs browser fingerprint scan, saves a JSON baseline, diffs later runs against it and fails the job when the consistency score drops below a floor. Covers GitHub Actions, GitLab CI and Docker pipelines.",
+      "installs": 163057,
+      "installs24h": 1161,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "adds a fingerprint score gate for CI pipelines by diffing scans against a saved baseline, which the plugin's build and review flow does not cover."
+      "fitReason": "It adds a fingerprint regression gate that none of CedarLoom's capabilities runs, while the repository setup capability only applies checks the owner picks."
     },
     {
       "id": "gh.liarjsdev.liarjs-skills.skills.fingerprint-failure-triage",
@@ -303,16 +303,16 @@
         "skills",
         "web-scraping"
       ],
-      "summary": "Attributes each failing check in a liarjs browser fingerprint report to the component that produced it, such as launch flags, page-modifying layers, network path or machine image, and marks which failures are inherent to headless or datacenter setups.",
-      "installs": 161477,
-      "installs24h": 1150,
+      "summary": "Explains a liarjs browser fingerprint report by attributing each failing check id to the component that produced it, such as launch flags, page-modifying scripts, the network path or the machine image. It also marks which failures are expected in headless or datacenter setups.",
+      "installs": 163014,
+      "installs24h": 1166,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Interprets liarjs scan results by check id, where the audit skill that runs the scan and the CI gate skill that holds results steady sit beside it, and it adds no change-risk or review flow."
+      "fitReason": "It adds a browser fingerprint interpretation area that none of the directory capabilities cover, while the audit and maintenance passes work on code and docs."
     },
     {
       "id": "gh.liarjsdev.liarjs-skills.skills.playwright-stealth-verify",
@@ -347,16 +347,16 @@
         "skills",
         "web-scraping"
       ],
-      "summary": "Measures whether an automated Playwright, Puppeteer, Selenium or CDP driven browser shows a consistent fingerprint, using liarjs against the live page without modifying the browser. Covers webdriver flags, headless tokens, worker identity and GPU naming.",
-      "installs": 161607,
-      "installs24h": 1173,
+      "summary": "Measures whether a Playwright, Puppeteer, Selenium or CDP driven browser looks coherent, using the liarjs library or CLI against the harness itself. Flags tells such as a leftover webdriver flag or a HeadlessChrome user agent token.",
+      "installs": 163131,
+      "installs24h": 1157,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a fingerprint measurement skill for test harnesses, which sits beside the plugin's audit and review flows without duplicating them."
+      "fitReason": "It adds browser fingerprint scoring for test harnesses, a domain the plugin does not cover, beside its audit, CI and release capabilities."
     },
     {
       "id": "gh.manavarya09.design-extract.skills.extract-design",
@@ -364,8 +364,8 @@
       "name": "extract-design",
       "owner": "Manavarya09",
       "repo": "design-extract",
-      "score": 86.01,
-      "stars": 5345,
+      "score": 86.04,
+      "stars": 5351,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -394,14 +394,14 @@
         "tailwind",
         "web-scraping"
       ],
-      "summary": "Extracts the design language of any website URL into eight output files, including design tokens, Tailwind and shadcn themes, and a Figma variables file, plus a WCAG accessibility score.",
+      "summary": "Extracts a website's design language into eight files covering colors, type, spacing, shadows and components, plus an accessibility score for the site.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds design token extraction from live websites, which none of the plugin's session, workflow, review or repository capabilities cover."
+      "fitReason": "It shares the idea of reporting findings but adds design token extraction from external websites beside the working rules and review flows."
     },
     {
       "id": "gh.scrapegraphai.just-scrape.skills.just-scrape",
@@ -439,7 +439,7 @@
         "web-crawler",
         "web-scraping"
       ],
-      "summary": "Lets Claude search the web, scrape pages into markdown, HTML or screenshots, extract structured JSON from a prompt, crawl site sections and monitor pages for changes through the just-scrape CLI and ScrapeGraph AI API.",
+      "summary": "Lets an agent search the web, scrape pages into markdown or other formats, extract structured JSON, crawl site sections and monitor pages for changes through the just-scrape CLI and ScrapeGraph AI API.",
       "installs": 245017,
       "agents": [
         "claude-code",
@@ -447,7 +447,7 @@
         "antigravity",
         "opencode"
       ],
-      "fitReason": "The skill adds web search, scraping and page monitoring tools that the Directory's workflow capabilities do not cover, and it needs its own CLI install and API key."
+      "fitReason": "Adds web search, scraping and page monitoring through a separate CLI, which none of the plugin's own capabilities cover."
     },
     {
       "id": "gh.yusufkaraaslan.skill_5fseekers.skills.skill-seekers",
@@ -456,7 +456,7 @@
       "owner": "yusufkaraaslan",
       "repo": "Skill_Seekers",
       "score": 83,
-      "stars": 15521,
+      "stars": 15527,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -483,14 +483,14 @@
         "python",
         "web-scraping"
       ],
-      "summary": "Turns documentation sites, repositories, PDFs and local code into reusable agent skills, and looks up facts in local Markdown guides with a search index.",
+      "summary": "Builds reusable agent skills from local docs, websites, repositories or PDFs, with commands to look up facts, install a skill for Codex and reindex edited references.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It builds reusable skills from external sources, while CedarLoom focuses on session rules, change review, pull request flow and repository upkeep."
+      "fitReason": "It shares the skill building and Codex installation idea with the setup capability, but adds document lookup and MCP scraping tools that CedarLoom does not provide."
     }
   ]
 }

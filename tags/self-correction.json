@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.rohitg00.pro-workflow._.pro-workflow",
@@ -36,7 +36,7 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Pro Workflow is a Claude Code plugin that stores coding corrections and decisions in a searchable local database and adds wiki search, session handoffs and daily workflow commands.",
+      "summary": "Saves corrections and coding decisions to a local database so later Claude Code sessions can search and replay them, and adds commands for planning, commit review, handoffs and a searchable project wiki.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -49,7 +49,7 @@
       "name": "agent-teams",
       "owner": "rohitg00",
       "repo": "pro-workflow",
-      "score": 77.7,
+      "score": 77.76,
       "stars": 2994,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -78,14 +78,14 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Explains how to run several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks, plus guidance on team size and when to use teams instead of subagents or worktrees.",
+      "summary": "Guide for coordinating several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks. It covers team sizing, task splitting, and when to pick teams over subagents or worktrees.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "shares CedarLoom's parallel session and worktree ideas, but adds a lead with teammate messaging and shared task lists beyond its per-issue workers."
+      "fitReason": "It shares the idea of splitting work across several sessions in separate worktrees, like CedarLoom starting one worker per issue, but adds shared task lists, mailbox messaging and file-lock claiming."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
@@ -122,14 +122,14 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
+      "summary": "Detects the project type of a new codebase and sets up lint, typecheck, test and format commands plus a settings file, asking before overwriting existing settings and reporting missing tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels."
+      "fitReason": "Like the repository setup capability, it configures checks for a project and leaves changes to the owner's approval."
     }
   ]
 }

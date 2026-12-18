@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-06T20:50:33Z",
+    "pushedAt": "2026-12-18T18:39:25Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "da1a3bacb555a1ebabf1447287bf9b582b1a2028"
@@ -79,7 +79,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -215,13 +215,13 @@
     "github"
   ],
   "summary": {
-    "text": "cron-schedule-planner scans GitHub Actions schedule cron entries across repositories, converts UTC times to a local timezone and reports hourly collisions with redistribution suggestions for CPU-heavy jobs. It is read-only and changes workflows only after confirmation.",
+    "text": "Maps GitHub Actions schedule cron entries across repositories, converts UTC times to a local zone, rates job intensity and writes a report of crowded hours with suggested moves that apply only after confirmation.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "7c10364ae06cf4502c789a6808d36a71ba1a5e698fd30b67095253529962084e",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "da1a3bacb555a1ebabf1447287bf9b582b1a2028",
   "instructionHash": "c0aca1c32290f25fc64b77d9edf25a9d069201391a015d7305a901de61fbebd3",
   "kind": "skill",
@@ -331,27 +331,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the body state clearly when to run it, with example user requests."
+        "reason": "The description and body list specific trigger questions about scheduled workflow collisions and slot choice."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives numbered steps for choosing scope, running the script and presenting and applying results."
+        "reason": "It gives a numbered procedure covering scope choice, running the script, summarising results and confirming before any edit."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Two worked examples show a collision check and a Testcontainers scheduling request."
+        "reason": "Two worked examples show a collision question and a Testcontainers slot request, each with expected results."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its heuristic nature, the DST caveat, sparse queue data and the need for an authenticated gh."
+        "reason": "It states that intensity is heuristic, notes daylight-saving off-by-one shifts and sparse queue data, and requires confirmation before edits."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs gh and a bash script to read repositories, and it states it never edits workflows, but the script itself is not fully reviewed here."
+        "reason": "It needs the gh command, bash and optional local checkouts, which fits the task but grants shell and API access."
       }
     }
   },

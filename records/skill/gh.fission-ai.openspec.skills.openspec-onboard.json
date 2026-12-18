@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:05:42Z",
+    "pushedAt": "2026-12-18T17:03:59Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.4.1",
@@ -75,14 +75,14 @@
     "specification"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the spec-driven change workflow of the Directory's SDD work, but adds a guided teaching walkthrough that the listed capabilities do not cover."
+    "reason": "It teaches a spec-driven change workflow that CedarLoom does not provide, while its risk classes and review flow sit beside it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 82.81,
     "parts": [
@@ -218,13 +218,13 @@
     "github"
   ],
   "summary": {
-    "text": "OpenSpec Onboard is a skill that guides the user through a first full spec-driven change cycle in their codebase, from picking a small task to archiving the finished change. It runs the OpenSpec CLI and works in the project with narration.",
+    "text": "Guides a user through a first complete OpenSpec change cycle, from picking a small task in their codebase through proposal, specs, design, tasks, implementation and archiving. It narrates each step while doing real work in the code.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "dd4f9410c6c9c269d1ed35163af7fe722e4660d9ed8b634aece49960a3f8c428",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0",
   "sinceLastRating": {
     "commit": "4c2da48f1e439ebb8666a2c13c96f7252a3b1cfb",
@@ -329,6 +329,32 @@
     "commit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and the trigger phrases name the openspec onboard request as the cue to start."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Phases one to six give an ordered procedure with the commands to run at each stage."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives sample commands and output templates for each phase, but no complete worked example of a finished cycle."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets stop conditions for a missing project root and a missing CLI, and a soft guardrail for oversized tasks."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "The header allows only openspec commands, yet the body runs git and reads and edits files in the codebase."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

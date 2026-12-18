@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 680,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 100,
     "sentiment": 0.6,
@@ -91,12 +91,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds video and audio acquisition, frame extraction, OCR and local transcription beside the repository setup, review and release capabilities, and shares only the idea of a persistent index."
+    "reason": "Adds video, frame and transcript evidence that none of the listed capabilities cover, though its frame critique loop is separate from the branch review."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.61,
     "parts": [
@@ -232,13 +232,13 @@
     "github"
   ],
   "summary": {
-    "text": "Lets an agent watch a video from a URL, stream or local file by downloading it, extracting deduplicated frames, running OCR and transcription, and indexing the result for timestamped follow-up questions. It also includes a loop that critiques and re-captures visual output.",
+    "text": "Lets the agent watch a video from a web link, stream or local file by sampling frames, reading on-screen text and transcribing speech, then answers follow-up questions from a saved index.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "57af587cb5d6488c125ed2b3fd8b4e55d1f129ec21722d9352b111cae6bc2c1e",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "5afd41ce4afd60434551b4f828f9a617fabee0e481569ac952b86a8f89aa68c4",
   "kind": "skill",
@@ -357,27 +357,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states when to use it, namely when a video input is needed and for follow-up questions on an indexed video."
+        "reason": "it states that it applies when a user asks about a video input and gives a question."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives a numbered flow of preflight, watch, reading frames, answering and follow-ups."
+        "reason": "it gives a clear sequence of preflight, watch, reading frames, answering and follow-up lookup."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes concrete command lines for watch, ask, search, lessons and loop."
+        "answer": "partly",
+        "reason": "it shows command shapes and option forms but no worked example with real output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as refusing answers the video does not show, public data only, and cloud upload limited to extracted audio."
+        "reason": "it names the offline default, public data only, no cookies, key handling and refusing answers the video does not show."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It requests Bash, which is broad, plus Read and AskUserQuestion, and Bash is needed to run the CLI."
+        "reason": "it requests Bash, which is broad, but running the engine command line needs it."
       }
     }
   },

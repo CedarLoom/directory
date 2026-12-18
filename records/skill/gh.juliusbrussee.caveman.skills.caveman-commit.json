@@ -42,7 +42,7 @@
     "stars": 130000,
     "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 7400,
+    "adoption": 7500,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
@@ -76,14 +76,14 @@
     "tokens"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Writes commit messages, which the Directory's CedarLoom plugin also handles only as part of its branch and pull request flow, so it is a narrower standalone helper beside that flow."
+    "reason": "It adds a commit message writing style, while CedarLoom handles the wider review, pull request and merge flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 85,
     "parts": [
@@ -221,13 +221,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "caveman-commit is a skill that writes terse Conventional Commits messages, with a subject line of 50 characters where possible and a body only when the reason is not obvious. It only outputs the message as a code block and does not run git commit, stage files or amend.",
+    "text": "Writes terse Conventional Commits messages for staged changes, with a short subject and a body only when the why is not obvious. It outputs the message as a code block and never runs git commit.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "adc30faf8ed01cbd87dcc54a477e9011e79140fa174a7493536179f0bb7215d2",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "309834233183478e6fd7800d26e1fbaa6210274e",
   "instructionHash": "41d739573ade2d510093012e3ac3b4da16ce3b97b692b7455d287696c992889b",
   "kind": "skill",
@@ -269,6 +269,32 @@
     "commit": "309834233183478e6fd7800d26e1fbaa6210274e"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The text lists trigger phrases and says it runs when changes are staged."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It sets out format rules and a body policy but no step by step procedure."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a good and a bad subject example and a breaking change example."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names what it leaves out, such as running git commit, staging files and amending, plus exceptions for breaking changes and reverts."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only writes text output and states that it does not stage, commit or amend."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -80,12 +80,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It sets up separate business role employee folders with their own routines, which sit beside the plugin's rules, watcher and worker flow without repeating them."
+    "reason": "It adds business-role employee folders beside the repository setup, checks and watching that CedarLoom already does, without overlapping them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 63.16,
     "parts": [
@@ -221,13 +221,13 @@
     "github"
   ],
   "summary": {
-    "text": "Hires one of eight open source AI Employee roles into a local folder, proves it runs, and hands over its install prompt. It copies files and runs self tests only, registers no schedule and sends nothing.",
+    "text": "Hires one of eight open source AI Employees for business roles such as GTM, SEO, sales or support into a local folder, runs its self tests and hands over the install prompt.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "e976ae2ed4ff3f76b820194fd5197c7a42735079f5a0f0551446ae77acfac309",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a565e404afb3789ee6b9046798f4b53835f34661",
   "instructionHash": "41918580e838615cd6ba9dbc64565fdd72329ae30d68fb920b35cb627b826bfa",
   "kind": "skill",
@@ -318,27 +318,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names clear triggers, such as hiring an employee, naming one of the eight roles, or asking how the employees work."
+        "reason": "It names the trigger phrases and says when a user is asking a question rather than hiring."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Sections 2 to 5 give a numbered procedure covering folder choice, copying, reading self test results and handing over."
+        "reason": "It gives a numbered install route, a result check and three hand over steps."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives sample folder paths and a sample session line, but no full worked example of a hire from start to finish."
+        "reason": "It gives a table of slugs and command templates but no worked sample session."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It refuses synced or non empty folders, never overwrites an install, registers no schedule, sends nothing and never signs in for the user."
+        "reason": "It states it registers no schedule, sends nothing, refuses synced or non empty folders and never signs in for the user."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The local copy needs only a shell, but the npx and zip download fallbacks add network access beyond that task, though they are used only when the bundled installer cannot run."
+        "reason": "It runs shell commands and may fetch from npm or GitHub, which goes beyond copying files, though it asks first."
       }
     }
   },

@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:21:39Z",
+    "pushedAt": "2026-12-18T13:26:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2026.11.0",
       "date": "2026-11-20"
     },
     "archived": false,
-    "headSha": "9acb292ed3e78b5a38beb55bd201ace5d3521d58"
+    "headSha": "e0a2a3d3e0e3e6e1d135bf69113fd67a7cd66168"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/255066954?v=4",
   "itemLastCommit": "2026-08-19",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 31000,
-    "starTrend": 0.01,
+    "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 13000,
     "sentiment": 0.6,
@@ -56,7 +56,7 @@
     "stepCount": 12,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 35,
+    "installs": 36,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -79,12 +79,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a local model integration to the container agent runner, which none of the listed capabilities provide beside the repository setup and watcher features."
+    "reason": "It adds a local model bridge beside the listed capabilities, sharing only the container agent wiring and environment forwarding with the plugin's session setup."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -220,14 +220,14 @@
     "github"
   ],
   "summary": {
-    "text": "Adds a stdio MCP server that lets the container agent call models served by the Atomic Chat desktop app through its local OpenAI-compatible API. It also wires up registration, env forwarding and log lines in the agent-runner and host code.",
+    "text": "Adds an MCP server that lets the container agent list and call models served by the Atomic Chat desktop app through its local OpenAI-compatible API, with setup steps and environment wiring.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "a3843446f98bb0aa5bfeb42ab9aa9b74763b855963d0e4ffbdf761413e81dc2c",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "9acb292ed3e78b5a38beb55bd201ace5d3521d58",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "e0a2a3d3e0e3e6e1d135bf69113fd67a7cd66168",
   "instructionHash": "fd3a5f00de84dcca6bb20dfdbebe78eb4fd525242f4684ed9986e1635ccfc760",
   "kind": "skill",
   "frontmatterFields": [
@@ -421,9 +421,35 @@
   "copyFrom": {
     "repository": "nanocoai/nanoclaw",
     "path": ".claude/skills/add-atomic-chat-tool",
-    "commit": "9acb292ed3e78b5a38beb55bd201ace5d3521d58"
+    "commit": "e0a2a3d3e0e3e6e1d135bf69113fd67a7cd66168"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill states it applies when the owner wants Atomic Chat's local models available to the container agent."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered phases with commands for checking, copying files, editing registration code and validating changes."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes code snippets and shell commands but no worked example of a model listing or generation call."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes macOS only and optional authentication, but does not describe the risks of editing shared logger code."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks to edit several core source files and restart the service, which goes beyond what adding one server strictly needs."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

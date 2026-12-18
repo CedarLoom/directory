@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T17:20:20Z",
+    "pushedAt": "2026-12-18T18:27:12Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "011c01b96b8c767bcae0c2f235b6fb7e1e1a0f8a"
+    "headSha": "1b867bfdb3171990026aff6634002e38fe7d5e6d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/23692104?v=4",
   "itemLastCommit": "2026-10-06",
@@ -63,12 +63,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a focused way to inspect Nx projects and targets, which sits beside the session rules and build flow rather than repeating them."
+    "reason": "It covers Nx workspace exploration that none of the listed capabilities provide, though its project listings could feed the setup and audit work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 75.87,
     "parts": [
@@ -205,14 +205,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Explores Nx workspaces in read-only mode, listing projects, showing resolved project configuration and targets, reading the workspace config and project graph, and diagnosing task configuration errors when Nx commands fail.",
+    "text": "Read-only skill for exploring Nx workspaces, listing projects, reading resolved project configuration, targets, workspace settings and dependency graphs, and debugging missing task configuration errors.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "28db7a13532c95cab519f2bbc5b2f9e65e6bfcc8a18e4f7dd4bf28efaa690b58",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "011c01b96b8c767bcae0c2f235b6fb7e1e1a0f8a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "1b867bfdb3171990026aff6634002e38fe7d5e6d",
   "instructionHash": "4a2a8aa5ec50736b3e984e1fe09e1c893613223d608501465a0c20b065efb402",
   "kind": "skill",
   "frontmatterFields": [
@@ -521,32 +521,32 @@
   "copyFrom": {
     "repository": "nrwl/nx-ai-agents-config",
     "path": "skills/nx-workspace",
-    "commit": "011c01b96b8c767bcae0c2f235b6fb7e1e1a0f8a"
+    "commit": "1b867bfdb3171990026aff6634002e38fe7d5e6d"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names clear triggers, such as questions about projects and tasks and failed Nx commands, with example prompts."
+        "reason": "The description states clear USE WHEN triggers covering workspace questions and failed nx commands."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "Each question has a set of command recipes, but there is no ordered procedure beyond a short troubleshooting section."
+        "answer": "yes",
+        "reason": "It gives ordered commands for listing projects, reading configuration, targets and graphs, plus a troubleshooting flow."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Many runnable shell commands and sample JSON outputs cover each area of the workspace."
+        "reason": "It includes many bash commands and sample JSON outputs for projects, project details and graphs."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It describes itself as read-only and notes the package runner prefix, but it does not spell out other risks or failure cases."
+        "reason": "It calls itself read-only but does not spell out its risks or what to do when the nx tooling is missing beyond a prefix note."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It mostly needs Nx and jq, yet it suggests nx sync and nx reset, which change state beyond read-only exploration."
+        "reason": "Its queries are read-only, yet the troubleshooting section suggests nx sync and nx reset, which change workspace state."
       }
     }
   },

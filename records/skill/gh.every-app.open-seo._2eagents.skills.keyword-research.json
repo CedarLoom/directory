@@ -56,7 +56,7 @@
     "stepCount": 19,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 9200,
+    "installs": 9300,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Shares the SEO and research theme but covers keyword discovery and reporting, which none of the CedarLoom capabilities address, so it adds a separate SEO workflow."
+    "reason": "It adds keyword discovery and scoring, which none of the plugin's capabilities cover, though its research log echoes the plugin's mishap log."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 79.86,
+    "total": 79.88,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.94,
+        "points": 5.96,
         "max": 10
       },
       {
@@ -190,16 +190,17 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Finds keyword opportunities from seed topics using OpenSEO data, scores volume, difficulty and intent, checks SERPs, and saves tagged terms only after the owner confirms. Delivers the findings as a report through the seo-report skill.",
+    "text": "Finds and scores keyword opportunities for a site using OpenSEO data, starting from Search Console striking-distance queries, then asks before saving chosen terms and writes a report.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "c3d259efe30d7a5d5a2d324bfe0ac5da65258448517f81f4e12c9029221084b2",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246",
   "instructionHash": "69bf25fa632947d4cc636e8f397e74f89c6901e30a4e8d5674a51cb0ba8b00d0",
   "kind": "skill",
@@ -249,27 +250,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states it turns seed topics into a prioritized keyword opportunity set for deciding what to target and save."
+        "reason": "The goal and required inputs say to run it on seed topics with a project ID, and the Directory summary matches that use."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a numbered workflow from normalizing seeds through hydrating metrics, checking SERPs, shortlisting and asking before saving."
+        "reason": "A numbered workflow runs from normalizing seeds through hydrating metrics, checking SERPs, prioritizing and asking before saving."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "it shows a report title pattern and a research log entry format, but no full worked example of inputs and outputs."
+        "answer": "no",
+        "reason": "It includes no worked examples, only tool names, rules and the shape of the output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it sets confirmation before saving, reuse of results within 30 days and a stop if the report skill is missing, but it names no data accuracy limits."
+        "reason": "It sets a 30-day reuse rule and asks before saving, but it names no limits on data accuracy or on metrics OpenSEO cannot return."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it uses many OpenSEO tools and writes to project context, though saving waits for explicit user confirmation and the tools fit the research task."
+        "reason": "It uses many MCP tools, including ones that write project context and save keywords, which go beyond read-only research."
       }
     }
   }

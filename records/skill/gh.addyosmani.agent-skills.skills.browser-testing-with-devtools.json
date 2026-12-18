@@ -76,12 +76,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds live browser verification that the Directory's build, review and fix flow does not provide on its own, while sharing the goal of checking changes against real runtime results."
+    "reason": "It adds live browser inspection and verification, which none of the listed capabilities cover, though a build and review flow could call it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.68,
     "parts": [
@@ -218,13 +218,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Teaches an agent to test and debug web pages in a real browser through the Chrome DevTools MCP server, covering DOM, console, network, performance and screenshots. It also sets rules for treating browser content as data and for limiting JavaScript execution and browser profile access.",
+    "text": "Teaches an agent to test and debug web pages in a real Chrome browser through the Chrome DevTools MCP server, covering screenshots, DOM, console, network, performance and styles. Setup steps and rules limit browser access and treat page content as data.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "1d28c058a1df6b84b5838248c16fbe2ce67ac6f1ce6f386c34fdd56ce9c7a305",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
   "instructionHash": "fb4a5569d7f4af625fca91b2fb389f692fabef4c15155af03449b5c1ae744844",
   "kind": "skill",
@@ -280,27 +280,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists when to use it and when not to, such as backend-only changes and CLI tools."
+        "reason": "It states when to use the skill for browser code and when not to, such as backend or CLI work."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a setup procedure and a step-by-step debugging workflow for UI bugs."
+        "reason": "It gives a numbered reproduce, inspect and diagnose workflow for UI bugs."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a configuration example and a diagram, but few worked examples of actual test runs."
+        "reason": "It shows a configuration block and a workflow tree but few concrete usage examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "A dedicated section covers security boundaries, profile isolation and constraints on JavaScript execution."
+        "reason": "It names when not to use the skill and sets security boundaries for profiles, page content and script execution."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The testing task needs browser access, but the optional attach mode exposes all windows of the user's profile, which goes beyond what most tests need."
+        "reason": "It can attach to a logged-in Chrome profile and run page scripts, though it tells the agent to restrict both."
       }
     }
   },

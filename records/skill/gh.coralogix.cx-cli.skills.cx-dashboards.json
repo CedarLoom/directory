@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-12-17",
@@ -56,7 +56,7 @@
     "stepCount": 29,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6400,
+    "installs": 6500,
     "testsShipped": false,
     "readMinutes": 20,
     "toolClasses": 0
@@ -75,20 +75,20 @@
     "rust"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the dashboard and observability area with the Directory's repository and session tooling, but adds Coralogix-specific dashboard building, query verification and deployment."
+    "reason": "It adds Coralogix dashboard building, which none of the listed capabilities cover, beyond querying telemetry through the cx CLI."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 82.08,
+    "total": 82.1,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.47,
+        "points": 5.49,
         "max": 10
       },
       {
@@ -192,14 +192,14 @@
     "github"
   ],
   "summary": {
-    "text": "cx-dashboards is a skill that builds a Coralogix dashboard for a service from its logs, spans, metrics and specs. It checks every query live through the cx CLI and deploys with create or replace.",
+    "text": "Builds a Coralogix dashboard for a service from its logs, spans, metrics and specs, checks every query live through the cx CLI, and creates or replaces the dashboard.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "01fa60f00a6b0554d9ccb61a8637cbbce3a606ebdc595aaf7f354bc805e3dc44",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "sinceLastRating": {
     "commit": "15a6d38e48339d079df95d3f019572ccc6694045",
     "newAuthors": 1,
@@ -311,32 +311,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-dashboards",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says it applies whenever the user asks to create, update or modify a Coralogix dashboard for a service."
+        "reason": "The description lists explicit triggers such as create, update, replace, modify or set per-series colors for a dashboard."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Nine ordered phases cover discovery, specs, plan, JSON, query checks, validation, deploy and sharing the link."
+        "reason": "It gives a nine-phase checklist and a fetch, edit, check, diff and replace procedure for updates."
       },
       "examples": {
         "answer": "partly",
-        "reason": "The excerpt shows many CLI command examples and an update workflow, though the full file is cut off."
+        "reason": "Shell command examples cover updating and duplicating dashboards, but the rest of the file is cut off and not shown."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says to use only metric names, fields and attributes it can cite, and to stop and tell the user when a fetched dashboard is damaged."
+        "reason": "It forbids inventing metric names and warns that replace overwrites without a conflict check, so stale copies lose edits."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It runs the cx CLI and bash commands such as jq, diff and cp, which fit its task, but it is a broad set of shell and dashboard write operations."
+        "answer": "yes",
+        "reason": "Its cx, jq and diff commands match building and deploying dashboards, though it can also create folders and overwrite dashboards when asked."
       }
     }
   }

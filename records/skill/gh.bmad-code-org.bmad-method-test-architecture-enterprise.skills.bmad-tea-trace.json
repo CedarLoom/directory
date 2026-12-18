@@ -55,7 +55,7 @@
     "stepCount": 11,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6200,
+    "installs": 6500,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -65,18 +65,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a test coverage and release readiness check that sits beside the review and fix flow and repository setup, without duplicating them."
+    "reason": "It adds requirement to test traceability and coverage gate decisions that the plugin does not cover, though it works in the same test focused workflow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 73.56,
+    "total": 73.63,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.42,
+        "points": 5.49,
         "max": 10
       },
       {
@@ -177,17 +177,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Maps requirements or user journeys to tests in a traceability matrix, analyzes coverage, and makes a release gate decision of pass, concerns, fail or waived. It needs the bmod-tea skill installed beside it.",
+    "text": "Builds a traceability matrix that maps requirements or user journeys to tests, analyzes coverage, and decides a release gate of pass, concerns, fail or waived for each scope.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "623edc1d194323f8818ca6ffe76df6018eb61b482e04a8a0cd3277b0b2c58d9c",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "bd8a25f701103bd2e4804068477f20ce35aa2599",
   "instructionHash": "316e10843c117688e277f7df13056f22fb47e2454e6c5bd9dac5e5da2b4d2cf5",
   "kind": "skill",
@@ -231,27 +230,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names clear triggers, such as creating a traceability matrix or deciding release readiness from requirement coverage."
+        "reason": "The description lists clear triggers such as creating a traceability matrix and deciding release readiness from coverage."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The workflow gives ordered activation steps and separate create, validate and edit step files with a clear route for each mode."
+        "reason": "The skill gives activation steps, mode selection and routes to numbered step files for create, validate and edit."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives one trigger phrase but no worked example of inputs, matrix rows or gate output."
+        "reason": "It quotes one trigger phrase but includes no worked example of inputs and outputs."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It lists stop conditions and the bmod-tea dependency, but does not state limits on how reliable the gate decision is."
+        "reason": "It names stop conditions and missing prerequisites, but does not describe risks of wrong gate decisions."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs uv scripts, may run an npx installer and writes files under the test artifacts folder, which goes beyond pure analysis."
+        "reason": "It runs resolver scripts and may run a package installer, which goes beyond reading files for its task, though the installer needs owner approval."
       }
     }
   }

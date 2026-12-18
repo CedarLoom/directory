@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds an interactive decision configurator that turns research or plan trade-offs into a browser form, which the other listed capabilities do not cover."
+    "reason": "It shares the plan and decision-gathering idea with the Planner flow but adds a browser-based option configurator for choosing among alternatives."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 37.1,
     "parts": [
@@ -216,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "Generates an interactive decision configurator in the browser from a research folder, the plan file or recent conversation, with option cards, filters, live cost totals and a confirm step that saves the chosen decisions to a JSON file. The repository is marked as deprecated and unmaintained.",
+    "text": "Builds an interactive browser configurator from research, a plan or conversation, with option cards, filters, live costs and saved choices. The repository is marked deprecated and unmaintained.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "2c7dcfa30a2956b1eb46d77126aeae76ff223415eec106f53881ccd6e5b39b2f",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "dfbdd82b35e329be918c731ea0a9c026b62800f7",
   "instructionHash": "1ef0acf13683d8285b9b38ed0e9568685c64fe930b3cb73f595cfc12af4cfc2c",
   "kind": "skill",
@@ -417,27 +417,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states when to use the skill, such as three or more options with trade-offs, and when not to, such as yes or no choices."
+        "reason": "The text lists clear conditions for use, such as three or more options, dollar amounts and cascading dependencies, and names cases to avoid."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered flow from identifying the source through decomposing decisions, writing the config, building and serving, and reading the confirmed decisions."
+        "reason": "The skill gives six numbered phases covering source identification, decomposition, config generation, build and serve, reporting and reading confirmed decisions."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It gives command examples and points to fixture files for a purchase pattern and a technical pattern."
+        "reason": "It includes a config pattern for purchases and one for technical choices, plus JSON snippets for filterBy, visibleWhen and impactBar."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It lists cases where the skill should not be used but does not name risks, such as the local server or the data it writes."
+        "reason": "It names when not to use the skill, but it does not state risks such as local server exposure or how conflicting sources are handled."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks for Bash, Write, Read, Glob, Grep and AskUserQuestion, and Bash is broader than the task of running one build script."
+        "reason": "It requests Bash, Write and Read, Glob and Grep, and Bash is broader than the config and server task strictly needs."
       }
     }
   },

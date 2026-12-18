@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 3500,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 240,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 165,
@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds WeCom mail actions beside the plugin's workflow, sharing no capability with its change classes, review flow, pull request handling or watcher."
+    "reason": "Its WeCom mail actions fall outside the repository and pull request work CedarLoom covers, so it adds a separate mail channel beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.79,
     "parts": [
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Lets Claude Code send, reply to and forward WeCom mail, search mail lists and read mail details, including attachments and inline images, through the wecom-cli tool. It also sends calendar invitations and meeting notices by email when the owner explicitly names email.",
+    "text": "WeCom company email skill for sending, replying, forwarding, searching and reading mail, plus sending meeting invitations by email, through the wecom-cli tool. Calendar and meeting management belong to separate skills.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "8238790dc53031c09725c0b6ee1d5f7ba86518b92df2844543c9277b532e04d2",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "e65c6a09421a5c24d6d539f104c5ea08c229d44f",
   "instructionHash": "bbc1b00724b97f89aa88a9bd69b457e59a5d07bb377f269a62eb44be46033f85",
   "kind": "skill",
@@ -257,27 +257,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the mail intents it covers and states that calendar and meeting management belongs to separate skills."
+        "reason": "It states that it applies when users handle internal mail sending, querying or management, and limits meeting invitations to requests that explicitly mention mail."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It gives a routing table to reference files, requires reading them first and sets a preview step before each send."
+        "answer": "partly",
+        "reason": "It gives a routing table to reference documents and a preview before sending, but the full procedures sit in files that are not shown."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows output layouts for mail lists, mail details and send previews, but gives few sample user requests."
+        "reason": "It includes output templates for mail lists, details and previews, but no sample requests or sample dialogues."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It lists unsupported actions such as recalling mail, saving drafts, marking read or deleting, and points the owner to the WeCom client."
+        "reason": "It names unsupported operations, including marking read or unread, deleting, saving drafts, label writes, account settings, and recalling or editing sent mail."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only the wecom-cli binary plus two dependent skills for contacts and media downloads, which matches the mail task."
+        "reason": "It needs only the wecom-cli binary and two named helper skills, which fits the email tasks it lists."
       }
     }
   },

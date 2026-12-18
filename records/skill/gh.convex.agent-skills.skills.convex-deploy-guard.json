@@ -62,14 +62,14 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "adds a deployment-target check that CedarLoom does not have, while sharing its rule that consequential steps need the owner's own explicit yes."
+    "reason": "It shares the owner-consent gating of the plugin's refusal of admin operations outside the owner's own steps, and adds per-deployment announcements."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 64.06,
     "parts": [
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Before any command that affects a Convex deployment, this skill identifies and announces the target, requires a fresh explicit yes for production actions, and can enforce a read-only mode for the rest of the session.",
+    "text": "This skill guards Convex deployment commands. It makes the agent identify and announce the target deployment before acting, requires a fresh explicit yes for production actions, and offers a read-only session mode.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "df576a10cebb1135e55a985dc61be5c1eef8bf5c6bce4845e32177774ca9ea44",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "68507ac2b1a080be6057ed9de7f2f32d9f3848d64eeebfafb0fe0d0a54e39d6b",
   "kind": "skill",
@@ -261,27 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states that it applies before any deployment-affecting command and names the read-only trigger phrases."
+        "reason": "The skill states it applies before any deployment-affecting command and when the user asks for read-only work."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill gives a numbered procedure for identifying, announcing, gating prod actions and diagnosing a wrong target."
+        "reason": "It gives a numbered workflow for identifying, announcing, consent gating, MCP defaults and diagnosing wrong-deployment results."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it includes one sample announcement line and MCP flag examples, but no worked end-to-end scenario."
+        "reason": "It gives one announcement line as an example but no fuller worked cases."
       },
       "limits": {
         "answer": "yes",
-        "reason": "the skill states it is a guard that other steps run first, not a deploy tool, and that consent does not carry across targets or sessions."
+        "reason": "It names its boundaries, such as per-action prod consent, split MCP prod flags, stopping on ambiguity and not being a deploy tool itself."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it reads config files and may start the MCP with production flags, which goes beyond the reading that the guard itself needs."
+        "reason": "It covers starting the MCP with prod flags and running deploy and mutation commands, which is broader than a read-only task needs."
       }
     }
   },

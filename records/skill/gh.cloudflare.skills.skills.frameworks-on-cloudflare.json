@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:44:01Z",
+    "pushedAt": "2026-12-17T18:34:58Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
+    "headSha": "632f781b4a1f889050af7dbf70e83375135ba1ad"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-12-09",
@@ -36,10 +36,10 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0.03,
+    "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 390,
-    "sentiment": 0.45,
+    "adoption": 400,
+    "sentiment": 0.5,
     "release": false,
     "nameValid": true,
     "descriptionLength": 289,
@@ -53,7 +53,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 36000,
+    "installs": 37000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -68,18 +68,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds framework specific Cloudflare deployment steps beside the repository setup capability, which only shares the idea of configuring a project."
+    "reason": "It adds framework-specific Workers setup and migration guidance, sharing only the general idea of preparing a repository for agent work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 80.28,
+    "total": 80.32,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.74,
+        "points": 7.78,
         "max": 10
       },
       {
@@ -210,14 +210,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides agents through building, migrating and deploying web framework apps such as Astro, SvelteKit, Nuxt and Hono on Cloudflare Workers, matching the setup steps to each project's current state.",
+    "text": "Guides agents through building, migrating and deploying web framework apps such as Astro, SvelteKit, Nuxt and Hono on Cloudflare Workers, choosing the setup that fits each project's current state.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "4c8a07ed01338d0415ce4d5afd4500fc6690cf143bf0100c399c357d9002d6d7",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
   "sinceLastRating": {
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
     "files": [
@@ -322,32 +322,32 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/frameworks-on-cloudflare",
-    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
+    "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and opening rules say it applies when a framework project targets Cloudflare or a repository holds Workers deployment configuration."
+        "reason": "It names the frameworks and conditions that trigger use, such as a framework project targeting Cloudflare."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a numbered routing procedure that inspects the project, picks a setup path, changes only the needed configuration and then verifies the Worker."
+        "reason": "It gives a numbered routing procedure covering inspection, setup choice, configuration changes and local checks before deployment."
       },
       "examples": {
         "answer": "partly",
-        "reason": "a table maps each framework to its setup guide, but it contains no worked examples."
+        "reason": "It lists framework rows with target guides and commands, but it gives no worked end-to-end example."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it notes that SPA mode is unsupported with the Vite plugin, that prerendering has version needs and that Pages deployments must be kept, but it has no dedicated limits section."
+        "reason": "It notes avoiding Pages for new apps, SPA mode restrictions and prerendering version needs, but it does not state general risks."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "it names no tool permissions, yet it directs running Cloudflare CLI commands, and it asks for user approval before migrating a project."
+        "answer": "yes",
+        "reason": "It mainly reads files and runs framework and Cloudflare build commands, and it asks for user approval before running cf migrate."
       }
     }
   },

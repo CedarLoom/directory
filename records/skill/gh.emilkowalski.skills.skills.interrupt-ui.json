@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:13:35Z",
+    "pushedAt": "2026-12-17T15:15:45Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a"
+    "headSha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/36730035?u=69c312e149b729bfdc20064326e7670730e599e4&v=4",
   "itemLastCommit": "2026-12-13",
@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 66000,
+    "stars": 67000,
     "starTrend": 0.09,
     "starsGained30d": 0,
     "adoption": 4000,
@@ -53,7 +53,7 @@
     "stepCount": 9,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 16000,
+    "installs": 18000,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -70,18 +70,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a focused check of UI animations for interruptions, which the general maintenance audits and review flows do not cover on their own."
+    "reason": "It shares the audit and fix pattern of the audit capability but adds a focused check of animation interruptibility in UI code."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 83.57,
+    "total": 83.73,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.67,
+        "points": 6.83,
         "max": 10
       },
       {
@@ -212,14 +212,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Checks that every animation in an app can be interrupted halfway, finds ones that jump, restart, ignore clicks or block the page, and fixes their causes.",
+    "text": "Tests whether each animation in a UI can be interrupted midway, finds those that jump, restart, ignore clicks or block the page, and fixes their cause.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "9a1bad8878b62ad915a90fe1eca34ad3a74f64216bc96b9ce82e74482a777b5e",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
   "sinceLastRating": {
     "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
     "files": [
@@ -274,32 +274,32 @@
   "copyFrom": {
     "repository": "emilkowalski/skills",
     "path": "skills/interrupt-ui",
-    "commit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a"
+    "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists clear triggers, such as jumps on quick clicks or menus that cannot close while opening, and names other skills for other cases."
+        "reason": "It names clear triggers such as a jumping animation, a menu that cannot close while opening, and clicks ignored during animation."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives four numbered workflow steps, from listing the animations through interrupting them, fixing the causes and checking again."
+        "reason": "It gives a numbered workflow of listing, interrupting, fixing by cause and rechecking, with a table of common causes."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes a table mapping symptoms to fixes and a sample output table with two filled rows."
+        "answer": "partly",
+        "reason": "It includes a short output table and a link to further examples, but the worked examples sit outside the text."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It forbids removing animations or making users wait, limits clicking to demo data, and notes that keyframes suit only irreversible motion and that real phones need a physical check."
+        "reason": "It sets hard rules, keeps keyframes for one-way effects and notes which checks need a real phone."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs a browser, DevTools and screen recording to click through the app, which goes beyond the code reading a code-only review would require."
+        "answer": "yes",
+        "reason": "It needs only a browser, DevTools and demo data on a local or test environment, which fits interrupting animations."
       }
     }
   },

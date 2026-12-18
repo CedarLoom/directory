@@ -33,7 +33,7 @@
     }
   ],
   "signals": {
-    "stars": 1800,
+    "stars": 1900,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 240,
@@ -51,7 +51,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5500,
+    "installs": 5600,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -61,23 +61,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It works on video object separation, which none of the listed capabilities cover, and shares only the general skill setup with the Directory's plugin tools."
+    "reason": "It adds local video subject separation, which none of the repository workflow, review, release or maintenance capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 80.17,
+    "total": 80.27,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.27,
+        "points": 5.29,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 7.48,
+        "points": 7.56,
         "max": 10
       },
       {
@@ -173,17 +173,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Separates a person, product or hand from the background in a video using SAM 2 on the user's own computer, with nothing uploaded. Outputs the same video with the subject highlighted in green, plus a mask for each frame.",
+    "text": "Separates a person, product or hand from the background in a video on the user's own computer using SAM 2, choosing a model size to fit the hardware. Outputs the video with the subject tinted green, plus a mask for each frame.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "a56b15c0d7f2162cef061185071df875d456ab6d027e1d6bb7400b17cdc8630e",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "3d83d987d658601d8a1269eb691622bdcd427335",
   "instructionHash": "a7ee052461409059a2a95e9a08f9915a0bfb2e7adf64e13bc743ab3ab6081a69",
   "kind": "skill",
@@ -238,27 +237,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the use line state clearly that it applies when someone wants to separate, isolate, cut out or rotoscope something in a video."
+        "reason": "The description and the opening section both state that it applies when someone wants to separate, isolate, cut out or rotoscope something in a video."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text gives numbered sections covering environment setup, hardware scan, click point selection, chunked separation and rendering the green highlight."
+        "reason": "Numbered sections walk through setup, a hardware scan, choosing click points, separating in chunks and rendering the green output."
       },
       "examples": {
         "answer": "partly",
-        "reason": "Code blocks with sample settings such as the clip name, frame range and click points show usage, but no worked input and output example is given."
+        "reason": "The code blocks use sample click points and frame ranges, but no worked example of a finished result is shown."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes slow CPU speed, memory use and the advice to separate only part of a long clip, but it does not state accuracy limits or what happens if the download fails."
+        "reason": "It notes that CPU runs are slow, RAM use and that long clips without a GPU should be trimmed, but it does not state accuracy limits."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs a shell, Python packages, ffmpeg and model downloads, all of which the video separation task requires, and it does not ask for anything beyond that."
+        "answer": "partly",
+        "reason": "It needs a machine scan, package installs, model downloads and ffmpeg, which is broader than a video task strictly needs, though all work stays local."
       }
     }
   }

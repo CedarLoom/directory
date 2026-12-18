@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.amelnagdy.delegate-skills.skills.agy-delegate",
@@ -7,8 +7,8 @@
       "name": "agy-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 72.66,
-      "stars": 2854,
+      "score": 72.68,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -32,14 +32,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a bounded coding task to the Google Antigravity CLI as a background implementer, then has the orchestrator review the diff and make the commit itself.",
+      "summary": "Hands a bounded coding task to the Google Antigravity CLI as a background implementer, then has the orchestrator review the diff and commit the result itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the idea of handing work to a separate worker and reviewing its diff, but targets the Antigravity CLI and leaves pull requests, checks and merges out of scope."
+      "fitReason": "It adds delegation to an outside Antigravity implementer, while sharing the diff review and commit steps with CedarLoom's review and worker flows."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.aider-delegate",
@@ -48,7 +48,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -72,14 +72,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a coding task to the Aider CLI as a background implementer, then reviews its diff and commits the result yourself.",
+      "summary": "Delegates a bounded coding task to the Aider CLI as a background implementer, then has the orchestrating agent review the resulting diff and commit it, with Aider's auto-commits turned off.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the delegate-then-review-the-diff pattern with the capability that reviews a branch's diff in a fresh subagent, but hands the work to Aider instead of a subagent."
+      "fitReason": "It shares the delegate, review and commit loop with the subagent review and one-worker-per-issue capabilities, and adds routing to Aider and local model endpoints."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.commandcode-delegate",
@@ -88,7 +88,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 71.71,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -112,14 +112,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Hands a coding task to the Command Code CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the result itself.",
+      "summary": "Hands a bounded coding task to the Command Code CLI as a background implementer, then has the orchestrator review the diff and commit the result. A helper script runs each task and records the outcome in a structured result file.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds delegation to an external Command Code CLI, while its diff review step resembles the fresh subagent review that CedarLoom already runs on branches."
+      "fitReason": "Adds delegation to an outside coding CLI, which no capability covers, and shares only the diff review step with the CedarLoom review flow."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.copilot-delegate",
@@ -128,7 +128,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -152,14 +152,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a bounded coding task to the GitHub Copilot CLI as a background implementer, then reviews its diff against the brief and commits the result yourself. Works through queues of tasks while the orchestrator stays the reviewer.",
+      "summary": "Delegates a coding task to the GitHub Copilot CLI as a background implementer, then reviews its diff and commits the result yourself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the handoff of coding work to a separate implementer and the independent diff review that CedarLoom runs with fresh subagents and per-issue workers."
+      "fitReason": "Like the plugin's worker and review flow, it hands a bounded coding task to a separate implementer and reviews the diff before anything is committed."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.cursor-delegate",
@@ -167,8 +167,8 @@
       "name": "cursor-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 72.15,
-      "stars": 2854,
+      "score": 72.18,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -192,14 +192,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a coding task to the Cursor Agent CLI as a background implementer, then has the orchestrator review the diff and commit it. Covers writing the brief, dispatch, polling, review gates and read-only second opinions.",
+      "summary": "Hands a bounded coding task to the Cursor Agent CLI as a background implementer, then reviews its diff, reruns the project checks and commits the result itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the delegate, review and commit flow with the plugin's worker and fresh subagent review, and adds dispatch to the Cursor Agent CLI."
+      "fitReason": "It shares delegated implementation and diff review before landing with the branch review and per-issue worker capabilities."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.delegate-setup",
@@ -208,9 +208,9 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 85.71,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T16:46:42Z",
       "archived": false,
@@ -232,14 +232,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Configures which installed coding agent CLI handles each kind of work, with optional model and effort dials. It discovers the CLIs, proposes a lane map, and writes global or project config only after the owner gives an explicit yes.",
+      "summary": "Sets up delegation lanes that map each kind of coding work to an installed implementer CLI, with optional model and effort settings. It proposes a lane map and writes global or project config only after the user explicitly approves it.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "adds lane setup for separate implementer CLIs, a delegation configuration step that CedarLoom's own worker and watcher flows do not cover."
+      "fitReason": "It shares with the Directory's user config editing capability the job of writing config files, but it covers only delegation lanes and no watcher control."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.devin-delegate",
@@ -247,10 +247,10 @@
       "name": "devin-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 67.51,
-      "stars": 2854,
+      "score": 67.76,
+      "stars": 2882,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-12-09T16:46:42Z",
       "archived": false,
@@ -272,14 +272,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Hands a bounded coding task to the Devin CLI as a background implementer, then has the orchestrating agent review the diff and make the commit itself. Includes a helper script that runs Devin and writes a structured result file.",
+      "summary": "Delegates a bounded coding task to the Devin CLI as a background implementer, then reviews its diff and commits the result itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the one-implementer-per-task idea with the per-issue worker, but adds delegation to the external Devin CLI with its own permission modes and relay script."
+      "fitReason": "It shares CedarLoom's diff review and per-task worker delegation, but hands the implementation to Devin instead of a git worktree worker."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.grok-delegate",
@@ -288,7 +288,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -328,7 +328,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -352,14 +352,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Hands a bounded coding task to the Kimi Code CLI as a background implementer, then reviews its diff, reruns the gates and commits the work itself.",
+      "summary": "Hands a bounded coding task to the Kimi Code CLI as a background implementer, then reviews its diff and commits the result itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the delegate, review and commit flow with the per-issue worker and fresh diff review, but adds a headless Kimi relay with session resume for rework."
+      "fitReason": "Shares CedarLoom's diff review and one-worker-per-task delegation, but sends the implementation to an external Kimi CLI session instead."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.mcode-delegate",
@@ -368,7 +368,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -392,14 +392,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Hands a bounded coding task to the MiniMax Code command line tool as a background implementer, then reviews its diff against the brief and commits the result yourself.",
+      "summary": "Delegates a bounded coding task to the MiniMax Code CLI as a background implementer, then has the orchestrating agent review the diff, re-run the gates and commit the work itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares CedarLoom's delegation of work to a separate worker and its diff review before landing, but it sends the work to MiniMax Code rather than CedarLoom's own workers."
+      "fitReason": "It hands coding work to a separate agent and reviews the resulting diff before landing it, which matches the per-issue worker and the fresh-subagent diff review."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.muse-delegate",
@@ -408,7 +408,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 64.96,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -432,14 +432,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a bounded coding task to the Muse Code CLI as a background implementer, then has the orchestrating agent re-run the gates, review the diff and commit the work itself. Not for tasks small enough to do inline.",
+      "summary": "Hands a bounded coding task to the separate Muse Code CLI as a background implementer, then has the orchestrating agent review the diff and make the commit itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the build, review and land flow with the plugin's review and fix steps, but hands the implementation to an external Muse CLI run rather than a subagent."
+      "fitReason": "Shares delegating coding work and reviewing the diff before landing it, since CedarLoom runs fresh subagent reviews and per-issue workers that track to pull requests."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.omp-delegate",
@@ -448,7 +448,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -472,14 +472,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Hands a bounded coding task to the Oh My Pi omp CLI as a background implementer, then reviews its diff against the brief and commits the result yourself.",
+      "summary": "Hands a bounded coding task to the Oh My Pi CLI as a background implementer, then reviews its diff and commits the result. Covers writing the brief, dispatching it through a relay and choosing a model.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares CedarLoom's delegate, review and land flow for per-issue workers and fresh-subagent diff review, but drives the omp CLI instead of Claude Code subagents."
+      "fitReason": "It shares delegating coding work to a separate implementer and reviewing its diff before committing, like the worker and fresh subagent review capabilities."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.opencode-delegate",
@@ -488,7 +488,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -512,14 +512,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Hands a coding task to the OpenCode CLI as a background implementer, then has the orchestrating agent review the diff and commit the result itself. Includes a helper script that runs OpenCode and writes a structured result file.",
+      "summary": "Hands a bounded coding task to the OpenCode CLI as a background implementer, then has the orchestrating agent re-run the gates, read the diff and commit the result itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the delegate, diff review and commit-by-owner flow of the plugin's implementer loop, but targets the OpenCode CLI rather than Claude Code's own workers."
+      "fitReason": "It shares the idea of handing a coding task to a separate worker and reviewing its diff before landing it, like the branch diff review and per-issue workers."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.pi-delegate",
@@ -528,7 +528,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -552,14 +552,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a coding task to the Pi coding agent CLI as a background implementer, then has the orchestrator review the diff and commit the result itself. It covers writing the brief, dispatching it through a bundled relay script and checking the gates.",
+      "summary": "Delegates a bounded coding task to the Pi coding agent CLI as a background implementer, then reviews its diff and commits the change once the project checks pass.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the build, review and fix flow and diff review, but the implementer here is the external Pi CLI and the orchestrator commits directly instead of opening pull requests."
+      "fitReason": "Both hand coding work to a separate implementer and review its diff before anything lands, much like the fresh subagent review and the per-issue workers."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.qoder-delegate",
@@ -568,7 +568,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -592,14 +592,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a bounded coding task to the Qoder CLI as a background implementer, then has the orchestrator review the diff, re-run the gates and make the commit itself. Suited to queued coding tasks where the orchestrator keeps the review.",
+      "summary": "Delegates a bounded coding task to the Qoder command line tool as a background implementer, then reviews its diff against the brief and commits the result itself. Used when the owner asks for delegated implementation while the orchestrator stays the reviewer.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the diff review before commit and the one-task-per-worker split, but adds dispatch to an external Qoder CLI as the implementer."
+      "fitReason": "Shares the diff review and one-task-per-worker pattern with CedarLoom's fresh subagent review and per-issue workers, but hands the coding itself to an external CLI."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.trae-delegate",
@@ -608,7 +608,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -648,7 +648,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -672,14 +672,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "vibe-delegate hands a bounded coding task to the Mistral Vibe CLI as a background implementer, then reviews its diff and commits the result itself. It covers the brief, dispatch, polling, review and landing steps for each task.",
+      "summary": "Hands a bounded coding task to the Mistral Vibe command line agent as a background implementer, then reviews its diff and commits the result itself. The orchestrator writes the brief, reruns the project checks and decides what lands.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It delegates coding work to a separate agent and reviews the diff before committing, which shares ground with the worker-per-issue and pull request flow."
+      "fitReason": "Shares the build, review and fix flow and the fresh-diff review of a branch, and adds delegation to the Mistral Vibe CLI as the implementer."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.warp-delegate",
@@ -688,7 +688,7 @@
       "owner": "amElnagdy",
       "repo": "delegate-skills",
       "score": 74,
-      "stars": 2854,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -712,14 +712,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a bounded coding task to the Warp Agent CLI as a headless background implementer, then reviews its diff, re-runs the project gates and commits the result yourself.",
+      "summary": "Delegates a coding task to the Warp Agent CLI as a background implementer, then has the orchestrating agent review the diff against the brief and commit the change itself. Requires the oz CLI installed and logged in with AI quota.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Like the plugin's per-issue workers, it hands a task to a separate implementer and reviews the diff before committing, but it drives the external Warp Agent CLI instead of local subagents."
+      "fitReason": "Shares the per-task worker and diff review steps with the plugin's fresh-subagent diff review and one-worker-per-issue flow, but adds a separate external implementer CLI."
     },
     {
       "id": "gh.amelnagdy.delegate-skills.skills.zcode-delegate",
@@ -727,8 +727,8 @@
       "name": "zcode-delegate",
       "owner": "amElnagdy",
       "repo": "delegate-skills",
-      "score": 69.79,
-      "stars": 2854,
+      "score": 69.82,
+      "stars": 2882,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -752,14 +752,14 @@
         "qoder",
         "skills-sh"
       ],
-      "summary": "Delegates a bounded coding task to the ZCode command line agent as a background implementer, then has the orchestrating agent review the diff and make the commit itself. It covers writing the brief, dispatch, waiting and a review checklist.",
+      "summary": "Delegates a bounded coding task to the ZCode command line tool as a background implementer, then has the orchestrating agent review the diff and make the commit itself.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Like the one-worker-per-issue capability, it hands implementation to a separate worker, but it leaves review and commits to the orchestrating agent rather than a fresh subagent."
+      "fitReason": "It shares the plugin's build, review and land flow and its fresh-subagent diff review, but hands the coding itself to an external tool."
     }
   ]
 }

@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-04T15:22:22Z",
+    "pushedAt": "2026-12-18T15:23:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.4.0",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 6500,
-    "starTrend": 0.07,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 880,
     "sentiment": 0.65,
@@ -83,12 +83,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a fiction writing workflow with its own subagent parallel writing and validation loop, which is a separate purpose from the coding and repository tools."
+    "reason": "It shares only the idea of a review and repair loop with CedarLoom's build and fix flow, but targets fiction writing rather than code changes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 80.1,
     "parts": [
@@ -224,13 +224,13 @@
     "github"
   ],
   "summary": {
-    "text": "Writes complete Chinese novels of 10 to 50 chapters from scratch, using staged questions, chapter outlines, optional parallel writing and automatic length and quality checks.",
+    "text": "Helps write a complete Chinese novel of 10 to 50 chapters through staged questions, outlines, chapter writing and automatic checks of length and quality, with a read-only viewer for projects.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "8620acecac0a2053091909dc2b1c39caef3223a3d0a94d1a03f56d088691ce4c",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "15b6100ceb38b0cda3c0b8fc8934fa68da520cc7",
   "instructionHash": "e569829979c6936a0dbe2c6c5752fdf1bad0670727e568945ddf9fb238544d8b",
   "kind": "skill",
@@ -275,27 +275,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text names the requests that trigger it, such as writing novels, serialized stories, long fiction, or continuing an unfinished novel project."
+        "reason": "It clearly says to use it when a user asks for novels, serialized chapters, or continuing an unfinished novel project."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text lays out ordered phases for initialization, planning, writing mode selection, drafting and validation, each with its own procedure file."
+        "reason": "It gives ordered phases covering setup questions, planning, writing modes, chapter writing and validation."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text gives no sample prompts, sample chapters or sample outputs."
+        "reason": "It includes no usage examples or sample inputs and outputs."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It caps repair at three rounds and marks unresolved chapters as needs attention, but it does not state limits on story quality or content."
+        "reason": "It names a three round repair cap and a needs-attention flag, but gives no other limits or risks of the generated text."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It runs a local Node script, starts a background viewer and writes novel files, which fits a writing task without broader access."
+        "answer": "partly",
+        "reason": "It runs local Node scripts, starts a background server and can spawn subagents, which goes beyond plain writing though it fits the task."
       }
     }
   },

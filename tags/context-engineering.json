@@ -1,6 +1,39 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
+    {
+      "id": "gh.ahmadhassan-bted.myagentisschizophrenic._.my-agent-is-schizophrenic",
+      "kind": "plugin",
+      "name": "my-agent-is-schizophrenic",
+      "owner": "AhmadHassan-BTed",
+      "repo": "MyAgentIsSchizophrenic",
+      "score": 83.54,
+      "stars": 1388,
+      "licenseClass": "permissive",
+      "fit": "overlaps",
+      "listedOfficial": false,
+      "pushedAt": "2026-12-18T14:34:15Z",
+      "archived": false,
+      "flagCount": 0,
+      "tags": [
+        "agent-reliability",
+        "ai-agents",
+        "claude-code",
+        "claude-code-plugin",
+        "claude-skill",
+        "context-engineering",
+        "developer-tools",
+        "hallucination",
+        "llm",
+        "prompt-engineering"
+      ],
+      "summary": "Adds rules that make coding agents tag facts as observed or assumed, check a theory before editing code, keep rules in a chart after memory loss and show proof before claiming tests pass. Inspired by clinical treatment approaches.",
+      "agents": [
+        "claude-code",
+        "copilot-cli"
+      ],
+      "fitReason": "Like CedarLoom, it adds working rules to agent sessions and requires checks before a change counts as done, but it adds a memory chart and a scope fence."
+    },
     {
       "id": "gh.cocoindex-io.cocoindex-code._.cocoindex-code",
       "kind": "plugin",
@@ -8,7 +41,7 @@
       "owner": "cocoindex-io",
       "repo": "cocoindex-code",
       "score": 86.88,
-      "stars": 3018,
+      "stars": 3020,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -37,7 +70,7 @@
         "rust",
         "tree-sitter"
       ],
-      "summary": "Provides AST-based semantic code search for coding agents through a ccc skill that indexes a repository and searches it on demand. The index is kept up to date as the agent works.",
+      "summary": "Provides AST-based semantic code search over an indexed codebase, usable from the command line or by coding agents through a skill or MCP server.",
       "agents": [
         "claude-code",
         "codex",
@@ -80,12 +113,12 @@
         "xcode",
         "xcodebuild"
       ],
-      "summary": "xClaude Plugin is a deprecated Claude Code plugin that groups iOS build, simulator, UI automation and testing tools into eight modular MCP servers, so users can enable only the ones they need. The author no longer maintains it.",
+      "summary": "Claude Code plugin that groups iOS development tools for Xcode, the iOS Simulator and IDB into eight small MCP servers, so users can enable only the ones a task needs. The author says it is no longer maintained.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "It shares the Claude Code plugin format with CedarLoom but adds iOS build, simulator and UI tooling that CedarLoom does not cover."
+      "fitReason": "It adds Xcode build, simulator and UI automation tools that CedarLoom does not provide, and its build step only loosely overlaps CedarLoom's build flow."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude",
@@ -94,7 +127,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 80.58,
-      "stars": 456,
+      "stars": 457,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -123,12 +156,12 @@
         "spec-driven",
         "spec-driven-development"
       ],
-      "summary": "Dryforge is a plugin harness that gives coding agents bounded autonomy, moving work from stated intent to implementation once it is marked ready. The repository description gives no further detail.",
+      "summary": "Dryforge is a plugin that gives coding agents a bounded-autonomy harness, guiding a task from stated intent to implementation once it is marked ready.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "Both limit how far an agent acts alone and drive work from a request to code, though the description does not say how dryforge does either."
+      "fitReason": "It bounds how far an agent acts on its own, like CedarLoom's switch between asking the owner and working alone and its risk-based build and review flow."
     },
     {
       "id": "gh.google.elephant-goldfish-model._.egm",
@@ -137,11 +170,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 78.97,
-      "stars": 27442,
+      "stars": 27575,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T14:10:54Z",
+      "pushedAt": "2026-12-18T18:11:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -162,7 +195,7 @@
         "prompt-engineering",
         "spec-driven-development"
       ],
-      "summary": "EGM is a plugin for coding agents that drafts software design specifications and has fresh reviewers, without the earlier conversation, examine them. The owner makes the trade-offs, approves the spec, and runs drift reports against the code.",
+      "summary": "EGM is a plugin where an agent holds project context and drafts a software specification, then fresh reviewers without that conversation examine the draft for gaps and blind spots. It also reports drift between documents and code.",
       "agents": [
         "claude-code",
         "codex",
@@ -177,7 +210,7 @@
       "owner": "OthmanAdi",
       "repo": "planning-with-files",
       "score": 70.42,
-      "stars": 28635,
+      "stars": 28664,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -206,7 +239,7 @@
         "planning",
         "session-recovery"
       ],
-      "summary": "Planning with Files is a plugin that keeps three project files so coding agents can resume a task after a context reset. Lifecycle hooks bring selected planning context back into the session, and automatic recovery reads only project files.",
+      "summary": "Planning with Files gives coding agents three project files, a task plan, findings and a progress log, so work can resume after a context reset and parallel tasks stay separate. It works with Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Hermes Agent and Pi.",
       "agents": [
         "claude-code",
         "codex",
@@ -249,7 +282,7 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Pro Workflow is a Claude Code plugin that stores coding corrections and decisions in a searchable local database and adds wiki search, session handoffs and daily workflow commands.",
+      "summary": "Saves corrections and coding decisions to a local database so later Claude Code sessions can search and replay them, and adds commands for planning, commit review, handoffs and a searchable project wiki.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -292,7 +325,7 @@
         "multi-agent",
         "subagents"
       ],
-      "summary": "Adds five Claude Code subagents; Echo maps code, Newton researches with sources, Hypatia challenges plans, Iris writes design specs, and Lyra builds changes. Only Lyra may write files, and an optional hook adds project file hints.",
+      "summary": "A plugin of five Claude Code subagents where Echo maps code, Newton researches with sources, Hypatia challenges plans, Iris writes design specs and Lyra builds, plus an optional context-loader hook.",
       "agents": [
         "claude-code",
         "codex",
@@ -309,7 +342,7 @@
       "score": 50.02,
       "stars": 21,
       "licenseClass": "none",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
       "pushedAt": "2026-09-29T10:24:16Z",
       "archived": true,
@@ -326,14 +359,14 @@
         "context-engineering",
         "token-optimization"
       ],
-      "summary": "Diagnoses a Catalyst local install and fixes what it can, covering tools, database, config, OTel, direnv and the cloud replica mirror. The repository is marked as deprecated in favour of two newer repositories.",
+      "summary": "Diagnoses a local Catalyst install with a health check, then automatically fixes directories, database setup, config drift and similar issues before re-running the check. This repository is deprecated, and its description points to newer repositories for the same work.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds environment diagnosis and automatic repair for Catalyst installs, which the repository setup and audit capabilities do not cover."
+      "fitReason": "It diagnoses and repairs a repository's environment, which overlaps with the capability that sets up a repository's checks and config and the one that audits and maintains them."
     },
     {
       "id": "gh.coalesce-labs.catalyst._2eagents.skills.catalyst-meta-validate-frontmatter",
@@ -361,14 +394,14 @@
         "context-engineering",
         "token-optimization"
       ],
-      "summary": "Checks the frontmatter of plugin skill and agent files against a project standard, covering required fields, invocation settings, tool field names and fields that must not appear. It reports drift and proposes fixes.",
+      "summary": "Checks the frontmatter of skill and agent files in plugin folders against the repository's standard, reporting missing fields, wrong invocation flags and leaked skill-only fields, and proposing mechanical fixes that apply after confirmation.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It checks instruction files for drift, much as CedarLoom's audit pass does, but only for plugin frontmatter."
+      "fitReason": "Shares the audit of agent instruction files and their metadata with the audit capability, adding a field-level check that the audit capability does not describe."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.go",
@@ -377,7 +410,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 71.52,
-      "stars": 456,
+      "stars": 457,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -406,14 +439,14 @@
         "spec-driven",
         "spec-driven-development"
       ],
-      "summary": "Carries out the intent set in the ready skill as written, and proves it with checks that actually ran. Stops to ask you if the work would change what was agreed, keeps project docs current, and never merges by itself.",
+      "summary": "Carries out the intent agreed in ready as a spec, running parallel waves with checks that actually ran, asking you when the work would change the agreed intent, and never merging on its own.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan."
+      "fitReason": "It shares the build, review and fix flow and subagent review with the plugin, and adds the ready then go pipeline that carries out a saved spec."
     },
     {
       "id": "gh.dryforge-ai.dryforge-plugin.claude.skills.migration",
@@ -422,7 +455,7 @@
       "owner": "dryforge-ai",
       "repo": "dryforge-plugin",
       "score": 72.28,
-      "stars": 456,
+      "stars": 457,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -451,14 +484,14 @@
         "spec-driven",
         "spec-driven-development"
       ],
-      "summary": "Converts an existing codebase into project documentation in one pass, reading the code and asking the owner about business rules, security policy and intent before writing the agent entry files and docs.",
+      "summary": "Converts an existing codebase into a project documentation harness in one pass. It reads the code, asks the owner about business rules, security policy and intent, then writes agent instruction files, project docs and per-module notes.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the setup of agent instructions and project docs with the repository setup capability, and adds a one-time conversion of existing code that asks the owner for intent first."
+      "fitReason": "It shares the agent instruction setup of the repository setup capability and reads project docs much as the audit capability does."
     },
     {
       "id": "gh.fission-ai.openspec.skills.openspec-explore",
@@ -466,12 +499,12 @@
       "name": "openspec-explore",
       "owner": "fission-ai",
       "repo": "openspec",
-      "score": 87.62,
-      "stars": 77275,
+      "score": 87.65,
+      "stars": 77374,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T17:05:42Z",
+      "pushedAt": "2026-12-18T17:03:59Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -486,14 +519,14 @@
         "spec-driven-development",
         "specification"
       ],
-      "summary": "Enters an explore mode for thinking through ideas, problems and requirements in a project that uses OpenSpec. The agent may read code and run read-only commands but must not implement anything, and it offers to capture a change only after the user confirms in a separate message.",
+      "summary": "Explore mode for OpenSpec projects, a thinking partner that discusses ideas, inspects the code and clarifies requirements. It never implements code and asks for a separate yes or no before any file is written.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a discussion stance for OpenSpec projects that CedarLoom does not cover, sharing only the habit of reading code before acting."
+      "fitReason": "It adds a read-only discovery stance that can feed ideas into change work, while CedarLoom handles risk classes, builds, reviews and pull requests."
     },
     {
       "id": "gh.fission-ai.openspec.skills.openspec-new-change",
@@ -502,11 +535,11 @@
       "owner": "fission-ai",
       "repo": "openspec",
       "score": 90.96,
-      "stars": 77275,
+      "stars": 77374,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T17:05:42Z",
+      "pushedAt": "2026-12-18T17:03:59Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -521,14 +554,14 @@
         "spec-driven-development",
         "specification"
       ],
-      "summary": "OpenSpec skill that starts a new change in its experimental artifact workflow, creating the change scaffold and showing the first artifact's template before waiting for the owner's direction. It also handles store selection and project checks.",
+      "summary": "Starts a new OpenSpec change through its experimental artifact workflow; it checks the project root, scaffolds the change directory, shows the status and the first artifact template, then waits for the owner before drafting anything.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the change-planning and spec-driven flow with the CedarLoom planning and work-tracking capabilities, but works only as a scaffold and does not build, review or ship code."
+      "fitReason": "Adds spec-driven change planning for projects that use OpenSpec, which CedarLoom does not provide, and it works alongside CedarLoom's own session and risk rules."
     },
     {
       "id": "gh.fission-ai.openspec.skills.openspec-onboard",
@@ -537,11 +570,11 @@
       "owner": "fission-ai",
       "repo": "openspec",
       "score": 82.81,
-      "stars": 77275,
+      "stars": 77374,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T17:05:42Z",
+      "pushedAt": "2026-12-18T17:03:59Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -556,14 +589,14 @@
         "spec-driven-development",
         "specification"
       ],
-      "summary": "OpenSpec Onboard is a skill that guides the user through a first full spec-driven change cycle in their codebase, from picking a small task to archiving the finished change. It runs the OpenSpec CLI and works in the project with narration.",
+      "summary": "Guides a user through a first complete OpenSpec change cycle, from picking a small task in their codebase through proposal, specs, design, tasks, implementation and archiving. It narrates each step while doing real work in the code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the spec-driven change workflow of the Directory's SDD work, but adds a guided teaching walkthrough that the listed capabilities do not cover."
+      "fitReason": "It teaches a spec-driven change workflow that CedarLoom does not provide, while its risk classes and review flow sit beside it."
     },
     {
       "id": "gh.fission-ai.openspec.skills.openspec-propose",
@@ -571,12 +604,12 @@
       "name": "openspec-propose",
       "owner": "fission-ai",
       "repo": "openspec",
-      "score": 87.86,
-      "stars": 77275,
+      "score": 87.88,
+      "stars": 77374,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T17:05:42Z",
+      "pushedAt": "2026-12-18T17:03:59Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -591,14 +624,14 @@
         "spec-driven-development",
         "specification"
       ],
-      "summary": "Proposes a new OpenSpec change in one step, generating a proposal, spec delta, design and task list for planning only. It edits no project code and stops before any implementation begins.",
+      "summary": "Creates a new OpenSpec change and generates its proposal, spec delta, design and tasks in one planning-only step, then stops so implementation begins only on a later explicit request. It requires the OpenSpec CLI and an existing project root.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds spec-driven planning artifacts that a change flow can build on, and it does not classify risk, run reviews or open pull requests."
+      "fitReason": "It adds a spec-driven planning flow that CedarLoom does not have, while its stop before implementation fits CedarLoom's owner-controlled question and apply steps."
     },
     {
       "id": "gh.fission-ai.openspec.skills.openspec-sync-specs",
@@ -607,11 +640,11 @@
       "owner": "fission-ai",
       "repo": "openspec",
       "score": 84.86,
-      "stars": 77275,
+      "stars": 77374,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T17:05:42Z",
+      "pushedAt": "2026-12-18T17:03:59Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -626,14 +659,14 @@
         "spec-driven-development",
         "specification"
       ],
-      "summary": "Syncs delta specs from an OpenSpec change into the main specs, with the agent merging each change directly, and leaves the change unarchived. It is also triggered by the phrases openspec sync or opsx sync.",
+      "summary": "Syncs the delta specs of an OpenSpec change into the main specs, with the agent merging each requirement and scenario directly and without archiving the change. It checks the project root first and stops when no delta specs exist.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It covers spec syncing for OpenSpec projects, which CedarLoom does not handle, and it does not run reviews, merges or releases."
+      "fitReason": "It adds OpenSpec spec syncing, which none of the listed capabilities covers, beside the plugin's own build, review and repository setup flows."
     },
     {
       "id": "gh.fission-ai.openspec.skills.openspec-verify-change",
@@ -641,12 +674,12 @@
       "name": "openspec-verify-change",
       "owner": "fission-ai",
       "repo": "openspec",
-      "score": 84.62,
-      "stars": 77275,
+      "score": 84.65,
+      "stars": 77374,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T17:05:42Z",
+      "pushedAt": "2026-12-18T17:03:59Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -661,14 +694,14 @@
         "spec-driven-development",
         "specification"
       ],
-      "summary": "Verifies that an OpenSpec change's implementation matches its specs, tasks and design before the change is archived.",
+      "summary": "Checks that an implementation matches its OpenSpec change artifacts, covering specs, tasks and design, and reports gaps in completeness, correctness and coherence before archiving.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a spec-driven check of completeness, correctness and coherence against change artifacts, which CedarLoom's fresh-subagent diff review does not cover."
+      "fitReason": "Overlaps with the branch diff review and audit passes, since it checks code against a written spec before merge, but it runs in the current session rather than a fresh subagent."
     },
     {
       "id": "gh.google.elephant-goldfish-model.skills.egm-bootstrap",
@@ -677,11 +710,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 72.17,
-      "stars": 27442,
+      "stars": 27575,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T14:10:54Z",
+      "pushedAt": "2026-12-18T18:11:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -702,14 +735,14 @@
         "prompt-engineering",
         "spec-driven-development"
       ],
-      "summary": "EGM bootstrap skill creates and checks README contract files across a directory tree, splitting work into leaf and parent docs with subagent workers and a user approval gate above 15 subdirectories. Its scope is documentation only and no commits.",
+      "summary": "Creates, updates and checks README contract files across a directory tree, writing Interface, Invariants and Side Effects sections for leaf packages and parent indexes. It uses scouts and parallel workers on large trees and asks the owner before a very large run.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the repository setup and audit work of the Directory's capabilities by generating agent instructions and checking docs across a repo, while adding README contract generation for directory trees."
+      "fitReason": "it shares repository setup and documentation audit work with the plugin, and adds contract README generation across a directory tree."
     },
     {
       "id": "gh.google.elephant-goldfish-model.skills.egm-brainstorm",
@@ -718,11 +751,11 @@
       "owner": "google",
       "repo": "elephant-goldfish-model",
       "score": 77.17,
-      "stars": 27442,
+      "stars": 27575,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-16T14:10:54Z",
+      "pushedAt": "2026-12-18T18:11:10Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -743,14 +776,14 @@
         "prompt-engineering",
         "spec-driven-development"
       ],
-      "summary": "Interactive brainstorming skill for the Elephant-Goldfish Model (EGM) that turns rough concepts into hypotheses through clarifying questions and parallel review lenses. It writes a concepts brief for human review or a later design step.",
+      "summary": "Interactive brainstorming skill for the Elephant-Goldfish Model that turns rough concepts into hypotheses through open questions and parallel lens reviews, producing a concepts brief file for later drafting or peer review.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the fresh subagent review idea with the branch diff review, but applies it to concept ideation before any code is written."
+      "fitReason": "It shares the fresh subagent review pattern with the branch review capability, though it reviews concepts rather than code diffs."
     },
     {
       "id": "gh.othmanadi.planning-with-files._2eagents.skills.planning-with-files",
@@ -759,7 +792,7 @@
       "owner": "OthmanAdi",
       "repo": "planning-with-files",
       "score": 74.37,
-      "stars": 28635,
+      "stars": 28664,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -788,7 +821,7 @@
         "planning",
         "session-recovery"
       ],
-      "summary": "Keeps the goal, progress and findings of multi-step agent work in Markdown planning files on disk so the work can resume after a context reset or handoff. Lifecycle hooks add selected planning context to sessions.",
+      "summary": "Keeps plan, findings and progress notes as plain text files on disk so multi-step agent work can resume after a context reset or handoff. Session hooks inject selected planning context, and an optional tool reads local session records on request.",
       "agents": [
         "claude-code",
         "codex",
@@ -803,7 +836,7 @@
       "name": "agent-teams",
       "owner": "rohitg00",
       "repo": "pro-workflow",
-      "score": 77.7,
+      "score": 77.76,
       "stars": 2994,
       "licenseClass": "permissive",
       "fit": "overlaps",
@@ -832,14 +865,14 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "Explains how to run several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks, plus guidance on team size and when to use teams instead of subagents or worktrees.",
+      "summary": "Guide for coordinating several Claude Code sessions as one team, with a lead, teammates, shared task lists, mailbox messages and file locks. It covers team sizing, task splitting, and when to pick teams over subagents or worktrees.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "shares CedarLoom's parallel session and worktree ideas, but adds a lead with teammate messaging and shared task lists beyond its per-issue workers."
+      "fitReason": "It shares the idea of splitting work across several sessions in separate worktrees, like CedarLoom starting one worker per issue, but adds shared task lists, mailbox messaging and file-lock claiming."
     },
     {
       "id": "gh.rohitg00.pro-workflow.skills.auto-setup",
@@ -876,14 +909,14 @@
         "workflow",
         "worktrees"
       ],
-      "summary": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
+      "summary": "Detects the project type of a new codebase and sets up lint, typecheck, test and format commands plus a settings file, asking before overwriting existing settings and reporting missing tools.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels."
+      "fitReason": "Like the repository setup capability, it configures checks for a project and leaves changes to the owner's approval."
     },
     {
       "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.agent-browser",
@@ -892,11 +925,11 @@
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "score": 70.82,
-      "stars": 71820,
+      "stars": 73331,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T03:37:48Z",
+      "pushedAt": "2026-12-18T06:33:30Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -921,14 +954,14 @@
         "pakistani-developer",
         "vibe-coding"
       ],
-      "summary": "Browser automation skill that drives a command line browser to open pages, fill forms, click elements, take screenshots and extract page data.",
+      "summary": "Browser automation skill for AI agents that opens pages, fills forms, clicks buttons, takes screenshots and extracts page data through element refs. It also covers saved logins, parallel sessions and iOS simulator testing.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds web browser control for forms, clicks and screenshots, which none of the directory's workflow, review or repository setup capabilities provide."
+      "fitReason": "It adds direct browser interaction that none of the listed capabilities provide, while the watcher and session tracking could invoke it."
     },
     {
       "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.time-skill",
@@ -937,11 +970,11 @@
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "score": 77.01,
-      "stars": 71820,
+      "stars": 73331,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T03:37:48Z",
+      "pushedAt": "2026-12-18T06:33:30Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -966,14 +999,14 @@
         "pakistani-developer",
         "vibe-coding"
       ],
-      "summary": "Displays the current date and time in Pakistan Standard Time by running one date command set to the Karachi zone. It answers requests for Pakistan time or PKT with a short 24-hour timestamp.",
+      "summary": "Shows the current date and time in Pakistan Standard Time, which is UTC plus 5, by running a date command set to the Asia Karachi zone and printing the result in 24-hour format.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a small standalone time lookup that none of the listed workflow, review, setup or watcher capabilities provide."
+      "fitReason": "It shares only a shell command pattern with the capabilities and adds a simple time lookup that none of them offers."
     },
     {
       "id": "gh.virgiliojr94.book-to-skill",
@@ -982,7 +1015,7 @@
       "owner": "virgiliojr94",
       "repo": "book-to-skill",
       "score": 72.07,
-      "stars": 40492,
+      "stars": 40562,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -1004,14 +1037,14 @@
         "self-study",
         "study-tools"
       ],
-      "summary": "Converts books and local documents into structured agent skills holding frameworks, principles, techniques and anti-patterns. It can also search and read books remotely through an MCP book server.",
+      "summary": "Converts books and documents such as PDF, EPUB or Markdown files into structured agent skills with frameworks, principles, techniques and anti-patterns, or searches a remote book provider through MCP.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It turns written books into reusable agent skills, which none of the listed working rules, review, repository setup or watcher capabilities do."
+      "fitReason": "It creates new skill files from documents, which none of the plugin's capabilities do, though it shares the skill file setup with the repository setup capability."
     }
   ]
 }

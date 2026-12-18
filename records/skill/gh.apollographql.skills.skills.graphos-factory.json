@@ -57,7 +57,7 @@
     "stepCount": 13,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 720,
+    "installs": 760,
     "testsShipped": false,
     "readMinutes": 65,
     "toolClasses": 0
@@ -74,18 +74,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a REST to GraphQL subgraph workflow with its own decision and findings logs, which the plugin's review and pull request flow could serve."
+    "reason": "It shares only the decision log and git workspace idea with CedarLoom, while adding GraphQL subgraph generation from REST APIs."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 71.93,
+    "total": 72,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.59,
+        "points": 2.66,
         "max": 10
       },
       {
@@ -189,13 +189,13 @@
     "github"
   ],
   "summary": {
-    "text": "Builds and maintains an Apollo Connectors subgraph for a GraphOS supergraph from a REST API, recording the API inventory, design decisions and verification evidence in a git workspace.",
+    "text": "Builds and iterates on an Apollo Connectors subgraph for a GraphOS supergraph from a REST API, recording the API inventory, user selections, design decisions and verification evidence in a dedicated git workspace.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "818c7168ac0acdbd774eabf50b632e69f756df31ecbb338993ff24af6fe27ba7",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "7bb6475737811c4e20d6cee177d582b091ad44e0",
   "instructionHash": "8f27cdb1f33d1165445b34dd3cb62c32160d029e09af4b68868a02a03035bb93",
   "kind": "skill",
@@ -664,27 +664,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists the situations to apply it, such as wrapping a REST API as a subgraph or refreshing one against a new spec."
+        "reason": "The description clearly names the triggers, such as wrapping a REST API, adding or removing fields and refreshing against a new spec."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It directs the reader through ordered setup and commands, with a first-subgraph reference listing each step and its checks."
+        "reason": "It points to an ordered first-subgraph reference running from init to export, with commands and checks for each step."
       },
       "examples": {
         "answer": "partly",
-        "reason": "Command names appear in the shown text, but no worked example is visible in the first 8000 bytes."
+        "reason": "The first 8000 bytes show commands and reference paths but no worked example of a complete run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that only REST sources are built, that gRPC, databases and GraphQL APIs are planned, and that wholesale schema regeneration is forbidden."
+        "reason": "It states that only REST sources are built, that gRPC, databases and GraphQL sources are not, and that the schema must never be regenerated wholesale."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs a shell, git, curl, jq and the bundled binary to read sources and run rover, which fits building and checking a subgraph."
+        "answer": "partly",
+        "reason": "It needs shell, curl, git, jq and Java 17 for some layers, which fits building a subgraph but is still a broad set of tools."
       }
     }
   }

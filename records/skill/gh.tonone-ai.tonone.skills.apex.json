@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T13:20:32Z",
+    "pushedAt": "2026-12-17T23:29:11Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.23.0",
       "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "c23332fb243d5a4ef109e278d497b9b3e6252364"
+    "headSha": "5cf3f8b6e0f9b1d59e247d38f6b554396dfe13cb"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/252718527?v=4",
   "itemLastCommit": "2026-08-07",
@@ -81,13 +81,14 @@
     "solo-founder"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "Its review sub-skill checks recently completed work, which overlaps with the plugin's branch diff review, while its planning and takeover sub-skills add to the plugin's set."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 56.55,
     "parts": [
@@ -223,14 +224,14 @@
     "github"
   ],
   "summary": {
-    "text": "Apex is an engineering lead skill that takes any task, routes it to one of five specialist skills for planning, orientation, review, project status or codebase takeover, and runs the chosen one. Its default is the status check.",
+    "text": "Apex is an engineering lead skill that takes any task, routes it to a matching sub-skill for planning, orientation, review, status or codebase takeover, and falls back to status when the request is unclear.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "902ced2ddcd9d494050f0c12f0d153ab82c546a2b24c95546c96f353f7c817f5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c23332fb243d5a4ef109e278d497b9b3e6252364",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5cf3f8b6e0f9b1d59e247d38f6b554396dfe13cb",
   "instructionHash": "ed2b1c77591ec6a1db7a693d9e58133177c846c8871bbeed83407987e3e1d827",
   "kind": "skill",
   "frontmatterFields": [
@@ -287,32 +288,32 @@
   "copyFrom": {
     "repository": "tonone-ai/tonone",
     "path": "skills/apex",
-    "commit": "c23332fb243d5a4ef109e278d497b9b3e6252364"
+    "commit": "5cf3f8b6e0f9b1d59e247d38f6b554396dfe13cb"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the skill table state clearly which request calls for each routed skill."
+        "reason": "The description and routing table state clearly which kind of request fits each sub-skill."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a routing order and a default but no detailed procedure of its own, since the steps live in the routed skills."
+        "reason": "It routes requests to sub-skills but gives no procedure of its own beyond invoking one."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text includes no worked examples of requests or outputs."
+        "reason": "The text includes no usage examples."
       },
       "limits": {
         "answer": "no",
-        "reason": "The text names no limits, risks or conditions under which routing should not happen."
+        "reason": "It names no limits or risks of routing or of the sub-skills it calls."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It requests Write, Edit, Bash, WebFetch and Task, which exceed what a router that mostly invokes other skills needs."
+        "reason": "It requests write, shell and web tools broadly, more than routing alone needs."
       }
     }
   },

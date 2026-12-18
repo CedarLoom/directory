@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-11-25",
@@ -56,7 +56,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1000,
+    "installs": 1100,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds product analytics queries on RUM data, while raw RUM events and errors are left to a separate telemetry querying skill."
+    "reason": "It adds Coralogix product analytics queries on RUM data, which none of the listed working rules, review, or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 80.22,
+    "total": 80.35,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.02,
+        "points": 3.15,
         "max": 10
       },
       {
@@ -192,14 +192,14 @@
     "github"
   ],
   "summary": {
-    "text": "Analyzes how users move through web and mobile apps with Coralogix Product Analytics via the cx CLI, covering top pages, clicks, rage and dead clicks, funnels, drop-offs, page paths, heatmaps and scroll depth.",
+    "text": "Analyzes user journeys in web and mobile apps through the Coralogix Product Analytics CLI, covering top pages, clicks, funnels, drop-off, user paths, heatmaps and scroll depth. Also manages saved funnels, pathways and heatmaps.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "88000abe3b68a573ac3c58b46aa892f9ee46a988dddfd49d8ba1b1e4c65ccc4e",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "instructionHash": "164ed79067ad24a2a18ef00132133854853788878e821c54b8f9e1c5badce271",
   "kind": "skill",
   "frontmatterFields": [
@@ -344,32 +344,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-product-analytics",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists trigger phrases and specific user questions such as drop-off, funnel conversion and heatmap requests."
+        "reason": "the text lists the questions and phrases that trigger it, such as where users drop off and funnel conversion."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered workflow walks through checking access, exploring pages, running funnels, pathways and heatmaps, and saving changes."
+        "reason": "the workflow runs from checking access and finding the app through exploring pages, funnels, pathways and saving changes."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It gives concrete cx commands for funnels, pathways, heatmaps, views and filter values."
+        "reason": "each workflow section gives concrete cx product-analytics commands with sample app names and IDs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It notes paging, time range rules, web-only heatmaps, and handling of personal data returned by matching users."
+        "reason": "it warns that matching-users returns personal data, that writes need confirmation, that saved IDs belong to one team, and that paging is partial."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It runs one CLI, and write commands are gated behind an explicit confirmation flag and a permission requirement."
+        "reason": "it needs only shell use of the cx CLI for its task, and write commands are gated on asking the user first."
       }
     }
   }

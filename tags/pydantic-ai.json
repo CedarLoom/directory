@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.divar-ir.ai-doc-gen._.ai-doc-gen",
@@ -29,12 +29,12 @@
         "python",
         "skiils"
       ],
-      "summary": "Plugin that runs several AI agents to analyze a codebase and generate a README and AI assistant configuration files, with an optional GitLab mode that opens merge requests with fresh analysis.",
+      "summary": "Analyzes a codebase with five parallel AI agents, then writes a README and AI assistant rule files, shipped as a Claude Code plugin with three skills. It can also run a GitLab cronjob that opens merge requests with fresh analysis.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "It shares repository documentation and agent instruction setup with CedarLoom, but adds multi-agent code analysis and GitLab merge request automation beside those capabilities."
+      "fitReason": "It shares agent instruction generation and documentation work with the repository setup and audit capabilities, and its cronjob that opens merge requests resembles the watcher."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.analyze-codebase",
@@ -64,14 +64,14 @@
         "python",
         "skiils"
       ],
-      "summary": "Runs five specialized analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API analysis documents into an ai docs folder for AI tools to read. These also feed the documentation generator skills.",
+      "summary": "Runs five analyzers in parallel over a repository and writes structure, dependency, data flow, request flow and API documents to a folder for AI readers.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds repository architecture analysis, which none of the listed capabilities cover, though its outputs can feed documentation work that the setup and audit capabilities handle."
+      "fitReason": "It adds deep multi-agent architecture analysis documents that the setup, audit and review capabilities do not produce, so it fits beside them rather than duplicating them."
     },
     {
       "id": "gh.divar-ir.ai-doc-gen.skills.generate-ai-rules",
@@ -101,14 +101,14 @@
         "python",
         "skiils"
       ],
-      "summary": "Generates agent instruction files, Claude Code project instructions and Cursor scoped rules for a repository from codebase analysis. Updates existing files on request and keeps manually added sections.",
+      "summary": "Generates AI assistant configuration for a repository, covering the AGENTS file, the CLAUDE file and Cursor MDC rules, all built from one analysis of the codebase. It keeps the three targets consistent and updates existing files while preserving hand-written sections.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the repository setup capability that writes agent instructions, and adds Cursor rule generation with a strict focus on brevity."
+      "fitReason": "Shares the setup of agent instructions for a repository with CedarLoom's setup capability, though it writes only instruction files and Cursor rules rather than checks, release files and labels."
     }
   ]
 }

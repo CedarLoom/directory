@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 680,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 100,
     "sentiment": 0.6,
@@ -92,12 +92,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It configures the model backend for the watcher engine, which none of the listed capabilities cover, and it leaves the session, GitHub and repository workflow untouched."
+    "reason": "It adds vision provider and model setup beside the plugin's user config editing, a separate area it does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 66.49,
     "parts": [
@@ -233,13 +233,13 @@
     "github"
   ],
   "summary": {
-    "text": "The skill sets up the vision model provider that Watch Skill uses to describe selected video frames, covering OpenAI, Anthropic, Gemini, OpenRouter and local Ollama, with optional split cheap and strong models. It also notes that the engine still works without a vision provider.",
+    "text": "Explains how to connect a vision provider such as Anthropic, OpenAI, Gemini, OpenRouter or local Ollama to Watch Skill, including split cheap and strong models and an optional live probe call.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "a6d9a9110b76be645562f13d997c0b8a257f475105597c8e63cc851900521248",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "1af00384d5686cc3e4ceeaf8266613ef0fd300c98a3c4a358594f18b6739559f",
   "kind": "skill",
@@ -346,27 +346,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names the triggers, such as having an API key, asking about a provider, or wanting local Ollama or cheaper models."
+        "reason": "The description and opening lines name the trigger cases, such as having an API key or wanting local Ollama."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It gives a clear sequence of setup commands, followed by an optional verification probe with error handling."
+        "answer": "partly",
+        "reason": "It gives setup commands and a verify option, but no full ordered procedure from start to finish."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete command examples for each supported provider and for the single and split model setups."
+        "reason": "It includes concrete setup-vision commands for each provider and for single and split model setups."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It says never to echo the key and that the engine works without a provider, but it names no other risks or failure limits."
+        "reason": "It notes the no-provider fallback and key handling, but names no other limits or risks of its own."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Bash fits running the setup command, but the text never uses Read, so that access goes beyond what the task shows it needs."
+        "reason": "Bash suits running the setup command, but Read is not clearly needed for the task."
       }
     }
   },

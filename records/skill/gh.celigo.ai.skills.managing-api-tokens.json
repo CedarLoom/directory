@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T16:18:55Z",
+    "pushedAt": "2026-12-18T16:29:59Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "d8df86c1c42ce5a0c8518ba4c1dc520159b795a3"
+    "headSha": "20342d39b294fd4f251af1a80a7f2c8e54a78047"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6091078?v=4",
   "itemLastCommit": "2026-10-22",
@@ -53,7 +53,7 @@
     "stepCount": 23,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 5100,
+    "installs": 5200,
     "testsShipped": false,
     "readMinutes": 25,
     "toolClasses": 0
@@ -73,18 +73,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Covers Celigo account credentials for inbound automation, a separate domain from the repository workflow, review and release rules that this plugin adds."
+    "reason": "It covers Celigo's inbound API token lifecycle and scoping, which none of the plugin's repository, issue and watcher capabilities address."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 68.88,
+    "total": 68.9,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.17,
+        "points": 5.19,
         "max": 10
       },
       {
@@ -214,14 +214,14 @@
     "github"
   ],
   "summary": {
-    "text": "Explains how to create, scope, rotate, revoke and delete Celigo API tokens that authenticate calls into the Celigo REST API, custom APIs and MCP servers, and how they differ from connection OAuth tokens.",
+    "text": "Guides managing Celigo API tokens, the bearer credentials that let scripts and pipelines call the Celigo REST API, custom APIs and MCP servers. Covers personal versus account tokens, least-privilege scoping, revoke-before-delete and keeping token values out of chat.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "980e9abc4b9529317adcb211181e030c239dfeb64a4dce955eabe5f2ed8bc6f3",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "d8df86c1c42ce5a0c8518ba4c1dc520159b795a3",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "20342d39b294fd4f251af1a80a7f2c8e54a78047",
   "instructionHash": "49d294f0a3fd6452fb8359c7a646fb70d6978d0dc8f544e1d097029e83560095",
   "kind": "skill",
   "frontmatterFields": [
@@ -285,7 +285,7 @@
   "copyFrom": {
     "repository": "celigo/ai",
     "path": "skills/managing-api-tokens",
-    "commit": "d8df86c1c42ce5a0c8518ba4c1dc520159b795a3"
+    "commit": "20342d39b294fd4f251af1a80a7f2c8e54a78047"
   },
   "flagLines": [
     {
@@ -296,27 +296,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states the situations to use it, such as creating, scoping, rotating, revoking or deleting tokens, or telling them apart from OAuth tokens."
+        "reason": "It states clearly when to use it, listing creating, scoping, rotating, revoking and deleting tokens and telling them apart from connection OAuth tokens."
       },
       "steps": {
         "answer": "partly",
-        "reason": "The lifecycle of generate, revoke and then delete is laid out in order, but most of the shown text is reference material rather than a procedure."
+        "reason": "It gives a lifecycle order and a rule of thumb for choosing a token kind, but no numbered procedure for performing the tasks."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It gives sample requests such as a token for a script or a CI pipeline, and contrasts a PAT with an account token for shared automation."
+        "reason": "It gives concrete cases such as CI and CD deploys, monitoring scripts and ad-hoc Postman calls, plus example token names."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names the 90-day default PAT expiry, the 30-day limit on account token expiry, the masked token value and the rule that a PAT is tied to its creator."
+        "reason": "It names its limits, including that tokens are managed only in the UI, values are masked and PATs expire after 90 days by default."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The shown text asks for no tools or permissions beyond its reference task, so the tool access it needs is minimal."
+        "reason": "It asks for no tool access at all, since its text describes only UI-based token management and no commands or files."
       }
     }
   },

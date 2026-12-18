@@ -52,7 +52,7 @@
     "stepCount": 13,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1500,
+    "installs": 1600,
     "testsShipped": true,
     "readMinutes": 12,
     "toolClasses": 0
@@ -65,20 +65,20 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds a focused iOS build performance diagnosis for Kotlin Native, a topic that the plugin's session rules and build flow do not cover."
+    "reason": "It audits build configuration and applies fixes one at a time, which matches the audit capability, but only for Kotlin Native build speed."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 77.12,
+    "total": 77.2,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.56,
+        "points": 3.64,
         "max": 10
       },
       {
@@ -208,13 +208,13 @@
     "github"
   ],
   "summary": {
-    "text": "Diagnoses slow Kotlin Native compilation and linking in Kotlin Multiplatform projects that target iOS, then applies a short list of fixes measured before and after. It covers caches, build targets, export settings and generated code work.",
+    "text": "Diagnoses and speeds up slow Kotlin Native compilation and linking in Kotlin Multiplatform iOS builds by measuring a baseline and applying one fix at a time while keeping CI release artifacts unchanged.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "ea8a4145da4da590331a537b7dd948f135570a17a4ffa60f0502bfd24484f23d",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "698af2dc51df8052a29284f14e6494805c23989d",
   "instructionHash": "fbd61bc571dac447529b710ba03a5f167c38edefab241d2d5352397bef0eff5d",
   "kind": "skill",
@@ -304,6 +304,32 @@
     "commit": "698af2dc51df8052a29284f14e6494805c23989d"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names clear triggers such as slow iOS builds, release link tasks in local loops and cold CI toolchain downloads."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a classification step, a measured audit, and an ordered list of fixes with references to detailed guides."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "A worked example shows a build scan, the reasoning chain behind each fix and the expected loop time after the changes."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It states that release behavior must not change, experimental switches need the user's agreement and conclusions are static without a macOS host."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It runs Gradle builds and edits build configuration, which the task needs, and uses a read-only script to scan the project."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

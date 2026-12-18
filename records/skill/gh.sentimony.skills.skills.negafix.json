@@ -74,14 +74,13 @@
     "workflow"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
-    "tags": [],
-    "reason": "it shares the audit and cleanup of project docs and copy with the maintenance and audit capabilities, but adds a focused writing-style check that none of the listed capabilities cover."
+    "label": "not-assessed",
+    "tags": []
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 75.07,
     "parts": [
@@ -191,13 +190,13 @@
     "github"
   ],
   "summary": {
-    "text": "negafix is a Claude Code skill that bans the 'it's not just X, it's Y' sentence shape in project prose and rewrites it. It can audit a project for the construction, score the result, and check a single edited file.",
+    "text": "NegaFix is a Claude Code skill that bans the 'it's not just X, it's Y' sentence shape in project prose, rewriting it into positive claims. It can audit a project for the pattern, score the results, and check single files before handoff.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "afab1e83559925821efe728f01df87150799ac6ac6c0bdf8d4872390cf8c6bcf",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "4c7fffeac96423feb44e520d3d6dc0a3555a796a2f7a2651f94773af9195c44a",
   "kind": "skill",
@@ -337,5 +336,31 @@
     "path": "skills/negafix",
     "commit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states it applies to project prose and to audit, score, or clean-up requests, and excludes ordinary negation."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The write mode gives rewrite recipes and an audit with a verdict procedure."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "Several worked before and after rewrites appear in English and Ukrainian."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "Limits on detection are stated (heuristics overmatch), but the source is cut off after 8000 bytes."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Reading and editing files and running regex searches are needed, but the source is truncated so full tool requirements cannot be confirmed."
+      }
+    }
+  }
 }

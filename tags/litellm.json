@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.feiskyer.claude-code-settings.skills.brainstorming",
@@ -8,7 +8,7 @@
       "owner": "feiskyer",
       "repo": "claude-code-settings",
       "score": 73.35,
-      "stars": 1699,
+      "stars": 1700,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -28,14 +28,14 @@
         "litellm",
         "vibe-coding"
       ],
-      "summary": "Guides a collaborative dialogue that turns a rough idea into a written design spec before any code is written. It asks one question at a time, proposes options, and waits for the owner's approval before moving on to implementation.",
+      "summary": "Guides a collaborative dialogue that turns an idea into a design spec before any code is written, asking one question at a time and offering two or three options. It ends with an accepted spec and an implementation plan.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a design-first dialogue before the build flow; it shares the habit of asking the owner questions but does not classify risk, run reviews or open pull requests."
+      "fitReason": "It adds a design dialogue with the owner before implementation, which CedarLoom does not cover; it shares only the habit of asking the owner one question at a time."
     },
     {
       "id": "gh.feiskyer.claude-code-settings.skills.codex-skill",
@@ -44,7 +44,7 @@
       "owner": "feiskyer",
       "repo": "claude-code-settings",
       "score": 66.09,
-      "stars": 1699,
+      "stars": 1700,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
@@ -64,14 +64,14 @@
         "litellm",
         "vibe-coding"
       ],
-      "summary": "codex-skill delegates coding, code review and plan review to the OpenAI Codex CLI in non-interactive mode, choosing a sandbox level for each run. It keeps reviews advisory and asks the user before applying fixes.",
+      "summary": "Delegates coding tasks, code reviews and plan reviews to the OpenAI Codex CLI in non-interactive mode, choosing the sandbox level and relaying the results to the user.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the review and plan-review flow and the worker-style delegation to a separate model, but runs Codex CLI rather than the owner's own Claude Code sessions."
+      "fitReason": "Both run a review of code changes by a separate reviewer that has not seen the original reasoning, though this skill uses an OpenAI model instead of a fresh subagent."
     }
   ]
 }

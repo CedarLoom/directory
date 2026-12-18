@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 830,
+    "installs": 850,
     "testsShipped": false,
     "readMinutes": 63,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Supplies browser and runtime evidence for the root-cause method in debug and does not overlap with CedarLoom's session, review, GitHub or repository setup capabilities."
+    "reason": "It adds browser and runtime evidence gathering beside the session rules, the watcher and the repository setup, and does not start or merge work itself."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 66.7,
+    "total": 66.73,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.78,
+        "points": 2.81,
         "max": 10
       },
       {
@@ -191,13 +191,13 @@
     "github"
   ],
   "summary": {
-    "text": "Captures browser evidence for local web apps by writing Python Playwright scripts that record DOM state, console and network output, navigation and screenshots.",
+    "text": "Explains how to write Python Playwright scripts that test local web apps, capture screenshots and read browser console logs, and how it pairs with a separate debug skill.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "9ba70040e60d8e745b9129bfc17ed61c15df609927444342fd8173a7e76d39c7",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
   "instructionHash": "03768b0c0e17ebbc9083c9662b0b70586c208ad9474bc8bee903ac88b2036db7",
   "kind": "skill",
@@ -370,27 +370,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening lines say it applies to frontend checks, UI debugging, screenshots and console logs, and a boundary section says when browser work is unnecessary."
+        "reason": "The description and the boundary section state clearly when to use Playwright and when static inspection or tests are enough."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A decision tree and numbered reconnaissance steps lay out the order of checking the server, waiting for rendered content, taking screenshots and then acting on selectors."
+        "reason": "A decision tree and a reconnaissance sequence give ordered steps, plus a waiting strategy for each stage."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a server launch command and a complete Python Playwright script showing console, error, request and screenshot hooks."
+        "reason": "It includes a bash command for the helper and a complete Python script template with console and network hooks."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that deployed apps are in scope only when the user gives the URL, and it lists waiting pitfalls such as avoiding networkidle and cold dev-server form resets."
+        "reason": "It names scope limits such as local apps only, pinned installs, and waits that can stall on dev servers or hidden elements."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs local servers, launches a headless browser and may install Playwright, though installs are tied to authorized setup and scratch files stay out of the user's repo."
+        "reason": "It needs shell, Python and browser launch access for its task, and it asks for pip installs only when setup is authorized."
       }
     }
   }

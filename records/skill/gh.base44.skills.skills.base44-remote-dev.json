@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-14T07:19:13Z",
+    "pushedAt": "2026-12-17T15:46:06Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "d16ced679424db316e397812b3bb6d6586456508"
+    "headSha": "cdaaf638c9562fa49fbeb63a6e94e01b130d1201"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/234699998?v=4",
   "itemLastCommit": "2026-11-05",
@@ -66,12 +66,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Base44 sandbox tooling that none of the listed capabilities cover, though it shares the idea of driving a remote workspace from an agent session."
+    "reason": "It adds a Base44 sandbox workflow for editing and previewing app code, which the CedarLoom capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 65.85,
     "parts": [
@@ -207,14 +207,14 @@
     "github"
   ],
   "summary": {
-    "text": "Explains how to develop a Base44 app remotely by connecting a local or cloud coding agent to its sandbox over MCP or the base44 sandbox CLI. It covers authentication, token scopes, the sandbox file and command tools, and the edit, preview and verify loop.",
+    "text": "Explains how your own coding agent can connect to a Base44 app's sandbox over MCP or the base44 sandbox CLI to run commands, edit files and preview changes. Covers login, tool scopes and checkpoints.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "955642f84b4f153e4d707918d32cf54cabe1b3a85bd9380d096c3185c453fb8c",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "d16ced679424db316e397812b3bb6d6586456508",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "cdaaf638c9562fa49fbeb63a6e94e01b130d1201",
   "instructionHash": "cf61643f13f75e06b1596848e28003324bf7d8234fbed96bd321a83597f928d0",
   "kind": "skill",
   "frontmatterFields": [
@@ -318,7 +318,7 @@
   "copyFrom": {
     "repository": "base44/skills",
     "path": "skills/base44-remote-dev",
-    "commit": "d16ced679424db316e397812b3bb6d6586456508"
+    "commit": "cdaaf638c9562fa49fbeb63a6e94e01b130d1201"
   },
   "flagLines": [
     {
@@ -329,27 +329,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states its triggers and says it applies when connecting Claude Code or another MCP client to a Base44 app."
+        "reason": "The description lists the triggers and states that it applies when a developer wants to edit a Base44 app remotely from their own agent."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps for connecting the MCP server, authenticating, orienting on the app and making changes."
+        "reason": "It gives numbered steps for connecting, authenticating, choosing the app, reading the project and making edits with checks."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes sample prompts that pin an app id and show dry run edits and the orientation sequence."
+        "reason": "It includes sample prompts for orienting in an app and for a dry run edit followed by applying it."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names token scope requirements, the cold start delay, command timeout and output caps, and the framework rule for keeping the app's layout."
+        "answer": "partly",
+        "reason": "It names scope errors, cold start delays and output caps, but the rest of the text is cut off so its full limits are not shown."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It starts with read only tools and asks for the sandbox write scope only for the mutating tools that editing needs."
+        "answer": "partly",
+        "reason": "It needs write access and shell execution through the run command, which fits editing an app but grants broad rights; scope is granted explicitly."
       }
     }
   },

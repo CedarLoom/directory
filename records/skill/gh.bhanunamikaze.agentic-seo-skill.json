@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 1200,
-    "starTrend": 0.05,
+    "starTrend": 0.06,
     "starsGained30d": 0,
     "adoption": 170,
     "sentiment": 0.6,
@@ -81,14 +81,14 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds website and GitHub repository SEO audits with their own sub-skills and scripts, which the plugin's build, review and repository setup capabilities do not cover."
+    "reason": "It shares the site audit and repository review routines with the plugin, but adds dedicated SEO evidence scripts and sub-skills beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 64.12,
     "parts": [
@@ -224,13 +224,13 @@
     "github"
   ],
   "summary": {
-    "text": "Runs LLM-first SEO audits of websites, blog posts and GitHub repositories, using bundled scripts to collect evidence. For a single URL it writes a full audit report and a prioritized action plan.",
+    "text": "Runs LLM-first SEO audits of websites, blog posts and GitHub repositories, using bundled scripts for evidence and returning prioritized fixes with confidence labels.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "dd05fc26716caf7b225e3f8f55961d16f1a4623fefec89594ed7c883b7aa2085",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "445c46c268d947fac25c4b57d38aaf723129fe62",
   "instructionHash": "d2bc379de734ecddcb065988c54e529dfae8fa6f54563bebeb5f1c69ed7cef06",
   "kind": "skill",
@@ -786,27 +786,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names the trigger phrases and maps generic SEO requests with a URL to a single-page full audit."
+        "reason": "It lists trigger phrases and states when to run full, page and repository audits."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered routing, evidence collection, analysis and verification procedure with clear stages."
+        "reason": "It gives a routing sequence from identifying the task and collecting evidence to analysis and running verification scripts."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It lists a command for each sub-skill and shows bash invocations of the bundled scripts."
+        "answer": "partly",
+        "reason": "It shows command lines and a trigger mapping, but gives few worked examples of findings or output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It warns against third-party mirrors and keeps secrets out of prompts, but does not state limits on scope or accuracy."
+        "reason": "It warns against third-party mirrors and says scripts supplement reasoning, but names few other limits or risks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell execution, network fetches and GitHub tokens, which goes beyond what reading a single page requires."
+        "reason": "It runs network fetches and uses a GitHub token and external APIs, which reach beyond reading pages but fit the audit task."
       }
     }
   },

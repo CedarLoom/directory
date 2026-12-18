@@ -57,7 +57,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 25,
+    "installs": 27,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -72,12 +72,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the audit and apply findings capability and the review of past failures, since it edits agent roles, skills and checks, but it targets a harness built by a separate skill."
+    "reason": "Shares with the audit and maintenance capability the work of revising agent instructions and skills based on findings, though it targets a harness rather than a whole repository."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70.92,
     "parts": [
@@ -188,13 +188,13 @@
     "github"
   ],
   "summary": {
-    "text": "Reviews past runs of an existing Claude Code agent harness and applies requested feedback to its roles, skills and checks, comparing results before and after the change. Retrospective requests get a read-only report, and new builds are handed to the harness skill.",
+    "text": "Reviews an existing Claude Code harness's run records, applies requested feedback to its roles, skills and verification rules, and compares the versions before and after. New builds and structural changes are handed to the harness skill.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "a96c1cdb3c87ca281494831d77b1cf7ff0cb3f05f3f889301ade6fc81b103da6",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "3d02ed34bc0b8bbabd7d75c07a82e4dbbd8f5ef0",
   "sinceLastRating": {
     "commit": "92d9f1b29e7af81acebf51a9fcd1832e739a1414",
@@ -249,27 +249,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists trigger phrases and states when to use it, and it names which requests belong to the harness skill instead."
+        "reason": "The description lists trigger phrases and states that retrospective-only requests stay read-only while new builds go to the harness skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a five-stage procedure covering scope, evidence, cause mapping, change with a baseline copy, verification and reporting."
+        "reason": "Stages 0 to 5 give a numbered procedure from scope check through evidence collection, change, verification and reporting."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It lists sample trigger phrases but gives no worked example of a full run or its output."
+        "reason": "It gives trigger phrases and a scope table, but no worked example of an input and its resulting change or report."
       },
       "limits": {
         "answer": "yes",
-        "reason": "A scope table and rules limit read-only retrospectives, route new builds elsewhere and forbid counting unrun comparisons as passed."
+        "reason": "It names boundaries such as read-only retrospectives, handing structural changes to the harness skill, and preserving the owner's uncommitted changes."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "No tool list is declared, though the steps call for reading files and git history, editing files and running tests, which is broader than a retrospective needs."
+        "reason": "It reads files, runs git log, executes test runs and reverts its own changes, which is broad but matches a task that edits and re-verifies a harness."
       }
     }
   }

@@ -75,14 +75,14 @@
     "token-optimization"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds environment diagnosis and automatic repair for Catalyst installs, which the repository setup and audit capabilities do not cover."
+    "reason": "It diagnoses and repairs a repository's environment, which overlaps with the capability that sets up a repository's checks and config and the one that audits and maintains them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 50.02,
     "parts": [
@@ -218,13 +218,13 @@
     "github"
   ],
   "summary": {
-    "text": "Diagnoses a Catalyst local install and fixes what it can, covering tools, database, config, OTel, direnv and the cloud replica mirror. The repository is marked as deprecated in favour of two newer repositories.",
+    "text": "Diagnoses a local Catalyst install with a health check, then automatically fixes directories, database setup, config drift and similar issues before re-running the check. This repository is deprecated, and its description points to newer repositories for the same work.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "4635b8ba0125148eef4ba5f18bd211952a3d96af15c8d05aee4cc17d94cc1e6e",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "155ba81b448f752036407d67181962f43b1c0b2e",
   "instructionHash": "81a0beb6ae73b7aa0d1888ce60d06a0306eb478cd4fa757ca0bf544a068cf1ba",
   "kind": "skill",
@@ -294,27 +294,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it is for new installs, upgrades and when something is not working."
+        "reason": "The skill file says to use it for new installs, upgrades, or when something isn't working."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives three numbered phases of diagnose, fix and verify with commands."
+        "reason": "It gives a three-phase procedure of diagnose, fix and verify, with the commands to run in each phase."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows one sample status line but no worked example of a full run."
+        "reason": "It shows one example status line, but no fuller worked example of a diagnosis or fix."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It says secrets are never written, names items needing user input and states the thoughts repair exception."
+        "answer": "partly",
+        "reason": "It says it never touches secrets and is idempotent, but it does not spell out a scope boundary or what needs manual handling beyond a short list."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It declares no tool list and runs shell scripts and changes local files and the database, which the diagnose and fix task requires."
+        "reason": "It runs shell scripts and edits local files and databases, which is broader than a read-only diagnosis would need, though it matches the repair task."
       }
     }
   },

@@ -52,7 +52,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds read-only querying of Convex deployment logs and health, which none of the listed capabilities cover, and defers performance and cost fixes to another skill."
+    "reason": "Adds read-only Convex log and health queries that none of these capabilities cover, and hands performance and cost fixes to a separate advisor skill."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 62.54,
+    "total": 62.56,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Answers natural-language questions about a running Convex app's logs and health by querying its read-only tools, returning scoped, evidence-backed findings with a dashboard link for checking.",
+    "text": "Reads a running Convex app's logs, health and deploy history through read-only tools, answering questions in plain language with counts, a sample stack and a dashboard link for checking.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "a78d1316c39a4768865c65556baa7fec123389eadf7b3679143efdc158bcc938",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "8f74e419b60d0b3d0c0894d22056fc7e4525476f1a3130fa38304e7ef2c05380",
   "kind": "skill",
@@ -261,27 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill names the questions it answers, such as what is erroring, whether a deploy broke something and why one call failed."
+        "reason": "It names three views for failures, health and single-request traces, and says which question each one answers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow from identifying the deployment through discovery, filtering, answering and handing off findings."
+        "reason": "It gives a numbered workflow from identifying the deployment through discovery, filtering, answering and handing off."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It quotes sample questions but gives no sample queries or outputs to follow."
+        "answer": "no",
+        "reason": "It gives no worked example of a question, query or answer."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that logs and insights lack server-side filters, that insights is cloud-only and that no tool returns a dashboard link."
+        "reason": "It states that logs and insights lack server-side filters, that insights is cloud-only, that the pass is read-only and that fixes go to other skills."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It uses only read tools such as logs, insights, functionSpec and status and bars mutations and enabling production mutation flags."
+        "reason": "It uses only the Convex MCP read tools and forbids mutations and production mutation flags, which fits its reading task."
       }
     }
   },

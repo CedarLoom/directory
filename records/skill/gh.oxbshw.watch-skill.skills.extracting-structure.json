@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 680,
-    "starTrend": 0.04,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 100,
     "sentiment": 0.6,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1200,
+    "installs": 1300,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 2
@@ -91,18 +91,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds deterministic extraction of chapters, bug reports and hook scores from watched videos, which none of the listed capabilities cover."
+    "reason": "It adds video extraction for chapters, bug reports and hook scoring, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 72.49,
+    "total": 72.6,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.26,
+        "points": 3.37,
         "max": 10
       },
       {
@@ -232,13 +232,13 @@
     "github"
   ],
   "summary": {
-    "text": "Pulls chapters with timestamps, bug reports with the exact error frame, and scored hook analyses from an already watched video. It answers from the stored index with no extra model calls, so the video must be watched first.",
+    "text": "Extracts structure from an already watched video using its persistent index; titled chapters with timestamps, a bug report that pinpoints an on-screen error with its frame, or a scored opening hook analysis.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "e543ee3b9aa8dd00adbdc25720192e1ff9e1d6c797456de1c47bdffa569d82db",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f1317c8fe64744a606c31867b05fbbe3144268c6",
   "instructionHash": "d54561bf01887cd8746dd7024abcd272b59f1e680dca9a7105a5ffe261b013bd",
   "kind": "skill",
@@ -315,27 +315,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill names the requests that trigger it, such as making chapters, locating an error in a recording, or scoring an intro."
+        "reason": "the description lists the trigger phrases and the three extraction purposes it serves."
       },
       "steps": {
         "answer": "partly",
-        "reason": "each extractor has a run command and a note on how to present the output, but there is no numbered procedure."
+        "reason": "each extractor gives one command and what to return, but there is no multi-step procedure."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it gives example user requests and the exact command for each extractor."
+        "answer": "partly",
+        "reason": "the description gives sample user requests and the commands show placeholder arguments, but there are no worked outputs."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it notes the video must be watched first and that a missing error signal returns found false, but it names no other risks."
+        "reason": "it says the video must be watched first and how an absent error is reported, but it names no accuracy limits for OCR or scene detection."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Bash is needed to run the extractor commands, while Read has no clear use in the described tasks."
+        "reason": "Bash is broad though needed to run the command, and Read is requested without a clear need in the text."
       }
     }
   },

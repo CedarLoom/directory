@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-09T17:01:01Z",
+    "pushedAt": "2026-12-18T18:28:43Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.18.0",
-      "date": "2026-12-09"
+      "tag": "v1.18.1",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "0a7dacd87a6785c8b842f3edf3110af2bccf256c"
+    "headSha": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1342004?v=4",
-  "itemLastCommit": "2026-12-09",
+  "itemLastCommit": "2026-12-18",
   "popularity": [
     {
       "signal": "stars",
@@ -57,7 +57,7 @@
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 640000,
+    "installs": 650000,
     "testsShipped": false,
     "readMinutes": 10,
     "toolClasses": 0
@@ -78,14 +78,14 @@
     "google-cloud"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "it shares CedarLoom's rule of waiting for the owner's explicit yes before deploying and its setup of pipelines and infrastructure, while adding Google Cloud agent deployment."
+    "reason": "It adds Google Cloud deployment targets, Terraform, IAM and rollback guidance, while sharing only the idea of getting the owner's explicit yes before a deploy."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -189,48 +189,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 50,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides deployment of an agent built with agents-cli to Google Cloud Agent Runtime, Cloud Run or GKE, covering target choice, owner sign off before each deploy, Terraform, secrets, IAM, pipelines, rollback and gateways.",
+    "text": "Guides deploying an agent built with agents-cli to Google Agent Runtime, Cloud Run or GKE, covering the explicit go-ahead before each deploy, infrastructure order, CI and CD, secrets, IAM, rollback and batch inference from BigQuery.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
-    "sourceHash": "49c8aff2b56092249d0210dbaaade29c395fa449dc9fffdbee147d99481f0a72",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "promptVersion": 9,
+    "sourceHash": "b25d2d8e14ba940f61990c13b7ec42f1e11acf9dc86d4a892390218437a781b8",
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
-  "instructionHash": "f6fee55ae008a3fe448fc188c73f86be61e82f2638204d1dd0a26d8740f06257",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+  "sinceLastRating": {
+    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "ca523cfb9740d01459f76ec2e493a3ebab45764fbc36d7262f7186ece05d407d",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -299,7 +284,7 @@
   "copyFrom": {
     "repository": "google/agents-cli",
     "path": "skills/google-agents-cli-deploy",
-    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c"
+    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
   },
   "flagLines": [
     {
@@ -310,50 +295,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists clear triggers such as deploying to production, adding pipelines, setting up Terraform and rolling back."
+        "reason": "the description and body state the trigger cases such as deploying, adding a CI and CD pipeline, or rolling back."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Sections 1 to 3 give a numbered procedure with checks, approval gates and ordered infrastructure steps."
+        "reason": "numbered steps cover running evals, showing scores, getting a yes, then provisioning infrastructure before the first deploy."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The visible text includes no worked examples, only commands and tables."
+        "answer": "partly",
+        "reason": "it shows command lines such as agents-cli deploy and dry-run, but no worked end-to-end example appears in the visible text."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It sets rules such as never deploying without an explicit yes and warns about identity choices, but it names no general limits in the visible text."
+        "answer": "yes",
+        "reason": "it names hard gates such as never deploying without an explicit yes, the Cloud Run identity that cannot be turned off, and the leftover-agent risk after a deploy before Terraform."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs the agents-cli binary and runs deploys and Terraform applies on Google Cloud, which is broad but tied to its deployment task."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.542Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Written for current models but leans on capitalised NEVER rules and comments about CLI bugs that may be dated. Those workarounds could be dropped once the tooling fixes them."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Mostly consistent across the steps. Secret handling differs by target and identity rules branch by project type, which a reader may find hard to follow."
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "The file runs very long with dense flag lists and identity tables. Much of that detail could move to a reference file that the agent reads only when needed."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers such as deploy, Terraform, secrets, CMEK and BigQuery batch inference. The body adds a specific approval gate and identity procedure an agent would not apply by default."
+        "reason": "it needs the agents-cli binary and the Skill tool, and it runs deploys and Terraform apply, which the task requires but changes live cloud resources."
       }
     }
   }

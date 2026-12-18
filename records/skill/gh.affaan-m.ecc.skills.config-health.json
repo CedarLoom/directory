@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-11-06",
@@ -57,7 +57,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 1900,
+    "installs": 2000,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -76,18 +76,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the session start config checks and the instruction and hook auditing that CedarLoom already does, and adds a startup warning layer that never blocks work."
+    "reason": "Its rule and hook checks overlap with the capability that audits instructions and runs maintenance passes, and it adds startup checks on hook wiring that CedarLoom does not run."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 77.63,
+    "total": 77.69,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.87,
+        "points": 3.93,
         "max": 10
       },
       {
@@ -217,14 +217,14 @@
     "github"
   ],
   "summary": {
-    "text": "Config-health scans Claude Code settings at session start for drift, stale rules and hook scripts missing from disk, giving soft warnings and never blocking work.",
+    "text": "Runs startup checks on Claude Code settings, flagging hooks that point at missing scripts, rules missing from the project instructions, and rules that never fire, with an optional per-tool mode.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "829efd99dc8ddb7d07e524d4d75f89b9cbedd38ee956da591674a42f9ccb1121",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
   "instructionHash": "bc08dbbd6a19625a2ab5151fdd6dba47cfb45f4810e331aee084a38f7a6a7d9c",
   "kind": "skill",
   "frontmatterFields": [
@@ -263,32 +263,32 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/config-health",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states plainly when to activate, including after install, when hooks stop firing and at session startup."
+        "reason": "it names clear triggers such as after installing delivery-gate, when hooks silently stop firing and at session startup."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It describes the session stages and the three scans but gives no numbered procedure to follow."
+        "reason": "it describes the checks and the session flow but gives no step-by-step procedure for the owner to follow."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a results table and a healthy install example but few worked usage examples."
+        "reason": "it shows a sample output table and path cases but no complete worked example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its blind spots, skipped inputs and the cost of the opt-in PreToolUse mode."
+        "reason": "it names skipped inputs, the opt-in per-tool cost and the blind spots of a standalone install."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only reads settings files and scripts on disk, and its one per-tool hook is opt-in."
+        "reason": "it only reads settings files and checks disk paths, and the per-call mode is opt-in."
       }
     }
   },

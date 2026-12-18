@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:13:35Z",
+    "pushedAt": "2026-12-17T15:15:45Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a"
+    "headSha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/36730035?u=69c312e149b729bfdc20064326e7670730e599e4&v=4",
   "itemLastCommit": "2026-12-13",
@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 66000,
+    "stars": 67000,
     "starTrend": 0.09,
     "starsGained30d": 0,
     "adoption": 4000,
@@ -68,14 +68,14 @@
     "design-engineering"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the change-building and promotion flow of the Directory's workflow capabilities, but adds a design divergence step with a live visual picker for UI pieces."
+    "reason": "Adds a UI design exploration step that CedarLoom does not cover, though its promotion step follows the same project conventions and checks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 77.92,
     "parts": [
@@ -212,14 +212,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Builds several genuinely different versions of a described UI piece behind a visual picker for live flipping and choosing. Promotes the chosen variant into the codebase and removes the prototype surface.",
+    "text": "Builds several genuinely different versions of a described UI piece and shows them behind a live visual picker, so the user can flip through them and promote the chosen one into the project. It leaves review of existing UI and dependency choice to other skills.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "3c84e5995e61a2150dc9004910a56809b01564df2c5d42db1498bfc124f1139d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
   "sinceLastRating": {
     "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
     "files": [
@@ -275,9 +275,35 @@
   "copyFrom": {
     "repository": "emilkowalski/skills",
     "path": "skills/prototype",
-    "commit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a"
+    "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the trigger, a described piece of UI, and states which neighboring tasks it does not handle."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives six ordered phases from scoping through recon, variant choice, harness build, verification and promotion."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a variant table and an invocation table showing the exact commands and their behavior."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It sets hard rules against touching production code during exploration and names the scope it will not cover."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs file writes and a dev server, and optionally browser tooling for screenshots, which is broader than a pure writing task requires."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

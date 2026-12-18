@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:05:42Z",
+    "pushedAt": "2026-12-18T17:03:59Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.4.1",
@@ -56,7 +56,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5300,
+    "installs": 5400,
     "testsShipped": false,
     "readMinutes": 14,
     "toolClasses": 1
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds spec-driven planning artifacts that a change flow can build on, and it does not classify risk, run reviews or open pull requests."
+    "reason": "It adds a spec-driven planning flow that CedarLoom does not have, while its stop before implementation fits CedarLoom's owner-controlled question and apply steps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 87.86,
+    "total": 87.88,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.22,
+        "points": 5.24,
         "max": 10
       },
       {
@@ -218,13 +218,13 @@
     "github"
   ],
   "summary": {
-    "text": "Proposes a new OpenSpec change in one step, generating a proposal, spec delta, design and task list for planning only. It edits no project code and stops before any implementation begins.",
+    "text": "Creates a new OpenSpec change and generates its proposal, spec delta, design and tasks in one planning-only step, then stops so implementation begins only on a later explicit request. It requires the OpenSpec CLI and an existing project root.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "9a0ec67a365dbb2c04d71ce5743e2c0ba7f4bf3c96c1b4d0cbebefc26e6bf746",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "3a369962f6b0345c59a553a38c7d1fe4ffe85aa0",
   "instructionHash": "1f3febc2b8d114d2987b57770635b0b6959a517338ffd8750748031fa29712ed",
   "kind": "skill",
@@ -325,27 +325,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description names the trigger phrases and the situations where a user wants a complete proposal ready for implementation."
+        "reason": "the description lists clear triggers, including the phrases openspec propose and opsx propose."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill lays out numbered steps covering request understanding, context loading, schema choice and artifact creation."
+        "reason": "the text gives numbered steps for understanding the request, loading context, choosing a schema and generating artifacts."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it gives a short name-derivation example and capability path examples, but no full worked change."
+        "reason": "it gives a kebab-case naming example and sample command forms, but no full worked example of generated artifacts."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it states a planning-only boundary, stops before implementation and refuses to create the project root without the user asking."
+        "reason": "it states the planning-only boundary, forbids code edits and requires an existing project root before writing."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it requests only Bash limited to the openspec command, which matches its task."
+        "reason": "the only allowed tool is Bash limited to openspec commands, which matches the task."
       }
     }
   },

@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:11:23Z",
+    "pushedAt": "2026-12-18T18:14:47Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff"
+    "headSha": "227b7f13757550daa1e0d895b76b9852d611a116"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/856813?v=4",
   "itemLastCommit": "2026-12-01",
@@ -71,12 +71,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It handles money transfers between Stripe businesses, which none of the plugin's capabilities cover, so it adds a payment function beside the repository and GitHub workflows."
+    "reason": "It adds a payment workflow that none of the CedarLoom capabilities cover, though it shares the rule of confirming with the owner before acting."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 78.08,
     "parts": [
@@ -183,17 +183,18 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Helps an agent send money from the authenticated Stripe business to another Stripe business by profile handle, confirming details with the user first, and lists setup steps when a transfer cannot proceed.",
+    "text": "Guides an agent to send funds from the authenticated Stripe business to another Stripe business by profile handle, with confirmation before any money moves. It also looks up recipients and explains setup gaps.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "2ffef687a19917dee9999f09830953b34661139619af89823120c5da17dacd84",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "227b7f13757550daa1e0d895b76b9852d611a116",
   "instructionHash": "888f429fd972ad7118b26f3dffd885844d8e183a93a4952056ebad999d7b2f36",
   "kind": "skill",
   "frontmatterFields": [
@@ -316,32 +317,32 @@
   "copyFrom": {
     "repository": "stripe/ai",
     "path": "skills/stripe-pay",
-    "commit": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff"
+    "commit": "227b7f13757550daa1e0d895b76b9852d611a116"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text states it is for sending funds to a Stripe business, asking whether an agent can pay one, and finding a recipient through Directory."
+        "reason": "It states clearly when to send funds, check whether an agent can pay a business, and look up a recipient through the directory."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a sequence covering a dry run, showing the exact command, getting confirmation, and rerunning with the confirmation flag."
+        "reason": "It gives an ordered procedure covering dry runs, confirmation, approval requests, payment links and setup error handling."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows the command form and a sample handle name, but gives no full worked example with expected output."
+        "reason": "It shows one handle example and command forms, but includes no complete worked example run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names setup requirements and fallbacks, says fees and timing must not be assumed, and says a payment link does not confirm payment."
+        "reason": "It names firm rules such as no transfer without an explicit request, a dry run first, and no guessing of amounts or recipients."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It requests only three Stripe command patterns for directory, pay and whoami, which fits a transfer task."
+        "reason": "Access is limited to three Stripe command patterns for directory, pay and account checks, which fits the task."
       }
     }
   }

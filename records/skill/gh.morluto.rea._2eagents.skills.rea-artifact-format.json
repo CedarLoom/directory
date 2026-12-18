@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:05:00Z",
+    "pushedAt": "2026-12-18T18:38:54Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "rea-agents-7.2.0",
       "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "4c552f6070fa80aff053c34ff0b1f6c48c967581"
+    "headSha": "f8a9e6800fa51e23892a9f3616076d3a04334510"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/76467478?u=8a96c1f808f07cd860147ae4b87750aec1437ee4&v=4",
   "itemLastCommit": "2026-12-03",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 500000,
-    "starTrend": 0.05,
+    "starTrend": 0.06,
     "starsGained30d": 0,
     "adoption": 120000,
     "sentiment": 0.95,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 510,
+    "installs": 560,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -88,18 +88,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a format guide for reverse engineering tooling beside the audit and maintenance passes, sharing only the habit of bounded and reported changes."
+    "reason": "It shares no capability with CedarLoom, since it guides writing parser code for file formats rather than running sessions, changes, reviews or repository watching."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 68.14,
+    "total": 68.26,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.14,
+        "points": 2.26,
         "max": 10
       },
       {
@@ -229,14 +229,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides contributors in adding or changing a file format that the artifact inspector recognizes and the extractor unpacks, such as firmware images or compiled program containers. It does not cover provider-backed native analysis.",
+    "text": "Guides adding or changing a file format that the artifact inspector recognizes and the extractor unpacks, such as firmware images, ROM files or compiled program containers. It stresses sample-based layout checks, bounded parsing and reporting what is unknown.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "d7a26b668eb3099a087159203e4451886d551666aa6a48221fd1f5f6c14f9555",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "4c552f6070fa80aff053c34ff0b1f6c48c967581",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "f8a9e6800fa51e23892a9f3616076d3a04334510",
   "instructionHash": "62f70cb56604d84b0b1ae9b02534db73cc1bc3c034ea8ca602df05df8cefe2e4",
   "kind": "skill",
   "frontmatterFields": [
@@ -274,32 +274,32 @@
   "copyFrom": {
     "repository": "morluto/rea",
     "path": ".agents/skills/rea-artifact-format",
-    "commit": "4c552f6070fa80aff053c34ff0b1f6c48c967581"
+    "commit": "f8a9e6800fa51e23892a9f3616076d3a04334510"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies when adding or changing a file format that the inspector recognizes and the extractor reads."
+        "reason": "The skill states it applies to adding or changing a format that inspect-artifact recognizes and extract-artifact extracts, and excludes provider-backed native analysis."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered procedure, starting from the nearest existing format, collecting samples, establishing field layouts and reporting results."
+        "reason": "It gives an ordered procedure; start from the nearest format, collect samples, name only established fields, register, test and report."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no worked examples, only references to a guide and to sample files that a contributor must gather."
+        "reason": "It includes no worked example or sample input, only pointers to a separate guide for files and tests."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits, including that decryption or recovery of protected content is out of scope without a maintainer decision."
+        "reason": "It names limits, including bounded sizes, fixed ceilings needing reasons, out-of-scope decryption and reporting what samples did not cover."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It names no tool list, so access is implied by the code, tests and docs work it describes, which is reasonable for its task."
+        "answer": "yes",
+        "reason": "It asks only for code, test and documentation edits tied to the format, with no request for extra tool access."
       }
     }
   },

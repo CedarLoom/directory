@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T18:13:35Z",
+    "pushedAt": "2026-12-17T15:15:45Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a"
+    "headSha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/36730035?u=69c312e149b729bfdc20064326e7670730e599e4&v=4",
   "itemLastCommit": "2026-12-13",
@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 66000,
+    "stars": 67000,
     "starTrend": 0.09,
     "starsGained30d": 0,
     "adoption": 4000,
@@ -70,12 +70,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds library choice guidance for frontend tasks, which the plugin's workflows and session rules do not cover."
+    "reason": "It shares no workflow with the listed capabilities, which cover sessions, changes, pull requests and repository upkeep, and adds frontend library picks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 78,
     "parts": [
@@ -212,14 +212,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Lookup skill that maps a frontend task, such as toasts, drawers, charts, drag and drop, state or styling, to one library from a fixed list, and checks the project's package file first.",
+    "text": "Looks up a frontend library from a fixed list for a given task, checks whether the project already uses a listed library, and names one to install. It also gives a fixed reply when run without a request.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "dc35ff1cb246537a47c89ed91bd47796f020b209b72aef3773a6c5b5f75792a0",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
   "sinceLastRating": {
     "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
     "files": [
@@ -375,9 +375,35 @@
   "copyFrom": {
     "repository": "emilkowalski/skills",
     "path": "skills/pick-ui-library",
-    "commit": "2f93ed7588b98677c9c7906ff60f9691dc4dd50a"
+    "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It says it runs when a user asks for a frontend task or library choice, and gives a fixed reply when run with no request."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives four numbered steps, from identifying the task to naming one library and wiring it up."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It gives common mismatch pairs and sample task phrases, but no full worked input and output example."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It says to flag uncovered tasks and leave the list, but names no risks of installing libraries or changing dependencies."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It only reads the project package file and wires up a library when the request asks for it, with no extra access named."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

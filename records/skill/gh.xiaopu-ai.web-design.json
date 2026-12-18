@@ -76,12 +76,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds web visual design and page generation, which no CedarLoom capability covers."
+    "reason": "Adds web page design work beside CedarLoom's change, review and repository upkeep flows, sharing only the idea of a spec the owner confirms before work starts."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 69.56,
     "parts": [
@@ -217,13 +217,13 @@
     "github"
   ],
   "summary": {
-    "text": "Designs web pages in two phases, first producing a design specification file from a PRD, reference link, screenshot or keywords, then generating page code once the user confirms it. It targets landing pages, portfolios and product sites.",
-    "model": "claude-sonnet-5-5",
-    "promptVersion": 6,
+    "text": "Guides a coding agent to first write a standardized design spec document for a web page from a brief, reference site, screenshot or keywords, then build the page code once the owner confirms the spec.",
+    "model": "claude-haiku-5-5",
+    "promptVersion": 9,
     "sourceHash": "f08f7724b7cf84520ae7d69592765513ee3acfe1d21da1da961cfffc18733775",
-    "generatedAt": "2026-12-12T21:30:16.000Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "22a4f482cc4caa2394391c0c31ff0aefd1908774",
   "instructionHash": "011e8fdb8660e1fecb7bf18aa870c0cea1364be29e64cb92b8a92159f79ee164",
   "kind": "skill",
@@ -342,28 +342,28 @@
   },
   "flagLines": [],
   "review": {
-    "model": "claude-sonnet-5-5",
-    "generatedAt": "2026-12-12T21:30:16.000Z",
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists trigger phrases and says it is not for backend, database or pure logic fixes."
+        "reason": "The description lists trigger phrases such as make a landing page and turn this screenshot into a web page, and it excludes backend and database work."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives phases for understanding the request, writing the specification and generating code, with a fallback chain."
+        "reason": "The skill sets out phases for understanding the request, writing the spec, confirming it and then generating the code."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows a sample confirmation message and commands but no full sample specification."
+        "reason": "It includes a confirmation prompt template, a content needs table and style seed names, but no complete worked example from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It excludes backend work and says what to do when crawling fails or key fields are missing."
+        "reason": "It states it is not for backend, database or pure logic bug fixes, and it falls back to asking the owner when a source cannot be read."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs a browser crawler, scripts and curl, which suits reference gathering but is broad."
+        "reason": "It runs crawler scripts, curl and file writes into the project, which goes beyond pure design text but matches the URL analysis and file output the task requires."
       }
     }
   },

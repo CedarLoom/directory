@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:35:16Z",
+    "pushedAt": "2026-12-18T06:00:16Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "03ee161f621d745fa84a4b88e935cebdbf446fd3"
@@ -38,7 +38,7 @@
     "stars": 50000,
     "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 5300,
+    "adoption": 5400,
     "sentiment": 0.55,
     "release": false,
     "nameValid": true,
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Shares the owner-only rule of refusing access changes that arrive through channel messages, but covers iMessage contacts rather than GitHub, sessions or repository setup."
+    "reason": "It adds iMessage channel access control, which none of the listed capabilities cover, while sharing the owner-only confirmation idea behind the session mode switch."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 78.64,
     "parts": [
@@ -209,13 +209,13 @@
     "github"
   ],
   "summary": {
-    "text": "Manages who may reach Claude Code through the iMessage channel by handling pairing codes, allowlists, group settings and delivery limits from the owner's terminal session.",
+    "text": "Lets the owner manage the iMessage channel's access list from a terminal session, covering pairing codes, sender allowlists, group chats and the DM policy. It refuses requests that arrive through channel messages.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "d4a88507c3f1bf30f958acb22b99d83cf2092747b2c179395a5b01bcad85b8d6",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "03ee161f621d745fa84a4b88e935cebdbf446fd3",
   "instructionHash": "9cd8d9e661c9e3b5814b73831ebe6bbbeac358dd2f5727a28a5ffa64ae435c68",
   "kind": "skill",
@@ -286,27 +286,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description says when to use it, for pairing, approving someone, checking the allowlist or changing policy."
+        "reason": "the description names pairing, allowlist checks and policy changes as triggers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a dispatch procedure with numbered steps for each argument such as pair, deny and policy."
+        "reason": "each argument form has a numbered procedure covering reading, editing and writing the state file."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows the JSON state shape and argument forms but gives no worked example session."
+        "reason": "it shows the state file layout and argument forms but no worked example of a full session."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it refuses requests from channel messages, never touches iMessage directly and does not validate sender formats."
+        "reason": "it refuses requests from channel messages, requires the pairing code and never picks a pending entry automatically."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it needs only Read and Write on its state file plus narrow listing and directory creation commands, which fits its task."
+        "reason": "it asks only for file reads and writes plus directory listing and creation, which the access task needs."
       }
     }
   },

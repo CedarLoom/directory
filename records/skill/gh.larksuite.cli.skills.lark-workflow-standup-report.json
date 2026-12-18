@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "it adds a Lark calendar and task digest that none of the listed capabilities provide."
+    "reason": "adds a Lark calendar and task digest beside the repository, workflow and session tools, which do not read calendars or task lists."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 90,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Builds a dated summary of calendar events and open tasks by combining the Lark CLI agenda and task listing commands, with time conversion, RSVP labels, conflict detection and sorting. It is limited to user identity and needs Lark calendar and task read permissions.",
+    "text": "Builds a daily standup summary for a chosen date by combining calendar events and unfinished Lark tasks, with time conversion, conflict detection and sorting. Requires a user login with calendar and task permissions.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "9296432739ace1a8f402129a0f1bfd2b605efbf90961e33d501e4e5443983e96",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "76883d2b5863b689bfbdbbb0abdef348709cc31d25ff642e08e3d1070e4a3a26",
   "kind": "skill",
@@ -293,27 +293,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists clear trigger phrases such as today's agenda, tomorrow's meetings and morning report."
+        "reason": "the skill lists example requests such as today's schedule, tomorrow's meetings and a weekly agenda."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives three numbered steps covering fetching events, fetching open tasks and assembling the summary with stated data rules."
+        "reason": "it gives three numbered steps covering calendar fetch, task fetch with the completion filter and the summary layout."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete command lines and a markdown output template showing the expected summary layout."
+        "reason": "it includes concrete lark-cli commands with ISO 8601 dates and a sample summary table."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It states that only user identity is supported, dates must use ISO 8601, the default task list is capped at 20 items and older tasks are folded."
+        "answer": "partly",
+        "reason": "it names the user-identity requirement, the 20-item task cap and the ISO date rule, but it does not discuss data privacy or wrong-output risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only read scopes for calendar and tasks and a read of the shared guide, which matches a read-only summary task."
+        "reason": "it needs only the lark-cli binary and read scopes for calendar events and tasks, which matches what the summary requires."
       }
     }
   },

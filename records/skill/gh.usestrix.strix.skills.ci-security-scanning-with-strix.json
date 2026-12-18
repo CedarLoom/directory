@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T16:19:53Z",
+    "pushedAt": "2026-12-18T16:41:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.8.1",
       "date": "2026-12-11"
     },
     "archived": false,
-    "headSha": "9ae36aca3a71f78928dac840468d507785d843b3"
+    "headSha": "352d8da049f565b261fb0d9c90e52542358e51be"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/187630752?v=4",
   "itemLastCommit": "2026-10-26",
@@ -89,12 +89,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds diff-scoped AI penetration testing in CI, which CedarLoom lacks, and only shares the pull request gating idea with its PR flow."
+    "reason": "It adds Strix pentest scanning to pipelines, which CedarLoom does not do, though it shares pull request gating and the setup of repository checks."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 79.96,
     "parts": [
@@ -204,14 +204,14 @@
     "github"
   ],
   "summary": {
-    "text": "Adds Strix AI penetration testing to CI pipelines so each pull request gets a diff-scoped security scan that fails the build on validated findings. Covers self-hosted CLI and managed platform setups.",
+    "text": "Explains how to add Strix security scanning to CI pipelines, either as a self-hosted CLI step that scans pull request diffs and fails builds on findings, or as a managed platform app.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "f06deba888ef4458dbf90387d8d3e3033db8feb4cbcadcf2c2d09e47d3216329",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "9ae36aca3a71f78928dac840468d507785d843b3",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "352d8da049f565b261fb0d9c90e52542358e51be",
   "instructionHash": "6e6166260268c38aa82b39dce1ced853b91656f3167e0d5e696168b82b6de0ea",
   "kind": "skill",
   "frontmatterFields": [
@@ -357,32 +357,32 @@
   "copyFrom": {
     "repository": "usestrix/strix",
     "path": "skills/ci-security-scanning-with-strix",
-    "commit": "9ae36aca3a71f78928dac840468d507785d843b3"
+    "commit": "352d8da049f565b261fb0d9c90e52542358e51be"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and intro name the triggers such as adding security scanning, SAST, DAST or a pre-merge gate."
+        "reason": "The description and the opening section state clearly that it applies when a user asks for security scanning or a pre-merge gate in CI."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives numbered setup steps for GitHub Actions, other CI systems and the managed platform."
+        "reason": "It gives a numbered setup path with a workflow file, repository secrets, base branch resolution and exit code handling."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes complete GitHub Actions workflow YAML and a bash script for other pipelines."
+        "reason": "It includes complete GitHub Actions YAML, a shell script for other CI systems and a managed platform step."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it explains budget fail-open risks, exit codes, the Docker requirement and that partial coverage can still pass."
+        "reason": "It names budget caveats, partial coverage on early wrap-up, the need for Docker and the difference between exit codes and findings."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs Docker on the runner, LLM secrets and an API token with write scope, which goes beyond a read-only check."
+        "reason": "It needs Docker on the runner, LLM secrets and, for the managed option, a token with pr-reviews write access, which goes beyond a read-only scan."
       }
     }
   }

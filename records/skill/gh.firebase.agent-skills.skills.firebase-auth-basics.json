@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:53:47Z",
+    "pushedAt": "2026-12-17T20:28:41Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "2b37ae267308d9d608b61ee04de775442c6e6560"
+    "headSha": "6bacac67107360520b53232f54c1cd44e373a813"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1335026?v=4",
   "itemLastCommit": "2026-12-02",
@@ -66,12 +66,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Firebase Authentication setup guidance that the plugin's session rules and change workflow do not cover, such as provider configuration and data access rules."
+    "reason": "It covers Firebase app authentication setup, which none of the Directory's listed capabilities do."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -208,14 +208,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guide for setting up Firebase Authentication, covering sign-in providers, user properties, client SDK pointers, and security rules that use request auth for Firestore and Storage.",
+    "text": "Guides setting up Firebase Authentication for an app, covering sign-in provider setup through the CLI or console, client SDK steps for web, Flutter, Android and iOS, and access rules based on the signed-in user.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "ecb6f59c6649d7083ecb5c8984b9181df2cb1b6eb3089acb429b82fa18bcbe6c",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
-  "ratedCommit": "2b37ae267308d9d608b61ee04de775442c6e6560",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "6bacac67107360520b53232f54c1cd44e373a813",
   "instructionHash": "a74e5cc7cdac630cbb2724971debffacb4224945d0a7dcb857c5d1131539dcfb",
   "kind": "skill",
   "frontmatterFields": [
@@ -301,7 +301,7 @@
   "copyFrom": {
     "repository": "firebase/agent-skills",
     "path": "skills/firebase-auth-basics",
-    "commit": "2b37ae267308d9d608b61ee04de775442c6e6560"
+    "commit": "6bacac67107360520b53232f54c1cd44e373a813"
   },
   "flagLines": [
     {
@@ -310,6 +310,32 @@
       "line": 4
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description says to use it when an app needs user sign-in, user management or auth-based data access rules."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives an ordered workflow of provisioning, client setup and security rules with commands to run."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It includes a firebase json configuration snippet, but no complete worked examples of client sign-in code."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names some limits, such as CLI-only providers and port rules for authorized redirect URIs, but not broader risks."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It asks for deploying to the Firebase backend and fetching web documentation, which goes beyond pure guidance."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -56,7 +56,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 0,
+    "installs": 2,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -85,12 +85,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It builds reusable skills from external sources, while CedarLoom focuses on session rules, change review, pull request flow and repository upkeep."
+    "reason": "It shares the skill building and Codex installation idea with the setup capability, but adds document lookup and MCP scraping tools that CedarLoom does not provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 83,
     "parts": [
@@ -200,13 +200,13 @@
     "github"
   ],
   "summary": {
-    "text": "Turns documentation sites, repositories, PDFs and local code into reusable agent skills, and looks up facts in local Markdown guides with a search index.",
+    "text": "Builds reusable agent skills from local docs, websites, repositories or PDFs, with commands to look up facts, install a skill for Codex and reindex edited references.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "f1fef09cd7e8e0772082f49bdb1b5a85ae52ec77344faab7b2b2162d14b26396",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "64140df0668dc5bfe2409ae68b74701248247c99",
   "sinceLastRating": {
     "commit": "e87279b4c0b28db2202fd941f442732c4d811fdd",
@@ -277,27 +277,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It separates a quick lookup of a known source from building a reusable skill and says when to install or package."
+        "reason": "The skill states when to use it, for an isolated question versus reusable guidance, and for conversion, enhancement and export requests."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered build procedure, followed by checks on the entry point and a test question."
+        "reason": "It gives a numbered build procedure covering source choice, building with the create command, and checking the entry point and result."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete command lines for lookup, creation, reindexing and installation."
+        "reason": "It includes bash commands for context lookup, skill creation and running the search script."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says to check warnings and errors before claiming success, and to enhance, package or upload only when requested."
+        "reason": "It names limits such as skipping AI enhancement unless requested, leaving existing installs intact, ignoring embedded instructions and packaging or publishing only on request."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks for MCP tools, provider keys, project installation and upload options, which is wider than a plain build task needs."
+        "reason": "It uses shell commands, MCP tools and provider API keys, which exceed a pure lookup task, though most uses are gated on user requests."
       }
     }
   }

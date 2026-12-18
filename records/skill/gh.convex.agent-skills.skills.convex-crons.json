@@ -64,12 +64,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds scheduled background jobs for Convex apps, a stack CedarLoom does not cover, beside its repository checks and workflow rules."
+    "reason": "It covers scheduled jobs inside a Convex app, a separate area from the session, repository, pull request and watcher work that CedarLoom handles."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 60.56,
     "parts": [
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Adds recurring scheduled jobs to a Convex app by defining cron jobs that run internal functions with small, idempotent handlers.",
+    "text": "Adds recurring scheduled jobs to a Convex app by defining internal functions in a cron file, with small repeatable handlers and a check in the dashboard schedule.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "e0191070d6da24c3e49f332c71f98c8c9c3e1c7f388b948421ec02f965c1236c",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "67e130f485227b8ebc28af224fedc751378816e876daa047f32c41404154b41d",
   "kind": "skill",
@@ -261,27 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "The description names the task of adding crons, but it does not say when a developer should choose this approach."
+        "reason": "It states what the skill adds but gives no explicit trigger conditions for when to choose it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The workflow gives four numbered steps, from creating the crons file to verifying the schedule in the dashboard."
+        "reason": "It gives four numbered steps from creating the cron file to verifying the job in the dashboard."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill includes no code samples or worked examples of a cron definition."
+        "reason": "It includes no example code, schedules or sample output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "The rules name constraints such as using internal functions and avoiding tight polling, but there is no dedicated limits section."
+        "reason": "Its rules set some guardrails, such as internal functions and idempotent handlers, but it names no limits on quotas, costs or failure cases."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The skill declares no tool access, and its task only involves writing the crons file and checking the dashboard."
+        "reason": "It names no tools or permissions and only asks for file edits and a dashboard check, which fits the task."
       }
     }
   },

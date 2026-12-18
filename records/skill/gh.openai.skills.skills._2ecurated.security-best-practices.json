@@ -59,13 +59,14 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "It shares the code audit and fix flow with the audit capability, but adds language-specific security reference rules."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.96,
     "parts": [
@@ -198,17 +199,16 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Gives language and framework security guidance for Python, JavaScript, TypeScript and Go, used to write secure code, flag issues or produce a security report with fixes.",
+    "text": "Gives language and framework security guidance for Python, JavaScript or TypeScript, and Go projects, used to write secure by default code, flag major issues, or produce a security report with fixes.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "77b368284e107ea73baab50221e53ca978277bc247fdce1793a1e913bebd66f1",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49f948faa9258a0c61caceaf225e179651397431",
   "instructionHash": "f3e8187b13bb870f4b791b6ae7a1ae0bf66c2256160859cd8bf4881aba6a6b7f",
   "kind": "skill",
@@ -258,27 +258,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clear triggers, limited to explicit security requests and the supported languages, and excludes general review and debugging."
+        "reason": "The skill names explicit triggers, such as a security review request, and limits itself to supported languages."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow covering language detection, loading reference files, writing code, producing a report and applying fixes."
+        "reason": "It sets out a workflow of identifying languages, loading matching reference files, and choosing a write, detect or report mode."
       },
       "examples": {
         "answer": "no",
-        "reason": "The visible text includes no worked examples of inputs or outputs."
+        "reason": "The visible text contains no worked examples of inputs or outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names overrides, the caution about TLS reporting, the supported languages and the rule to avoid breaking user code."
+        "reason": "It excludes general code review and debugging, names supported languages only, and covers project overrides and TLS caution."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It may write report files, edit code and make commits, which goes beyond a read-only review but matches its fix task."
+        "answer": "yes",
+        "reason": "It needs file reading, a report file and optional git commits, which match the tasks in its workflow."
       }
     }
   },

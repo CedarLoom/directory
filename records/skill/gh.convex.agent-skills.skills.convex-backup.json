@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 55000,
+    "installs": 56000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -64,18 +64,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Convex backup and restore testing beside the repository setup and deploy work, without overlapping any listed capability."
+    "reason": "Adds Convex backup scheduling and restore drills, which the listed capabilities do not cover, while reusing the deploy guard and preview mechanics that the owner gates."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 62.54,
+    "total": 62.56,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.3,
+        "points": 8.32,
         "max": 10
       },
       {
@@ -205,13 +205,13 @@
     "github"
   ],
   "summary": {
-    "text": "Sets up scheduled Convex database backups and runs a restore drill that restores a snapshot into a throwaway preview and checks row counts, with a gated recovery runbook for production.",
+    "text": "Sets up scheduled Convex database exports and runs a restore drill that imports a snapshot into a throwaway preview deployment and checks row counts, plus a gated recovery runbook for production.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "cc6618e956572a5e30d205a827334d577406c63755a88a4d901781f2f5c8bf5e",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "instructionHash": "979e7fd933b0b0a63e937a97fb8c99cc841383cfa5596f11f3cb7bf1ddb1205e",
   "kind": "skill",
@@ -261,27 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and rules state it covers setting up backups and running a restore drill before a real disaster."
+        "reason": "The skill states it applies when setting up backups or proving a restore works."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered workflow runs from the deployment guard through the export, schedule, restore drill and report."
+        "reason": "It gives a numbered workflow from guarding the deployment through export, scheduling, restore drill and reporting."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives exact commands for export, preview creation, import and checks but no worked example run."
+        "reason": "It gives exact export, deploy and import commands, but no worked example of a full drill run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "Rules bar restoring into production, call a zero-row restore a failure, require sensitive copies be deleted and note a paid-tier key requirement."
+        "reason": "It names limits such as restoring only into a throwaway target, treating snapshots as sensitive, and gating production restores."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs deploy keys, CI or cron access and a production import command, so the runbook reaches beyond the drill itself."
+        "reason": "It needs a paid-tier preview deploy key and production restore commands, which go beyond a drill but sit behind the deploy guard."
       }
     }
   },

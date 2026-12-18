@@ -74,12 +74,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Builds a code graph and stored project profile notes, which the CedarLoom capabilities do not cover, though it shares the goal of recording how a repository is organized."
+    "reason": "It adds a structural code map and written project profile to memory, which CedarLoom's audits and repository setup do not provide, and it shares only the repository reading they also need."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 73.03,
     "parts": [
@@ -215,13 +215,13 @@
     "github"
   ],
   "summary": {
-    "text": "Maps the codebase into project memory by building a code graph of symbols and their links, then writing a prose profile of stack, layout, conventions, workflows and architecture. Re-runnable to refresh the stored notes in place.",
+    "text": "Maps a project into memory by building a code graph of its symbols and how they connect, then writing a profile of its stack, layout, conventions and workflows. It can be re-run to refresh both in place.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "c1329a69ce0d495f1ff37b6cfc799ea6c717bccf79fb74fca78ecccaa9424132",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "e544b6e4229fa0ea68b10ede0abb4e584a77d91f",
   "instructionHash": "024dd46481edc06aeaf067d1aee417d2d38a78f246cf8fe85bfbdd15a24781be",
   "kind": "skill",
@@ -269,6 +269,32 @@
     "commit": "e544b6e4229fa0ea68b10ede0abb4e584a77d91f"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the skill states that it applies to a newly installed memory on an existing project or a project that has changed enough for the stored map to be stale."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives an ordered procedure with a code graph pass, then five profile sections each written with a stable key."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it shows the find-usages modes and a sample claim phrasing, but gives no worked end-to-end run."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it says to leave out anything not read and to avoid recording secrets, but it does not list failure cases such as unsupported languages."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it uses only the scan command, the memory save and search calls and the structural query tool, all of which match its task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T21:12:04Z",
+    "pushedAt": "2026-12-17T16:52:45Z",
     "recentCommits": "1-4",
     "latestRelease": {
       "tag": "v0.1.9",
@@ -38,7 +38,7 @@
     }
   ],
   "signals": {
-    "stars": 3200,
+    "stars": 3300,
     "starTrend": 0.01,
     "starsGained30d": 0,
     "adoption": 310,
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 520000,
+    "installs": 530000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -73,12 +73,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Supplies Postgres domain rules that the plugin's risk classes and review flow can apply to database changes, adding guidance the plugin does not provide itself."
+    "reason": "It shares the idea of rules loaded into the agent's context, but adds Postgres-specific rules for schema, queries and row-level security that CedarLoom does not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -89,7 +89,7 @@
       },
       {
         "signal": "stars",
-        "points": 8.33,
+        "points": 8.37,
         "max": 10
       },
       {
@@ -215,13 +215,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Postgres guidance from Supabase covering queries, indexes, schema design, migrations, row-level security and connections. Loaded before changing a Postgres database or diagnosing slow queries.",
+    "text": "Rules from Supabase for Postgres work such as table and column design, migrations, RLS policies, indexes, queues, vector search, dump restores and slow query diagnosis. Load it before touching any database object or query.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "5b0d809138a8225634414c7098248ef2456e29a13fab5ba8badd86240d0b58a9",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
   "instructionHash": "f469e3310655d116446c9e9c9c22253214b0a6831e1facfe02256a686b965315",
   "kind": "skill",
@@ -293,27 +293,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the text states it must be loaded before any change to tables, policies, functions, queues or data imports."
+        "reason": "It states clearly that it should load before writing or changing database work, and lists diagnosis triggers such as slow queries and locking."
       },
       "steps": {
         "answer": "partly",
-        "reason": "it points to rule files and says how to read them, but gives no step-by-step procedure for a task."
+        "reason": "It explains how to find and read rule files by category, but gives no step-by-step procedure for completing a task."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "each rule file includes incorrect and correct SQL examples with explanations."
+        "answer": "partly",
+        "reason": "The SQL examples sit in the referenced rule files, and this text itself includes none."
       },
       "limits": {
         "answer": "no",
-        "reason": "the text describes its scope but names no limits or risks of applying its rules."
+        "reason": "It says it is not just a performance guide but names no limits, version boundaries or risks of applying the rules."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it asks for no tool access and only refers to reference files it reads."
+        "reason": "It asks for no tool access beyond reading its own reference files, which fits its task."
       }
     }
   },

@@ -87,12 +87,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the repository setup capability by configuring checks and settings for a new project, but only detects tooling and writes gate commands rather than adding agent instructions, release files or labels."
+    "reason": "Like the repository setup capability, it configures checks for a project and leaves changes to the owner's approval."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 82.26,
     "parts": [
@@ -228,13 +228,13 @@
     "github"
   ],
   "summary": {
-    "text": "auto-setup detects a project's type from its manifest files and writes quality gate commands for lint, typecheck, test and format into the project's settings, asking before overwriting anything. It also reports missing tools with install commands.",
+    "text": "Detects the project type of a new codebase and sets up lint, typecheck, test and format commands plus a settings file, asking before overwriting existing settings and reporting missing tools.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "7c2701c77c2d93bd0994f4d8e77561e37c1b6f5487213656d84af885465bc696",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "489c5ed6b14264380a767b550bad2664ad864014",
   "sinceLastRating": {
     "commit": "86d5f2770bd8e1695e40888e4242841eb7cbad4f",
@@ -296,27 +296,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text lists clear triggers, namely starting work on a new project, onboarding to an unfamiliar codebase, and setting up CI integration."
+        "reason": "It lists clear triggers, such as starting work on a new project, onboarding to an unfamiliar codebase or setting up CI integration."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps for identifying the project type, configuring gates, verifying tools and creating the configuration."
+        "reason": "It gives numbered steps for identifying the project type, configuring quality gates, confirming tools and creating the configuration."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes JSON gate configurations for Node, Python, Rust and Go, plus an output template."
+        "reason": "It includes command examples for Node, Python, Rust and Go, plus a sample output layout."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It sets rules such as never overwriting settings without asking and reporting missing tools, but it does not state what the skill cannot detect."
+        "reason": "It sets rules such as never overwriting settings without asking and supporting monorepos, but it names no explicit failure cases."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs shell commands to list files and run version checks, which fits the task, though it also writes settings files and the text does not limit its scope."
+        "answer": "yes",
+        "reason": "It needs shell commands to list project files and check tool versions, plus writing one settings file, which fits its task."
       }
     }
   },

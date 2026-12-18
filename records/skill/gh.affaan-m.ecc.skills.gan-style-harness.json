@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-08-12",
@@ -78,12 +78,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the idea of a separate reviewer that checks work without the builder's reasoning, but adds a planner and a live app testing loop beside CedarLoom's build, review and fix flow."
+    "reason": "It shares the idea of a separate agent reviewing work it did not write and a build, review and fix loop, but it scores a running app against a rubric rather than a branch diff."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 87.07,
     "parts": [
@@ -219,14 +219,14 @@
     "github"
   ],
   "summary": {
-    "text": "gan-style-harness runs a multi-agent loop in which a planner writes a product spec, a generator builds features, and a strict evaluator tests the live app with Playwright until it clears a quality score. It suits autonomous app builds that cost more tokens.",
+    "text": "A skill that runs a planner, generator and evaluator agent loop to build an application autonomously, scoring a live app against a quality rubric until it reaches a pass threshold or an iteration limit.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "77ec1bd4ca2790de4ecf63b51dc39a2bcbb3afb1fc0b2bb6936cc001b5a89b51",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
   "instructionHash": "2d86f8b2b46be29650ed60c5c14de1ae0f630f4de3ba0a50ae97e45403aeaa1a",
   "kind": "skill",
   "frontmatterFields": [
@@ -342,32 +342,32 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/gan-style-harness",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states when to use the skill and separately lists cases where not to use it."
+        "reason": "The skill states plainly that it suits full application builds and frontend design, and when not to use it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It sets out the planner, generator and evaluator roles, the feedback loop and the run commands in order."
+        "reason": "It gives a planner, generator and evaluator workflow with iteration steps and a scoring method."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes command examples for the full harness, a shell script and a manual step by step run."
+        "reason": "It includes command examples for the full harness, frontend design mode, a shell script and manual runs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names cases where not to use it, a budget of 50 to 200 dollars and a cap of 15 iterations."
+        "reason": "It names tasks it should not be used for, a budget range, a pass threshold and a maximum iteration count."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks for shell, write, edit and task tools, which a full build needs but goes beyond a read-only review."
+        "reason": "It requests shell, file writing and subagent access, which is broader than a review-only task would need."
       }
     }
   },

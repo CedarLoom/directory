@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:54:08Z",
+    "pushedAt": "2026-12-18T15:28:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.5.18",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2200,
+    "installs": 2300,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -79,18 +79,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Apple sign-in, stored signing credentials and App Store uploads, which the plugin's own capabilities do not cover."
+    "reason": "It adds Apple signing and store upload steps that the plugin does not cover, while sharing its rule that the owner approves risky changes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 72.06,
+    "total": 72.12,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.06,
+        "points": 4.12,
         "max": 10
       },
       {
@@ -220,13 +220,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through Apple Developer and App Store Connect tasks with the Limrun CLI, including sign-in, saving an API key as an organization secret, and uploading iOS builds to the App Store.",
+    "text": "Guides agents through Apple Developer and App Store Connect tasks with the Limrun CLI, such as signing in, saving API keys and uploading iOS builds. It checks saved Apple credentials first and leaves resource changes and uploads to the owner's approval.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "082b3c0a58ba2f3da9bdee058d3096e338139a1e014b73e1df3c4825ec543909",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757",
   "instructionHash": "36fdec4f6eb914e2eaf7e6c67f1b9e85ad1df49456d83ef6491e75d141f3d9a9",
   "kind": "skill",
@@ -301,27 +301,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies to Apple store login and signing credentials, and not to simulator login or ordinary Limrun login."
+        "reason": "It states it is for Apple store login, signing credentials and App Store Connect resources, and not for simulator login or ordinary login."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered procedure of checking saved secrets, signing in, saving the API key, and then uploading the build."
+        "reason": "It gives a clear order of checking saved secrets, signing in, saving a key, then uploading a build."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes the exact lim commands for listing secrets, signing in, creating a key, uploading and deleting a secret."
+        "reason": "It includes concrete command examples for listing secrets, signing in, creating a key and uploading."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that sign-in alone authorizes nothing, that the Administrator role is required, that the App Store Connect record must already exist, and that revoking a key cannot be undone."
+        "reason": "It names the 15 minute session, the admin role needed for cloud signing, and that revoking a key cannot be undone."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell use with commands that can delete secrets and revoke Apple keys, which goes beyond the listing and upload tasks it describes."
+        "reason": "It needs a shell and can delete secrets and revoke keys, which the task requires but is broad for a sign-in helper."
       }
     }
   },

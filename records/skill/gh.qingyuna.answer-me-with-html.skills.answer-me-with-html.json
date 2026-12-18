@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T19:54:10Z",
+    "pushedAt": "2026-12-18T08:05:12Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.6.4",
-      "date": "2026-11-24"
+      "tag": "v0.6.5",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "954545c7b6b8fefb18890be5bc8dfe65ce8882e6"
+    "headSha": "2025df59acca9ebf3eccb3cd3ccb73b9fac6157a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/41177312?u=43b3b6d62d17d6553dfe6f3eea840b1215cdfdd2&v=4",
-  "itemLastCommit": "2026-12-15",
+  "itemLastCommit": "2026-12-18",
   "popularity": [
     {
       "signal": "stars",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 7000,
-    "starTrend": 0.02,
+    "starTrend": 0.03,
     "starsGained30d": 0,
     "adoption": 480,
     "sentiment": 0.8,
@@ -81,13 +81,14 @@
     "ste100"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It adds visual HTML answer pages, which none of the repository workflow, review, watcher or setup capabilities provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 89.81,
     "parts": [
@@ -220,18 +221,17 @@
     }
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Turns a chat answer into a one-page visual HTML explainer. The model writes a short Markdown draft and a bundled Node script builds the page, with rules for when to offer one.",
+    "text": "Turns a complex answer into a one-page HTML explainer, built by a bundled command line tool from a short draft the model writes. It can also make explainer videos and change its own settings.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "aed948987e04be487f82841c282251593040cb93c9428575a2792ba298d59cc5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "954545c7b6b8fefb18890be5bc8dfe65ce8882e6",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "2025df59acca9ebf3eccb3cd3ccb73b9fac6157a",
   "instructionHash": "58484b5a7be67ec65902b4682a361d05d859b67d0a8e1566374fbe8c4ba9b881",
   "kind": "skill",
   "frontmatterFields": [
@@ -351,32 +351,32 @@
   "copyFrom": {
     "repository": "QingYunA/answer-me-with-html",
     "path": "skills/answer-me-with-html",
-    "commit": "954545c7b6b8fefb18890be5bc8dfe65ce8882e6"
+    "commit": "2025df59acca9ebf3eccb3cd3ccb73b9fac6157a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and section 1 list clear triggers, such as flows, comparisons, diagnoses and explicit requests for a picture."
+        "reason": "The description lists clear triggers for proactive use, plus skip cases such as small talk and plain text requests."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Section 2 gives a numbered workflow from listing panels to writing the draft and running one render command."
+        "reason": "It gives a numbered workflow with panel planning, one render command and a reply step."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The visible text gives no worked example of a draft or a finished page, though the rest of the file is cut off."
+        "answer": "partly",
+        "reason": "It quotes trigger phrases in several languages, but the visible text includes no worked example of a finished page."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names skip cases, a Node 20 requirement, a fallback for sandboxes that block writes, and a ban on hand-written HTML."
+        "answer": "partly",
+        "reason": "It names skip cases, language rules and a sandbox fallback folder, but states no risks of its own."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It runs a bundled script through Bash and may offer to install Node with the user's agreement, which goes beyond rendering a page."
+        "answer": "yes",
+        "reason": "It needs only a shell call to run its bundled script and write the page file, which matches its task."
       }
     }
   },

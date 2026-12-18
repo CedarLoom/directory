@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.pegasi-ai.reins.plugin",
@@ -31,7 +31,7 @@
         "mcp",
         "openclaw-security"
       ],
-      "summary": "Reins is a Claude Code plugin that intercepts Bash, Edit, Write and MCP calls before they run, blocks destructive actions, routes high-impact ones to human approval and logs each decision to an audit trail.",
+      "summary": "Reins is a Claude Code plugin that intercepts Bash, edit, write and MCP tool calls before they run, blocks destructive actions, sends high-impact operations to human approval, and logs each decision to an audit trail.",
       "agents": [
         "claude-code",
         "copilot-cli"
@@ -45,7 +45,7 @@
       "owner": "browser-use",
       "repo": "browser-use",
       "score": 83.93,
-      "stars": 123726,
+      "stars": 123836,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -72,15 +72,15 @@
         "web-automation",
         "web-scraping"
       ],
-      "summary": "Lets an agent drive a web browser over CDP for clicks, forms, scraping, testing and screenshots, on local Chrome or hosted cloud browsers. Sets rules for tabs, captchas and login walls.",
-      "installs": 101588,
+      "summary": "Gives an agent direct control of a browser over CDP for clicking, typing, screenshots, scraping and testing, including hosted cloud browsers and helper functions. Tabs are kept apart by owner, and logins and passwords are left to the person.",
+      "installs": 101675,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds live web browser control, which none of the plugin's capabilities cover, and runs beside its worker sessions."
+      "fitReason": "Adds browser interaction through CDP, which none of the Directory's capabilities cover, while sharing only the tool-level setup and daemon handling."
     },
     {
       "id": "gh.pegasi-ai.reins._2eagents.skills.reins-purple-review",
@@ -112,7 +112,7 @@
         "mcp",
         "openclaw-security"
       ],
-      "summary": "Reviews saved ARTEX findings, Reins scans and Shirudo verifier reports against the OWASP Agentic Skills Top 10, and runs a local Reins configuration exercise.",
+      "summary": "Reviews saved ARTEX findings, Reins scans and Shirudo verifier reports together against the OWASP Agentic Skills Top 10, or runs the local Reins configuration exercise to produce a comparison report.",
       "agents": [
         "claude-code",
         "codex",
@@ -151,13 +151,13 @@
         "mcp",
         "openclaw-security"
       ],
-      "summary": "Enforces deterministic policies on each agent action, blocking or warning on risky shell, file and MCP calls and scanning configs for OWASP ASI10 issues. It also logs every decision and tracks configuration drift over time.",
+      "summary": "Reins is a skill that enforces deterministic security policies on agent actions such as shell commands, file writes and MCP calls, blocking or warning on risky ones and logging each decision to an audit trail.",
       "agents": [
         "claude-code",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the goal of blocking risky agent actions and keeping a log of them, but enforces policy through hooks instead of owner-gated refusals and a mishap log."
+      "fitReason": "It blocks risky agent actions and keeps an audit log of decisions, sharing ground with the watcher's refusals of unapproved actions and the mishap log."
     },
     {
       "id": "gh.scrapegraphai.just-scrape.skills.just-scrape",
@@ -195,7 +195,7 @@
         "web-crawler",
         "web-scraping"
       ],
-      "summary": "Lets Claude search the web, scrape pages into markdown, HTML or screenshots, extract structured JSON from a prompt, crawl site sections and monitor pages for changes through the just-scrape CLI and ScrapeGraph AI API.",
+      "summary": "Lets an agent search the web, scrape pages into markdown or other formats, extract structured JSON, crawl site sections and monitor pages for changes through the just-scrape CLI and ScrapeGraph AI API.",
       "installs": 245017,
       "agents": [
         "claude-code",
@@ -203,7 +203,7 @@
         "antigravity",
         "opencode"
       ],
-      "fitReason": "The skill adds web search, scraping and page monitoring tools that the Directory's workflow capabilities do not cover, and it needs its own CLI install and API key."
+      "fitReason": "Adds web search, scraping and page monitoring through a separate CLI, which none of the plugin's own capabilities cover."
     }
   ]
 }

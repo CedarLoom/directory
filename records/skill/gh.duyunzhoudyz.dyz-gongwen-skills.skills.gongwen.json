@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 1100,
-    "starTrend": 0.02,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 58,
     "sentiment": 0.5,
@@ -56,7 +56,7 @@
     "stepCount": 35,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 40,
+    "installs": 41,
     "testsShipped": true,
     "readMinutes": 432,
     "toolClasses": 0
@@ -90,12 +90,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Chinese government writing routes and document type guidance, which the plugin's risk classes and session modes do not cover."
+    "reason": "It adds a routing and intake layer that hands drafting and editing to specialist skills, which none of CedarLoom's capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 62.26,
     "parts": [
@@ -231,13 +231,13 @@
     "github"
   ],
   "summary": {
-    "text": "Entry point for Chinese government document writing that takes vague requests, judges the unit, role, document type and direction, plans a route to the right specialist skill and sets up a short profile, but drafts nothing.",
+    "text": "Entry point for Chinese government document writing that identifies the unit, writer role and document type, routes each task to a specialist skill, and sets up a short unit profile and writing calendar.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "419cd925e2553fd85763989798a66ed511f6becc251c399c7c0daa95418522fa",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "9e7ff93b467ac7fc54a3baa981457c593cf27458",
   "sinceLastRating": {
     "commit": "635ea7215f192476ae871bb5bf90962d460c391e",
@@ -350,27 +350,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly that it applies to unclear requests, first use, capability questions and tasks that need several skills."
+        "reason": "The skill lists clear cases in a table, such as unclear requests, first use and questions about document types."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered entry flow with checks, identification of four dimensions and a routing table."
+        "reason": "It gives a numbered opening check and a step-by-step workflow for identifying the four dimensions and routing."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It gives sample user phrases and a routing table, but no worked example of a finished route or handoff card."
+        "answer": "yes",
+        "reason": "It gives sample user phrases and routing cases in a table."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, saying it drafts and edits nothing, hands off drafting to other skills and states its red lines."
+        "reason": "It states what it does not do, lists the hand-off targets and names six red lines it must follow."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It may run a local Python secret check and read profile files, which suits its screening task but goes beyond a plain router."
+        "answer": "yes",
+        "reason": "It asks for little access, with only an optional local script that checks for classified markings on files."
       }
     }
   },

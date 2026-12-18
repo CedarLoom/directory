@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 1400,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 91,
     "sentiment": 0.75,
@@ -86,13 +86,14 @@
     "token-optimization"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "It shares the bloat review of code and docs with the maintenance pass capability, but adds a ranked report that covers code and prose together in one read-only pass."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74.24,
     "parts": [
@@ -228,13 +229,13 @@
     "github"
   ],
   "summary": {
-    "text": "Read-only one-shot audit of a file, diff or repo that ranks over-engineered code and bloated comments or docs by how much each cut would save.",
+    "text": "One-shot, read-only audit of a file, diff or repo that ranks over-engineered code and bloated prose findings, biggest saving first, without changing anything.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "5175c5a2ca8f5a372a4edaf71b0a982ae59507f4e8c87a95b85a75d66ab6b4a6",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "904811c85e1a34b466af3daf7dc97e536fbb41b1",
   "instructionHash": "1802e4adb2a06e8aa7f3aba44a9fbbbeec8c9266e0798cd5ae703deb8ec7eb69",
   "kind": "skill",
@@ -276,32 +277,6 @@
     "commit": "904811c85e1a34b466af3daf7dc97e536fbb41b1"
   },
   "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The skill names the trigger phrases and the kinds of request that call for it."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It sets out scope rules, what to flag on each axis, what to skip and the output format."
-      },
-      "examples": {
-        "answer": "partly",
-        "reason": "It shows an output line template and a summary template but no worked example of a finding."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It is read-only, lists what not to flag and asks for uncertain findings to be marked."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "Reading the diff, files and tree is all the task needs, and the skill forbids edits and writes."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:20:47Z",
+    "pushedAt": "2026-12-18T12:38:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.10.6",
       "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "c5dc2102ca98d3e244d8b0e1ec12cfc5853571c2"
+    "headSha": "de4f1c1d7c726d721026dc7bbdd189a8e2d4fa2f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/369397582?v=4",
   "itemLastCommit": "2026-12-16",
@@ -57,7 +57,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5100,
+    "installs": 5200,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -85,18 +85,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Retrieves graph context to answer codebase questions, which sits beside CedarLoom's rules and workflow capabilities rather than repeating them."
+    "reason": "It adds codebase question answering over a separate knowledge graph, which CedarLoom does not offer, and shares no review or merge workflow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 88.17,
+    "total": 88.19,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.17,
+        "points": 5.19,
         "max": 10
       },
       {
@@ -200,14 +200,14 @@
     "github"
   ],
   "summary": {
-    "text": "Answers questions about a codebase by running a ranked, token-bounded search over a knowledge graph and quoting short source snippets, and tells the user to rebuild the graph when it is stale or missing.",
+    "text": "Answers questions about a codebase by searching its knowledge graph and returning ranked source snippets and relationships within a token limit. It asks the user to run the graph builder when no graph exists.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "e354176292096d233cd39400f2035f6a0d7d3fe6460f70055d461735a0f3d4d9",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c5dc2102ca98d3e244d8b0e1ec12cfc5853571c2",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "de4f1c1d7c726d721026dc7bbdd189a8e2d4fa2f",
   "sinceLastRating": {
     "commit": "8a7c81be75d4a25b39c5c403f8de51a62f77c9a2",
     "files": [
@@ -363,32 +363,32 @@
   "copyFrom": {
     "repository": "KnowifyLab/Understand-Anything",
     "path": "understand-anything-plugin/skills/understand-chat",
-    "commit": "c5dc2102ca98d3e244d8b0e1ec12cfc5853571c2"
+    "commit": "de4f1c1d7c726d721026dc7bbdd189a8e2d4fa2f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and opening line state that it is for asking questions about a codebase through a knowledge graph."
+        "reason": "The description and opening line say it applies when asking questions about a codebase."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill gives numbered instructions from resolving roots through querying, reading freshness warnings and answering."
+        "reason": "It gives a numbered procedure covering root setup, retrieval, freshness checks and answering."
       },
       "examples": {
         "answer": "no",
-        "reason": "the skill gives no sample questions or sample outputs to follow."
+        "reason": "It contains no worked examples of questions or outputs."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it covers missing graphs, freshness warnings, a 45 line snippet cap and the case where no components match."
+        "answer": "partly",
+        "reason": "It notes freshness warnings, a 45 line snippet cap and missing graph errors, but has no dedicated limits section."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs shell and file reads for the query, but it also runs package installs and builds that the query alone does not need."
+        "reason": "It runs shell and Node commands and may install packages with pnpm, which goes beyond simple reading for a query."
       }
     }
   }

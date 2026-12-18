@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T05:22:15Z",
+    "pushedAt": "2026-12-18T14:27:23Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "headSha": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/7244317?u=ca99a5717dd0ce83ad6e9f39a00489f84e501fbe&v=4",
   "itemLastCommit": "2026-11-23",
@@ -34,10 +34,10 @@
     }
   ],
   "signals": {
-    "stars": 8000,
-    "starTrend": 0.37,
+    "stars": 8300,
+    "starTrend": 0.43,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": false,
     "nameValid": true,
@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 22000,
+    "installs": 23000,
     "testsShipped": false,
     "readMinutes": 1,
     "toolClasses": 0
@@ -76,23 +76,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a debugging discipline for repeated failed fixes beside the build, review and fix flow, sharing only its focus on fix retries."
+    "reason": "It adds a debugging method for repeated gate failures, which CedarLoom's risk classes and build, review and fix flow do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 75.76,
+    "total": 75.88,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.09,
+        "points": 7.15,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.67,
+        "points": 9.73,
         "max": 10
       },
       {
@@ -218,14 +218,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides an agent to stop when two or more fixes sharing one premise fail the same gate. It has the agent write the premise down and test it directly, then change what causes the failures instead of patching around them.",
+    "text": "Guides an agent to write down the one premise shared by repeated failed fixes and test it before writing another fix. It stresses a test whose result would differ if the premise were false, and changing the cause instead of adding cleanup.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "20c9f2f83e5b63dfb4db3a66577d58c0cf0dac8c1b66a064060ed767b9576225",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "51534cf6ba81c69ebb734fb66478adc4409b9a31",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "9e96163f882f3d9450a116ad7567c189a986ac3a",
   "instructionHash": "0641124c5f4970ae147e5b1563abaca282b47f3056d0431248890db131eaceea",
   "kind": "skill",
   "frontmatterFields": [
@@ -264,32 +264,32 @@
   "copyFrom": {
     "repository": "backnotprop/pstack",
     "path": "skills/principle-attack-the-premise",
-    "commit": "51534cf6ba81c69ebb734fb66478adc4409b9a31"
+    "commit": "9e96163f882f3d9450a116ad7567c189a986ac3a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states it applies when two or more fixes sharing a premise have failed the same gate."
+        "reason": "The description says to apply it when two or more fixes sharing one premise have failed the same gate."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The body gives a clear sequence of steps, from writing the premise down through testing it to changing what produces the failures."
+        "reason": "The body gives an ordered procedure; write the premise, test it with a distinct observation, then look for what the failures share."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill contains no worked examples or sample applications."
+        "reason": "The skill contains no worked example or sample case of a premise being tested."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It sets a rule not to start the next fix before testing the premise, but names no risks or limits of its own."
+        "reason": "It says not to start the next fix before testing, but it names no cases where the premise method does not apply."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks for no tools beyond its reasoning task and is limited to model invocation control."
+        "reason": "The skill requests no tools or permissions and needs only the agent's ordinary reasoning and checks."
       }
     }
   },

@@ -35,7 +35,7 @@
     }
   ],
   "signals": {
-    "stars": 1500,
+    "stars": 1600,
     "starTrend": 0,
     "starsGained30d": 0,
     "adoption": 190,
@@ -53,7 +53,7 @@
     "stepCount": 8,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 150,
+    "installs": 180,
     "testsShipped": false,
     "readMinutes": 5,
     "toolClasses": 0
@@ -78,23 +78,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds sponsor research through the TubeLab MCP, which none of this plugin's repository rules, reviews or maintenance tasks cover."
+    "reason": "It adds YouTube sponsor research, which none of the listed capabilities cover, and it relies on the separate TubeLab service rather than the plugin's own workflow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 77.75,
+    "total": 78.08,
     "parts": [
       {
         "signal": "installs",
-        "points": 0.53,
+        "points": 0.77,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 7.22,
+        "points": 7.31,
         "max": 10
       },
       {
@@ -193,13 +193,13 @@
     "github"
   ],
   "summary": {
-    "text": "Finds brands that already pay YouTube channels near a creator's size, with proof from sampled channels and a pitch tied to one of the creator's videos. Also lists affiliate programs and rules out brands that clash with the creator's product or content.",
+    "text": "Finds brands that already pay YouTube channels of a similar size and niche, ranks them by fit and proof, and drafts a pitch and asking band for each. Requires the TubeLab MCP.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "c411d192ed3c6b784b8b26c79a3df5be8c74a29c8d40251b01d93bcf872d461d",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "9573e36cdaa06bb0cf9c2a53aa473d214f992c8f",
   "instructionHash": "2cf51fd8b87316c80ad3d37f3ee1244f4937ff0d2a7c99352856ab870b175867",
   "kind": "skill",
@@ -242,5 +242,31 @@
     "path": "skills/sponsor-prospecting",
     "commit": "9573e36cdaa06bb0cf9c2a53aa473d214f992c8f"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it states that it applies when a user wants sponsors for a channel or niche and names the TubeLab requirement."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives an eight-step procedure covering scope, search, ranking, proof checks and the asking band."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "the output template shows the layout with placeholders, but it gives no filled-in example."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it warns that counts are minimums, lists common pitfalls and says what to do without TubeLab."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it needs only the TubeLab MCP for the searches and reads that the task requires."
+      }
+    }
+  }
 }

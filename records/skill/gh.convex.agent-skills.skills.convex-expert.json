@@ -63,14 +63,14 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "it shares the single-purpose guidance on writing and verifying code, with no build, review, or repository-watching flow of its own."
+    "reason": "It adds Convex-specific coding rules and deploy checks beside the general working rules, review flow and audit passes that CedarLoom already provides."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 73.06,
     "parts": [
@@ -180,13 +180,13 @@
     "github"
   ],
   "summary": {
-    "text": "Convex backend specialist skill that guides writing and checking code in a convex directory, covering function syntax, validators, indexes, schema changes, resource limits and deployment checks.",
+    "text": "A skill for Convex backend code in a convex directory. It covers function syntax, validators, indexes, schema changes, limits and components, and requires a compile and deploy check before backend work is done.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "4d1a4c5cafd64f18632b0a7d50fcb821abfbce0f5cbb2f08a19579f98c5dc3b7",
-    "generatedAt": "2026-12-17T09:57:54.979Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
   "sinceLastRating": {
     "commit": "6ef621d63f099891628bb3ccb75403eddff69b20",
@@ -247,27 +247,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-17T09:57:54.979Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and workflow state clearly that it applies to any code inside a convex directory."
+        "reason": "It says to use it before any change inside a convex directory and lists the kinds of code it covers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The workflow lists ordered steps from reading the schema through a verify round."
+        "reason": "It gives a numbered workflow, from reading the schema to confirming a clean push."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text gives rules and syntax snippets but no worked examples of complete tasks."
+        "reason": "It contains no code samples or sample inputs, only rules and short syntax notes."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names rules such as no unbounded collects and a 5 day expiry for temporary deployments, but it does not state its own boundaries."
+        "reason": "It names some constraints, such as local deployments staying on one machine and cloud projects expiring after 5 days, but not its full scope."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks to run npx tsc, npx convex dev and a login command, which is reasonable for verification but broader than pure editing needs."
+        "reason": "It runs type checks and Convex deploy commands and may run login, which goes beyond editing files, though the cloud step needs owner consent."
       }
     }
   }

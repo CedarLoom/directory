@@ -97,7 +97,7 @@
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74.37,
     "parts": [
@@ -207,13 +207,13 @@
     "github"
   ],
   "summary": {
-    "text": "Keeps the goal, progress and findings of multi-step agent work in Markdown planning files on disk so the work can resume after a context reset or handoff. Lifecycle hooks add selected planning context to sessions.",
+    "text": "Keeps plan, findings and progress notes as plain text files on disk so multi-step agent work can resume after a context reset or handoff. Session hooks inject selected planning context, and an optional tool reads local session records on request.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "94e4b679a9fcf2eba3f552d87a29551b331673445cc237c11a89278e90418879",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "5ccd672eb06a2cfd339b477bbf65803029127c42",
   "sinceLastRating": {
     "commit": "e19a7a10a201e7affea7ff00c1a6bfb21a2444e5",
@@ -783,15 +783,15 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly that it is for research or work needing five or more tool calls."
+        "reason": "The description states it is for research or work needing 5 plus tool calls."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps for resolving a plan, initializing it, filling the template and validating it."
+        "reason": "It gives numbered steps for resolving, initializing, reading and validating a plan."
       },
       "examples": {
         "answer": "yes",
@@ -799,11 +799,11 @@
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as no network upload path, untrusted research handling and that plan files never authorize commands."
+        "reason": "A dedicated section sets out treatment of untrusted content, consent for session records and the lack of any network upload path."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It requests Bash and file tools, which its scripts and hooks need, though Bash is a broad grant."
+        "reason": "Bash, Write and Edit are broad, though they match the file and script work the task needs."
       }
     }
   }

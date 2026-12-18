@@ -73,12 +73,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a narrow version bump step for plugin manifest files, which none of the release, watcher or setup capabilities cover, and leaves commits to the owner."
+    "reason": "It adds a per-plugin version bump step that none of the listed capabilities covers, while its ask-the-owner flow resembles the session question mode."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 70.42,
     "parts": [
@@ -214,13 +214,13 @@
     "github"
   ],
   "summary": {
-    "text": "Bumps the version numbers of individual plugins in the Claude Code Handbook monorepo, by major, minor or patch, after listing current versions. Git commits and changelog edits stay with the user.",
+    "text": "Bumps the version of one, several or all plugins in the monorepo by running a script, after asking the owner which plugins and whether the bump is major, minor or patch, then reports old and new versions.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "eb66e1a3593e75f372201d0a296ef77d875988d9dd32383ece6029465aa060f5",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a680d8fee4b815aecc2582fb854a3212fcffc977",
   "instructionHash": "1178ba3774953824da7003a8cc1ea22e9f5d63df98a1aa59fdc3e05a8aaf45e4",
   "kind": "skill",
@@ -330,27 +330,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists the phrases that trigger it, such as bump version, increment version and major, minor or patch changes."
+        "reason": "it lists the phrases that should trigger the skill and the kinds of requests it covers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives four ordered steps covering listing versions, asking which plugins and bump type, running the bump script and reporting results."
+        "reason": "it gives four numbered steps from listing current versions to reporting results."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes three worked examples covering a single plugin, several plugins and all plugins."
+        "reason": "three worked examples show a single plugin, several plugins and all plugins being bumped."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It states that the script creates no git commits and that changelog updates are manual."
+        "answer": "partly",
+        "reason": "it notes that no git commits are created and changelogs stay manual, but says little about error handling or failed runs."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only to run its own bump and validation scripts, which matches the task."
+        "reason": "it only runs its own bundled Python scripts and asks for nothing beyond its task."
       }
     }
   },

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:55:26Z",
+    "pushedAt": "2026-12-18T17:17:26Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.3",
       "date": "2026-10-01"
     },
     "archived": false,
-    "headSha": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "headSha": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/124439313?u=9a9e442dbb6a4a4b9ce24c7548bf9071fef54651&v=4",
   "itemLastCommit": "2026-09-27",
@@ -57,7 +57,7 @@
     "stepCount": 18,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 8200,
+    "installs": 8300,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -79,18 +79,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds eval definitions, graders and reliability metrics that the plugin's build, review and fix flow does not provide."
+    "reason": "It adds grading and reliability metrics that the plugin does not cover, though its graders could check the changes the plugin reviews."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.79,
+        "points": 5.81,
         "max": 10
       },
       {
@@ -220,14 +220,14 @@
     "github"
   ],
   "summary": {
-    "text": "Eval-driven development framework that defines capability and regression evals before coding, grades them with code, model, rule or human graders, and tracks pass at k reliability. Local utilities are included, with candidate execution disabled.",
+    "text": "Sets up eval-driven development for agent tasks, with capability and regression checks defined before coding, graders for code, models, rules or humans, and pass rates over repeated attempts.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "e0e5b08b1ab694f6bca444a59ad1a991f378f216825fe1d0f9da1763059aa46b",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "212717e508c9a0f30032cda16d192cc5c3fa976b",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
   "instructionHash": "d2d0b697aa11080a478a1da66188007c489e3306c0dfd87ff46930102ceae067",
   "kind": "skill",
   "frontmatterFields": [
@@ -303,32 +303,32 @@
   "copyFrom": {
     "repository": "affaan-m/ecc",
     "path": "skills/eval-harness",
-    "commit": "212717e508c9a0f30032cda16d192cc5c3fa976b"
+    "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and activation list name clear triggers such as defining pass or fail criteria and building regression suites."
+        "reason": "The description and activation list name defining pass or fail criteria, measuring reliability and building regression suites."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered define, implement, evaluate and report procedure with commands and report templates."
+        "reason": "It gives a define, implement, evaluate and report workflow with commands and templates for each stage."
       },
       "examples": {
         "answer": "yes",
         "reason": "It includes a worked authentication example and sample eval definitions and reports."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names limits such as disabled candidate execution, fail-closed fixtures, and a need for human review of security checks."
+        "answer": "partly",
+        "reason": "It notes that candidate execution is refused and replay fails closed, but it does not discuss grader error, cost or flaky results."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Bash and Write are broad for a skill that mainly defines and reports evals, though running eval commands needs some shell access."
+        "reason": "Bash and Write suit running and recording evals, but Bash and Edit reach further than reading and grading require."
       }
     }
   },

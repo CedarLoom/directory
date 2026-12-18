@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Lark approval actions beside the GitHub pull request and issue flows, and does not overlap with CedarLoom's repository or review capabilities."
+    "reason": "Adds Lark approval handling, which none of the plugin's code review, repository, release or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 88.5,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Handles Lark approval workflows, letting an agent list and act on approval tasks, look up instance details, search approval definitions and start native approval instances. It does not create approval definitions or submit third-party approvals.",
+    "text": "Lets an agent look up, approve, reject, transfer, withdraw and start Lark approval tasks, instances and definitions, keeping them separate from ordinary Lark tasks. It also guides retries after failed write actions.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "8e6260459241684170462e78232d231205b355b84dcda05852d065eacc72d626",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "bbd11ae8f4bffd621f85cb0aaafb9ce0b75d0f7503875a96ddb43b11c53c8c9d",
   "kind": "skill",
@@ -301,6 +301,32 @@
     "commit": "ed1250820a5838b150a94488a8ecde50a0bdf009"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the text names the approval, to-do and instance requests that should route to this skill and the cases that belong to the task skill."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives a clear order of lookup, detail and action commands plus a short procedure for handling write failures."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "it includes several command lines showing search, create, query and approve calls."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names out-of-scope tasks such as creating definitions and third-party approvals, and limits retries to one attempt."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it needs only the Lark command line tool and user-level approval actions, which match its approval task."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:23:59Z",
+    "pushedAt": "2026-12-18T14:01:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.3.2",
       "date": "2026-10-29"
     },
     "archived": false,
-    "headSha": "61703f8f71d668e40369940cc95e0d758d02e67b"
+    "headSha": "349eb107553f051004ac8fb48323ba4e0e804193"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/28293365?u=0d66fa0a2c0a4ec5201818081308c14a43b72fe5&v=4",
   "itemLastCommit": "2026-10-06",
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Shares the session-handoff idea with the context-rules capability but adds a standalone document for another agent rather than rules loaded at session start."
+    "reason": "It adds a handoff document for passing a session to another agent, which none of the listed capabilities provide."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 76,
     "parts": [
@@ -211,13 +211,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Compacts the current conversation into a handoff document saved to the OS temporary directory, for a fresh agent to continue the work. It lists suggested skills, references existing artifacts instead of repeating them, and redacts sensitive data.",
+    "text": "Compacts the current conversation into a handoff document saved to the temporary directory, so a fresh agent can continue the work. It suggests skills for the next agent, references existing artifacts instead of copying them, and redacts sensitive details such as keys and passwords.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "70c8242322bfea4bbe540cba50be712c2b1c07a53086e4ca8a59e8b08c3595b0",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "49dd158d1076134a641b33efb035946536778336",
   "instructionHash": "b30df67d82dfcd659bde0fbf28cbc81b29ff33742bccd741934d5bef872b707b",
   "kind": "skill",
@@ -263,27 +263,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
-        "answer": "yes",
-        "reason": "The description says it compacts the conversation for another agent to pick up, and the argument hint asks what the next session is for."
+        "answer": "partly",
+        "reason": "The description says it hands work to another agent, but it gives no explicit trigger conditions beyond the argument prompt."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It lists what the document must contain and where to save it, but gives no numbered procedure."
+        "reason": "It gives instructions on where to save the file and what to include, but no numbered procedure."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text includes no example handoff document or sample output."
+        "reason": "The skill includes no example handoff document or sample output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It bans duplicating existing artifacts and requires redaction, but it names no clear limits on scope or length."
+        "reason": "It names redaction and avoiding duplicated artifacts, but states no limits of its own."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks only for writing a file and naming skills, with no extra tool access requested."
+        "reason": "It only writes a file to the temporary directory and asks for no tools beyond what that task needs."
       }
     }
   },

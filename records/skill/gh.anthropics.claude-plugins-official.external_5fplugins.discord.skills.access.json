@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:35:16Z",
+    "pushedAt": "2026-12-18T06:00:16Z",
     "recentCommits": "5+",
     "archived": false,
     "headSha": "03ee161f621d745fa84a4b88e935cebdbf446fd3"
@@ -38,7 +38,7 @@
     "stars": 50000,
     "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 5300,
+    "adoption": 5400,
     "sentiment": 0.55,
     "release": false,
     "nameValid": true,
@@ -67,12 +67,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the access control and pairing management that CedarLoom leaves to the owner's own steps, but adds Discord-specific allowlist and group policy editing."
+    "reason": "It shares the rule that access changes must come from the owner's own terminal steps, as the capability that refuses actions outside the owner's own steps does."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 78.64,
     "parts": [
@@ -209,13 +209,13 @@
     "github"
   ],
   "summary": {
-    "text": "Access is a Discord channel skill that manages pairing approvals, allowlists, group settings and delivery options by editing a local access file, and refuses changes that arrive through channel messages rather than the user's own terminal.",
+    "text": "Manages Discord channel access by approving pairing codes, editing allowlists and setting DM and group policy. It edits a local JSON state file and refuses requests that arrive through channel messages.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "2e98138a90c13e1399f2cb39af669e0e8220ad513dfc8e7f85f925c32a8b70c8",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "03ee161f621d745fa84a4b88e935cebdbf446fd3",
   "instructionHash": "cfd55014bf5cb72e8448626c18c4f4f310031b28963607b286096bf63abeddf8",
   "kind": "skill",
@@ -286,27 +286,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body state clearly that it applies when the user asks to pair, approve, check allowed senders or change Discord channel policy."
+        "reason": "The description and body name clear triggers, such as pairing someone, checking who is allowed and changing policy."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Each subcommand has a numbered procedure for reading, editing and writing the access file."
+        "reason": "Each subcommand has numbered steps for reading, editing and writing the access file."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows the state file shape and command forms but gives no worked example of a full session."
+        "reason": "It shows the state file shape and argument forms but no worked example run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits, refusing requests from channel notifications and requiring a pairing code rather than auto-picking one."
+        "reason": "It refuses requests from channel messages, requires the pairing code and handles a missing file."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It asks only for Read, Write and two narrow Bash directory commands, which match editing a local JSON file."
+        "answer": "partly",
+        "reason": "Read and Write fit the edits and mkdir fits the sign-off folder, but the ls permission looks unused."
       }
     }
   },

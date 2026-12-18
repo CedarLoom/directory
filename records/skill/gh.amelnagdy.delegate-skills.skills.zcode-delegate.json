@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -52,7 +52,7 @@
     "stepCount": 10,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 3600,
+    "installs": 3700,
     "testsShipped": false,
     "readMinutes": 58,
     "toolClasses": 0
@@ -82,18 +82,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Like the one-worker-per-issue capability, it hands implementation to a separate worker, but it leaves review and commits to the orchestrating agent rather than a fresh subagent."
+    "reason": "It shares the plugin's build, review and land flow and its fresh-subagent diff review, but hands the coding itself to an external tool."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 69.79,
+    "total": 69.82,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.71,
+        "points": 4.74,
         "max": 10
       },
       {
@@ -223,13 +223,13 @@
     "github"
   ],
   "summary": {
-    "text": "Delegates a bounded coding task to the ZCode command line agent as a background implementer, then has the orchestrating agent review the diff and make the commit itself. It covers writing the brief, dispatch, waiting and a review checklist.",
+    "text": "Delegates a bounded coding task to the ZCode command line tool as a background implementer, then has the orchestrating agent review the diff and make the commit itself.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "4056f8c607df63a800e5ef1496e329894024bcdd095241b9ae14df51cf9d3a84",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "1458bc4f2a6fb7229044c7c46279a91744a26b7641ca8eb5a9f786993b38953a",
   "kind": "skill",
@@ -331,32 +331,6 @@
       "line": 986
     }
   ],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The SKILL file lists trigger phrasings such as have ZCode do this and names when not to use it."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It gives a five-step loop covering the brief, dispatch, waiting, review and landing, with commands."
-      },
-      "examples": {
-        "answer": "partly",
-        "reason": "It shows command-line flags and a provider configuration block but no worked end-to-end task."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It names when not to use the skill, the authentication requirements, and the autonomy modes that cannot be enforced."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only shell commands and file reads, and the relay offers a read-only option and a tool denylist."
-      }
-    }
-  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

@@ -38,7 +38,7 @@
   ],
   "signals": {
     "stars": 12,
-    "starTrend": 0.15,
+    "starTrend": 0.14,
     "starsGained30d": 0,
     "adoption": 20,
     "sentiment": 0.5,
@@ -66,14 +66,14 @@
   ],
   "tags": [],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds Box platform tool routing and reference guides, which none of the CedarLoom capabilities provide."
+    "reason": "It adds Box-specific tool routing and error diagnosis that none of the listed capabilities cover, though its least-privilege access habit and its rule against silent REST fallback resemble the owner-confirmation rules."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 63.1,
     "parts": [
@@ -210,13 +210,13 @@
     "github"
   ],
   "summary": {
-    "text": "Foundation skill that routes Box requests to the right tool among MCP, CLI and REST, and to the right domain reference. It also helps set up access and diagnose common Box errors.",
+    "text": "Foundation skill for working with the Box platform through MCP, CLI or REST tools. It picks the right tool and domain reference for each request, sets up auth and tooling, and helps diagnose 401, 403, 404, 409 and 429 errors.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "7f3c246beaa2317717b45308072ead3b7a60ba4c6dbf30c94cecf6c38433a477",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "84320fd8984b95cab430335cd341d8314c14bbcb",
   "instructionHash": "f8fee683780bc1f64eaa5cf2f09a8b950809ba58b53ed45cd9f6d5a32de6a086",
   "kind": "skill",
@@ -266,27 +266,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description clearly says to use it for any Box mention, CLI requests, setup questions and listed error codes."
+        "reason": "The description names the Box mentions and request types that should trigger the skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a procedure with an availability check, then tool selection and domain routing, then error diagnosis."
+        "reason": "It gives tool selection and domain routing tables plus availability-check procedures to follow in order."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows a few sample commands and selection tables, but includes few complete worked examples."
+        "reason": "It shows a few CLI commands such as the availability check, but the visible text has no full worked examples."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It sets rules such as no silent REST fallback and least privilege, but does not list its own limits in full."
+        "answer": "yes",
+        "reason": "It requires explicit user confirmation before REST fallback and asks for least-privilege access to folders and files."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It defaults to least privilege and requires explicit user confirmation before using direct REST access."
+        "answer": "partly",
+        "reason": "It uses MCP, CLI and optional direct REST, with REST allowed only after explicit confirmation and limited to the folders the task needs."
       }
     }
   },

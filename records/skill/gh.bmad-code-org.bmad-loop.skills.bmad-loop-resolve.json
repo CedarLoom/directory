@@ -55,7 +55,7 @@
     "stepCount": 7,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 3400,
+    "installs": 3700,
     "testsShipped": false,
     "readMinutes": 18,
     "toolClasses": 0
@@ -63,20 +63,20 @@
   "flags": [],
   "tags": [],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Shares the escalation handling and the owner question flow with the watcher and mode switching, but adds a manual, interactive resolution step for a paused run."
+    "reason": "It adds spec-ambiguity resolution for bmad-loop runs, which CedarLoom does not cover, and shares the owner-question style of interaction used when a session asks the owner questions."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 72.81,
+    "total": 72.92,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.63,
+        "points": 4.74,
         "max": 10
       },
       {
@@ -177,17 +177,16 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Interactive workflow for a bmad-loop run paused on a critical escalation. The session and the human settle the ambiguity in the frozen spec and copy the correction to the tree the re-drive reads, so the story can be re-driven.",
+    "text": "Interactive workflow for a person and an agent to resolve a critical escalation that paused a bmad-loop run, correcting the frozen spec so the story can be re-driven.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "4eb6311645b451d33734ac19faf3a9154e2c7190b64473d4997ff38d6fe9cfba",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "1bb0c431bc7ce9d629a757ec05f52d44dc3cb29c",
   "instructionHash": "2f91a6a538bf334b974c637264b82d9a6f8f9c823f506b2d009c999f241f4200",
   "kind": "skill",
@@ -242,27 +241,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it is invoked as a slash command with a story key after a CRITICAL escalation, and says when a human must be present."
+        "reason": "It states it is invoked as a command after a run pauses on a critical escalation, with a human present."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered procedure, starting with reading the context file, then disambiguating the spec and updating it where the re-drive will read it."
+        "reason": "It gives an ordered procedure, starting with reading the context file, then disambiguating with the human and editing the spec."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes sample context and stories-block JSON, but the visible text has no worked example of a resolution dialogue."
+        "reason": "It shows a context file schema and a stories block, but gives no worked resolution example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, including that it does not implement or commit code and that edits to a spec outside the re-drive tree are lost."
+        "reason": "It names where corrections must land, the worktree and worker cases, and that the session does not implement or commit."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It edits spec files and reads context while forbidding code changes and commits, but the tool permissions are not visible in the shown text."
+        "answer": "yes",
+        "reason": "It reads context and edits the spec file, and states it does not implement or commit, which fits the task."
       }
     }
   }

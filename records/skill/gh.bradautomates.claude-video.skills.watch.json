@@ -72,12 +72,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds video watching and transcription, a capability none of the listed items cover, though it shares the plugin's setup questions and config files."
+    "reason": "It adds video viewing, which none of the listed capabilities cover, so it sits beside the work rules and watcher rather than duplicating them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.69,
     "parts": [
@@ -213,13 +213,13 @@
     "github"
   ],
   "summary": {
-    "text": "Lets the agent watch a video from a URL or local file by downloading it, extracting timestamped frames and transcribing speech, or by sending it to Google's Gemini model, which answers questions about the content.",
+    "text": "Lets the agent answer questions about a video from a URL or local file by downloading it, extracting frames and reading its transcript, or by having Google's Gemini model watch the whole video.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "c358adc77b761e586ec3d5ee8fc539dd4761f8bd9c894a3ca419c544ed4df222",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "03ceb42f7fa2c4439aca01752118044baabffb8f",
   "instructionHash": "5504b94548f90714aa950f8cb2fc913cb53b908a16472a9a3bd10a2e2cc112e4",
   "kind": "skill",
@@ -527,27 +527,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening section state that the skill serves questions about a video's content and explain which engine applies."
+        "reason": "The skill states it applies when a user asks questions about a video given as a URL or local path."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered setup flow, an engine choice, then the script command and how to answer from frames or transcript."
+        "reason": "It gives a setup sequence, a script command and instructions for relaying the answer."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows command templates with placeholders but no sample question and answer in the visible part."
+        "reason": "It shows command templates with placeholders but no worked example of a question and its answer."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that transcript-only evidence cannot establish visual facts and says what leaves the machine when Gemini is used."
+        "reason": "It notes that transcript-only evidence cannot establish visual facts, describes uploads to Google, and states WhisperX disk, RAM and platform requirements."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Bash is broad, though the work is running bundled scripts and editing a config file, so Read and AskUserQuestion fit the task."
+        "reason": "It asks for Bash, Read and a question tool, which fit running scripts, but Bash also installs packages and writes keys to a config file."
       }
     }
   },

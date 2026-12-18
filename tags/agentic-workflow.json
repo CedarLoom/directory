@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "items": [
     {
       "id": "gh.conorluddy.xclaude-plugin._.xclaude-plugin",
@@ -36,12 +36,12 @@
         "xcode",
         "xcodebuild"
       ],
-      "summary": "xClaude Plugin is a deprecated Claude Code plugin that groups iOS build, simulator, UI automation and testing tools into eight modular MCP servers, so users can enable only the ones they need. The author no longer maintains it.",
+      "summary": "Claude Code plugin that groups iOS development tools for Xcode, the iOS Simulator and IDB into eight small MCP servers, so users can enable only the ones a task needs. The author says it is no longer maintained.",
       "agents": [
         "claude-code",
         "copilot-cli"
       ],
-      "fitReason": "It shares the Claude Code plugin format with CedarLoom but adds iOS build, simulator and UI tooling that CedarLoom does not cover."
+      "fitReason": "It adds Xcode build, simulator and UI automation tools that CedarLoom does not provide, and its build step only loosely overlaps CedarLoom's build flow."
     },
     {
       "id": "gh.pickleboxer.pstack.skills.figure-it-out",
@@ -49,10 +49,10 @@
       "name": "figure-it-out",
       "owner": "pickleboxer",
       "repo": "pstack",
-      "score": 61.44,
-      "stars": 57,
+      "score": 61.56,
+      "stars": 62,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
       "pushedAt": "2026-10-08T06:38:05Z",
       "archived": false,
@@ -78,14 +78,14 @@
         "subagents",
         "verification"
       ],
-      "summary": "Designs a custom multi-phase playbook for large or open-ended tasks that no narrower playbook covers, scaling rigor to the task, running a hypothesis loop and logging decisions for later human review.",
+      "summary": "Designs an auditable playbook for large or ambitious tasks that no narrower playbook covers, scaling rigor to the task and logging each decision as the work proceeds.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It overlaps with the risk classing and build, review and fix flow, and adds the design of a new playbook for tasks that no narrower flow handles."
+      "fitReason": "Shares risk-scaled rigor and staged build review with the change classification and flow, but adds a hypothesis loop and designed phase plans for work no narrower playbook covers."
     },
     {
       "id": "gh.pickleboxer.pstack.skills.principle-guard-the-context-window",
@@ -93,8 +93,8 @@
       "name": "principle-guard-the-context-window",
       "owner": "pickleboxer",
       "repo": "pstack",
-      "score": 53.44,
-      "stars": 57,
+      "score": 53.56,
+      "stars": 62,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -122,14 +122,14 @@
         "subagents",
         "verification"
       ],
-      "summary": "Guides agents to keep the context window lean by routing large outputs to subagents, keeping frequently used templates inline, and limiting files and turn budgets per phase, since context overflow degrades reasoning.",
+      "summary": "Guides agents to keep the context window lean by routing large outputs to subagents, keeping common templates inline and limiting files and turns per phase.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds a context budget principle beside the plugin's session rules, and it has no counterpart among the plugin's routing, review or repository setup capabilities."
+      "fitReason": "It shares subagent isolation with the branch review flow but adds context budgeting rules that none of the listed capabilities cover."
     },
     {
       "id": "gh.pickleboxer.pstack.skills.principle-model-the-domain",
@@ -137,8 +137,8 @@
       "name": "principle-model-the-domain",
       "owner": "pickleboxer",
       "repo": "pstack",
-      "score": 53.44,
-      "stars": 57,
+      "score": 53.56,
+      "stars": 62,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -166,14 +166,14 @@
         "subagents",
         "verification"
       ],
-      "summary": "Teaches the agent to encode a domain in a fitting data structure, such as a state machine, typed model or lookup table, instead of scattering conditionals, while warning against forced abstractions.",
+      "summary": "Guides the agent to encode a domain in a fitting data structure, such as a state machine, typed model or lookup table, instead of scattered conditionals. It also warns against adding abstractions where plain code already works.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a design guideline for modelling data that the audit and maintenance passes could apply when reviewing code shape, without doing any of those jobs itself."
+      "fitReason": "it adds a code design rule that the audit and maintenance passes could apply, while the plugin's workflow and risk classes stay separate."
     },
     {
       "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.agent-browser",
@@ -182,11 +182,11 @@
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "score": 70.82,
-      "stars": 71820,
+      "stars": 73331,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T03:37:48Z",
+      "pushedAt": "2026-12-18T06:33:30Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -211,14 +211,14 @@
         "pakistani-developer",
         "vibe-coding"
       ],
-      "summary": "Browser automation skill that drives a command line browser to open pages, fill forms, click elements, take screenshots and extract page data.",
+      "summary": "Browser automation skill for AI agents that opens pages, fills forms, clicks buttons, takes screenshots and extracts page data through element refs. It also covers saved logins, parallel sessions and iOS simulator testing.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds web browser control for forms, clicks and screenshots, which none of the directory's workflow, review or repository setup capabilities provide."
+      "fitReason": "It adds direct browser interaction that none of the listed capabilities provide, while the watcher and session tracking could invoke it."
     },
     {
       "id": "gh.shanraisshan.claude-code-best-practice._2eclaude.skills.time-skill",
@@ -227,11 +227,11 @@
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "score": 77.01,
-      "stars": 71820,
+      "stars": 73331,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-17T03:37:48Z",
+      "pushedAt": "2026-12-18T06:33:30Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -256,14 +256,14 @@
         "pakistani-developer",
         "vibe-coding"
       ],
-      "summary": "Displays the current date and time in Pakistan Standard Time by running one date command set to the Karachi zone. It answers requests for Pakistan time or PKT with a short 24-hour timestamp.",
+      "summary": "Shows the current date and time in Pakistan Standard Time, which is UTC plus 5, by running a date command set to the Asia Karachi zone and printing the result in 24-hour format.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a small standalone time lookup that none of the listed workflow, review, setup or watcher capabilities provide."
+      "fitReason": "It shares only a shell command pattern with the capabilities and adds a simple time lookup that none of them offers."
     }
   ]
 }

@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 160,
-    "starTrend": 0.06,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 27,
     "sentiment": 0.6,
@@ -78,12 +78,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a browsable local gallery of saved video summaries from the video-lens skill, which none of the CedarLoom workflow capabilities cover."
+    "reason": "It adds a browsable library of saved video summaries, which none of the repository workflow capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 78.97,
     "parts": [
@@ -219,13 +219,13 @@
     "github"
   ],
   "summary": {
-    "text": "Opens or rebuilds the index of saved video summaries in your personal library, backfills channel metadata for older reports, and serves a local gallery page in the browser for browsing and searching past reports.",
+    "text": "Opens or rebuilds a personal index of saved video summaries, then serves it locally so you can browse and search them. It can also backfill channel ids on older reports.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "487c0e96721f30b81d7521f83d4922f9f0c7c5498677cebf71829f0d81b75a81",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d89286fb2d7db49b307d2ab3b015f4f1054370d4",
   "instructionHash": "6c2950f120a3737711ce60abebd7b81ede635b41d686b44db1790da1b2064870",
   "kind": "skill",
@@ -396,27 +396,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists the phrases that trigger it and what it is for."
+        "reason": "The description lists many trigger phrases, such as browse saved videos, rebuild the index and backfill metadata."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives four numbered steps from locating scripts through backfilling, rebuilding the index and serving the gallery."
+        "reason": "Four numbered steps locate scripts, backfill metadata when asked, rebuild the index and serve the gallery."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it lists sample trigger phrases but shows no worked example of the output."
+        "reason": "Trigger phrases act as sample requests, but no sample output or worked run is shown."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it names the missing-directory and busy-port error cases but does not state its scope or other limits."
+        "reason": "It covers the error when the port is busy and notes one lookup call per channel, but it does not state other limits."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it requests Bash and Read, and Bash is broad, though running the scripts and starting a local server needs it."
+        "reason": "Bash is broad for running scripts and a local server, though Read is listed and the steps rarely use it."
       }
     }
   },

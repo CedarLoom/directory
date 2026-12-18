@@ -12,7 +12,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:44:46Z",
+    "pushedAt": "2026-12-17T13:52:38Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.0.101",
@@ -68,12 +68,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a Lark meeting digest flow that none of the listed workflow, review, repository or session capabilities cover."
+    "reason": "It works on Lark meeting records, which none of the listed capabilities cover, so it adds a separate meeting-notes reporting workflow beside the session and watcher tools."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 89.5,
     "parts": [
@@ -210,13 +210,13 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Summarizes Lark meetings and their notes from a chosen date range into a structured weekly or daily report, and can optionally write it to a Lark document. It runs under user identity through the Lark CLI.",
+    "text": "Summarizes Lark meeting notes over a chosen date range into a structured weekly or daily report, with optional document output, using the user's own identity and permissions.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "39f32a79b03bed050ad293f94641b69dccd147030dc641e3729e6caf81381309",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "ed1250820a5838b150a94488a8ecde50a0bdf009",
   "instructionHash": "8467268fe7496011a4f6771637f0fcb8450047174c2dc33f0156fcc35e1c6cf3",
   "kind": "skill",
@@ -333,27 +333,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill lists trigger phrases such as summarizing this week's meetings or generating a meeting weekly report."
+        "reason": "the skill lists clear trigger phrases such as organizing meeting notes, generating a meeting weekly report or reviewing meetings over a past period."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it sets out five numbered steps from choosing the date range through querying, fetching notes, building the report and optionally creating a document."
+        "reason": "it gives five ordered steps covering the date range, meeting search, note metadata lookup, report writing and optional document creation."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it gives sample user requests and concrete command lines with date and page-size parameters."
+        "reason": "it lists sample user requests in Chinese and shows the command forms for searching meetings and creating documents."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names limits such as user identity only, one-month search windows, batch caps of 50 meetings and 10 documents, and permission approval by the owner."
+        "reason": "it states that only user identity is supported, that searches cover at most one month per call and that some note paths need owner approval for permissions."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it asks for several Lark domains including drive and minutes, and document creation writes content, which goes beyond a read-only summary even though the write step is optional."
+        "reason": "it needs the Lark command line tool plus meeting, drive, minutes and document access, and can request extra permissions, which is broader than a plain summary requires."
       }
     }
   },

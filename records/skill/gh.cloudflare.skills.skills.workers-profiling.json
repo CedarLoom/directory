@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:44:01Z",
+    "pushedAt": "2026-12-17T18:34:58Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
+    "headSha": "632f781b4a1f889050af7dbf70e83375135ba1ad"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-12-09",
@@ -36,10 +36,10 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0.03,
+    "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 390,
-    "sentiment": 0.45,
+    "adoption": 400,
+    "sentiment": 0.5,
     "release": false,
     "nameValid": true,
     "descriptionLength": 149,
@@ -53,7 +53,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 57000,
+    "installs": 59000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -68,18 +68,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a production profiling workflow for deployed Cloudflare Workers that the plugin's own capabilities do not cover."
+    "reason": "It adds a profiling workflow for deployed Cloudflare code, which CedarLoom does not cover, while CedarLoom audits code and runs maintenance beside it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 74.89,
+    "total": 74.93,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.35,
+        "points": 8.39,
         "max": 10
       },
       {
@@ -210,14 +210,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Profiles CPU usage and memory allocation in deployed Cloudflare Workers and Durable Objects, then analyzes the pprof output to find hotspots and suggests the smallest code change to fix them.",
+    "text": "Profiles CPU usage and memory allocation in deployed Cloudflare Workers and Durable Objects, then reads the pprof capture to find hotspots and propose the smallest code change that addresses them.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "294566ad1fd622397a42d5f048d76460be2b69e0433405b2395b14fffd055e61",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
   "sinceLastRating": {
     "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
     "files": [
@@ -277,32 +277,32 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/workers-profiling",
-    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
+    "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and profiling steps state it applies to CPU or memory problems in deployed Workers and Durable Objects."
+        "reason": "The skill states it applies to finding expensive functions or memory allocations in deployed Workers and Durable Objects."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered profiling procedure followed by sections on inspecting evidence, optimizing and reporting findings."
+        "reason": "It gives numbered profiling steps, from identifying the symptom to choosing CPU or heap profiling and inspecting the evidence."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text includes no worked examples or sample commands or outputs."
+        "reason": "The skill includes no worked examples or sample commands showing a profile being read or a fix being made."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes missing symbols and source maps and asks to confirm the account and version, but it does not state its limits outright."
+        "reason": "It notes missing symbols and source maps, but it does not name the production load or cost risks of capturing profiles."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It relies on the cf CLI and offers to install it, which goes beyond reading a profile file, though capturing profiles needs some access."
+        "reason": "It reads a pprof file and offers to install the cf CLI, which goes beyond the analysis the task needs, though the install is only suggested with the user's agreement."
       }
     }
   },

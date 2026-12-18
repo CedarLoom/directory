@@ -72,12 +72,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the isolated agent context and subagent orchestration that CedarLoom runs, adding file-based handoff rules and a warning against reading full task output."
+    "reason": "Shares the isolated subagent approach with the plugin's fresh-subagent review and per-issue worker flows, but this skill is only written guidance for file-based handoffs."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 66.85,
     "parts": [
@@ -213,13 +213,13 @@
     "github"
   ],
   "summary": {
-    "text": "Teaches agents to run in the background and pass results through files, so long agent transcripts do not flood the main context window. It also tells sessions to verify work with tests rather than reading full task output.",
+    "text": "Tells agents to run subagents in the background and pass results through files rather than the TaskOutput tool, keeping full transcripts out of the main context window. Also covers spotting stuck agents.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "e3789d1cc6ba16cebb554fe7da16a413616a1a64cc6047a73037a0d72356e3a2",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "d07ff4b06b62f43771bc0c927d0211b734d6149e",
   "instructionHash": "5fd13adde1d1f3475aa50d03905065029afdf90b9d6ccdfa5a916b40bcfe07bd",
   "kind": "skill",
@@ -264,27 +264,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "The skill states its purpose but gives no explicit trigger telling a reader when to apply it."
+        "reason": "It states its purpose of keeping agent output out of the main context but gives no explicit trigger for when to apply it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered rules and a pipeline pattern that step through the coordination procedure."
+        "reason": "It gives numbered steps for checking agent work with tests and a sequence for passing results between agents through files."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes code examples showing the right and wrong ways to launch and check agents."
+        "reason": "Code blocks show right and wrong calls and a file pipeline for agent handoffs."
       },
       "limits": {
         "answer": "no",
-        "reason": "It names no limits or risks of background agents, file coordination or skipping task output."
+        "reason": "It names no limits or risks, and stuck agent detection is the only failure guidance it gives."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It uses Task and Bash for listing files and running tests, which fits its task, though Bash is broad."
+        "reason": "It relies on the Task tool and a broad Bash shell for listing files and running tests, which is wider than a file check needs."
       }
     }
   },

@@ -81,12 +81,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds read-only structural design analysis that CedarLoom does not list, sitting beside its code audits and its review of diffs."
+    "reason": "It adds read-only analysis of module depth and seams, which none of the listed capabilities performs, though it hands chosen changes on to planning and refactoring."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 75.43,
     "parts": [
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "Compares interface designs and locates structural friction in a codebase, then proposes ranked module boundary changes with call-site sketches and migration paths. It only analyses and edits no files.",
+    "text": "Compares interface designs and locates structural friction in a codebase, then proposes ranked module and boundary changes with migration steps. It edits no files and returns an honest no-proposal result when structure is not the cause.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "31dcd20ba45de276c69e1acf564cbc45f94ff3921acd6064ab7030d5ed5ca1d8",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-15",
+  "changedAt": "2026-12-18",
   "ratedCommit": "21548b077944118008ee2b7bfa73ac062aeeb3c0",
   "instructionHash": "a2af619ccbe20da8696500059af187b97f6a4bd63be3226ea6fc522465259dc2",
   "kind": "skill",
@@ -287,27 +287,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states it applies when a change spreads across modules or a boundary is unclear."
+        "reason": "the description and its Use when clause name the triggers of a spreading change or unclear boundary."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered procedure runs from naming the pain through locating friction, designing alternatives, planning test moves and ranking proposals."
+        "reason": "a seven-step procedure runs from named pain through evidence, friction, alternatives and migration."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives a proposal template and before and after sketch fields, but the visible text has no worked example."
+        "reason": "a proposal template and call-site sketches are given, but no worked example with real code appears."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states it is read-only, makes no code edits, and sends behavior changes and single transformations to other skills."
+        "reason": "it states read-only scope, the no-proposal outcome, missing history handling and a Not inspected field."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The Authority section limits it to reading source, docs and Git history, with no file, branch or worktree changes."
+        "reason": "the visible authority section limits it to reading source, docs and Git history, with no file or branch changes."
       }
     }
   },

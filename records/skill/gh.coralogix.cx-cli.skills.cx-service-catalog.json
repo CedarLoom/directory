@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:46:43Z",
+    "pushedAt": "2026-12-18T12:19:55Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.1.39",
       "date": "2026-12-16"
     },
     "archived": false,
-    "headSha": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
   "itemLastCommit": "2026-11-25",
@@ -56,7 +56,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 5800,
+    "installs": 6000,
     "testsShipped": false,
     "readMinutes": 12,
     "toolClasses": 0
@@ -79,18 +79,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Coralogix APM entity and insight queries that the plugin's rules, change flow and watcher do not cover, beside its repository tasks."
+    "reason": "It queries Coralogix APM data and insights, which CedarLoom does not do, while it shares only the idea of reporting on tools in use."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.34,
+        "points": 5.38,
         "max": 10
       },
       {
@@ -194,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Queries Coralogix Service Catalog APM entities through the cx CLI, covering entity types, schemas, entity lists, aggregated and timeseries metrics, and insights such as setup gaps and deployment regressions.",
+    "text": "Lets an agent query Coralogix Service Catalog APM entities through the cx command line tool, listing entity types, schemas, metrics and insights for services, databases, pods and more.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "71bfc67c67531d61917d720f901b2bcd650eedf74e1c8ebfcd82e5ec0b645da6",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
   "instructionHash": "4df1db49c5e1a89368975385384469483d42498daecfb3906a2ae996a489f6e0",
   "kind": "skill",
   "frontmatterFields": [
@@ -426,32 +426,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-service-catalog",
-    "commit": "c29d32a9bf55b3d074b976a7bb4c3d694e47a9cc"
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists trigger phrases and the questions it answers, so the use case is clear."
+        "reason": "The description lists many example requests and states clearly when to use the skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a four step inspection workflow from entity types to schema, entities and data queries."
+        "reason": "It gives a four-step inspection workflow from discovering entity types to querying data."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes runnable command examples for listing types, reading schemas, listing entities and querying data."
+        "reason": "It includes bash command examples for discovery and data queries."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as accepted entity type forms, required columns, timeseries flag restrictions and partial deployment insight coverage."
+        "reason": "It names read-only behaviour, the write archive command, deployment checks limited to recent services and a per-account feature flag."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Most commands are read-only, but the insight-types archive and unarchive commands change company-wide insight settings."
+        "reason": "Most commands are read-only, but the archive and unarchive insight type commands write company-wide settings through the cx tool."
       }
     }
   }

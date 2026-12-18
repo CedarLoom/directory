@@ -87,12 +87,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds multi-repo semantic search guidance and a per-repo investigator sub-agent, which the listed capabilities do not cover."
+    "reason": "It adds multi-repo search guidance and a per-repo fan-out sub-agent, which none of the plugin's own capabilities provide, though it shares the idea of per-repo investigation with the watcher."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 63.51,
     "parts": [
@@ -228,13 +228,13 @@
     "github"
   ],
   "summary": {
-    "text": "Cross-project research skill for cix workspaces that guides searching several repos at once to find which repos are involved, which code is the entry point, and what changes each one needs. It must be loaded explicitly and bundles a sub-agent for per-repo fan-out.",
+    "text": "Guides an agent through cross-project research across the repos of a cix workspace, finding which repos matter, which code is the entry point and what to change. It loads only on explicit request.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "b699786ace354a6e4d95cd3f90fed0844520c3a8cfcb091331ee291df73fd8ea",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "87b6bfff8bca24cb29d9b4439f9ada92188e539f",
   "instructionHash": "6cfc7b5adbf3f4a05a3a627a71c241d4de6c46aa32d03580e6a189a2d9dfac24",
   "kind": "skill",
@@ -429,27 +429,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states it applies when a request spans multiple repos and must be loaded explicitly."
+        "reason": "The skill states it loads explicitly for requests spanning several repos, lists signals for when to use it and says not to auto-trigger."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives an ordered workflow from orienting on the server through repo search, code search and planning changes."
+        "reason": "It gives an ordered workflow from orienting on the server and workspace through repo selection to per-project code search."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it contrasts good and bad short search queries and shows command lines for each step."
+        "reason": "It shows good and bad short search queries and sample commands for workspace and per-project search."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names the need for a populated workspace, server consistency, stale index results and the rule to skip it for single-file fixes."
+        "reason": "It names prerequisites, requires one server for the whole flow, warns about stale indexes and says when not to use it."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it allows only the cix command line and the Agent tool, which match the search and fan-out tasks."
+        "reason": "It requests only the cix command line and the sub-agent tool, which matches its search and fan-out task."
       }
     }
   },

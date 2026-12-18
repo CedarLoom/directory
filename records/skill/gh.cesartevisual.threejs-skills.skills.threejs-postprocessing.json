@@ -82,12 +82,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds domain knowledge about Three postprocessing passes that the plugin's workflow and review capabilities do not cover, and it can guide work the plugin's flows perform."
+    "reason": "It covers Three rendering passes, which none of the rule, review, watcher or setup capabilities address, so it adds a separate domain."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 56.53,
     "parts": [
@@ -197,13 +197,13 @@
     "github"
   ],
   "summary": {
-    "text": "Guidance skill for adding or debugging Three postprocessing pipelines, covering bloom, antialiasing, ambient occlusion, depth effects and render target composition across WebGL and WebGPU renderers, with version-specific API changes to check.",
+    "text": "Guides adding or debugging Three postprocessing, such as bloom, antialiasing, ambient occlusion and depth effects, including render-target composition and disposal.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "77069e2a8de05e9002efc5c59f310b0a9f6c58f174c8b6de21a3ea5981bfe3ff",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b7d31cb4a05806ace4143fb33f840e51fc871827",
   "instructionHash": "1a918af32df956d5189d4cc88d0ae2f6c6a3a216d67af5a43f07b0c9a7c26c5b",
   "kind": "skill",
@@ -263,27 +263,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening text state that it applies when adding or debugging bloom, antialiasing, depth effects and pipeline composition."
+        "reason": "It names clear triggers, adding or debugging bloom, antialiasing, ambient occlusion and depth effects, plus renderer checks."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It gives an ordered set of checks, such as tracing pass order and comparing effects enabled and disabled, but not a numbered procedure."
+        "answer": "yes",
+        "reason": "It gives an ordered procedure; identify the renderer, trace pass order, fix color space, resize and dispose, then compare effects."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The text includes no code samples or worked examples, only links and API names."
+        "answer": "partly",
+        "reason": "It cites API names and revision changes but includes no code samples or worked examples."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes renderer requirements and revision-specific API changes to check, but has no explicit section on limits or risks."
+        "reason": "It warns about revision-specific API changes and frame cost but never states the boundaries of its scope."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The frontmatter requests no tools, and the task is advisory text that needs none."
+        "reason": "It asks for no tool access beyond reading the installed Three revision and the project code for its task."
       }
     }
   }

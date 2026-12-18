@@ -35,8 +35,8 @@
     }
   ],
   "signals": {
-    "stars": 780,
-    "starTrend": 0.02,
+    "stars": 790,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 160,
     "sentiment": 0.5,
@@ -71,14 +71,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds read-only crypto call-out data from GMGN, a separate domain from the session rules, risk classes and repository workflow that the plugin covers."
+    "reason": "It adds crypto call-out reading, which none of the repository, review, release or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 76,
+    "total": 76.02,
     "parts": [
       {
         "signal": "installs",
@@ -87,7 +87,7 @@
       },
       {
         "signal": "stars",
-        "points": 6.26,
+        "points": 6.28,
         "max": 10
       },
       {
@@ -212,13 +212,13 @@
     "github"
   ],
   "summary": {
-    "text": "Reads public call-out posts that wallets publish on GMGN, showing call price, call market cap, multiplier since the call and the caller's current holding. It covers one wallet's call history and track record, or the latest feed across chains, and is read-only with no publishing.",
+    "text": "Reads GMGN call-outs, public token calls that wallets post, showing call price, multiplier since the call and a wallet's call history. It covers per-wallet records and a filtered global feed; publishing calls is not supported.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "afea49e2b17509f930fc276aec756de2fa6c23a146c908b0b6e1a0e018aa636a",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "a7aa99cc826962d833114aaa4a109772a9f070e6",
   "instructionHash": "65f37e44329f453f6523585258e9eb843b214854a24002d935c5a8b1881d9470",
   "kind": "skill",
@@ -320,27 +320,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body state which user requests call for it and list the phrases that trigger it."
+        "reason": "It names clear triggers such as asking who is calling a token or a wallet's track record."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It gives a config check procedure, sub-command choices and rate limit handling steps before each query."
+        "answer": "partly",
+        "reason": "It lists sub-commands and a rate limit procedure, but gives no step-by-step workflow for answering a request."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Bash examples show wallet history, token lookups, paging and a global feed on SOL."
+        "reason": "It includes bash examples for wallet records, token checks, pagination and global feeds."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states the read-only scope, uneven chain coverage, plan-based rate limits, page token expiry and error handling."
+        "reason": "It names the read-only scope, page token expiry, rate limits, error codes and the IPv6 requirement."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Its work is confined to the gmgn-cli command, but the IPv6 check runs local network commands and a test request to an outside host, which goes beyond that need."
+        "reason": "It needs shell access to gmgn-cli and also asks to install packages and probe network interfaces, beyond reading call-outs."
       }
     }
   },

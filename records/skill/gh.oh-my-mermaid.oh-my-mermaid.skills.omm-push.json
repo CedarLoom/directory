@@ -80,12 +80,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a cloud publishing workflow for architecture docs that sits beside the plugin's rules, review and repository setup features."
+    "reason": "It adds a cloud sharing step for architecture docs, which none of the Directory capabilities cover, and it runs beside the repository setup and maintenance tools."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
@@ -221,13 +221,13 @@
     "github"
   ],
   "summary": {
-    "text": "Pushes omm architecture docs to the oh-my-mermaid cloud service after checking login and project link, then reports the result. Use it when asked to push or share architecture docs.",
+    "text": "Pushes architecture docs from the omm folder to the oh-my-mermaid cloud service, checking login and project link first and explaining common push errors.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "ec3136f9065ca26fc03a781143c275062b7bb936ff88d4aeaf0764d1a184d08e",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "8ea4fba9bdb8d8e3b90ac92b2246225cfd755a2e",
   "instructionHash": "7c15bf9a498107485c6ef98f57654f1fbec1d7955896506ae3eab2ea2f47710d",
   "kind": "skill",
@@ -287,27 +287,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names the trigger phrases and the situations where the skill applies."
+        "reason": "the description lists trigger phrases and the situations where the skill applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps for login, linking, pushing and reporting, in a fixed order."
+        "reason": "it gives four numbered steps from the login check through the push to a report."
       },
       "examples": {
-        "answer": "no",
-        "reason": "It gives no worked example of a run or sample command output, only message wording."
+        "answer": "partly",
+        "reason": "it shows the messages to give for each error but has no worked example of a full run."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It lists error cases and stop rules, but does not state what the skill cannot do or what the cloud service limits are."
+        "reason": "it stops on any failed step and gives error guidance but does not name risks of sending docs to the cloud."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only Bash to run the omm commands, though the install step is a global npm install."
+        "reason": "Bash is needed to run the omm commands and install the CLI, and no other access is requested."
       }
     }
   },

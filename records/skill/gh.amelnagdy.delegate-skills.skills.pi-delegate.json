@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -52,7 +52,7 @@
     "stepCount": 12,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 4300,
+    "installs": 4400,
     "testsShipped": false,
     "readMinutes": 44,
     "toolClasses": 0
@@ -81,18 +81,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the build, review and fix flow and diff review, but the implementer here is the external Pi CLI and the orchestrator commits directly instead of opening pull requests."
+    "reason": "Both hand coding work to a separate implementer and review its diff before anything lands, much like the fresh subagent review and the per-issue workers."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 74,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.94,
+        "points": 4.97,
         "max": 10
       },
       {
@@ -222,13 +222,13 @@
     "github"
   ],
   "summary": {
-    "text": "Delegates a coding task to the Pi coding agent CLI as a background implementer, then has the orchestrator review the diff and commit the result itself. It covers writing the brief, dispatching it through a bundled relay script and checking the gates.",
+    "text": "Delegates a bounded coding task to the Pi coding agent CLI as a background implementer, then reviews its diff and commits the change once the project checks pass.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "1c780605a74fa559f996f123e99d37c0a22029cde0cf4d0c295e354e818adaea",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "17dc6aa147fbe6b9a07d7720c87d061b7cd1c7f4ac96d55780fbeaed258a35b4",
   "kind": "skill",
@@ -350,27 +350,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill names the phrasings that trigger it and states when not to use it."
+        "reason": "the skill names trigger phrasings and also says when not to delegate."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a five-step loop covering brief, dispatch, wait, review and landing."
+        "reason": "it gives a numbered five-step loop from brief writing to landing the commit."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows relay command lines with flags but no complete worked brief or session."
+        "reason": "it shows command lines and sample phrasings but no complete worked run from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names when not to use it, the missing sandbox and the unprompted write runs."
+        "reason": "it names the lack of a sandbox and permission modes and explains what the read-only option does and does not restrict."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only a shell command and file access, which matches its task of dispatching and reviewing."
+        "answer": "partly",
+        "reason": "it needs shell and file access for its task, but a default run lets the implementer write and execute commands without prompts."
       }
     }
   },

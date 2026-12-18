@@ -88,12 +88,12 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the build, review and fix flow and the refusal to merge on its own, but runs from a spec written in ready rather than a risk-class plan."
+    "reason": "It shares the build, review and fix flow and subagent review with the plugin, and adds the ready then go pipeline that carries out a saved spec."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 71.52,
     "parts": [
@@ -229,13 +229,13 @@
     "github"
   ],
   "summary": {
-    "text": "Carries out the intent set in the ready skill as written, and proves it with checks that actually ran. Stops to ask you if the work would change what was agreed, keeps project docs current, and never merges by itself.",
+    "text": "Carries out the intent agreed in ready as a spec, running parallel waves with checks that actually ran, asking you when the work would change the agreed intent, and never merging on its own.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "4fe46cea7edc9975d23c5f897c91bd7ab95dd83d68f7cf2067500dbe5e9db95a",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "07f092a54ad90f56d994bb902fa2a2394e0f14d0",
   "instructionHash": "532eb7c315d87399417dcd4415134816f296f011af66183c7e41bf4a80134794",
   "kind": "skill",
@@ -299,27 +299,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T20:26:02.483Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text says to use it when the user invokes the go skill after ready."
+        "reason": "It states it is used when the user invokes go after ready."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It lays out a wave lifecycle that derives task order from the plan, dispatches subagents and runs gates."
+        "reason": "It lays out a wave lifecycle with ordered steps for execution, verification and review."
       },
       "examples": {
         "answer": "no",
-        "reason": "The visible text gives no worked examples of inputs or outputs."
+        "reason": "It gives no worked examples of inputs or outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names escalation to the user, stops on spec conflicts, requires git and never merges on its own."
+        "reason": "It names escalation to the user, no self merging and protected main as constraints."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It declares only read tools, yet the work edits code and runs git, so the listed access does not match the task."
+        "answer": "yes",
+        "reason": "It lists only read, search and find tools, which is less than the full task may need."
       }
     }
   },

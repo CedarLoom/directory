@@ -35,7 +35,7 @@
   ],
   "signals": {
     "stars": 2900,
-    "starTrend": 0.11,
+    "starTrend": 0.12,
     "starsGained30d": 0,
     "adoption": 240,
     "sentiment": 0.6,
@@ -52,7 +52,7 @@
     "stepCount": 8,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 4900,
+    "installs": 5000,
     "testsShipped": false,
     "readMinutes": 46,
     "toolClasses": 0
@@ -82,18 +82,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the delegate, review and commit flow with the plugin's worker and fresh subagent review, and adds dispatch to the Cursor Agent CLI."
+    "reason": "It shares delegated implementation and diff review before landing with the branch review and per-issue worker capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 72.15,
+    "total": 72.18,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.11,
+        "points": 5.14,
         "max": 10
       },
       {
@@ -223,13 +223,13 @@
     "github"
   ],
   "summary": {
-    "text": "Delegates a coding task to the Cursor Agent CLI as a background implementer, then has the orchestrator review the diff and commit it. Covers writing the brief, dispatch, polling, review gates and read-only second opinions.",
+    "text": "Hands a bounded coding task to the Cursor Agent CLI as a background implementer, then reviews its diff, reruns the project checks and commits the result itself.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "ad198c5da63b21ab18d33e9622aa79406fa60ee64594cd423032686ec308a128",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
   "instructionHash": "c2281489b4c732e5b0bee53f0e9eb43a04aba4132f24c2198867cc81a852de49",
   "kind": "skill",
@@ -366,6 +366,32 @@
       "line": 408
     }
   ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly when to use it, listing phrasings for handing work to Cursor and a DO NOT USE clause for small or inline tasks."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a five-step loop covering the brief, dispatch, waiting, review and landing, with the relay helper called in each dispatch."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes shell command examples showing the relay helper with brief, read-only, model, timeout and resume options."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as the CLI installation and login prerequisite, the Windows hooks caveat and the cases where delegation is not worth it."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "Default runs are write-capable with automatic command approval and skip the workspace prompt, which goes beyond what a read-only review would need."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

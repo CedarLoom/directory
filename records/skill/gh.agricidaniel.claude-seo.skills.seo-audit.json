@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 4700,
     "sentiment": 0.85,
@@ -75,12 +75,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a site-wide SEO audit with its own specialist subagents, beside the audit and review capabilities, which cover code and documents rather than live websites."
+    "reason": "It shares the audit idea with the repository audit capability but covers website SEO rather than instructions, docs and code, and adds its own crawl and report flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 79.68,
     "parts": [
@@ -216,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "Runs a full-website SEO audit by fetching the site once, delegating checks to specialist subagents, and producing a scored, prioritized report with a ready-to-paste fix kit. Single-URL and technical-only reviews go to other skills.",
+    "text": "Runs a full-site SEO audit of a website and returns a scored, prioritized report with a fix kit, delegating checks to specialist subagents covering technical, content, schema, performance, AI search and more.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "faa4ef7d9423cffc0cd4d2d3c95209e071fa9907076438102970b5c19fefe64e",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
   "sinceLastRating": {
     "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
@@ -317,27 +317,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it is for site-wide checks only and names seo-page and seo-technical for narrower reviews."
+        "reason": "The description says to use it only for site-wide checks and names seo-page and seo-technical for single URLs or technical-only reviews."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered process sets out staged fetching, business type detection, subagent delegation and fix kit assembly."
+        "reason": "The file gives a numbered process from fetching and crawling through delegation to subagents and building the fix kit."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It gives an argument hint and command lines, but no worked example of a request or a finished report."
+        "answer": "no",
+        "reason": "The visible part of the file shows commands and options but no worked example of an audit run or its output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It sets crawl caps, stops on blocked robots rules, flags partial crawls and forbids writing access header values to output."
+        "reason": "It names partial crawls, blocked crawls, capped text fields, and the rule that access header values are never written to output."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell commands, network fetching and many subagents for a full audit, and it asks consent before sending keywords to third parties."
+        "reason": "It runs local scripts and crawls sites, and can call optional third-party keyword services and many API credentials, which goes beyond a plain audit."
       }
     }
   },

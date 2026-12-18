@@ -11,14 +11,14 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:59:09Z",
+    "pushedAt": "2026-12-18T18:39:06Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v5.1.139",
-      "date": "2026-12-17"
+      "tag": "v5.1.154",
+      "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "d932d291a35ee3c0317f9860225f9cf369bd99b0"
+    "headSha": "b63b593cf7ad0cb94c18099b180379008dc3add0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/11153873?u=568c08de254b942a8ec466fcba17f2a02cb68802&v=4",
   "itemLastCommit": "2026-05-13",
@@ -81,14 +81,14 @@
     "typescript"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Shares the one worker per issue idea with CedarLoom but only reports and never acts on GitHub, adding a read-only triage pass beside its merge and fix flows."
+    "reason": "It shares the fresh subagent per item pattern and the reading of open issues and pull requests with the watcher, but it only writes reports and takes no action on GitHub."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 72.92,
     "parts": [
@@ -224,14 +224,14 @@
     "github"
   ],
   "summary": {
-    "text": "github-triage is a read-only skill that analyzes every open GitHub issue and pull request in parallel and writes evidence-backed reports to a temporary folder. It takes no action on GitHub, so it posts no comments and makes no merges, closes or labels.",
+    "text": "GitHub triage skill that fetches open issues and pull requests, then has a background subagent write an evidence-backed report for each one into a temp folder, with no GitHub actions taken.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "c452477a04febe53e364ec7662679c073a9b71ea7d396ef06855bbb8f3dd3d2d",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "d932d291a35ee3c0317f9860225f9cf369bd99b0",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "b63b593cf7ad0cb94c18099b180379008dc3add0",
   "instructionHash": "156a3dec81aa0c80614c3a211f282099fe08610aa1c43e4ea5017ced5e68fb50",
   "kind": "skill",
   "frontmatterFields": [
@@ -485,32 +485,32 @@
   "copyFrom": {
     "repository": "code-yeongyu/oh-my-openagent",
     "path": ".agents/skills/github-triage",
-    "commit": "d932d291a35ee3c0317f9860225f9cf369bd99b0"
+    "commit": "b63b593cf7ad0cb94c18099b180379008dc3add0"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists explicit trigger phrases and states the read-only triage purpose."
+        "reason": "The description lists the trigger phrases and states the purpose of analyzing all open issues and pull requests."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Phases 0 to 3 give a numbered procedure covering setup, fetching, classifying and spawning subagents."
+        "reason": "Phases 0 to 3 give shell commands for setup, pagination, classification and spawning subagents, in a clear order."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes code snippets and prompt templates but no worked example of a finished report."
+        "reason": "Code templates for task creation and spawning are included, but no sample report or worked example of a finished triage is shown."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states a zero-action policy, a permalink requirement and handling for large backlogs."
+        "reason": "A zero-action policy lists forbidden GitHub commands, requires permalinks as evidence and limits output to report files."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "Subagents may use only read commands, Grep, Read, Glob and a Write to the temp report folder."
+        "answer": "partly",
+        "reason": "It needs GitHub read commands, git reads and file writes, and the write limit to the temp folder is enforced only by prompt text."
       }
     }
   },

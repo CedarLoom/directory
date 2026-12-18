@@ -13,7 +13,7 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T21:54:08Z",
+    "pushedAt": "2026-12-18T15:28:29Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.5.18",
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 5000,
+    "installs": 5200,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -79,18 +79,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Limrun access token delegation, a cloud service area the plugin does not cover, beside its GitHub pull request and repository workflow."
+    "reason": "Shares the idea of scoped delegated access with the watcher's refusal of token access outside the owner's steps, and adds rules for Limrun cloud instance permissions and federation."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 70.02,
+    "total": 70.07,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.14,
+        "points": 5.19,
         "max": 10
       },
       {
@@ -194,13 +194,13 @@
     "github"
   ],
   "summary": {
-    "text": "Creates and revokes Limrun access tokens through the CLI or SDK, so another client gets temporary, scoped access to instances, assets and services without sharing an organization API key.",
+    "text": "Creates and revokes Limrun access tokens through the CLI or TypeScript SDK so another client gets temporary, scoped access to instances, streams and assets without an organization API key. Covers permission strings, folder grants, snapshot keys and workload federation.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "b096448e2b70248abc7520d1a1252d4153ed014528dbb8645713553698057622",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
+  "changedAt": "2026-12-18",
   "ratedCommit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757",
   "sinceLastRating": {
     "commit": "02d426caabf4bfa9248e3222117a595b642e3db1",
@@ -311,27 +311,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text states clearly when to use it, such as delegating temporary instance control, streaming, asset access or choosing permissions and lifetimes."
+        "reason": "It states clearly when to use the skill, such as delegating instance control, streaming, asset access or service access."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives commands and an ordered sequence for setup and authentication, but most content is reference tables rather than a step-by-step procedure."
+        "reason": "It gives commands and a procedure for choosing permissions and lifetimes, but the steps are spread across sections rather than listed in order."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete CLI commands for creating tokens, granting folder access, restoring snapshots and federating workloads."
+        "reason": "It includes several concrete CLI commands for folder grants, snapshot restores and asset installs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as the caller needing every delegated permission, tokens unable to expand permissions, and delegated tokens expiring no later than their creating credential."
+        "reason": "It names limits such as no permission expansion, expiry tied to the creating credential and required permissions for snapshot keys."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks for broad grants such as accesstoken all for federation and directs the agent to submit feedback reports, which go beyond the token task itself."
+        "reason": "Its examples keep grants narrow, but it suggests granting accesstoken all and broad asset reads in some cases, which goes beyond a single task."
       }
     }
   }

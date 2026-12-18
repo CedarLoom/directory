@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T09:44:15Z",
+    "pushedAt": "2026-12-18T18:36:08Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.22.5",
-      "date": "2026-12-16"
+      "tag": "v0.22.6",
+      "date": "2026-12-17"
     },
     "archived": false,
-    "headSha": "a5d69c5cfdcbd14dc311e7f6d3e21151cbfefbcf"
+    "headSha": "ebfc8cb5f62a8da0c18804057b72d94b57748047"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/42239399?v=4",
   "itemLastCommit": "2026-12-16",
@@ -41,7 +41,7 @@
     "stars": 5800,
     "starTrend": 0.04,
     "starsGained30d": 0,
-    "adoption": 460,
+    "adoption": 470,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
@@ -84,12 +84,12 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds hands-on device and app driving beside CedarLoom's change workflow, sharing only the idea of running and checking an app build."
+    "reason": "Adds device and app driving for testing, which none of the listed repository, session or review capabilities cover, though it can supply screenshots as evidence."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
     "total": 81.13,
     "parts": [
@@ -196,18 +196,17 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Drives Apple, Android, HarmonyOS and Amazon Vega TV apps on devices and simulators through the agent-device CLI, covering navigation, taps, typing, scrolling, screenshots, app installs, cloud devices and React Native value lookups.",
+    "text": "Drives apps on Apple, Android, HarmonyOS and Amazon Vega TV devices through the agent-device command line tool, covering taps, typing, scrolling, screenshots, installs and cloud device booking.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
+    "promptVersion": 9,
     "sourceHash": "99fde84a37ec7fba157069b191a7288426fee101b5b35de9ef345cfee3e4e0f1",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "a5d69c5cfdcbd14dc311e7f6d3e21151cbfefbcf",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "ebfc8cb5f62a8da0c18804057b72d94b57748047",
   "sinceLastRating": {
     "commit": "3cf7a372064cfe7d037749116abf5bc9c06dbaca",
     "files": [
@@ -262,32 +261,32 @@
   "copyFrom": {
     "repository": "callstack/agent-device",
     "path": "skills/agent-device",
-    "commit": "a5d69c5cfdcbd14dc311e7f6d3e21151cbfefbcf"
+    "commit": "ebfc8cb5f62a8da0c18804057b72d94b57748047"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists the tasks and the commands it covers, and it says to use the skill for app driving and not for raw adb or hdc."
+        "reason": "The description and opening section state plainly which app, device and task situations call for the skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The text gives a numbered loop of open, act, verify with a read-only command, and close, plus recovery steps for errors."
+        "reason": "It gives a numbered loop of open, act, check the diff, verify with a read-only command and close."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It shows concrete commands such as open, scroll down with a selector, screenshot and react-devtools find."
+        "reason": "It shows concrete command lines for opening apps, scrolling to targets, taking screenshots and reaching react-devtools."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names failure cases such as sparse snapshots, device locks, denied shutdowns and chained commands in sandboxes."
+        "reason": "It names several limits, such as invalid refs on sparse snapshots, device lock errors, denied shutdowns and the missing reload command."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs a shell that can book cloud devices, release device locks and shut down emulators, which goes beyond reading the screen."
+        "reason": "It runs a command line tool that can boot, shut down, release and book devices, which is wider than reading app state alone."
       }
     }
   }

@@ -52,7 +52,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1300,
+    "installs": 1400,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -82,18 +82,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a debugging skill for Three JS rendering bugs, which the listed capabilities do not cover, and sits beside sibling Three JS skills for scene, upgrade and deployment work."
+    "reason": "It adds Three rendering troubleshooting that none of the listed capabilities cover, though it points to the upgrade and deployment skills for related problems."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 56.53,
+    "total": 56.62,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.37,
+        "points": 3.46,
         "max": 10
       },
       {
@@ -197,13 +197,13 @@
     "github"
   ],
   "summary": {
-    "text": "Diagnoses Three JS rendering problems such as black canvases, missing meshes, wrong colors, flicker, picking bugs and context loss, using a symptom tree and isolating one variable at a time.",
+    "text": "Diagnoses Three black canvases, missing meshes, wrong colors, flicker, picking bugs and context loss by isolating one variable at a time and checking results against the installed source.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "03f4b03edaae92e487d095e558e87eaf6f92c19757870ba2f4ca117b90364221",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "b7d31cb4a05806ace4143fb33f840e51fc871827",
   "instructionHash": "8ef5012f30a5b04def2d74098d0101a7cb57e6465df8812ef5b6e1f586488f13",
   "kind": "skill",
@@ -250,5 +250,31 @@
     "path": "skills/threejs-debugging",
     "commit": "b7d31cb4a05806ace4143fb33f840e51fc871827"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The symptom list names the specific rendering problems the skill handles, so it is clear when to apply it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "Each symptom has ordered checks, and the closing section gives a clear sequence for isolating and reporting the cause."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It cites concrete cases such as a GLB URL returning an HTML fallback, but it gives no worked example from start to finish."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It notes device-specific failures and revision-dependent behavior, but it has no dedicated section stating what the skill does not cover."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "The steps only call for reading console output, network status and installed source, plus editing code, which fits a debugging task."
+      }
+    }
+  }
 }

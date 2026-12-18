@@ -12,10 +12,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-17T06:09:53Z",
+    "pushedAt": "2026-12-18T03:41:00Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "66ba5f9707b703ba5e699f5361e29ec86040b580"
+    "headSha": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/9919?v=4",
   "itemLastCommit": "2026-11-05",
@@ -35,10 +35,10 @@
   ],
   "signals": {
     "stars": 42000,
-    "starTrend": 0.01,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 5600,
-    "sentiment": 0.75,
+    "sentiment": 0.7,
     "release": false,
     "nameValid": true,
     "descriptionLength": 444,
@@ -52,7 +52,7 @@
     "stepCount": 6,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 50000,
+    "installs": 51000,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 1
@@ -71,18 +71,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a commit-writing procedure that none of the listed capabilities covers, though a worker that commits its changes could use it."
+    "reason": "It adds a commit workflow that none of the listed capabilities cover, and CedarLoom's review and pull request steps can run beside it."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 91.04,
+    "total": 91.07,
     "parts": [
       {
         "signal": "installs",
-        "points": 8.17,
+        "points": 8.2,
         "max": 10
       },
       {
@@ -212,14 +212,14 @@
     "github"
   ],
   "summary": {
-    "text": "Makes Git commits that follow the Conventional Commits format. It examines the diff, stages related files, writes the message and runs git commit without pushing or changing history.",
+    "text": "Guides an agent through making Git commits; it examines the diff, stages related files, writes a Conventional Commits message and runs git commit, with rules for merges and conflicts.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 5,
+    "promptVersion": 9,
     "sourceHash": "3e0cbc8cd40da774d4a31446df38d530d7aae0fac5975bfd2a985da414c2fbe3",
-    "generatedAt": "2026-12-12T16:53:31.190Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "66ba5f9707b703ba5e699f5361e29ec86040b580",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172",
   "instructionHash": "9ceff7660b957ef0d28d205451de38351332a3d6a80ff2da6364460cdd26123d",
   "kind": "skill",
   "frontmatterFields": [
@@ -368,32 +368,32 @@
   "copyFrom": {
     "repository": "github/awesome-copilot",
     "path": "skills/git-commit",
-    "commit": "66ba5f9707b703ba5e699f5361e29ec86040b580"
+    "commit": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-12T16:53:31.190Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states when to use it and when not to, including that it should not be used for a message alone or for pushing."
+        "reason": "The description says when to use it, such as for a commit or a split into commits, and when not to, such as for a message alone."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow covering rules, diff review, staging, message writing, committing and a final check."
+        "reason": "It gives a numbered workflow from reading repository rules through staging, writing the message and checking the finished commit."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes commit message examples for a feature, a fix and a breaking change."
+        "reason": "It shows commit commands with several paragraphs and a breaking change footer, plus the message format."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names what it must not do, such as pushing, rebasing, opening pull requests or committing secrets, and it forbids interactive staging."
+        "reason": "It bars interactive staging, pushing, rebasing and committing secrets, and it covers unmerged files and operations in progress."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks only for shell access limited to git commands, which matches its task."
+        "reason": "Only shell commands for Git are allowed, which matches a task that needs Git and nothing else."
       }
     }
   },

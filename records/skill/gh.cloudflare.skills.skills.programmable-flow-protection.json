@@ -13,10 +13,10 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T17:44:01Z",
+    "pushedAt": "2026-12-17T18:34:58Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
+    "headSha": "632f781b4a1f889050af7dbf70e83375135ba1ad"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/314135?v=4",
   "itemLastCommit": "2026-12-03",
@@ -36,10 +36,10 @@
   ],
   "signals": {
     "stars": 3700,
-    "starTrend": 0.03,
+    "starTrend": 0.05,
     "starsGained30d": 0,
-    "adoption": 390,
-    "sentiment": 0.45,
+    "adoption": 400,
+    "sentiment": 0.5,
     "release": false,
     "nameValid": true,
     "descriptionLength": 382,
@@ -53,7 +53,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 8200,
+    "installs": 9600,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -68,18 +68,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds PFP specific guidance on verifier caveats, challenge limits and rule rollout, and shares the owner approval step before account changes with the Directory's refusal of admin operations."
+    "reason": "It covers Cloudflare DDoS filter programs, a separate product area, while sharing only the idea of owner approval before changes with the plugin's gated workflows."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 76.32,
+    "total": 76.53,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.79,
+        "points": 6,
         "max": 10
       },
       {
@@ -210,14 +210,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides agents in writing, testing, debugging, reviewing and deploying Cloudflare Programmable Flow Protection programs, which are C code compiled to eBPF that pass or drop UDP packets for Magic Transit.",
+    "text": "Guides agents in writing, testing, debugging and deploying Cloudflare Programmable Flow Protection programs, written in C, that pass or drop UDP packets for Magic Transit, with doc lookups and owner approval before account changes.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 6,
+    "promptVersion": 9,
     "sourceHash": "b882aa731c38d58896fab08f999a7d838b04898ec241720572e4aee4ec4e14cb",
-    "generatedAt": "2026-12-12T20:26:02.483Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-17",
-  "ratedCommit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
+  "changedAt": "2026-12-18",
+  "ratedCommit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
   "instructionHash": "4300fd4ecc92fde1dc4921419d4e347f5f03a575be9fb7016165ded90d4617d3",
   "kind": "skill",
   "frontmatterFields": [
@@ -336,9 +336,35 @@
   "copyFrom": {
     "repository": "cloudflare/skills",
     "path": "skills/programmable-flow-protection",
-    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96"
+    "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description names concrete triggers such as cf-ebpf-main, pfp-tools, verifier errors, PCAP debugging and UDP protocols facing spoofed floods."
+      },
+      "steps": {
+        "answer": "partly",
+        "reason": "It gives a how to work list and a task-to-docs table, but no numbered procedure for building or deploying a program."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "It points to external examples and a README but includes no worked example of its own."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "A pitfalls section names concrete risks, such as the verifier not proving correct decisions, rate limited challenges and per-IP limits."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It asks for the cf command and an API token from an environment variable only for PFP tasks, and requires approval before any account change."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

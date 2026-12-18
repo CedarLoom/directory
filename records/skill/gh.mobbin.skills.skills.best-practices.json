@@ -53,7 +53,7 @@
     "stepCount": 2,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 3400,
+    "installs": 3500,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -68,20 +68,20 @@
     "ux"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "shares only the idea of routing a request to the right tool, while adding Mobbin-specific rules, reply templates and handling for an MCP connection that the Directory's workflow capabilities do not cover."
+    "reason": "Adds design reference search for interface work, which CedarLoom does not cover, and shares only the routing of requests to the right tool."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 73.4,
+    "total": 73.44,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.63,
+        "points": 4.67,
         "max": 10
       },
       {
@@ -185,13 +185,13 @@
     "github"
   ],
   "summary": {
-    "text": "Explains to the agent what the Mobbin design reference connection can and cannot do and how its Mobbin skills fit together. It routes each design request to the right skill or says when Mobbin is the wrong tool.",
+    "text": "Guides the agent on what the Mobbin design reference connection can and cannot do and how its Mobbin skills work together, so it picks the right one or explains when Mobbin does not fit the task.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "133b580e2694c6238462f9a323ead8cbc542c0eab4aa0eb722337484bb8a85bd",
-    "generatedAt": "2026-12-15T23:17:13.115Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "29833bd81a9d40dc35b95f5a591b4561787f040a",
   "instructionHash": "d35681ae78003b1ba9e39271d13df1bc68c65ccb8085b7d7e6cc502a73f12303",
   "kind": "skill",
@@ -246,27 +246,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T23:17:13.115Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states that it should be read first when the user asks about Mobbin or starts a design task Mobbin could help with."
+        "reason": "the text says to read it first when the user asks about Mobbin or starts a design task Mobbin could help with."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a clear procedure for ordering skills, checking the MCP connection, and choosing between out-of-scope and too-broad replies."
+        "reason": "it gives ordered rules for handing requests to skills, handling MCP failures and writing replies."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes sample prompts for each case and quoted replies to use word for word."
+        "reason": "it includes sample prompts and quoted reply wording for each case."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names what Mobbin cannot do, including out-of-scope requests, overly broad targets and clone requests, and says how to reply to each."
+        "reason": "it names what Mobbin and its MCP cannot do, and when a request is too broad or a clone."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it needs only the Mobbin MCP connection and tells the agent not to call search tools for connection checks."
+        "reason": "it uses only the Mobbin MCP and says not to call search tools for connection checks."
       }
     }
   }

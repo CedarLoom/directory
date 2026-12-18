@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 36000,
-    "starTrend": 0.03,
+    "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 4700,
     "sentiment": 0.85,
@@ -57,7 +57,7 @@
     "stepCount": 16,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 9800,
+    "installs": 9900,
     "testsShipped": false,
     "readMinutes": 12,
     "toolClasses": 0
@@ -75,18 +75,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds backlink and competitor link analysis for websites, which the plugin's rules, review flow, watcher and repository audits do not cover."
+    "reason": "Adds backlink and link-status analysis for SEO, a topic none of the plugin's listed capabilities cover, though its link checking resembles the watcher's pull request handling."
   },
   "score": {
     "rubric": {
       "kind": "skill",
-      "version": "5.3.0"
+      "version": "5.4.0"
     },
-    "total": 79.75,
+    "total": 79.76,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.03,
+        "points": 6.04,
         "max": 10
       },
       {
@@ -216,13 +216,13 @@
     "github"
   ],
   "summary": {
-    "text": "Analyzes a website's backlink profile, including referring domains, anchor text, toxic link signals, competitor gaps and disavow candidates, using free or premium data sources. It runs only when links are the requested focus.",
+    "text": "Analyzes a website's backlink profile, covering anchor text, referring domains, toxic links, competitor gaps and disavow candidates, with free or paid data sources. It also checks whether known links still exist and reports new or lost links.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 7,
+    "promptVersion": 9,
     "sourceHash": "466e6eb337ea5c50c177c41a1f24626aa6f1f75390f7b920cd22a56df9e29558",
-    "generatedAt": "2026-12-15T22:05:03.120Z"
+    "generatedAt": "2026-12-18T18:37:25.099Z"
   },
-  "changedAt": "2026-12-16",
+  "changedAt": "2026-12-18",
   "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
   "sinceLastRating": {
     "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
@@ -298,27 +298,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-15T22:05:03.120Z",
+    "generatedAt": "2026-12-18T18:37:25.099Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and skill text state that it applies only when links or referring domains are the requested focus."
+        "reason": "The skill states it should be used only when links or referring domains are the requested focus."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It lists data source detection, then seven analysis sections, each with a defined procedure and output."
+        "reason": "It gives a source detection procedure and a seven-section analysis framework with defined outputs."
       },
       "examples": {
         "answer": "partly",
-        "reason": "A quick reference table gives command forms for each mode, but no worked example of a finished report is shown."
+        "reason": "The quick reference lists command forms, but no worked example of an analysis or its output is shown."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that free sources cannot track new or lost links over time and that competitor analysis needs DataForSEO."
+        "reason": "It names limits, such as free sources being unable to track new or lost links and Common Crawl giving domain-level metrics only."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It calls only the bundled scripts and optional data sources that the backlink analysis needs."
+        "answer": "partly",
+        "reason": "It runs bundled scripts and reaches external APIs and third-party pages, which fits the task but needs API keys and network access."
       }
     }
   },
