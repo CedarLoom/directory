@@ -1,13 +1,14 @@
 import { expect, it } from 'vitest';
-import { fetchData, itemFiles } from './item-files.ts';
+import { dataFilesAt, fetchData } from './data-paths.ts';
 
 const served: Record<string, unknown> = {
   '/directory/data/v1/records/skill/gh.acme.tools.lint.json': { id: 'record' },
   '/directory/data/v1/history/plugin/gh.acme.tools.json': { id: 'history' },
   '/directory/data/v1/popularity/gh.acme.tools.json': { id: 'stars' },
   '/directory/data/site/items/skill/gh.acme.tools.lint.json': { plugin: 'gh.acme.tools' },
+  '/directory/data/v1/kinds/plugin.json': { id: 'plugins' },
 };
-const files = itemFiles(
+const files = dataFilesAt(
   fetchData('/directory/', (url) =>
     Promise.resolve(
       url === '/directory/data/v1/records/skill/broken.json'
@@ -24,8 +25,9 @@ it('reads each data file from its published address under the base', async () =>
       files.history('plugin', 'gh.acme.tools'),
       files.popularity('gh.acme.tools'),
       files.links('skill', 'gh.acme.tools.lint'),
+      files.slice('plugin'),
     ]),
-  ).toEqual([{ id: 'record' }, { id: 'history' }, { id: 'stars' }, { plugin: 'gh.acme.tools' }]);
+  ).toEqual([{ id: 'record' }, { id: 'history' }, { id: 'stars' }, { plugin: 'gh.acme.tools' }, { id: 'plugins' }]);
 });
 
 it('reads a file the site does not serve as missing and fails on any other failed answer', async () => {

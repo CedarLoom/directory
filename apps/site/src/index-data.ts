@@ -1,7 +1,7 @@
 import type { IndexFile, Row } from './data-types.ts';
 import { isListedRow } from './vocabulary.ts';
 
-// An eager glob, so the list route's chunk carries the rows and the page makes no data request.
+// An eager glob of the whole index, for the list stories; the list pages read the rows of their kind.
 const [index] = Object.values(import.meta.glob<IndexFile>('/data/v1/index.json', { eager: true, import: 'default' }));
 if (index === undefined) throw new Error('data/v1/index.json is missing');
 

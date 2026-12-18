@@ -10,6 +10,7 @@ import {
   boardDefaultSort,
   type ListFilters as Filters,
   type ListSearch,
+  pageSize,
   type SkillBoard,
   type SortId,
   skillBoards,
@@ -24,13 +25,14 @@ import { ListFilters } from './ListFilters.tsx';
 import { SearchInput } from './SearchInput.tsx';
 import './catalog.ts';
 
-const pageSize = 50;
 const skillSortSet: ReadonlySet<string> = new Set(skillSortIds);
 
 interface Props {
   title: ReactNode;
   kind?: Kind;
   rows: readonly Row[];
+  /** The counts of the whole list while `rows` holds only its first page under the default search. */
+  preview?: { readonly total: number; readonly shown: number } | undefined;
   runAt: string;
   search: ListSearch;
   /** Sets search parameters; `replace` keeps typing in the search field out of the history. */
@@ -291,14 +293,15 @@ function ListPagination({ pages, page, onChange }: { pages: number; page: number
 const codeUses = import.meta.env.CODE_USES;
 
 /** A list page: search, filters, sort, the item cards and their pages, all held in the search parameters. */
-export function ListPage({ title, kind, rows, runAt, search, onSearchChange }: Props) {
+export function ListPage({ title, kind, rows, preview, runAt, search, onSearchChange }: Props) {
   const tags = useMemo(() => [...new Set(rows.flatMap((row) => row.tags))].toSorted(), [rows]);
   const filters = useFilters(search, kind);
   const sort = effectiveSort(search.sort, kind);
   const shown = useMemo(() => filterRows(rows, filters, runAt, codeUses), [rows, filters, runAt]);
   const counts = useMemo(() => choiceCounts(rows, filters, runAt, codeUses), [rows, filters, runAt]);
   const sorted = useMemo(() => sortRows(shown, sort), [shown, sort]);
-  const pages = Math.max(1, Math.ceil(shown.length / pageSize));
+  const shownCount = preview?.shown ?? shown.length;
+  const pages = Math.max(1, Math.ceil(shownCount / pageSize));
   const page = Math.min(search.page, pages);
   // A filter change returns to the first page.
   const onFilterChange = (patch: Partial<Filters>) => onSearchChange({ ...patch, page: 1 }, 'q' in patch);
@@ -318,8 +321,8 @@ export function ListPage({ title, kind, rows, runAt, search, onSearchChange }: P
         />
       </div>
       <FilterControls
-        shown={shown.length}
-        total={rows.length}
+        shown={shownCount}
+        total={preview?.total ?? rows.length}
         filters={filters}
         tags={tags}
         counts={counts}

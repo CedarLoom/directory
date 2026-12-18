@@ -1,5 +1,5 @@
 import { createIsomorphicFn } from '@tanstack/react-start';
-import { fetchData, itemFiles } from './item-files.ts';
+import { dataFilesAt, fetchData } from './data-paths.ts';
 
 /**
  * The data files of the site: a page in the browser fetches the files the build publishes, so no route bundles the
@@ -7,4 +7,4 @@ import { fetchData, itemFiles } from './item-files.ts';
  */
 export const dataFiles = createIsomorphicFn()
   .server(() => import('./data-glob.ts').then(({ globbed }) => globbed))
-  .client(() => Promise.resolve(itemFiles(fetchData(import.meta.env.BASE_URL, (url) => fetch(url)))));
+  .client(() => Promise.resolve(dataFilesAt(fetchData(import.meta.env.BASE_URL, (url) => fetch(url)))));

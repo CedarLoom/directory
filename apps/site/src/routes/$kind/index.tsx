@@ -1,10 +1,9 @@
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
 import { createFileRoute, notFound, stripSearchParams } from '@tanstack/react-router';
-import { useMemo } from 'react';
 import { i18n } from '../../i18n.ts';
-import { rows } from '../../index-data.ts';
 import { kindPluralLabels } from '../../labels.ts';
+import { useKindRows } from '../../list/kind-rows.tsx';
 import { ListPage } from '../../list/ListPage.tsx';
 import { useShownSearch } from '../../list/use-shown-search.ts';
 import { defaultSearch, listSearch } from '../../list-search.ts';
@@ -15,10 +14,12 @@ export const Route = createFileRoute('/$kind/')({
   validateSearch: listSearch,
   // Default values stay out of the address, so the plain list has a plain link.
   search: { middlewares: [stripSearchParams(defaultSearch)] },
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const kind = kindOfPath(params.kind);
     if (kind === undefined) throw notFound();
-    return kind;
+    // Imported here, so the rows' reader stays out of the code every page loads.
+    const { loadKindList } = await import('../../list/kind-rows.tsx');
+    return { kind, preview: await loadKindList(kind) };
   },
   head: ({ loaderData }) => ({
     meta: [
@@ -26,7 +27,10 @@ export const Route = createFileRoute('/$kind/')({
         title:
           loaderData === undefined
             ? undefined
-            : t({ id: 'kindList.title', message: `${i18n._(kindPluralLabels[loaderData])} | CedarLoom Directory` }),
+            : t({
+                id: 'kindList.title',
+                message: `${i18n._(kindPluralLabels[loaderData.kind])} | CedarLoom Directory`,
+              }),
       },
     ],
   }),
@@ -35,15 +39,16 @@ export const Route = createFileRoute('/$kind/')({
 
 function KindItems() {
   const { i18n: active } = useLingui();
-  const kind = Route.useLoaderData();
-  const search = useShownSearch(Route.useSearch(), defaultSearch);
+  const { kind, preview } = Route.useLoaderData();
+  const rows = useKindRows(kind);
+  const search = useShownSearch(Route.useSearch(), defaultSearch, rows !== undefined);
   const navigate = Route.useNavigate();
-  const kindRows = useMemo(() => rows.filter((row) => row.kind === kind), [kind]);
   return (
     <ListPage
       title={active._(kindPluralLabels[kind])}
       kind={kind}
-      rows={kindRows}
+      rows={rows ?? preview.rows}
+      preview={rows === undefined ? preview : undefined}
       runAt={runMeta.runAt}
       search={search}
       onSearchChange={(patch, replace) => navigate({ search: (previous) => ({ ...previous, ...patch }), replace })}
