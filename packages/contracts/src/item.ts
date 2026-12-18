@@ -7,6 +7,7 @@ import {
   instructionFlag,
   count,
   countPerAuthorKey,
+  extensionPoint,
   date,
   dateTime,
   fitLabel,
@@ -620,5 +621,35 @@ export const skillRecord = z
   .superRefine(fieldsFrom(18, ['category']))
   .superRefine(laterAgentsFrom(18));
 
+const { score: _score, ...unscored } = common;
+
+/** A CedarLoom extension at its repository's root, read from its `cedarloom-extension.json`; no rubric scores it. */
+export const extensionRecord = z.strictObject({
+  ...unscored,
+  schemaVersion: z.literal(1).describe('The collector writes 1.'),
+  name: itemName.describe(
+    'The repository name of the extension (the `<repo>` segment of `<owner>/<repo>`), not a manifest or frontmatter identifier.',
+  ),
+  kind: z.literal('extension'),
+  host: z
+    .literal('cedarloom')
+    .describe('The host that runs the extension: CedarLoom, through its `cedarloom ext` command.'),
+  version: versionLabel
+    .optional()
+    .describe(
+      '`version` of cedarloom-extension.json; absent where it holds a character a version label does not allow.',
+    ),
+  contributions: z
+    .partialRecord(extensionPoint, count.min(1))
+    .describe('The entries of each extension point the manifest fills, by point.'),
+  category: category
+    .optional()
+    .describe(
+      "The area the item serves, from `curation/categories.json` by the item's id, else its repository's; absent where the file names neither.",
+    ),
+});
+
 /** A record of any kind. */
-export type ItemRecord = z.infer<typeof marketplaceRecord | typeof pluginRecord | typeof skillRecord>;
+export type ItemRecord = z.infer<
+  typeof marketplaceRecord | typeof pluginRecord | typeof skillRecord | typeof extensionRecord
+>;

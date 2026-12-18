@@ -1,9 +1,9 @@
 import type { z } from 'zod';
 import { auditRunFile } from './audit-run.ts';
 import { departuresFile } from './departures.ts';
-import { itemId, kind, tag, v1Kind } from './fields.ts';
+import { itemId, recordKind, tag, v1Kind } from './fields.ts';
 import { historyFile } from './history.ts';
-import { marketplaceRecord, pluginRecord, skillRecord } from './item.ts';
+import { extensionRecord, marketplaceRecord, pluginRecord, skillRecord } from './item.ts';
 import { indexFile } from './listing.ts';
 import { metaFile } from './meta.ts';
 import { popularityFile } from './popularity.ts';
@@ -13,6 +13,7 @@ export const recordContracts = {
   marketplace: marketplaceRecord,
   plugin: pluginRecord,
   skill: skillRecord,
+  extension: extensionRecord,
 } as const;
 
 const layoutPath = /^(?:(records|history)\/([^/]+)|popularity)\/([^/]+)\.json$/;
@@ -25,7 +26,7 @@ const slicePath = /^(kinds|tags)\/([^/]+)\.json$/;
 export function isIndexSlice(path: string): boolean {
   const [, folder, name] = slicePath.exec(path) ?? [];
   if (folder === undefined) return false;
-  return (folder === 'kinds' ? v1Kind : tag).safeParse(name).success;
+  return (folder === 'kinds' ? v1Kind.or(recordKind) : tag).safeParse(name).success;
 }
 
 /**
@@ -34,7 +35,7 @@ export function isIndexSlice(path: string): boolean {
  */
 export function isDroppedRecord(path: string): boolean {
   const [, folder, folderKind, id] = layoutPath.exec(path) ?? [];
-  const dropped = v1Kind.safeParse(folderKind).success && !kind.safeParse(folderKind).success;
+  const dropped = v1Kind.safeParse(folderKind).success && !recordKind.safeParse(folderKind).success;
   return folder === 'records' && dropped && itemId.safeParse(id).success;
 }
 
@@ -45,7 +46,7 @@ function itemFileContract(path: string): z.ZodType | undefined {
   if (folder === undefined) return popularityFile;
   // A history of a kind the Directory no longer writes records of stays while publish keeps it.
   if (folder === 'history') return v1Kind.safeParse(folderKind).success ? historyFile : undefined;
-  const parsed = kind.safeParse(folderKind);
+  const parsed = recordKind.safeParse(folderKind);
   return parsed.success ? recordContracts[parsed.data] : undefined;
 }
 

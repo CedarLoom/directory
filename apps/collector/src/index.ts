@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Command, CommanderError, InvalidArgumentError, Option } from '@commander-js/extra-typings';
-import { categoriesFile, correctionsFile, summaryModel, v1Kind } from '@directory/contracts';
+import { categoriesFile, correctionsFile, recordKind, summaryModel, v1Kind } from '@directory/contracts';
 import { ZodError } from 'zod';
 import { systemClock } from './clock.ts';
 import { collect, summaryLine } from './collect.ts';
@@ -131,8 +131,11 @@ function allowedKinds(value: string, previous: readonly string[]): string[] {
   return [
     ...previous,
     ...value.split(',').map((part) => {
-      const parsed = v1Kind.safeParse(part.trim());
-      if (!parsed.success) throw new InvalidArgumentError(`not a kind; one of ${v1Kind.options.join(', ')}`);
+      const parsed = recordKind.or(v1Kind).safeParse(part.trim());
+      if (!parsed.success)
+        throw new InvalidArgumentError(
+          `not a kind; one of ${[...new Set([...recordKind.options, ...v1Kind.options])].join(', ')}`,
+        );
       return parsed.data;
     }),
   ];

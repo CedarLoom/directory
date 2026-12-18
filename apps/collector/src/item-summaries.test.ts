@@ -9,7 +9,7 @@ import {
   type SummaryRequest,
   summarize,
 } from './item-summaries.ts';
-import type { ItemRecord } from './records.ts';
+import type { ScoredRecord } from './records.ts';
 
 const fixture = pluginRecord.parse(
   JSON.parse(
@@ -29,7 +29,7 @@ const score = {
   ),
 };
 
-function record(name: string): ItemRecord {
+function record(name: string): ScoredRecord {
   const id = `gh.example-org.${name}`;
   return {
     kind: 'plugin',
@@ -87,7 +87,7 @@ const written = { text: 'Runs ESLint on each edited file.' };
 const readCapabilities = async () => ['Reviews a branch diff in a fresh subagent.', 'Opens the pull request.'];
 
 async function run(
-  records: readonly ItemRecord[],
+  records: readonly ScoredRecord[],
   sources: readonly (string | undefined)[],
   {
     generate,
@@ -208,7 +208,7 @@ it('keeps the summary of the last run for the same texts beside a dropped answer
 });
 
 it('reuses the summary of a skill by another model over that of another run by the chosen model', async () => {
-  const skill: ItemRecord = { ...record('lint'), kind: 'skill' };
+  const skill: ScoredRecord = { ...record('lint'), kind: 'skill' };
   const skillRun = (summary: object) =>
     new Map([[`records/skill/${skill.id}.json`, JSON.stringify({ ...skill.value, summary })]]);
   const result = await summarize([skill], {
@@ -777,7 +777,7 @@ const overlapReason = 'Both review the edited files before a pull request.';
 async function fitRun(
   text: string,
   previous: object | undefined,
-  overrides: Partial<Pick<ItemRecord['value'], 'cedarloomFit' | 'fromMakers'>> = {},
+  overrides: Partial<Pick<ScoredRecord['value'], 'cedarloomFit' | 'fromMakers'>> = {},
   description?: string,
 ) {
   const generate = model({ text });

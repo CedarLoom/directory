@@ -17,7 +17,9 @@ export {
   itemId,
   itemName,
   keyword,
+  extensionPoint,
   kind,
+  recordKind,
   semver,
   type SourceId,
   sourceId,
@@ -27,6 +29,7 @@ export {
 } from './fields.ts';
 export { type HistoryFile, historyFile } from './history.ts';
 export {
+  extensionRecord,
   instructionType,
   type ItemRecord,
   marketplaceRecord,

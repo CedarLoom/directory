@@ -24,7 +24,7 @@ const indexRows = z.looseObject({ items: z.array(z.looseObject({ kind: z.string(
 const fixtureIndex = indexRows.parse(JSON.parse(publishedIndex ?? ''));
 
 /** The fixture items of each kind as the run report counts them. */
-const fixtureCounts = { marketplace: 3, plugin: 3, skill: 4 };
+const fixtureCounts = { marketplace: 3, plugin: 3, skill: 4, extension: 1 };
 
 /** The check of a run of these files, with the fixture counts in its report unless `reportedItems` is given. */
 const check = (files: Partial<RunFiles> = {}) =>
@@ -108,6 +108,7 @@ it.each([1, 2])('refuses a run that emptied a kind of %i published skills', (cou
       reportedItems: {
         ...fixtureCounts,
         marketplace: 240,
+        extension: 0,
         plugin: 0,
         skill: 0,
       },
@@ -122,6 +123,7 @@ const sixtyToOne = {
   reportedItems: {
     ...fixtureCounts,
     marketplace: 240,
+    extension: 0,
     plugin: 0,
     skill: 1,
   },

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { type ItemRecord, type Rubric, rubricFile } from '@directory/contracts';
+import { type Rubric, rubricFile } from '@directory/contracts';
+import type { ItemRecord } from '../src/data-types.ts';
 import { type TopSeverity, topSeverity } from '../src/flag-severity.ts';
 
 const rubricsFolder = join(import.meta.dirname, '../../../rubrics');

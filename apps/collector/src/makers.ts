@@ -2,6 +2,7 @@ import type { Candidate } from './candidate.ts';
 import type { Repository } from './github-contents.ts';
 import { type GitHubLocation, locationLink, repositoryId } from './github-location.ts';
 import { marketplaceAdapter } from './marketplace-adapter.ts';
+import { currentId, type Renames } from './repository-renames.ts';
 import type { SourceAdapter } from './source-adapter.ts';
 
 /** The makers' repositories with a Claude Code marketplace file, which lists their plugins. */
@@ -17,18 +18,35 @@ const orcaPluginRepositories: readonly Repository[] = [
   { owner: 'CedarLoom', repo: 'orca-ponytail' },
 ];
 
-/** The repositories of the makers of this Directory, whose items are listed whatever their rank. */
+/** The makers' CedarLoom extensions, each with its `cedarloom-extension.json` at its repository's root. */
+const extensionRepositories: readonly Repository[] = [
+  { owner: 'CedarLoom', repo: 'cedarloom-cswap' },
+  { owner: 'CedarLoom', repo: 'cedarloom-ponytail' },
+];
+
+/**
+ * The repositories of the makers of this Directory that hold skills and plugins, which the run inspects and whose items
+ * are listed whatever their rank.
+ */
 export const makersRepositories: readonly Repository[] = [...marketplaceRepositories, ...orcaPluginRepositories];
 
-const makersIds: ReadonlySet<string> = new Set(makersRepositories.map((repository) => repositoryId(repository)));
+// An extension repository is the makers' too, though the run reads only its manifest.
+const makersIds: ReadonlySet<string> = new Set(
+  [...makersRepositories, ...extensionRepositories].map((repository) => repositoryId(repository)),
+);
 
-function isMakersRepository(repository: Repository): boolean {
-  return makersIds.has(repositoryId(repository));
+/** The ids of the makers' repositories under their current names after the renames GitHub answered with. */
+export function currentMakersIds(renames: Renames): ReadonlySet<string> {
+  return new Set([...makersIds].map((id) => currentId(id, renames)));
+}
+
+function isMakersRepository(repository: Repository, makers: ReadonlySet<string> = makersIds): boolean {
+  return makers.has(repositoryId(repository));
 }
 
 /** Whether a location is in a makers' repository at its default branch head, the only content the makers publish. */
-export function isFromMakers(location: GitHubLocation): boolean {
-  return isMakersRepository(location) && location.ref === 'HEAD';
+export function isFromMakers(location: GitHubLocation, makers: ReadonlySet<string> = makersIds): boolean {
+  return isMakersRepository(location, makers) && location.ref === 'HEAD';
 }
 
 /**
@@ -39,20 +57,24 @@ export function pinsMakersRepository({ location }: Candidate): boolean {
   return location !== undefined && isMakersRepository(location) && !isFromMakers(location);
 }
 
-/** The plugin an Orca plugin repository is, at its default branch head. */
-function orcaPlugin(repository: Repository): Candidate {
+/** The item of the given kind a repository is at its root, at its default branch head. */
+function rootItem(kind: 'plugin' | 'extension', repository: Repository): Candidate {
   const location = { ...repository, path: '', ref: 'HEAD' };
   return {
-    kind: 'plugin',
+    kind,
     id: repositoryId(repository),
     name: repository.repo,
     links: { source: locationLink(location) },
     location,
     listedIn: [],
     provenance: ['github'],
-    // `orca plugin install` reads the repository at its default branch, as an unpinned GitHub source of a marketplace.
-    source: { kind: 'github', pin: 'none' },
   };
+}
+
+/** The plugin an Orca plugin repository is. */
+function orcaPlugin(repository: Repository): Candidate {
+  // `orca plugin install` reads the repository at its default branch, as an unpinned GitHub source of a marketplace.
+  return { ...rootItem('plugin', repository), source: { kind: 'github', pin: 'none' } };
 }
 
 // The makers' marketplaces are read from GitHub like a topic repository, so they name no source of their own.
@@ -60,13 +82,14 @@ const makersMarketplaces = marketplaceAdapter('github', marketplaceRepositories)
 
 /**
  * The makers' marketplaces with only the entries in the makers' repositories, so they add no item that takes a place,
- * and the makers' Orca plugins.
+ * the makers' Orca plugins and the makers' CedarLoom extensions, the only extensions listed.
  */
 export const makersAdapter: SourceAdapter = {
   id: makersMarketplaces.id,
   async collect(client, log) {
     const result = await makersMarketplaces.collect(client, log);
     const candidates = result.candidates.filter(({ location }) => location !== undefined && isFromMakers(location));
-    return { ...result, candidates: [...candidates, ...orcaPluginRepositories.map(orcaPlugin)] };
+    const extensions = extensionRepositories.map((repository) => rootItem('extension', repository));
+    return { ...result, candidates: [...candidates, ...orcaPluginRepositories.map(orcaPlugin), ...extensions] };
   },
 };

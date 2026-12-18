@@ -24,15 +24,17 @@ import { type ItemFile, readItemFiles, readSkillFiles } from './item-files.ts';
 import { withLastCommits } from './item-last-commits.ts';
 import { type SummarySettings, summarize } from './item-summaries.ts';
 import { licenseFileNames, UnknownLicenseError } from './license-class.ts';
-import { isFromMakers, makersRepositories, pinsMakersRepository } from './makers.ts';
+import { currentMakersIds, isFromMakers, makersRepositories, pinsMakersRepository } from './makers.ts';
 import { starsGained30d, starTrend30d } from './popularity-file.ts';
 import { readPreviousSkills } from './previous-skills.ts';
 import { withRatingChanges } from './rating-changes.ts';
 import {
   buildRecord,
-  type ItemKind,
+  type ExtensionItem,
+  isScored,
   type ItemRecord,
   type RecordInput,
+  type ScoredRecord,
   withAudit,
   withCategory,
   withInstalls,
@@ -102,17 +104,18 @@ const perGitHubSkills = 300;
 // Maximum new skills added from skills.sh per daily run, pacing summary generation and growth.
 const newSkillsShPerRun = 100;
 const perTopic = 30;
-const listedKinds = ['skill', 'plugin'] as const satisfies readonly ItemKind[];
+const listedKinds = ['skill', 'plugin', 'extension'] as const satisfies readonly (keyof RunReport['items'])[];
 
 function isLocated(candidate: Candidate): candidate is Located {
   return candidate.location !== undefined;
 }
 
 /** The candidates of the makers' repositories and the others, which alone compete for the places of each kind. */
-function byMakers(candidates: readonly Located[]): { makers: Located[]; others: Located[] } {
+function byMakers(candidates: readonly Located[], renames: Renames): { makers: Located[]; others: Located[] } {
+  const current = currentMakersIds(renames);
   return {
-    makers: candidates.filter(({ location }) => isFromMakers(location)),
-    others: candidates.filter(({ location }) => !isFromMakers(location)),
+    makers: candidates.filter(({ location }) => isFromMakers(location, current)),
+    others: candidates.filter(({ location }) => !isFromMakers(location, current)),
   };
 }
 
@@ -127,7 +130,11 @@ interface Ranked {
 }
 
 /** The candidates of one kind whose repository GitHub found, most stars first, then by id. */
-function ranked(candidates: readonly Located[], kind: ItemKind, facts: ReadonlyMap<string, RepositoryFacts>): Ranked[] {
+function ranked(
+  candidates: readonly Located[],
+  kind: Candidate['kind'],
+  facts: ReadonlyMap<string, RepositoryFacts>,
+): Ranked[] {
   return candidates
     .flatMap((candidate) => {
       const found = facts.get(repositoryId(candidate.location));
@@ -177,7 +184,7 @@ async function fill(
 }
 
 function countByKind(items: readonly { kind: Candidate['kind'] }[]): RunReport['items'] {
-  const counts: RunReport['items'] = { marketplace: 0, plugin: 0, skill: 0 };
+  const counts: RunReport['items'] = { marketplace: 0, plugin: 0, skill: 0, extension: 0 };
   for (const { kind } of items) counts[kind] += 1;
   return counts;
 }
@@ -292,7 +299,11 @@ function starGrowth(previous: DataFiles, repository: string, stars: number, runD
  * Builds a record, with the manifest license of the plugin that holds the item, or logs a refusal when its facts do not
  * fit the record, its license is unknown or its plugin's manifest is too large or no JSON object.
  */
-function recordBuilder(runDate: string, refuse: Refuse, containers: Containers, previous: DataFiles): Build {
+function recordBuilder(
+  runDate: string,
+  refuse: Refuse,
+  { containers, previous, makers }: { containers: Containers; previous: DataFiles; makers: ReadonlySet<string> },
+): Build {
   return (input) => {
     const { id, location } = input.candidate;
     const holder = holderOf(input.candidate, containers);
@@ -306,10 +317,11 @@ function recordBuilder(runDate: string, refuse: Refuse, containers: Containers, 
       // An item lives in its plugin's repository, so the same path is the plugin's own folder.
       return buildRecord(
         holder === undefined
-          ? { ...input, ...growth }
+          ? { ...input, ...growth, makers }
           : {
               ...input,
               ...growth,
+              makers,
               containerLicense: manifest?.license,
               inContainerFolder: holder.location.path === location.path,
             },
@@ -683,6 +695,41 @@ function skillReader(reading: Reading) {
   };
 }
 
+const extensionManifestFile = 'cedarloom-extension.json';
+
+function extensionInput(
+  { candidate, facts }: Ranked,
+  { location, read }: { location: GitHubLocation; read: ItemFile | undefined },
+  refuse: Refuse,
+): Unbuilt | 'refused' {
+  if (read?.file === 'too-large') {
+    refuse(candidate.id, new Error(tooLarge));
+    return 'refused';
+  }
+  const manifest = read?.file.text;
+  if (read === undefined || manifest === undefined) {
+    refuse(candidate.id, new Error(`no ${extensionManifestFile} at its root`));
+    return 'refused';
+  }
+  return { input: { kind: 'extension', candidate, facts, manifest }, location, licenseFiles: read.licenseFiles };
+}
+
+/** Reads a batch of extensions' `cedarloom-extension.json` and license files, and builds their records. */
+function extensionReader(reading: Reading) {
+  return async (batch: readonly Ranked[]): Promise<Read[]> => {
+    const reads = batch.map((item) => ({ item, location: ratedLocation(item) }));
+    const files = await readItemFiles(
+      reading.client,
+      reads.map(({ location }) => ({ location, file: extensionManifestFile })),
+      'file',
+    );
+    return buildRecords(
+      reading,
+      reads.map(({ item, location }, index) => extensionInput(item, { location, read: files[index] }, reading.refuse)),
+    );
+  };
+}
+
 /**
  * Reads the facts of each repository the sources list and topic search found, excluded ones too, as their current name
  * keeps an exclusion under the old name.
@@ -943,9 +990,9 @@ async function selectSkills(
 }
 
 /**
- * The run's records: the selected plugins, the retained and newly selected skills, and every skill of the makers'
- * repositories outside those places; a refused item frees its place, and a built plugin the candidates no longer hold
- * has no record.
+ * The run's records: the selected plugins, the retained and newly selected skills, and every skill and extension of the
+ * makers' repositories outside those places; a refused item frees its place, and a built plugin the candidates no longer
+ * hold has no record.
  */
 async function itemRecords(
   reading: Reading,
@@ -954,6 +1001,7 @@ async function itemRecords(
     facts,
     plugins,
     board,
+    renames,
     previousIds,
     skillsShRanks,
     skillsShOnlyIds,
@@ -962,6 +1010,7 @@ async function itemRecords(
     facts: ReadonlyMap<string, RepositoryFacts>;
     plugins: readonly ItemRecord[];
     board: SkillsShBoard;
+    renames: Renames;
     previousIds: ReadonlySet<string>;
     skillsShRanks: ReadonlyMap<string, number>;
     skillsShOnlyIds: ReadonlySet<string>;
@@ -970,18 +1019,19 @@ async function itemRecords(
   // A plugin the final merge refused for its id loses the record built before items of the other kinds joined.
   const survivors = new Set(candidates.flatMap(({ kind, id }) => (kind === 'plugin' ? [id] : [])));
   const shown = plugins.filter(({ id }) => survivors.has(id));
-  const { makers, others } = byMakers(candidates);
-  const [skills, makersSkills] = await Promise.all([
+  const { makers, others } = byMakers(candidates, renames);
+  const [skills, makersSkills, extensions] = await Promise.all([
     selectSkills(reading, { others, facts, board, previousIds, skillsShRanks, skillsShOnlyIds }),
     fill(ranked(makers, 'skill', facts), Number.POSITIVE_INFINITY, skillReader(reading)),
+    fill(ranked(makers, 'extension', facts), Number.POSITIVE_INFINITY, extensionReader(reading)),
   ]);
-  return [...shown, ...skills, ...makersSkills];
+  return [...shown, ...skills, ...makersSkills, ...extensions];
 }
 
 /** The records with their summaries, reusing skill texts already read and reading the rest next to repo descriptions. */
 function withSummaries(
   { client, skillTexts }: Reading,
-  records: readonly ItemRecord[],
+  records: readonly ScoredRecord[],
   facts: ReadonlyMap<string, RepositoryFacts>,
   { summaries, previous, summariesFrom, runAt, log }: CollectOptions,
 ) {
@@ -1137,7 +1187,7 @@ function buildReport(
 ): RunReport {
   return {
     format: 'directory-run-report',
-    schemaVersion: 15,
+    schemaVersion: 16,
     runAt: options.runAt,
     requests: data.requests,
     refused: data.refused,
@@ -1273,6 +1323,7 @@ async function inspectAndSelect(
     facts,
     plugins,
     board,
+    renames,
     previousIds: merged.previousIds,
     skillsShRanks: matchSkillsSh(located, board).rankById,
     skillsShOnlyIds: merged.skillsShOnlyIds,
@@ -1300,8 +1351,9 @@ function publishedLastCommit(previous: DataFiles, paths: readonly string[]): str
 }
 
 /**
- * The records with their last commits, rating changes and summaries, and the skills.sh installs, which go through their
- * own client and so are read while GitHub and the summary model answer; one failure stops the other.
+ * The scored records with their last commits, rating changes, summaries and skills.sh installs, and the extension
+ * records with their last commits; the installs go through their own client and so are read while GitHub and the
+ * summary model answer, and one failure stops the other.
  */
 async function summarizedWithInstalls(
   reading: Reading,
@@ -1313,7 +1365,7 @@ async function summarizedWithInstalls(
   const failed = new AbortController();
   const earlier = earlierNames(renames);
   try {
-    const [{ records: summarized, run: summaries }, installs] = await Promise.all([
+    const [{ records: summarized, run: summaries, extensions }, installs] = await Promise.all([
       withLastCommits(client, built, {
         runDate: options.runAt.slice(0, 10),
         published: ({ kind, id, repository }) =>
@@ -1321,12 +1373,23 @@ async function summarizedWithInstalls(
             options.previous,
             idsUnderEveryName(id, repository, earlier).map((name) => `records/${kind}/${name}.json`),
           ),
-      })
-        .then((dated) => withRatingChanges(client, dated, { previous: options.previous, renames }))
-        .then((rated) => withSummaries(reading, rated, facts, options)),
-      readSkillInstalls(options.skillsShClient, built, options.log, failed.signal),
+      }).then(async (dated) => {
+        // No rubric rates an extension and no summary describes one.
+        const rated = await withRatingChanges(client, dated.filter(isScored), { previous: options.previous, renames });
+        const unscored = dated.filter((record): record is ExtensionItem => record.kind === 'extension');
+        return { ...(await withSummaries(reading, rated, facts, options)), extensions: unscored };
+      }),
+      readSkillInstalls(options.skillsShClient, built.filter(isScored), options.log, failed.signal),
     ]);
-    return { summarized, summaries, installs };
+    const runDate = options.runAt.slice(0, 10);
+    const installed = summarized.map((record) => {
+      if (record.kind !== 'skill') return record;
+      const shown =
+        installs.get(record.id) ??
+        previousInstalls(options.previous, idsUnderEveryName(record.id, record.repository, earlier));
+      return shown === undefined ? record : withInstalls(record, shown, runDate);
+    });
+    return { installed, summaries, extensions };
   } catch (error) {
     failed.abort();
     throw error;
@@ -1335,11 +1398,11 @@ async function summarizedWithInstalls(
 
 /** The records whose text has a current audit with answers, scored again with them. */
 function withCurrentAudits(
-  records: readonly ItemRecord[],
+  records: readonly ScoredRecord[],
   audits: ReadonlyMap<string, AuditFile>,
   runDate: string,
   log: (line: string) => void,
-): ItemRecord[] {
+): ScoredRecord[] {
   const audited = records.map((record) => {
     const audit = currentAudit(record, audits);
     const answers = audit === undefined ? undefined : recordAudit(audit);
@@ -1351,7 +1414,7 @@ function withCurrentAudits(
 }
 
 /** The records with their current audits, after the audit step asked for the missing ones where the run has one. */
-async function auditedRecords(records: readonly ItemRecord[], options: CollectOptions, runDate: string) {
+async function auditedRecords(records: readonly ScoredRecord[], options: CollectOptions, runDate: string) {
   const { audits, run: auditRun } =
     options.audit === undefined
       ? { audits: options.audits, run: undefined }
@@ -1374,25 +1437,18 @@ export async function collect(
   const counter = { refused: 0 };
   const refuse = refusalLogger(log, counter);
   const discovered = await discoverRun(client, options, refuse, counter);
-  const { board, facts, containers, renames } = discovered;
+  const { board, facts, containers } = discovered;
   const reading: Reading = {
     client,
     refuse,
-    build: recordBuilder(runDate, refuse, containers, previous),
+    build: recordBuilder(runDate, refuse, { containers, previous, makers: currentMakersIds(discovered.renames) }),
     containers,
     skillTexts: new Map(),
   };
   const { all, kept, built } = await inspectAndSelect(reading, discovered, log);
-  const { summarized, summaries, installs } = await summarizedWithInstalls(reading, built, discovered, options);
-  const earlier = earlierNames(renames);
-  const installed = summarized.map((record) => {
-    if (record.kind !== 'skill') return record;
-    const shown =
-      installs.get(record.id) ?? previousInstalls(previous, idsUnderEveryName(record.id, record.repository, earlier));
-    return shown === undefined ? record : withInstalls(record, shown, runDate);
-  });
+  const { installed, summaries, extensions } = await summarizedWithInstalls(reading, built, discovered, options);
   const { audited: judged, audits, auditRun } = await auditedRecords(installed, options, runDate);
-  const audited = judged.map((record) => withCategory(record, options.categories, runDate));
+  const audited = [...judged, ...extensions].map((record) => withCategory(record, options.categories, runDate));
   const report = buildReport(options, {
     requests: client.requests + options.skillsShClient.requests,
     refused: counter.refused,
@@ -1401,7 +1457,7 @@ export async function collect(
     records: audited,
     summaries,
   });
-  const metrics = skillsShMetrics(audited, board);
+  const metrics = skillsShMetrics(audited.filter(isScored), board);
   return {
     report,
     files: dataFiles(audited, facts, { previous, runDate, metrics, auditRun: latestAuditRun }),

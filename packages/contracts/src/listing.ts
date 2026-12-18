@@ -103,6 +103,14 @@ const v5Fields = {
   ...v5Extra,
 };
 
+// The rows of version 6, which version 7 keeps.
+const v6Rows = [
+  reasonedRow(mcpServerRow),
+  reasonedRow(v2SkillRow.extend(v5Extra)),
+  reasonedRow(row.extend({ kind: z.literal('plugin'), ...v5Extra })),
+  reasonedRow(row.extend({ kind: v1Kind.exclude(['mcp-server', 'skill', 'plugin']) })),
+] as const;
+
 /** `index.json`: one compact row per item for the list page. */
 export const indexFile = z.discriminatedUnion('schemaVersion', [
   z.strictObject({
@@ -157,12 +165,17 @@ export const indexFile = z.discriminatedUnion('schemaVersion', [
   // Version 6 enforces in both zod and the JSON Schema that `fitReason` is absent for `not-assessed`.
   z.strictObject({
     schemaVersion: z.literal(6),
+    items: z.array(z.discriminatedUnion('kind', [...v6Rows])),
+  }),
+  // Version 7 adds the rows of CedarLoom extensions, with a category and no score.
+  z.strictObject({
+    schemaVersion: z.literal(7),
     items: z.array(
       z.discriminatedUnion('kind', [
-        reasonedRow(mcpServerRow),
-        reasonedRow(v2SkillRow.extend(v5Extra)),
-        reasonedRow(row.extend({ kind: z.literal('plugin'), ...v5Extra })),
-        reasonedRow(row.extend({ kind: v1Kind.exclude(['mcp-server', 'skill', 'plugin']) })),
+        ...v6Rows,
+        reasonedRow(
+          row.extend({ kind: z.literal('extension'), score: z.never().optional(), category: v5Extra.category }),
+        ),
       ]),
     ),
   }),

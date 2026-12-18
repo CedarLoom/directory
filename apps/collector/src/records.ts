@@ -1,5 +1,7 @@
 import {
   type CategoriesFile,
+  extensionPoint,
+  extensionRecord,
   gitSha,
   type ItemAudit,
   type ItemRecord as RecordValue,
@@ -9,6 +11,7 @@ import {
   type SourceId,
   type SourceKind,
   skillRecord,
+  versionLabel,
 } from '@directory/contracts';
 import {
   currentRubric,
@@ -23,13 +26,14 @@ import {
   skillFileSignals,
   textField,
 } from '@directory/scoring';
-import type { z } from 'zod';
+import { z } from 'zod';
 import type { Located } from './candidate.ts';
 import type { ComponentReads } from './component-reads.ts';
 import { type FitSignals, ownedSteps, signalFit } from './fit-signals.ts';
 import { type GitHubLocation, repositoryId } from './github-location.ts';
 import type { SkillFolders } from './item-files.ts';
 import { type Assessment, pluginAssessment, skillAssessment } from './item-signals.ts';
+import { jsonText } from './json-text.ts';
 import { licenseFileNames, licenseOf } from './license-class.ts';
 import { isFromMakers } from './makers.ts';
 import { analyzePlugin, type PluginManifest } from './plugin-analyzer.ts';
@@ -42,19 +46,20 @@ import { instructionList } from './instruction-list.ts';
 import { pluginAuditText, skillAuditText } from './audit-text.ts';
 import { type Flagged, type SkillFile, skillFindings } from './skill-safety.ts';
 
+/** The kinds a rubric scores. */
 export type ItemKind = 'skill' | 'plugin';
 
 /**
  * A record that passed its contract, where the item lives, the repository whose popularity file it points to and that
  * repository's owner.
  */
-export interface ItemRecord {
-  kind: ItemKind;
+interface RecordOf<K, V> {
+  kind: K;
   id: string;
   location: GitHubLocation;
   repository: string;
   owner: string;
-  value: z.output<typeof skillRecord | typeof pluginRecord>;
+  value: V;
   /** Where each line check of a skill or of a plugin's skill, agent and command files matched, for the run report. */
   findings: readonly Flagged[];
   /** A skill's SKILL.md and scripts, compared with those of the earlier rating; never written. */
@@ -62,6 +67,15 @@ export interface ItemRecord {
   /** The text the rubric's model-judged criteria judge, cut to its input cap; never written. */
   auditText: string;
 }
+
+/** A record of a kind a rubric scores. */
+export type ScoredRecord = RecordOf<ItemKind, z.output<typeof skillRecord | typeof pluginRecord>>;
+/** A record of a CedarLoom extension, which no rubric scores. */
+export type ExtensionItem = RecordOf<'extension', z.output<typeof extensionRecord>>;
+export type ItemRecord = ScoredRecord | ExtensionItem;
+
+/** Whether a rubric scores the record. */
+export const isScored = (record: ItemRecord): record is ScoredRecord => record.kind !== 'extension';
 
 /**
  * What a record is built from: the candidate, its repository's facts, the license field of its containing plugin's
@@ -77,6 +91,8 @@ export type RecordInput = {
   containerLicense?: string | undefined;
   inContainerFolder?: boolean;
   folderLicenseText?: string | undefined;
+  /** The makers' repository ids under their current names after renames; defaults to the configured ids. */
+  makers?: ReadonlySet<string> | undefined;
 } & (
   | {
       kind: 'plugin';
@@ -96,8 +112,13 @@ export type RecordInput = {
       tests: boolean;
       licenseFile: boolean;
     }
+  | {
+      kind: 'extension';
+      /** The text of the extension's `cedarloom-extension.json`. */
+      manifest: string;
+    }
 );
-type InputOf<K extends ItemKind> = Extract<RecordInput, { kind: K }>;
+type InputOf<K extends RecordInput['kind']> = Extract<RecordInput, { kind: K }>;
 
 const sourceOrder: readonly SourceId[] = [
   'official-marketplace',
@@ -123,11 +144,12 @@ function ratedCommit(ref: string, headSha: string | undefined) {
 
 /** The fields every kind shares; a release or a version label counts as a release. */
 function baseFields(
-  { candidate, facts, starTrend, starsGained30d, containerLicense, inContainerFolder, folderLicenseText }: RecordInput,
+  input: RecordInput,
   runDate: string,
   { signals, flags, version }: Assessment & { version?: string | undefined },
   license: Parameters<typeof licenseOf>[1] = {},
 ) {
+  const { candidate, facts } = input;
   const repository = repositoryId(candidate.location);
   const pointer = { ref: repository, scope: 'repository', source: 'github' } as const;
   const provenance = new Set<SourceId>([...candidate.provenance, 'github']);
@@ -137,12 +159,12 @@ function baseFields(
     links: candidate.links,
     ...(candidate.container === undefined ? {} : { container: candidate.container }),
     listedIn: candidate.listedIn,
-    ...(isFromMakers(candidate.location) ? { fromMakers: true as const } : {}),
+    ...(isFromMakers(candidate.location, input.makers) ? { fromMakers: true as const } : {}),
     license: licenseOf(facts.license, {
       ...license,
-      container: containerLicense,
-      containerFolder: inContainerFolder,
-      folderLicenseText,
+      container: input.containerLicense,
+      containerFolder: input.inContainerFolder,
+      folderLicenseText: input.folderLicenseText,
       rootLicenseText: facts.rootLicenseText,
     }),
     ...(facts.maintenance === undefined ? {} : { maintenance: facts.maintenance }),
@@ -155,8 +177,8 @@ function baseFields(
     signals: {
       // Self-hosted marketplaces (same repository id) do not count as independent catalog listings.
       ...receptionSignals(facts, candidate.listedIn.filter((listing) => listing !== repository).length, {
-        starTrend,
-        starsGained30d,
+        starTrend: input.starTrend,
+        starsGained30d: input.starsGained30d,
       }),
       release: facts.maintenance?.latestRelease !== undefined || version !== undefined,
       ...signals,
@@ -332,15 +354,59 @@ function skill(input: InputOf<'skill'>, runDate: string, findings: readonly Flag
   );
 }
 
+// The fields of cedarloom-extension.json the record reads; CedarLoom checks the rest when it installs the extension.
+const extensionManifest = z.looseObject({
+  version: z.string(),
+  ...Object.fromEntries(extensionPoint.options.map((point) => [point, z.array(z.unknown()).optional()])),
+});
+
+function extension(input: InputOf<'extension'>, runDate: string) {
+  const manifest = jsonText.pipe(extensionManifest).parse(input.manifest);
+  const contributions = Object.fromEntries(
+    extensionPoint.options.flatMap((point) => {
+      const entries = manifest[point];
+      return Array.isArray(entries) && entries.length > 0 ? [[point, entries.length]] : [];
+    }),
+  );
+  const parsedVersion = versionLabel.safeParse(manifest.version);
+  const version = parsedVersion.success ? parsedVersion.data : undefined;
+  // No rubric scores an extension, so it names no rated commit.
+  const { ratedCommit: _ratedCommit, ...fields } = baseFields(input, runDate, {
+    signals: {},
+    flags: [],
+    version,
+  });
+  return extensionRecord.parse({
+    ...fields,
+    schemaVersion: 1,
+    kind: 'extension',
+    host: 'cedarloom',
+    ...(version === undefined ? {} : { version }),
+    contributions,
+  });
+}
+
 /** Builds the record of one item and parses it with its contract; a refused record throws a ZodError. */
+export function buildRecord(input: InputOf<ItemKind>, runDate: string): ScoredRecord;
+export function buildRecord(input: RecordInput, runDate: string): ItemRecord;
 export function buildRecord(input: RecordInput, runDate: string): ItemRecord {
   const { id, location } = input.candidate;
-  const base = { kind: input.kind, id, location, repository: repositoryId(location), owner: location.owner };
-  if (input.kind === 'plugin') return { ...base, ...plugin(input, runDate), instructions: [] };
+  const base = { id, location, repository: repositoryId(location), owner: location.owner };
+  if (input.kind === 'extension')
+    return {
+      ...base,
+      kind: 'extension',
+      value: extension(input, runDate),
+      findings: [],
+      instructions: [],
+      auditText: '',
+    };
+  if (input.kind === 'plugin') return { ...base, kind: 'plugin', ...plugin(input, runDate), instructions: [] };
   const findings = skillFindings(input.text, input.scripts);
   const instructions = instructionFiles(input.text, input.scripts);
   return {
     ...base,
+    kind: 'skill',
     value: skill(input, runDate, findings, instructions),
     findings,
     instructions,
@@ -348,22 +414,33 @@ export function buildRecord(input: RecordInput, runDate: string): ItemRecord {
   };
 }
 
-/** The record with the model's answers to its rubric's judged criteria, scored again, as the score reads them. */
-export function withAudit(record: ItemRecord, audit: ItemAudit, runDate: string): ItemRecord {
+/** The scored record with changed fields, scored again. */
+function rescored(record: ScoredRecord, changes: Partial<ScoredRecord['value']>, runDate: string): ScoredRecord {
   const value =
     record.value.kind === 'skill'
-      ? scored(skillRecord, { ...record.value, audit }, runDate)
-      : scored(pluginRecord, { ...record.value, audit }, runDate);
+      ? scored(skillRecord, { ...record.value, ...changes }, runDate)
+      : scored(pluginRecord, { ...record.value, ...changes }, runDate);
   return { ...record, value };
+}
+
+/** The record with changed fields, scored again where a rubric scores its kind. */
+function changed(
+  record: ItemRecord,
+  changes: Pick<Partial<ItemRecord['value']>, 'itemLastCommit' | 'category'>,
+  runDate: string,
+): ItemRecord {
+  if (record.kind === 'extension') return { ...record, value: extensionRecord.parse({ ...record.value, ...changes }) };
+  return rescored(record, changes, runDate);
+}
+
+/** The record with the model's answers to its rubric's judged criteria, scored again, as the score reads them. */
+export function withAudit(record: ScoredRecord, audit: ItemAudit, runDate: string): ScoredRecord {
+  return rescored(record, { audit }, runDate);
 }
 
 /** The record with the date of its item's last commit, scored again, as the item-age scale reads it. */
 export function withLastCommit(record: ItemRecord, itemLastCommit: string, runDate: string): ItemRecord {
-  const value =
-    record.value.kind === 'skill'
-      ? scored(skillRecord, { ...record.value, itemLastCommit }, runDate)
-      : scored(pluginRecord, { ...record.value, itemLastCommit }, runDate);
-  return { ...record, value };
+  return changed(record, { itemLastCommit }, runDate);
 }
 
 /** The record with the category the curated file gives its id, else its container's, else its repository's. */
@@ -376,15 +453,11 @@ export function withCategory(
   const keys = [id, ...(container === undefined ? [] : [container]), record.repository];
   const category = keys.map((key) => categories[key]).find((found) => found !== undefined);
   if (category === undefined) return record;
-  const value =
-    record.value.kind === 'skill'
-      ? scored(skillRecord, { ...record.value, category }, runDate)
-      : scored(pluginRecord, { ...record.value, category }, runDate);
-  return { ...record, value };
+  return changed(record, { category }, runDate);
 }
 
 /** The skill record with its skills.sh installs, scored again, as the score reads the signals. */
-export function withInstalls(record: ItemRecord, installs: number, runDate: string): ItemRecord {
+export function withInstalls(record: ScoredRecord, installs: number, runDate: string): ScoredRecord {
   const signals = { ...record.value.signals, installs: quantizeCount(installs) };
   return { ...record, value: scored(skillRecord, { ...record.value, signals }, runDate) };
 }

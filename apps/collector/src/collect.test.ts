@@ -24,6 +24,8 @@ interface FakeRepository {
   unlicensed?: true;
   /** The license id GitHub detects at the repository root, MIT when not set. */
   license?: string;
+  /** GitHub reports no latest release for the repository. */
+  unreleased?: true;
   /** Files that differ at a commit other than HEAD and the head the facts name, by path. */
   pinned?: Record<string, string>;
   /** Files that differ at the head the facts name from those HEAD names later in the run, by path. */
@@ -185,7 +187,7 @@ function facts(repository: FakeRepository, name: string) {
     licenseInfo: repository.unlicensed === true ? null : { spdxId: repository.license ?? 'MIT' },
     owner: { kind: 'Organization', avatarUrl: 'https://avatars.githubusercontent.com/u/9919?v=4' },
     defaultBranchRef: { target: { oid: sha, history: { totalCount: 3 } } },
-    latestRelease: { tagName: 'v1.4.0', publishedAt: '2026-10-01T12:00:00Z' },
+    latestRelease: repository.unreleased === true ? null : { tagName: 'v1.4.0', publishedAt: '2026-10-01T12:00:00Z' },
     repositoryTopics: { nodes: (repository.topics ?? []).map((topic) => ({ topic: { name: topic } })) },
   };
 }
@@ -404,19 +406,19 @@ async function run(
   });
 }
 
-const firstItems = { marketplace: 0, plugin: 59, skill: 59 };
+const firstItems = { marketplace: 0, plugin: 59, skill: 59, extension: 0 };
 
 it('builds a first batch of each kind in under 300 requests', async () => {
   const { report } = await run(fakeWorld(), '2026-11-16');
   const { pluginFlags: _pluginFlags, ...rest } = report;
   expect({ ...rest, requests: report.requests < 300, lineFlags: report.lineFlags.counts }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 15,
+    schemaVersion: 16,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
     excluded: 1,
-    discovered: { marketplace: 0, plugin: 1001, skill: 59 },
+    discovered: { marketplace: 0, plugin: 1001, skill: 59, extension: 0 },
     items: firstItems,
     summaries: {
       model: 'claude-haiku-5-5',
@@ -1848,7 +1850,7 @@ it('writes records, popularity files, the index and its slices, and no third-par
     records: 118,
     history: 118,
     popularity: 59,
-    others: ['kinds/marketplace.json', 'kinds/plugin.json', 'kinds/skill.json', 'index.json'],
+    others: ['kinds/marketplace.json', 'kinds/plugin.json', 'kinds/skill.json', 'kinds/extension.json', 'index.json'],
     quoting: [],
   });
 });
@@ -2388,10 +2390,10 @@ it('publishes meta.json with the run time, the versions, the sources read and th
     ).files.get('meta.json') ?? '',
   );
   expect(meta).toEqual({
-    schemaVersion: 4,
+    schemaVersion: 5,
     runAt: '2026-11-16T06:00:00Z',
     license: 'MIT',
-    schemaVersions: { marketplace: 2, plugin: 13, skill: 18 },
+    schemaVersions: { marketplace: 2, plugin: 13, skill: 18, extension: 1 },
     rubricVersions: { marketplace: '1.1.0', plugin: '5.4.0', skill: '5.4.0' },
     sources: [
       { id: 'official-marketplace', readAt: '2026-11-16T06:00:00Z' },
@@ -2609,6 +2611,132 @@ it("gives each item the category of its id, else its container's, else its repos
     ['workflow', 'workflow'],
     [undefined, undefined],
   ]);
+});
+
+/** The makers' world with their two extensions and a third-party repository that holds an extension manifest too. */
+function extensionWorld() {
+  const world = makersWorld(1);
+  world.set('CedarLoom/cedarloom-cswap', {
+    stars: 40,
+    files: {
+      'cedarloom-extension.json': JSON.stringify({
+        id: 'cswap',
+        version: '0.1.0',
+        commands: [{ name: 'accounts' }],
+        views: [{ name: 'accounts', kind: 'table', command: 'accounts' }],
+        actions: [{ name: 'use' }, { name: 'off' }],
+        settings: [],
+      }),
+    },
+  });
+  world.set('CedarLoom/cedarloom-ponytail', {
+    stars: 12,
+    files: {
+      'cedarloom-extension.json': JSON.stringify({ id: 'ponytail', version: '1.2.0', checks: [{ name: 'debt' }] }),
+    },
+  });
+  world.set('example-org/outside-extension', {
+    stars: 99_999,
+    files: {
+      'cedarloom-extension.json': JSON.stringify({ id: 'outside', version: '1.0.0', views: [{ name: 'all' }] }),
+    },
+  });
+  return world;
+}
+
+const extensionRun = () =>
+  run(extensionWorld(), '2026-11-16', new Map(), {
+    adapters: [makersAdapter],
+    topicRepositories: ['example-org/outside-extension'],
+    categories: { 'gh.cedarloom.cedarloom-cswap': 'accounts-usage' },
+  });
+
+it('reads a cedarloom-extension manifest into an unscored extension record on host cedarloom, with its row', async () => {
+  const { files, report } = await extensionRun();
+  const id = 'gh.cedarloom.cedarloom-cswap';
+  const record = JSON.parse(files.get(`records/extension/${id}.json`) ?? '');
+  const row = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items.find((one) => one.id === id);
+  expect({
+    record: {
+      kind: record.kind,
+      host: record.host,
+      name: record.name,
+      version: record.version,
+      contributions: record.contributions,
+      category: record.category,
+      fromMakers: record.fromMakers,
+      scored: 'score' in record,
+    },
+    history: files.has(`history/extension/${id}.json`),
+    row: row === undefined ? undefined : { kind: row.kind, scored: 'score' in row, flagCount: row.flagCount },
+    items: report.items.extension,
+  }).toEqual({
+    record: {
+      kind: 'extension',
+      host: 'cedarloom',
+      name: 'cedarloom-cswap',
+      version: '0.1.0',
+      contributions: { commands: 1, views: 1, actions: 2 },
+      category: 'accounts-usage',
+      fromMakers: true,
+      scored: false,
+    },
+    history: false,
+    row: { kind: 'extension', scored: false, flagCount: 0 },
+    items: 2,
+  });
+});
+
+it("lists as extensions only the makers' repositories: extensions come from the makers", async () => {
+  const { files } = await extensionRun();
+  expect([...files.keys()].filter((path) => path.startsWith('records/extension/'))).toEqual([
+    'records/extension/gh.cedarloom.cedarloom-cswap.json',
+    'records/extension/gh.cedarloom.cedarloom-ponytail.json',
+  ]);
+});
+
+it('keeps a renamed configured extension repository eligible under its current name with fromMakers', async () => {
+  const world = extensionWorld();
+  const cswap = repositoryOf(world, 'CedarLoom/cedarloom-cswap');
+  world.set('CedarLoom/new-cswap', { ...cswap });
+  world.set('CedarLoom/cedarloom-cswap', { ...cswap, renamedTo: 'CedarLoom/new-cswap' });
+  const { files } = await run(world, '2026-11-16', new Map(), {
+    adapters: [makersAdapter],
+    topicRepositories: ['example-org/outside-extension'],
+  });
+  const extensionPaths = [...files.keys()].filter((path) => path.startsWith('records/extension/'));
+  const renamed = JSON.parse(files.get('records/extension/gh.cedarloom.new-cswap.json') ?? '');
+  expect({ extensionPaths, fromMakers: renamed.fromMakers }).toEqual({
+    extensionPaths: [
+      'records/extension/gh.cedarloom.cedarloom-ponytail.json',
+      'records/extension/gh.cedarloom.new-cswap.json',
+    ],
+    fromMakers: true,
+  });
+});
+
+it('omits an invalid extension version and leaves signals.release false without a GitHub release', async () => {
+  const world = extensionWorld();
+  world.set('CedarLoom/cedarloom-cswap', {
+    stars: 40,
+    unreleased: true,
+    files: { 'cedarloom-extension.json': JSON.stringify({ id: 'cswap', version: 'not a version' }) },
+  });
+  world.set('CedarLoom/cedarloom-ponytail', {
+    stars: 12,
+    unreleased: true,
+    files: { 'cedarloom-extension.json': JSON.stringify({ id: 'ponytail', version: '1.2.0' }) },
+  });
+  const { files } = await run(world, '2026-11-16', new Map(), { adapters: [makersAdapter] });
+  const invalid = JSON.parse(files.get('records/extension/gh.cedarloom.cedarloom-cswap.json') ?? '');
+  const valid = JSON.parse(files.get('records/extension/gh.cedarloom.cedarloom-ponytail.json') ?? '');
+  expect({
+    invalid: { hasVersion: 'version' in invalid, release: invalid.signals.release },
+    valid: { version: valid.version, release: valid.signals.release },
+  }).toEqual({
+    invalid: { hasVersion: false, release: false },
+    valid: { version: '1.2.0', release: true },
+  });
 });
 
 it('takes no place from another item for an item of the makers', async () => {
@@ -3011,7 +3139,7 @@ it('writes signals.installs from the skill repository page of skills.sh and keep
   ]);
 });
 
-it('writes skills.sh metrics to index v6 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
+it('writes skills.sh metrics to index v7 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
   const world = fakeWorld();
   world.set('example-org/sh-stats', { stars: 50, files: { 'skills/alpha/SKILL.md': skill('alpha') } });
   const dayOne = await run(world, '2026-11-16', new Map(), skillsShRunOptions(1200, 90, 15));
@@ -3019,7 +3147,7 @@ it('writes skills.sh metrics to index v6 and slices without churning skill recor
   const recordPath = 'records/skill/gh.example-org.sh-stats.skills.alpha.json';
   const index = indexFile.parse(JSON.parse(dayTwo.files.get('index.json') ?? ''));
   const skillRow =
-    index.schemaVersion === 6
+    index.schemaVersion === 7
       ? index.items.find((item) => item.kind === 'skill' && item.id === 'gh.example-org.sh-stats.skills.alpha')
       : undefined;
   const pluginRow = index.items.find(({ kind }) => kind === 'plugin');
@@ -3047,11 +3175,11 @@ it('writes skills.sh metrics to index v6 and slices without churning skill recor
     metaVersion: meta.schemaVersion,
     metaHasSkillsSh: meta.sources.some(({ id }) => id === 'skills-sh'),
   }).toEqual({
-    schemaVersion: 6,
+    schemaVersion: 7,
     recordUnchanged: true,
     skillMetrics: { installs: 1500, installs24h: 140, hotChange24h: 28, hotRank: 1 },
     pluginHasInstalls: false,
-    metaVersion: 4,
+    metaVersion: 5,
     metaHasSkillsSh: true,
   });
 });

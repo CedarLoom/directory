@@ -7,7 +7,7 @@ import type { Repository } from './github-contents.ts';
 import { type GitHubLocation, parseRepository, repositoryId } from './github-location.ts';
 import { AnswerStatusError, type HttpClient, RequestError } from './http-client.ts';
 import { issueSummary } from './issue-summary.ts';
-import type { ItemRecord } from './records.ts';
+import type { ScoredRecord } from './records.ts';
 import { currentRepository, type Renames } from './repository-renames.ts';
 
 /** Headers of every skills.sh request; the public HTML pages need no authorization. */
@@ -309,7 +309,7 @@ function skillFolder({ repo, path }: GitHubLocation): string {
  * in `pathPriority` then code-unit order so mirrored copies never duplicate install counts or `hotRank`.
  */
 export function skillsShMetrics(
-  records: readonly Pick<ItemRecord, 'kind' | 'id' | 'location'>[],
+  records: readonly Pick<ScoredRecord, 'kind' | 'id' | 'location'>[],
   board: SkillsShBoard,
 ): Map<string, SkillsShMetrics> {
   const best = new Map<string, { id: string; path: string; metrics: SkillsShMetrics }>();
@@ -393,7 +393,7 @@ async function readRepositoryPage(
   }
 }
 
-type PagedSkill = Pick<ItemRecord, 'kind' | 'id' | 'location'> & { value: Pick<ItemRecord['value'], 'name'> };
+type PagedSkill = Pick<ScoredRecord, 'kind' | 'id' | 'location'> & { value: Pick<ScoredRecord['value'], 'name'> };
 
 /**
  * The count of the skill on its repository page: the row of its frontmatter name, which skills.sh lists it by, else of

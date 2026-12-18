@@ -8,7 +8,7 @@ import {
 } from '@directory/contracts';
 import { currentRubric, judgesAlike } from '@directory/scoring';
 import { byCodeUnits } from './code-unit-order.ts';
-import type { ItemRecord } from './records.ts';
+import type { ScoredRecord } from './records.ts';
 
 const runPath = /^runs\/[^/]+\.json$/;
 
@@ -44,7 +44,7 @@ export function latestAuditRun(files: ReadonlyMap<string, string>): AuditRunFile
 
 /** The audit that judged the record's text under its current rubric's judged criteria and model, else undefined. */
 export function currentAudit(
-  { kind, id, auditText }: Pick<ItemRecord, 'kind' | 'id' | 'auditText'>,
+  { kind, id, auditText }: Pick<ScoredRecord, 'kind' | 'id' | 'auditText'>,
   audits: ReadonlyMap<string, AuditFile>,
 ): AuditFile | undefined {
   const audit = audits.get(`${kind}/${id}`);

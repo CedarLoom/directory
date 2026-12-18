@@ -4,7 +4,7 @@ import { z } from 'zod';
 import fixture from '../../../packages/contracts/fixtures/records/skill.json' with { type: 'json' };
 import { BodyCapError, type HttpClient } from './http-client.ts';
 import { withRatingChanges } from './rating-changes.ts';
-import type { ItemRecord } from './records.ts';
+import type { ScoredRecord } from './records.ts';
 
 const [earlierCommit, ratedCommit] = ['a'.repeat(40), 'b'.repeat(40)];
 const earlierText = '---\nname: pdf-forms\n---\nFill the form.';
@@ -27,7 +27,7 @@ const published = (fields: Record<string, unknown>, owner = 'example-org') => {
   ]);
 };
 
-function rated(owner: string, fields: Record<string, unknown>): ItemRecord {
+function rated(owner: string, fields: Record<string, unknown>): ScoredRecord {
   const id = `gh.${owner}.skills.pdf-forms`;
   return {
     kind: 'skill',
