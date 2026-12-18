@@ -8,7 +8,7 @@ import type { SourceAdapter } from './source-adapter.ts';
 /** The makers' repositories with a Claude Code marketplace file, which lists their plugins. */
 const marketplaceRepositories: readonly Repository[] = [
   { owner: 'CedarLoom', repo: 'cedarloom' },
-  { owner: 'CedarLoom', repo: 'second-brain' },
+  { owner: 'CedarLoom', repo: 'vault' },
 ];
 
 /** The makers' Orca plugins, each at its repository's root; Orca reads no marketplace file, so this list names them. */
