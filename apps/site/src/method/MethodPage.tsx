@@ -1,3 +1,4 @@
+import fontLicense from '@cedarloom/design-tokens/fonts/OFL.txt?url';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
@@ -595,7 +596,7 @@ function Policies() {
       <Text>
         <Trans id="method.fontLicense">
           The site's font, Albert Sans, is copyright 2021 The Albert Sans Project Authors and licensed under the{' '}
-          <Anchor href={`${import.meta.env.BASE_URL}licenses/albert-sans-ofl.txt`} underline="always">
+          <Anchor href={fontLicense} underline="always">
             SIL Open Font License 1.1
           </Anchor>
           .

@@ -201,7 +201,7 @@ it('keeps the summary of the last run for the same texts beside a dropped answer
     // The signals no longer set may-conflict, so the summary is not reused and would go to the model again.
     previous: previousRun([['lint', { summary: earlier, cedarloomFit: { label: 'may-conflict', tags: [] } }]]),
     summariesFrom: previousRun([
-      ['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 8, sourceHash } }],
+      ['lint', { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 9, sourceHash } }],
     ]),
   });
   expect(result.summaries).toEqual(['Runs ESLint on each file Claude edits.']);
@@ -507,7 +507,7 @@ function lintAndFormat(generate: SummaryModel, previous: Map<string, string>) {
 }
 
 it('sends a text whose answer was dropped to the same model only once it changes', async () => {
-  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 8, sourceHash } };
+  const dropped = { droppedSummary: { model: 'claude-haiku-5-5', promptVersion: 9, sourceHash } };
   const first = await summarize([record('lint')], lintAndFormat(model({ text: 'NONE' }), new Map()));
   const second = await summarize(
     [record('lint'), record('format')],
@@ -525,9 +525,9 @@ it('sends a text whose answer was dropped to the same model only once it changes
     calls: second.run.calls,
     dropped: second.run.dropped,
   }).toEqual({
-    first: [{ model: 'claude-haiku-5-5', promptVersion: 8, sourceHash }],
+    first: [{ model: 'claude-haiku-5-5', promptVersion: 9, sourceHash }],
     second: [
-      [undefined, { model: 'claude-haiku-5-5', promptVersion: 8, sourceHash }],
+      [undefined, { model: 'claude-haiku-5-5', promptVersion: 9, sourceHash }],
       ['Runs ESLint on each edited file.', undefined],
     ],
     calls: 1,
@@ -551,7 +551,7 @@ it('asks again for a dropped answer of another model though the source text and 
 it('asks again beside a dropped answer of a model that is not Claude for the same texts and prompt', async () => {
   const result = await run([record('lint')], [source], {
     generate: model(written),
-    previous: previousRun([['lint', { droppedSummary: { model: notClaude.model, promptVersion: 8, sourceHash } }]]),
+    previous: previousRun([['lint', { droppedSummary: { model: notClaude.model, promptVersion: 9, sourceHash } }]]),
   });
   expect([result.summaries, result.run.calls, result.run.dropped]).toEqual([
     ['Runs ESLint on each edited file.'],
@@ -954,7 +954,7 @@ it('stores the review of a skill from its check lines with the model and date, a
 });
 
 it('keeps the summary and review of another model when the chosen model drops its answer for the same texts', async () => {
-  const dropped = { model: 'claude-sonnet-5-5', promptVersion: 8, sourceHash };
+  const dropped = { model: 'claude-sonnet-5-5', promptVersion: 9, sourceHash };
   const first = await reviewRun([], { summary: earlier, review, cedarloomFit: conflict }, 'claude-sonnet-5-5', 'NONE');
   expect(first).toMatchObject({ calls: 1, summary: earlier.text, review, dropped });
   const besideDropped = { summary: earlier, review, cedarloomFit: conflict, droppedSummary: dropped };
@@ -977,7 +977,7 @@ it('keeps no summary or review of a model that is not Claude beside a dropped an
     calls: 1,
     summary: undefined,
     review: undefined,
-    dropped: { model: 'claude-haiku-5-5', promptVersion: 8, sourceHash },
+    dropped: { model: 'claude-haiku-5-5', promptVersion: 9, sourceHash },
   });
 });
 
