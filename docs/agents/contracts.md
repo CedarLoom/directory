@@ -6,4 +6,4 @@ A released rubric in `rubrics/<kind>/<version>.json` never changes: a new weight
 
 `pnpm run test -u` rewrites the generated JSON Schemas in `packages/contracts/schemas/v1` after a schema change; commit them with it. The golden test fails on any difference.
 
-Versioning: a change to a v1 field that a reader of the earlier contract would refuse, or that refuses a value the earlier contract accepted, needs a new `schemaVersion`; a collector change in what a signal measures needs a new rubric version. Both hold from the first published data on; until then the v1 contract and what a signal measures change in place.
+Versioning: a change to a v1 field that a reader of the earlier contract would refuse, or that refuses a value the earlier contract accepted, needs a new `schemaVersion`; a collector change in what a signal measures needs a new rubric version. Both hold from the first published data on; until then the v1 contract and what a signal measures change in place. Once published, a new `schemaVersion` or kind cannot be reverted by code alone ([Refresh and publish](refresh.md)).
