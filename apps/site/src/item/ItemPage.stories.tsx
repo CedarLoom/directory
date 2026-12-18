@@ -1,11 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { type Item, loadItem } from '../item-data.ts';
+import { globbed } from '../data-glob.ts';
+import { loadRubric } from '../method/rubrics.ts';
+import { type Item, loadItem } from './load-item.ts';
 import { runMeta } from '../meta-data.ts';
 import type { Kind } from '../data-types.ts';
 import { ItemPage } from './ItemPage.tsx';
 
 async function fixtureItem(kind: Kind, id: string): Promise<Item> {
-  const item = await loadItem(kind, id);
+  // The stories read the fixture files as the prerender does.
+  const item = await loadItem(kind, id, globbed, loadRubric);
   if (item === undefined) throw new Error(`No fixture ${kind}/${id}`);
   return item;
 }

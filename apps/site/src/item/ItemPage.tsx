@@ -3,7 +3,7 @@ import { Anchor, Group, List, Stack, Text, Title } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { ItemRecord } from '../data-types.ts';
 import { MakersMark } from '../glance/GlanceValues.tsx';
-import type { Item } from '../item-data.ts';
+import type { Item } from './load-item.ts';
 import { kindLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
 import { ownSite } from '../layout/SiteLinks.tsx';

@@ -1,0 +1,15 @@
+import { itemFiles } from './item-files.ts';
+
+// Lazy globs, which only the prerender and the stories load: one module per file, read on demand.
+const files = import.meta.glob(
+  [
+    '/data/v1/records/{skill,plugin}/*.json',
+    '/data/v1/history/{skill,plugin}/*.json',
+    '/data/v1/popularity/*.json',
+    '/data/site/items/{skill,plugin}/*.json',
+  ],
+  { import: 'default' },
+);
+
+/** The data files of the build's own data folder. */
+export const globbed = itemFiles((path) => files[`/data/${path}`]?.() ?? Promise.resolve(undefined));

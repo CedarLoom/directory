@@ -23,8 +23,8 @@ const budget: Budget = JSON.parse(readFileSync(join(site, 'weight-budget.json'),
 const rubricVersions: Record<string, string> = JSON.parse(
   readFileSync(join(site, 'data/v1/meta.json'), 'utf8'),
 ).rubricVersions;
-// Records, score histories, popularity files and rubric versions each build into one chunk a route loads on demand.
-const dataChunk = /^(data\/v1\/(records|history|popularity)|\.\.\/\.\.\/rubrics)\//;
+// Each rubric version builds into one chunk a route loads on demand; pages fetch the other data files by URL.
+const dataChunk = /^\.\.\/\.\.\/rubrics\//;
 
 function gzipBytes(file: string): number {
   return gzipSync(readFileSync(join(client, file))).length;
