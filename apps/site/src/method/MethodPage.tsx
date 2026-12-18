@@ -164,9 +164,10 @@ function InShort() {
     <List>
       <List.Item>
         <Trans id="method.short.rubric">
-          Every item in the Directory, a skill or plugin for coding agents, gets a score from 0 to 100. A program
-          computes it from public facts with the rubric of the item's kind: a published list of what is measured and how
-          many points each measurement is worth, shown below.
+          Every skill and plugin for coding agents in the Directory gets a score from 0 to 100. A program computes it
+          from public facts with the rubric of the item's kind: a published list of what is measured and how many points
+          each measurement is worth, shown below. A CedarLoom extension gets no score until a rubric for extensions
+          exists.
         </Trans>
       </List.Item>
       <List.Item>
@@ -402,7 +403,8 @@ function OwnInterest() {
         </List.Item>
         <List.Item>
           <Trans id="method.ownInterest.sameRubric">
-            Every item of a kind is scored with the same published rubric. No entry, score or position is paid for.
+            Every item of a scored kind is scored with the same published rubric. No entry, score or position is paid
+            for.
           </Trans>
         </List.Item>
         <List.Item>
@@ -416,11 +418,12 @@ function OwnInterest() {
         </List.Item>
         <List.Item>
           <Trans id="method.ownInterest.ownItems">
-            The items of CedarLoom's own repositories, cedarloom, second-brain and the Orca plugins orca-cedarloom,
-            orca-cswap and orca-ponytail, are included regardless of rank, in addition to the items each kind keeps, so
-            they take no place from any other item. They are scored with the same rubric as every other item; no score
-            is set by hand, and the list and the item pages mark them as from the makers of this Directory. The front
-            page shows the makers' plugin in a card of its own beside the intro, apart from the ranked tiles.
+            The items of CedarLoom's own repositories, cedarloom, second-brain, the Orca plugins orca-cedarloom,
+            orca-cswap and orca-ponytail, and the CedarLoom extensions cedarloom-cswap and cedarloom-ponytail, are
+            included regardless of rank, in addition to the items each kind keeps, so they take no place from any other
+            item. Their skills and plugins are scored with the same rubric as every other item; no score is set by hand,
+            and the list and the item pages mark them as from the makers of this Directory. The front page shows the
+            makers' plugin in a card of its own beside the intro, apart from the ranked tiles.
           </Trans>
         </List.Item>
       </List>
@@ -952,8 +955,8 @@ export function MethodPage({
       <Text>
         <Trans id="method.intro">
           The program, called the collector, reads the public sources below every day, records published facts about
-          each item and scores it with the rubric of its kind. The last run was on {runDate}. The CedarLoom Directory is
-          not affiliated with or endorsed by Anthropic.
+          each item and scores each skill and plugin with the rubric of its kind. The last run was on {runDate}. The
+          CedarLoom Directory is not affiliated with or endorsed by Anthropic.
         </Trans>
       </Text>
       <Contents />

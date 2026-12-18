@@ -1,4 +1,4 @@
-import type { HistoryFile, ItemRecord, Kind, PopularityFile, Rubric } from '../data-types.ts';
+import type { HistoryFile, ItemRecord, Kind, PopularityFile, Rubric, ScoredKind } from '../data-types.ts';
 import type { RelatedItem } from './related-items.ts';
 
 export interface Item {
@@ -30,6 +30,14 @@ export interface ItemFiles {
 // The ids the data contracts allow, so an address cannot name a file outside the item's own.
 const itemId = /^[a-z0-9][a-z0-9._-]*$/;
 
+type RubricLoader = (kind: ScoredKind, version: string) => Promise<Rubric>;
+
+/** The rubric that scored record; none for an unscored record, such as any extension's. */
+function rubricOf(record: ItemRecord, loadRubric: RubricLoader): Promise<Rubric> | undefined {
+  const scoredBy = record.score?.rubric;
+  return record.kind === 'extension' || scoredBy === undefined ? undefined : loadRubric(record.kind, scoredBy.version);
+}
+
 /**
  * The record of an item with its score history, star snapshots, scoring rubric, related items and plugin; undefined
  * for an id the data does not hold.
@@ -38,7 +46,7 @@ export async function loadItem(
   kind: Kind,
   id: string,
   files: ItemFiles,
-  loadRubric: (kind: Kind, version: string) => Promise<Rubric>,
+  loadRubric: RubricLoader,
 ): Promise<Item | undefined> {
   if (!itemId.test(id)) return undefined;
   const [record, history, links] = await Promise.all([
@@ -48,10 +56,9 @@ export async function loadItem(
   ]);
   if (record === undefined) return undefined;
   const starsRef = record.popularity.find((entry) => entry.signal === 'stars');
-  const scoredBy = record.score?.rubric;
   const [stars, rubric] = await Promise.all([
     starsRef === undefined || !('ref' in starsRef) ? undefined : files.popularity(starsRef.ref),
-    scoredBy === undefined ? undefined : loadRubric(kind, scoredBy.version),
+    rubricOf(record, loadRubric),
   ]);
   return { record, history, popularity: stars, rubric, plugin: links?.plugin, related: links?.related ?? [] };
 }

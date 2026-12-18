@@ -15,6 +15,7 @@ const notFoundStatus = 'Failed to load resource: the server responded with a sta
 const pageData: Readonly<Record<string, readonly string[]>> = {
   '/skill/': ['/data/v1/kinds/skill.json'],
   '/plugin/': ['/data/v1/kinds/plugin.json'],
+  '/extension/': ['/data/v1/kinds/extension.json'],
 };
 
 for (const path of sitePages) {

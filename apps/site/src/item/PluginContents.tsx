@@ -1,20 +1,11 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Table, Text, Title } from '@mantine/core';
-import type { ReactNode } from 'react';
+import { Text } from '@mantine/core';
 import type { ItemRecord } from '../data-types.ts';
 import { kindPluralLabels, toolClassLabels } from '../labels.ts';
 import './catalog.ts';
+import { Content, ContentsTable } from './ContentsTable.tsx';
 
 type PluginRecord = Extract<ItemRecord, { kind: 'plugin' }>;
-
-function Content({ label, children }: { label: ReactNode; children: ReactNode }) {
-  return (
-    <Table.Tr>
-      <Table.Th scope="row">{label}</Table.Th>
-      <Table.Td>{children}</Table.Td>
-    </Table.Tr>
-  );
-}
 
 /** Up to ten names of a kind of component and how many more the plugin holds; only the count for a record without names. */
 function Names({ names, count }: { names: readonly string[] | undefined; count: number }) {
@@ -100,21 +91,14 @@ export function PluginContents({ record }: { record: PluginRecord }) {
   const namesTools = requestedTools !== undefined && components.skills + components.agents > 0;
   if (rows.length === 0 && !namesTools && !statesManifestFacts(record)) return null;
   return (
-    <section aria-labelledby="contents-heading">
-      <Title order={2} id="contents-heading">
-        <Trans id="item.contentsHeading">Contents</Trans>
-      </Title>
-      <Table>
-        <Table.Tbody>
-          {rows.map(({ key, label, names, count }) => (
-            <Content key={key} label={label}>
-              <Names names={names} count={count} />
-            </Content>
-          ))}
-          {namesTools && <RequestedTools tools={requestedTools} />}
-          <ManifestRows {...record} />
-        </Table.Tbody>
-      </Table>
-    </section>
+    <ContentsTable>
+      {rows.map(({ key, label, names, count }) => (
+        <Content key={key} label={label}>
+          <Names names={names} count={count} />
+        </Content>
+      ))}
+      {namesTools && <RequestedTools tools={requestedTools} />}
+      <ManifestRows {...record} />
+    </ContentsTable>
   );
 }

@@ -4,7 +4,7 @@ import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { Text, Title } from '@mantine/core';
 import { Fragment } from 'react';
 import { codeUse } from '../code-use.ts';
-import type { CodingAgent, ItemRecord, PopularityFile, Rubric, SkillInstalls } from '../data-types.ts';
+import type { CodeUse, CodingAgent, ItemRecord, PopularityFile, Rubric, SkillInstalls } from '../data-types.ts';
 import { flagSeverity, severityOrder } from '../flag-severity.ts';
 import { githubRepository, repositoryOfId } from '../github-repository.ts';
 import { AgentChips, GlanceFact, ScoreBadge, SeverityBadge } from '../glance/GlanceValues.tsx';
@@ -211,6 +211,30 @@ function RatedCommit({
   );
 }
 
+/** What the code use of an item is read from. */
+function CodeSource({ kind, use }: { kind: ItemRecord['kind']; use: CodeUse }) {
+  if (kind === 'extension')
+    return (
+      <Trans id="item.codeExtension">
+        Read from its manifest: its commands, actions, checks and providers are programs CedarLoom runs once you approve
+        the extension; the plugins it brings are not read.
+      </Trans>
+    );
+  if (use === 'unknown')
+    return (
+      <Trans id="item.codeUnknown">
+        No command or HTTP hooks, executables, MCP servers, LSP or monitor commands found; the scripts of its skills are
+        not read, and its commands only for piped installs.
+      </Trans>
+    );
+  return (
+    <Trans id="item.codeSource">
+      Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands, and piped installs in the text
+      of its skills, agents and commands.
+    </Trans>
+  );
+}
+
 /** Whether the item runs code, with what that is read from. */
 function CodeFact({ record }: { record: ItemRecord }) {
   const { i18n } = useLingui();
@@ -219,17 +243,7 @@ function CodeFact({ record }: { record: ItemRecord }) {
     <GlanceFact label={<Trans id="item.code">Code</Trans>}>
       {i18n._(codeUseLabels[use])}
       <Text size="sm" c="dimmed">
-        {use === 'unknown' ? (
-          <Trans id="item.codeUnknown">
-            No command or HTTP hooks, executables, MCP servers, LSP or monitor commands found; the scripts of its skills
-            are not read, and its commands only for piped installs.
-          </Trans>
-        ) : (
-          <Trans id="item.codeSource">
-            Read from its scripts, hooks, executables, MCP servers, LSP and monitor commands, and piped installs in the
-            text of its skills, agents and commands.
-          </Trans>
-        )}
+        <CodeSource kind={record.kind} use={use} />
       </Text>
     </GlanceFact>
   );

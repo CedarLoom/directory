@@ -6,7 +6,6 @@ import { kinds } from '../vocabulary.ts';
 import './catalog.ts';
 
 const dataPath = `${import.meta.env.BASE_URL}data/v1/`;
-const dataKinds = [...kinds, 'extension'] as const;
 const indexSchema = 'https://github.com/CedarLoom/directory/blob/main/packages/contracts/schemas/v1/index.schema.json';
 
 function DataLink({ path }: { path: string }) {
@@ -62,7 +61,7 @@ function Files({ tags }: { tags: readonly string[] }) {
         </List.Item>
         <List.Item>
           <Code>kinds/&lt;kind&gt;.json</Code>: <Trans id="agents.kinds">the rows of one kind, for each kind:</Trans>{' '}
-          <Links paths={dataKinds.map((kind) => `kinds/${kind}.json`)} />.
+          <Links paths={kinds.map((kind) => `kinds/${kind}.json`)} />.
         </List.Item>
         <List.Item>
           <Code>tags/&lt;tag&gt;.json</Code>:{' '}
