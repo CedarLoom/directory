@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.1](https://github.com/CedarLoom/directory/compare/v0.17.0...v0.17.1) (2026-12-18)
+
+
+### Bug fixes
+
+* **collector:** read the makers' knowledge packs from CedarLoom/vault, which replaced CedarLoom/second-brain ([#407](https://github.com/CedarLoom/directory/issues/407)) ([e265867](https://github.com/CedarLoom/directory/commit/e265867dca8a5e9eec631fb882694b2fc0030034))
+
 ## [0.17.0](https://github.com/CedarLoom/directory/compare/v0.16.2...v0.17.0) (2026-12-18)
 
 
