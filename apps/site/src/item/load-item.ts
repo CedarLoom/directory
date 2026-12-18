@@ -27,13 +27,13 @@ export interface ItemFiles {
   links(kind: Kind, id: string): Promise<ItemLinks | undefined>;
 }
 
+// The ids the data contracts allow, so an address cannot name a file outside the item's own.
+const itemId = /^[a-z0-9][a-z0-9._-]*$/;
+
 /**
  * The record of an item with its score history, star snapshots, scoring rubric, related items and plugin; undefined
  * for an id the data does not hold.
  */
-// The ids the data contracts allow, so an address cannot name a file outside the item's own.
-const itemId = /^[a-z0-9][a-z0-9._-]*$/;
-
 export async function loadItem(
   kind: Kind,
   id: string,
