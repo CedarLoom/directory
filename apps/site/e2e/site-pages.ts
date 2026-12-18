@@ -29,8 +29,11 @@ export async function expectNoAxeViolations(page: Page): Promise<void> {
   expect(results.violations).toEqual([]);
 }
 
-/** Collects what a page must never do: break its Content-Security-Policy, log an error or request data at runtime. */
-export async function watch(page: Page): Promise<{ readonly problems: string[] }> {
+/**
+ * Collects what a page must never do, break its Content-Security-Policy or log an error, and the path of each data
+ * file it requests; a request for data from anywhere but the site's own published files is a problem.
+ */
+export async function watch(page: Page): Promise<{ readonly problems: string[]; readonly data: string[] }> {
   // Not every engine logs a policy violation; the listener turns each one into a console error.
   await page.addInitScript(() => {
     document.addEventListener('securitypolicyviolation', (event) => {
@@ -38,15 +41,17 @@ export async function watch(page: Page): Promise<{ readonly problems: string[] }
     });
   });
   const problems: string[] = [];
+  const data: string[] = [];
   page.on('console', (message) => {
     if (message.type() === 'error') problems.push(`console: ${message.text()}`);
   });
   page.on('pageerror', (error) => problems.push(`page error: ${error.message}`));
   page.on('request', (request) => {
     const type = request.resourceType();
-    if (type === 'fetch' || type === 'xhr' || new URL(request.url()).pathname.endsWith('.json')) {
-      problems.push(`data request: ${request.url()}`);
-    }
+    const url = new URL(request.url());
+    if (type !== 'fetch' && type !== 'xhr' && !url.pathname.endsWith('.json')) return;
+    if (url.origin === new URL(page.url()).origin && url.pathname.startsWith('/data/')) data.push(url.pathname);
+    else problems.push(`data request: ${request.url()}`);
   });
-  return { problems };
+  return { problems, data };
 }

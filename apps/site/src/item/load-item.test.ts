@@ -43,6 +43,10 @@ it('reads an item the build wrote no links for with no related items or plugin',
   expect(await loadItem('skill', id, unlinked, loadRubric)).toMatchObject({ plugin: undefined, related: [] });
 });
 
-it('answers undefined for an id the data does not hold', async () => {
-  expect(await loadItem('plugin', id, files, loadRubric)).toBeUndefined();
+it('answers undefined for an id the data does not hold, and reads no file for one outside the item ids', async () => {
+  const outside: ItemFiles = { ...files, record: () => Promise.resolve(record) };
+  expect([
+    await loadItem('plugin', id, files, loadRubric),
+    await loadItem('skill', '../../index', outside, loadRubric),
+  ]).toEqual([undefined, undefined]);
 });

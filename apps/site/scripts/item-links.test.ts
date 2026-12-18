@@ -19,7 +19,7 @@ function record(kind: Kind, id: string, container?: string): Pick<ItemRecord, 'k
   return { kind, id, ...(container === undefined ? {} : { container }) };
 }
 
-it('writes the related items and plugin of each item with any, and removes the files of an earlier build', () => {
+it('writes the related items and plugin of each item, and removes the files of an earlier build', () => {
   const data = mkdtempSync(join(tmpdir(), 'item-links-'));
   folders.push(data);
   mkdirSync(join(data, 'v1/records/plugin'), { recursive: true });
@@ -41,10 +41,11 @@ it('writes the related items and plugin of each item with any, and removes the f
   expect([
     readdirSync(join(data, 'site/items/skill')).toSorted(),
     readdirSync(join(data, 'site/items/plugin')),
-  ]).toEqual([['a.json', 'alone.json'], ['b.json']]);
-  expect([read('skill/a.json'), read('plugin/b.json'), read('skill/alone.json')]).toEqual([
+  ]).toEqual([['a.json', 'alone.json', 'lost.json'], ['b.json']]);
+  expect([read('skill/a.json'), read('plugin/b.json'), read('skill/alone.json'), read('skill/lost.json')]).toEqual([
     { related: [{ kind: 'plugin', id: 'b', name: 'b' }], plugin: 'kit' },
     { related: [{ kind: 'skill', id: 'a', name: 'a' }] },
     { plugin: 'kit' },
+    {},
   ]);
 });
