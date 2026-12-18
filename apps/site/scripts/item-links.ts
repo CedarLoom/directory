@@ -6,8 +6,8 @@ import { relatedByItem } from '../src/item/related-items.ts';
 
 /**
  * Writes the related items of each listed item, and the plugin of a skill whose plugin has a record, to
- * `<data>/site/items/<kind>/<id>.json`, which its page reads with its own data; removes the files of an earlier build
- * first. `records` holds the record of each row, in the same order.
+ * `<data>/site/items/<kind>/<id>.json`, which its page reads with its own data, for each record; removes the files of an
+ * earlier build first.
  */
 export function writeItemLinks(
   data: string,
@@ -30,7 +30,6 @@ export function writeItemLinks(
       ...(related[key] === undefined ? {} : { related: related[key] }),
       ...(plugin === undefined ? {} : { plugin }),
     };
-    if (Object.keys(links).length === 0) continue;
     const file = join(folder, `${key}.json`);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, JSON.stringify(links));

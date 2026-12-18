@@ -12,7 +12,7 @@ export interface Item {
   related: readonly RelatedItem[];
 }
 
-/** What the build adds to an item's data, in `data/site/items/<kind>/<id>.json`; an item with neither has no file. */
+/** What the build adds to an item's data, in `data/site/items/<kind>/<id>.json`. */
 export interface ItemLinks {
   readonly related?: readonly RelatedItem[];
   /** The id of the plugin that holds a skill, when that plugin has a page. */
@@ -31,12 +31,16 @@ export interface ItemFiles {
  * The record of an item with its score history, star snapshots, scoring rubric, related items and plugin; undefined
  * for an id the data does not hold.
  */
+// The ids the data contracts allow, so an address cannot name a file outside the item's own.
+const itemId = /^[a-z0-9][a-z0-9._-]*$/;
+
 export async function loadItem(
   kind: Kind,
   id: string,
   files: ItemFiles,
   loadRubric: (kind: Kind, version: string) => Promise<Rubric>,
 ): Promise<Item | undefined> {
+  if (!itemId.test(id)) return undefined;
   const [record, history, links] = await Promise.all([
     files.record(kind, id),
     files.history(kind, id),

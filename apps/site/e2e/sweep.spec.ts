@@ -13,10 +13,11 @@ const notFoundStatus = 'Failed to load resource: the server responded with a sta
 
 for (const path of sitePages) {
   test(`${path} loads without a policy violation, an error or a data request`, async ({ page }) => {
-    const { problems } = await watch(page);
+    const { problems, data } = await watch(page);
     await page.goto(path);
     await hydrated(page);
     expect(problems.filter((problem) => problem !== `console: ${notFoundStatus}`)).toEqual([]);
+    expect(data).toEqual([]);
   });
 
   for (const width of widths) {
@@ -44,11 +45,17 @@ test('a page carries the theme color of each scheme', async ({ page }) => {
   ]);
 });
 
-test('a link from the list opens an item page without a data request', async ({ page }) => {
-  const { problems } = await watch(page);
+test('a link from the list opens an item page with its own data files only', async ({ page }) => {
+  const { problems, data } = await watch(page);
   await page.goto('/plugin/');
   await hydrated(page);
   await page.getByRole('link', { name: 'code-review' }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Score 76.1 of 100, rubric 3.0.0' })).toBeVisible();
   expect(problems).toEqual([]);
+  expect(data.toSorted()).toEqual([
+    '/data/site/items/plugin/gh.example-org.plugins.code-review.json',
+    '/data/v1/history/plugin/gh.example-org.plugins.code-review.json',
+    '/data/v1/popularity/gh.example-org.plugins.json',
+    '/data/v1/records/plugin/gh.example-org.plugins.code-review.json',
+  ]);
 });

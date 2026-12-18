@@ -6,7 +6,7 @@ import { kindOfPath } from '../../../vocabulary.ts';
 
 export const Route = createFileRoute('/$kind/$id/')({
   loader: async ({ params }) => {
-    // A dynamic import keeps the map of every record chunk out of the entry chunk all pages load.
+    // A dynamic import keeps the item's data readers and the map of rubric chunks out of the entry chunk all pages load.
     const { loadItem } = await import('../../../item-data.ts');
     const kind = kindOfPath(params.kind);
     const item = kind === undefined ? undefined : await loadItem(kind, params.id);
