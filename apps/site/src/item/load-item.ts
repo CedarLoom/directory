@@ -19,28 +19,34 @@ export interface ItemLinks {
   readonly plugin?: string;
 }
 
+/** The data files an item page reads, each undefined when the data has no such file. */
+export interface ItemFiles {
+  record(kind: Kind, id: string): Promise<ItemRecord | undefined>;
+  history(kind: Kind, id: string): Promise<HistoryFile | undefined>;
+  popularity(ref: string): Promise<PopularityFile | undefined>;
+  links(kind: Kind, id: string): Promise<ItemLinks | undefined>;
+}
+
 /**
- * The record of an item with its score history, star snapshots, scoring rubric, related items and plugin, read with
- * `read` from the site's data folder; undefined for an id the data does not hold.
+ * The record of an item with its score history, star snapshots, scoring rubric, related items and plugin; undefined
+ * for an id the data does not hold.
  */
 export async function loadItem(
   kind: Kind,
   id: string,
-  read: (path: string) => Promise<unknown>,
+  files: ItemFiles,
   loadRubric: (kind: Kind, version: string) => Promise<Rubric>,
 ): Promise<Item | undefined> {
-  const [record, history, links] = (await Promise.all([
-    read(`v1/records/${kind}/${id}.json`),
-    read(`v1/history/${kind}/${id}.json`),
-    read(`site/items/${kind}/${id}.json`),
-  ])) as [ItemRecord | undefined, HistoryFile | undefined, ItemLinks | undefined];
+  const [record, history, links] = await Promise.all([
+    files.record(kind, id),
+    files.history(kind, id),
+    files.links(kind, id),
+  ]);
   if (record === undefined) return undefined;
   const starsRef = record.popularity.find((entry) => entry.signal === 'stars');
   const scoredBy = record.score?.rubric;
   const [stars, rubric] = await Promise.all([
-    starsRef === undefined || !('ref' in starsRef)
-      ? undefined
-      : (read(`v1/popularity/${starsRef.ref}.json`) as Promise<PopularityFile | undefined>),
+    starsRef === undefined || !('ref' in starsRef) ? undefined : files.popularity(starsRef.ref),
     scoredBy === undefined ? undefined : loadRubric(kind, scoredBy.version),
   ]);
   return { record, history, popularity: stars, rubric, plugin: links?.plugin, related: links?.related ?? [] };

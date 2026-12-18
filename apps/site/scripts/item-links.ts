@@ -9,7 +9,11 @@ import { relatedByItem } from '../src/item/related-items.ts';
  * `<data>/site/items/<kind>/<id>.json`, which its page reads with its own data; removes the files of an earlier build
  * first. `records` holds the record of each row, in the same order.
  */
-export function writeItemLinks(data: string, rows: readonly Row[], records: readonly ItemRecord[]): void {
+export function writeItemLinks(
+  data: string,
+  rows: readonly Row[],
+  records: readonly Pick<ItemRecord, 'kind' | 'id' | 'container'>[],
+): void {
   const folder = join(data, 'site/items');
   rmSync(folder, { recursive: true, force: true });
   const related = relatedByItem(rows);

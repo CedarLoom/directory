@@ -15,8 +15,8 @@ function row(kind: Kind, id: string, tags: string[]): Row {
   return { kind, id, name: id, ...facts, flagCount: 0, tags };
 }
 
-function record(kind: Kind, id: string, container?: string): ItemRecord {
-  return { kind, id, ...(container === undefined ? {} : { container }) } as unknown as ItemRecord;
+function record(kind: Kind, id: string, container?: string): Pick<ItemRecord, 'kind' | 'id' | 'container'> {
+  return { kind, id, ...(container === undefined ? {} : { container }) };
 }
 
 it('writes the related items and plugin of each item with any, and removes the files of an earlier build', () => {

@@ -1,44 +1,43 @@
+import { historyFile, popularityFile, recordContracts, rubricFile } from '@directory/contracts';
 import { expect, it } from 'vitest';
-import type { Kind, Rubric } from '../data-types.ts';
-import { loadItem } from './load-item.ts';
+import rubricJson from '../../../../rubrics/skill/2.0.0.json' with { type: 'json' };
+import historyJson from '../../fixtures/data/v1/history/skill/gh.example-org.skills.sql-review.json' with { type: 'json' };
+import starsJson from '../../fixtures/data/v1/popularity/gh.example-org.skills.json' with { type: 'json' };
+import recordJson from '../../fixtures/data/v1/records/skill/gh.example-org.skills.sql-review.json' with { type: 'json' };
+import type { Rubric } from '../data-types.ts';
+import { type ItemFiles, loadItem } from './load-item.ts';
 
-const record = {
-  kind: 'skill',
-  id: 'gh.acme.tools.lint',
-  popularity: [{ signal: 'stars', ref: 'gh.acme.tools' }],
-  score: { total: 70, rubric: { version: '3' } },
+const id = 'gh.example-org.skills.sql-review';
+const record = recordContracts.skill.parse(recordJson);
+const history = historyFile.parse(historyJson);
+const stars = popularityFile.parse(starsJson);
+const rubric: Rubric = { ...rubricFile.parse(rubricJson), kind: 'skill' };
+const related = [{ kind: 'plugin' as const, id: 'gh.example-org.plugins.code-review', name: 'code-review' }];
+
+const files: ItemFiles = {
+  record: (kind, at) => Promise.resolve(kind === 'skill' && at === id ? record : undefined),
+  history: (kind, at) => Promise.resolve(kind === 'skill' && at === id ? history : undefined),
+  popularity: (ref) => Promise.resolve(ref === 'gh.example-org.skills' ? stars : undefined),
+  links: (kind, at) => Promise.resolve(kind === 'skill' && at === id ? { related, plugin: 'gh.example-org.plugins' } : undefined),
 };
-const files: Record<string, unknown> = {
-  'v1/records/skill/gh.acme.tools.lint.json': record,
-  'v1/history/skill/gh.acme.tools.lint.json': { points: ['history'] },
-  'v1/popularity/gh.acme.tools.json': { snapshots: ['stars'] },
-  'site/items/skill/gh.acme.tools.lint.json': {
-    related: [{ kind: 'plugin', id: 'gh.acme.tools', name: 'tools' }],
-    plugin: 'gh.acme.tools',
-  },
-};
-const read = (path: string) => Promise.resolve(files[path]);
-const rubric = (kind: Kind, version: string) => Promise.resolve({ kind, version } as unknown as Rubric);
+const loadRubric = () => Promise.resolve(rubric);
 
 it('reads an item with its history, star snapshots, rubric, related items and plugin', async () => {
-  expect(await loadItem('skill', 'gh.acme.tools.lint', read, rubric)).toEqual({
+  expect(await loadItem('skill', id, files, loadRubric)).toEqual({
     record,
-    history: { points: ['history'] },
-    popularity: { snapshots: ['stars'] },
-    rubric: { kind: 'skill', version: '3' },
-    plugin: 'gh.acme.tools',
-    related: [{ kind: 'plugin', id: 'gh.acme.tools', name: 'tools' }],
+    history,
+    popularity: stars,
+    rubric,
+    plugin: 'gh.example-org.plugins',
+    related,
   });
 });
 
 it('reads an item the build wrote no links for with no related items or plugin', async () => {
-  const unlinked = (path: string) => Promise.resolve(path.startsWith('site/') ? undefined : files[path]);
-  expect(await loadItem('skill', 'gh.acme.tools.lint', unlinked, rubric)).toMatchObject({
-    plugin: undefined,
-    related: [],
-  });
+  const unlinked: ItemFiles = { ...files, links: () => Promise.resolve(undefined) };
+  expect(await loadItem('skill', id, unlinked, loadRubric)).toMatchObject({ plugin: undefined, related: [] });
 });
 
 it('answers undefined for an id the data does not hold', async () => {
-  expect(await loadItem('plugin', 'gh.acme.tools.lint', read, rubric)).toBeUndefined();
+  expect(await loadItem('plugin', id, files, loadRubric)).toBeUndefined();
 });
