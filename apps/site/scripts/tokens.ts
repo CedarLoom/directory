@@ -3,7 +3,7 @@ import { colorsTuple } from '@mantine/core';
 import { z } from 'zod';
 
 // The one place that pins the shared CedarLoom design files: raise it to take a newer version of them.
-const brandCommit = '28809c1acf88f57d3412acff97584afb1d00fcbc';
+const brandCommit = 'afc5106df8aad3b7ed6ff0aa5bcebf64584481cc';
 const brand = `https://raw.githubusercontent.com/CedarLoom/cedarloom/${brandCommit}/brand/`;
 const root = new URL('../', import.meta.url);
 
@@ -239,19 +239,6 @@ function sitesSource(sites: z.infer<typeof siteList>): string {
   ].join('\n');
 }
 
-/**
- * tokens.css with its dark colors under the scheme Mantine sets on the page, from the theme toggle else the system: the
- * system rule would override a light choice, and Mantine sets no data-theme.
- */
-function mantineSchemeCss(css: string): string {
-  const systemDark =
-    /\/\*[^*]*\*\/\n@media \(prefers-color-scheme: dark\) \{\n {2}:root:not\(\[data-theme="light"\]\) \{\n[^}]*\}\n\}\n\n/;
-  const pageDark = '\n[data-theme="dark"] {\n';
-  if (!systemDark.test(css) || css.split(pageDark).length !== 2)
-    throw new Error(`brand/tokens.css at ${brandCommit}: the dark rules no longer have the shape this script rewrites`);
-  return css.replace(systemDark, '').replace(pageDark, '\n[data-mantine-color-scheme="dark"] {\n');
-}
-
 /** The files this script writes, by their path in the site. */
 async function outputs(): Promise<Record<string, Uint8Array | string>> {
   const files: Record<string, Uint8Array | string> = Object.fromEntries(
@@ -259,7 +246,7 @@ async function outputs(): Promise<Record<string, Uint8Array | string>> {
   );
   const css = await fetchText('tokens.css');
   files['src/brand/tokens.css'] =
-    `/* Fetched by scripts/tokens.ts from brand/tokens.css of CedarLoom/cedarloom at ${brandCommit}, its dark colors under Mantine's scheme: do not edit. */\n${mantineSchemeCss(css)}`;
+    `/* Fetched by scripts/tokens.ts from brand/tokens.css of CedarLoom/cedarloom at ${brandCommit}: do not edit. */\n${css}`;
   const tokens: unknown = JSON.parse(await fetchText('tokens.json'));
   checkContrast(tokens);
   files['src/theme/theme.generated.ts'] = moduleSource(tokens);
