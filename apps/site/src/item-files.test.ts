@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { fetchedFiles } from './fetched-files.ts';
+import { fetchData, itemFiles } from './item-files.ts';
 
 const served: Record<string, unknown> = {
   '/directory/data/v1/records/skill/gh.acme.tools.lint.json': { id: 'record' },
@@ -7,11 +7,13 @@ const served: Record<string, unknown> = {
   '/directory/data/v1/popularity/gh.acme.tools.json': { id: 'stars' },
   '/directory/data/site/items/skill/gh.acme.tools.lint.json': { plugin: 'gh.acme.tools' },
 };
-const files = fetchedFiles('/directory/', (url) =>
-  Promise.resolve(
-    url === '/directory/data/v1/records/skill/broken.json'
-      ? new Response('', { status: 500 })
-      : new Response(JSON.stringify(served[url] ?? null), { status: url in served ? 200 : 404 }),
+const files = itemFiles(
+  fetchData('/directory/', (url) =>
+    Promise.resolve(
+      url === '/directory/data/v1/records/skill/broken.json'
+        ? new Response('', { status: 500 })
+        : new Response(JSON.stringify(served[url] ?? null), { status: url in served ? 200 : 404 }),
+    ),
   ),
 );
 
