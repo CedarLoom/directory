@@ -1,7 +1,8 @@
 name: Pages
 
-# Builds the site in apps/site and, from main, deploys it with GitHub Pages, which serves it at
-# /directory/. A pull request builds it in ci.yml (job site). The site reads the rubrics and the workspace packages, so those are in the paths too.
+# Builds the site in apps/site and deploys it with GitHub Pages, which serves it at /directory/. A pull request builds
+# no site here: the `site` job of ci.yml builds it. The site reads the rubrics and the workspace packages, so those are
+# in the paths too.
 on:
   push:
     branches: [main]
@@ -19,7 +20,7 @@ on:
 
 permissions: {}
 
-# A deploy is never cancelled by the next push; it waits. A literal name, as a called workflow reports its
+# A deploy on main is never cancelled by the next push; it waits. A literal name, as a called workflow reports its
 # caller's name: a push and a refresh never deploy at once.
 concurrency:
   group: pages-${{ github.ref }}
@@ -39,7 +40,7 @@ jobs:
         with:
           persist-credentials: false
           # A refresh started before the last push to main would otherwise deploy the older commit it started from;
-          # push and pull request builds keep their event commit.
+          # push builds keep their event commit.
           ref: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref || '' }}
       # Fails before the build when Pages is not enabled for the repository.
       - if: github.ref == 'refs/heads/main'

@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { AnswerStatusError } from './http-client.ts';
 import { marketplaceAdapter } from './marketplace-adapter.ts';
 
 /** Runs the adapter on one marketplace file of `example-org/market` and returns its result and log. */
@@ -107,4 +108,27 @@ it('gives different ids to entries at different places', async () => {
     ['kit-b', 'gh.acme.tool.kit'],
     ['tool_kit', 'gh.acme.tool_5fkit'],
   ]);
+});
+
+/** A client whose every request is answered with an error `status`. */
+const answer = (status: number) => async () => {
+  throw new AnswerStatusError('GET answered', status);
+};
+
+it('leaves out a repository that is gone and fails on any other error', async () => {
+  const lines: string[] = [];
+  const gone = marketplaceAdapter('github', [{ owner: 'example-org', repo: 'gone' }]);
+  const goneClient = { requests: 0, getText: answer(404), postText: answer(404) };
+  expect(await gone.collect(goneClient, (line) => lines.push(line))).toEqual({ candidates: [], refused: 0 });
+  expect(lines).toEqual(['example-org/gone: repository not found, left out']);
+
+  // The repository answers, so the missing file is an error.
+  const moved = {
+    requests: 0,
+    getText: async (url: string) => (url.endsWith('/gone') ? '{}' : answer(404)()),
+    postText: answer(404),
+  };
+  await expect(gone.collect(moved, () => undefined)).rejects.toThrow('answered');
+  const failing = { requests: 0, getText: answer(500), postText: answer(500) };
+  await expect(gone.collect(failing, () => undefined)).rejects.toThrow('answered');
 });
