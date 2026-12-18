@@ -2459,7 +2459,7 @@ function makersWorld(stars: number) {
       'skills/root/SKILL.md': skill('root'),
     },
   });
-  world.set('CedarLoom/second-brain', {
+  world.set('CedarLoom/vault', {
     stars,
     files: {
       '.claude-plugin/marketplace.json': JSON.stringify({
@@ -2505,7 +2505,7 @@ it("lists every item of the makers' repositories outside the places of each kind
   const marked = makersFiles(files).filter((path) => mark.safeParse(JSON.parse(files.get(path) ?? '')).success);
   expect(marked).toHaveLength(14);
   const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
-  // With the plugin and skill of second-brain and the three Orca plugins.
+  // With the plugin and skill of vault and the three Orca plugins.
   expect(rows.filter((row) => row.fromMakers === true)).toHaveLength(19);
 });
 
@@ -2519,7 +2519,7 @@ it("lists the makers' Orca plugins by their repositories, unpinned, with Orca as
     pin: z.string(),
   });
   expect(
-    ['gh.cedarloom.orca-cswap', 'gh.cedarloom.second-brain._.second-brain'].map((id) => {
+    ['gh.cedarloom.orca-cswap', 'gh.cedarloom.vault._.second-brain'].map((id) => {
       const row = rows.find((one) => one.id === id);
       const { agents, score, sourceKind, pin } = record.parse(JSON.parse(files.get(`records/plugin/${id}.json`) ?? ''));
       return {
