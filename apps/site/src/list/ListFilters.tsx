@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import type { Kind } from '../data-types.ts';
 import type { ChoiceCounts } from '../filter-rows.ts';
 import { categoryLabels, codeUseLabels, licenseClassLabels, maintenanceLabels } from '../labels.ts';
-import type { ListFilters as Filters } from '../list-search.ts';
+import { type ListFilters as Filters, scoredList } from '../list-search.ts';
 import * as vocabulary from '../vocabulary.ts';
 import { BoundInput } from './BoundInput.tsx';
 import './catalog.ts';
@@ -60,10 +60,10 @@ function Choices<T extends string>(props: {
   );
 }
 
-/** The score bounds; a list of extensions, which have no score, has none. */
+/** The score bounds of a scored list. */
 function ScoreBounds({ kind, filters, onChange }: Pick<ListFiltersProps, 'kind' | 'filters' | 'onChange'>) {
   const scoreInvalid = <Trans id="filter.scoreInvalid">Enter a number from 0 to 100.</Trans>;
-  if (kind === 'extension') return null;
+  if (!scoredList(kind)) return null;
   return (
     <Group grow align="start">
       <BoundInput
@@ -180,7 +180,7 @@ export function ListFilters({ kind, filters, tags, counts, onChange }: ListFilte
       <CategoryChoices filters={filters} counts={counts} onChange={onChange} />
       <TagAndToggles filters={filters} tags={tags} counts={counts} onChange={onChange} />
       <Bounds kind={kind} filters={filters} onChange={onChange} />
-      {kind !== 'extension' && (
+      {scoredList(kind) && (
         <Choices
           label={<Trans id="filter.agent">Works in</Trans>}
           options={vocabulary.codingAgents}
