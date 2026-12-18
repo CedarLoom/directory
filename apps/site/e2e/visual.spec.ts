@@ -30,6 +30,8 @@ for (const { name, path, ready, width, scheme } of shots) {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto(path);
     await hydrated(page);
+    // A list page waits, busy, for its rows.
+    await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
     // The prerendered list ignores the query until the router applies it.
     if (ready !== undefined) await expect(page.getByText(ready)).toBeVisible();
     await expect(page).toHaveScreenshot(`${shot}.png`, { fullPage: true });

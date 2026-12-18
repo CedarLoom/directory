@@ -14,6 +14,8 @@ export const Route = createFileRoute('/$kind/')({
   validateSearch: listSearch,
   // Default values stay out of the address, so the plain list has a plain link.
   search: { middlewares: [stripSearchParams(defaultSearch)] },
+  // The rows of a kind do not change while the page is open, so a search change does not load them again.
+  staleTime: Number.POSITIVE_INFINITY,
   loader: async ({ params }) => {
     const kind = kindOfPath(params.kind);
     if (kind === undefined) throw notFound();
@@ -22,6 +24,18 @@ export const Route = createFileRoute('/$kind/')({
     return { kind, preview: await loadKindList(kind) };
   },
   head: ({ loaderData }) => ({
+    // The browser fetches the rows of the kind while it loads the page's code.
+    links:
+      loaderData === undefined
+        ? []
+        : [
+            {
+              rel: 'preload',
+              href: `${import.meta.env.BASE_URL}data/v1/kinds/${loaderData.kind}.json`,
+              as: 'fetch',
+              crossOrigin: 'anonymous',
+            },
+          ],
     meta: [
       {
         title:
@@ -41,13 +55,15 @@ function KindItems() {
   const { i18n: active } = useLingui();
   const { kind, preview } = Route.useLoaderData();
   const rows = useKindRows(kind);
-  const search = useShownSearch(Route.useSearch(), defaultSearch, rows !== undefined);
+  // Until the rows load, the page shows the preview of the default search.
+  const shown = useShownSearch(Route.useSearch(), defaultSearch);
+  const search = rows === undefined ? defaultSearch : shown;
   const navigate = Route.useNavigate();
   return (
     <ListPage
       title={active._(kindPluralLabels[kind])}
       kind={kind}
-      rows={rows ?? preview.rows}
+      rows={rows}
       preview={rows === undefined ? preview : undefined}
       runAt={runMeta.runAt}
       search={search}
