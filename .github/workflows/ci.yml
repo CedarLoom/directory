@@ -20,7 +20,14 @@ jobs:
     with:
       license-allow-list: 0BSD, Apache-2.0, BlueOak-1.0.0, BSD-2-Clause, BSD-3-Clause, CC0-1.0, ISC, MIT, MIT-0, MPL-2.0, LGPL-2.1-or-later, LGPL-3.0-or-later, Unlicense
       license-allow-packages: pkg:npm/argparse, pkg:npm/caniuse-lite
+  # Light for a release pull request that changes only versions and changelogs: repository, site and visual skip.
+  # Skipped on every other pull request and event, which run everything.
+  release-pr:
+    permissions: { contents: read }
+    uses: LandinHaus/workflows/.github/workflows/release-pr.yml@7b6be3e759716fafd6e16b4a8994202bcf0a3959 # unreleased, LandinHaus/workflows#85
   repository:
+    needs: release-pr
+    if: ${{ !cancelled() && needs.release-pr.outputs.light != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -37,6 +44,8 @@ jobs:
           enable-cache: false
       - run: pnpm run check
   site:
+    needs: release-pr
+    if: ${{ !cancelled() && needs.release-pr.outputs.light != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -65,6 +74,8 @@ jobs:
           path: apps/site/playwright-report
           retention-days: 7
   visual:
+    needs: release-pr
+    if: ${{ !cancelled() && needs.release-pr.outputs.light != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -91,10 +102,12 @@ jobs:
           retention-days: 7
   check:
     if: always()
-    needs: [gates, repository, site, visual]
+    needs: [gates, release-pr, repository, site, visual]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
         with:
           jobs: ${{ toJSON(needs) }}
+          # release-pr skips on every other pull request; the jobs it gates skip only on a light release pull request
+          allowed-skips: ${{ needs.release-pr.outputs.light == 'true' && 'release-pr, repository, site, visual' || 'release-pr' }}
