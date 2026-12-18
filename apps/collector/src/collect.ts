@@ -1042,7 +1042,7 @@ function withSummaries(
     generatedAt: runAt,
     readSources: (items) => readSummarySources(client, items, skillTexts),
     describe: ({ location }) => facts.get(repositoryId(location))?.description,
-    readCapabilities: () => readCapabilities(client),
+    readCapabilities,
     log,
   });
 }

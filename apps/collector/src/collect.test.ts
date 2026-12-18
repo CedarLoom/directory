@@ -86,17 +86,6 @@ function marketplaceRepository(index: number): FakeRepository {
  * A GitHub of 1,000 listed plugin repositories, a listed plugin that moved away, two listing marketplaces and 25 topic
  * marketplaces.
  */
-// The capability list the summary model reads beside each item.
-const cedarloomRepository: FakeRepository = {
-  stars: 1,
-  files: {
-    'brand/capabilities.json': JSON.stringify({
-      version: 1,
-      capabilities: [{ id: 'review', text: 'Reviews a diff.' }],
-    }),
-  },
-};
-
 function fakeWorld() {
   const listed = Array.from({ length: 1000 }, (_, index) => ({
     name: `plugin-${index}`,
@@ -126,7 +115,6 @@ function fakeWorld() {
       },
     ],
     ['example-org/moved', { stars: 9000, files: {} }],
-    ['CedarLoom/cedarloom', cedarloomRepository],
     ...listed.map((_, index): [string, FakeRepository] => [`example-org/plugin-${index}`, pluginRepository(index)]),
     ...Array.from({ length: 25 }, (_, index): [string, FakeRepository] => [
       `example-org/market-${index}`,
@@ -1885,7 +1873,7 @@ it('writes the summary of each item from its README or its SKILL.md', async () =
     record: {
       text: 'Reviews code.',
       model: 'claude-haiku-5-5',
-      promptVersion: 8,
+      promptVersion: 9,
       sourceHash: 'db491ebb51b4ba488864580b9188bc25298c53ef50bbd47950b0b9575bac59a8',
       generatedAt: '2026-11-16T06:00:00Z',
     },
@@ -1949,7 +1937,7 @@ it('writes a summary from the repository description, which no file holds', asyn
     summary: {
       text: 'Reviews code.',
       model: 'claude-haiku-5-5',
-      promptVersion: 8,
+      promptVersion: 9,
       sourceHash: '2dabffe166b4f9e5f419e2fbb4a81724a30f128e1a86ee9ebf3ca2cc43666652',
       generatedAt: '2026-11-16T06:00:00Z',
     },

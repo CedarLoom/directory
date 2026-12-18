@@ -68,7 +68,7 @@ export const isClaudeModel = (model: string): boolean =>
   model.startsWith(claudePrefix) && model.length > claudePrefix.length;
 
 // Raise it with each change to the system prompt or the pinned capability list, so dropped answers to the earlier one are redone.
-const promptVersion = 8;
+const promptVersion = 9;
 // Summaries of this prompt version or later are reused while they pass today's checks; raise promptVersion and set this to it when every summary should be redone.
 const firstReusable = 1;
 // A summary of an earlier prompt version hashed the item's own text alone, before the repository description was read.

@@ -1,3 +1,4 @@
+import icon from '@cedarloom/design-tokens/cedarloom-icon.svg?no-inline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Burger, Group } from '@mantine/core';
 import { RepoWidget } from './RepoWidget.tsx';
@@ -27,7 +28,7 @@ export function SiteHeader({ navOpened, onToggleNav }: { navOpened: boolean; onT
           aria-controls={navOpened ? 'site-menu' : undefined}
         />
         <Anchor href="https://cedarloom.github.io/" className="site-brand">
-          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={32} height={32} />
+          <img src={icon} alt="" width={32} height={32} />
           <Trans id="nav.brand">CedarLoom</Trans>
         </Anchor>
         <Group

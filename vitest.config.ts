@@ -13,7 +13,7 @@ export default defineConfig({
         '**/*.d.ts',
         '**/*.generated.ts',
         'apps/site/src/routeTree.gen.ts',
-        // Only fetches the brand files and writes them; CI checks its output against a fresh fetch.
+        // Only reads the brand files of the tokens package and writes the theme; CI checks its output against a fresh run.
         'apps/site/scripts/tokens.ts',
         // Only reads the catalogs and writes the ids; the typecheck fails on a message id it leaves out.
         'apps/site/scripts/message-ids.ts',

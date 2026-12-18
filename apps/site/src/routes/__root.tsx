@@ -1,4 +1,5 @@
 import '../styles.ts';
+import icon from '@cedarloom/design-tokens/cedarloom-icon.svg?no-inline';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { Anchor, ColorSchemeScript, mantineHtmlProps, Stack, Text, Title } from '@mantine/core';
@@ -23,7 +24,7 @@ export const Route = createRootRoute({
       { title: t({ id: 'site.title', message: 'CedarLoom Directory' }) },
     ],
     links: [
-      { rel: 'icon', href: `${import.meta.env.BASE_URL}favicon.svg`, type: 'image/svg+xml' },
+      { rel: 'icon', href: icon, type: 'image/svg+xml' },
       {
         rel: 'alternate',
         type: 'application/atom+xml',
