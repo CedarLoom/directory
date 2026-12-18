@@ -13,6 +13,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { flagSummary } from './scripts/flag-summaries.ts';
+import { writeItemLinks } from './scripts/item-links.ts';
 import { skillInstalls } from './scripts/listed-records.ts';
 import { repoFacts } from './scripts/repo-facts.ts';
 import { codeUses } from './src/code-use.ts';
@@ -20,7 +21,6 @@ import type { IndexFile, ItemRecord } from './src/data-types.ts';
 import type { TopSeverity } from './src/flag-severity.ts';
 import { frontTiles, type TileItem, tileItem } from './src/home/front-tiles.ts';
 import { badgePath, scoreBadge } from './src/item/score-badge.ts';
-import { relatedByItem } from './src/item/related-items.ts';
 import { isListedRow, kindPaths } from './src/vocabulary.ts';
 
 const dataFolder = join(import.meta.dirname, 'data/v1');
@@ -41,7 +41,7 @@ function checkLayout(paths: readonly string[], used: ReadonlySet<string>): void 
 
 /**
  * Parses the index and its items' data files at build time, so the pages show only valid data and ship no schema code,
- * and selects the front page tiles and each item's related items, grades the flags and reads whether each item runs code
+ * and selects the front page tiles, grades the flags and reads whether each item runs code
  * from them.
  */
 function validatedData() {
@@ -73,7 +73,6 @@ function validatedData() {
     items,
     records,
     tiles: frontTiles(tileItems, runAt),
-    related: relatedByItem(items),
     summaries,
     uses: codeUses(records),
     installs: skillInstalls(items),
@@ -81,7 +80,9 @@ function validatedData() {
   };
 }
 
-const { items, records, tiles, related, summaries, uses, installs, tags } = validatedData();
+const { items, records, tiles, summaries, uses, installs, tags } = validatedData();
+// Beside data/v1, which the build publishes with them: the related items and plugin of each item, which its page reads.
+writeItemLinks(join(import.meta.dirname, 'data'), items, records);
 const pages = [
   '/',
   '/method/',
@@ -104,7 +105,6 @@ export default defineConfig({
     'import.meta.env.CODE_USES': JSON.stringify(uses),
     'import.meta.env.SKILL_INSTALLS': JSON.stringify(installs),
     'import.meta.env.FRONT_TILES': JSON.stringify(tiles),
-    'import.meta.env.RELATED_ITEMS': JSON.stringify(related),
     'import.meta.env.TAG_NAMES': JSON.stringify(tags),
   },
   // scripts/weight.ts reads the chunk graph from the client manifest.

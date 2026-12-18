@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { type Item, loadItem } from '../item-data.ts';
+import { loadItem } from '../item-data.ts';
+import type { Item } from './load-item.ts';
 import { runMeta } from '../meta-data.ts';
 import type { Kind } from '../data-types.ts';
 import { ItemPage } from './ItemPage.tsx';
