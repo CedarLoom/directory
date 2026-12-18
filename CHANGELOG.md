@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.17.0](https://github.com/CedarLoom/directory/compare/v0.16.2...v0.17.0) (2026-12-18)
+
+
+### Features
+
+* **collector:** list the makers' CedarLoom extensions as items of kind extension ([#397](https://github.com/CedarLoom/directory/issues/397)) ([304c6fe](https://github.com/CedarLoom/directory/commit/304c6fea433d407732d4efdb1c74e869b151a1dc))
+* **site:** show CedarLoom extensions as their own kind ([#398](https://github.com/CedarLoom/directory/issues/398)) ([8804eca](https://github.com/CedarLoom/directory/commit/8804eca55c8129a04f9841c0c8277572df67b5f2))
+* **site:** the Extensions list offers no score or agent controls, and sorts by name ([#403](https://github.com/CedarLoom/directory/issues/403)) ([c29af81](https://github.com/CedarLoom/directory/commit/c29af8166ca3aeb293a7e46eeead613726fa190a))
+
+
+### Bug fixes
+
+* **collector:** refuse one skill whose files cannot be read, and read the rest ([#390](https://github.com/CedarLoom/directory/issues/390)) ([89b8028](https://github.com/CedarLoom/directory/commit/89b8028e0f0a9e2cd3fb67b819c6c489efd7dec9))
+* **collector:** survive a claude that closes its input early, and log unreadable previous skills ([#387](https://github.com/CedarLoom/directory/issues/387)) ([dd2f2ae](https://github.com/CedarLoom/directory/commit/dd2f2aea21a42666d3e395460624f500d24d54c0))
+* **collector:** trim a clean audit reason as a summary is trimmed ([#391](https://github.com/CedarLoom/directory/issues/391)) ([4001142](https://github.com/CedarLoom/directory/commit/4001142ed1009557fde35f8a6fed9e6add5f39f5))
+* **scoring:** read a heading with a line separator for the high-stakes cap ([#389](https://github.com/CedarLoom/directory/issues/389)) ([fa31b39](https://github.com/CedarLoom/directory/commit/fa31b398265a0dbdc68d1f80871efc3e7b84d650))
+* **site:** take the brand at the commit that links the app in CedarLoom/cedarloom ([#404](https://github.com/CedarLoom/directory/issues/404)) ([98b7b37](https://github.com/CedarLoom/directory/commit/98b7b37e2c06c6986cb3a7a47e11c6d91d4fc20c))
+* **site:** treat a missing kind slice as empty ([#402](https://github.com/CedarLoom/directory/issues/402)) ([179ed46](https://github.com/CedarLoom/directory/commit/179ed4686cf1f97d27b372f72b7abf0a22aceef2))
+
+
+### Performance
+
+* **site:** a list page shows its prerendered first page and fetches the rows of its kind ([#395](https://github.com/CedarLoom/directory/issues/395)) ([b095000](https://github.com/CedarLoom/directory/commit/b0950007ec9948771fb54a80507692630f4ae0e0))
+* **site:** an item page fetches its own data files instead of bundling a map of all of them ([#394](https://github.com/CedarLoom/directory/issues/394)) ([6c5a4ae](https://github.com/CedarLoom/directory/commit/6c5a4ae363f51f7b9a147f4ba4b66bdfc8e8c783))
+* **site:** list the for-agents tag links without loading the index ([#392](https://github.com/CedarLoom/directory/issues/392)) ([659e958](https://github.com/CedarLoom/directory/commit/659e958efd304617bea70a652280de0791aaf231))
+* **site:** lowercase each row once and run the text filter once for the choice counts ([#393](https://github.com/CedarLoom/directory/issues/393)) ([52b4d58](https://github.com/CedarLoom/directory/commit/52b4d58af0822ee137a384b29c7cb5069a8ac9b3))
+
+
+### Documentation
+
+* **refresh:** publication goes forward only across a data contract change ([#401](https://github.com/CedarLoom/directory/issues/401)) ([af3cb8d](https://github.com/CedarLoom/directory/commit/af3cb8de0c6a021e1db3018c933244eee602274a))
+
 ## [0.16.2](https://github.com/CedarLoom/directory/compare/v0.16.1...v0.16.2) (2026-12-17)
 
 
