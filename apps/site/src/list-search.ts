@@ -41,6 +41,9 @@ export function sortField(sort: string): SortId {
   return id;
 }
 
+/** The items one page of a list shows. */
+export const pageSize = 50;
+
 /** The longest search text the list accepts. */
 export const maxQueryLength = 200;
 

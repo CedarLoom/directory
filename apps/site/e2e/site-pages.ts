@@ -50,8 +50,10 @@ export async function watch(page: Page): Promise<{ readonly problems: string[]; 
     const type = request.resourceType();
     const url = new URL(request.url());
     if (type !== 'fetch' && type !== 'xhr' && !url.pathname.endsWith('.json')) return;
-    if (url.origin === new URL(page.url()).origin && url.pathname.startsWith('/data/')) data.push(url.pathname);
-    else problems.push(`data request: ${request.url()}`);
+    // A preloaded file that the page then fetches counts once.
+    if (url.origin === new URL(page.url()).origin && url.pathname.startsWith('/data/')) {
+      if (!data.includes(url.pathname)) data.push(url.pathname);
+    } else problems.push(`data request: ${request.url()}`);
   });
   return { problems, data };
 }

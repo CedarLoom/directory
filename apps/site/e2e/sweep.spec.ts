@@ -11,13 +11,19 @@ const schemes = [
 // The browser reports the status of the not-found page itself as an error.
 const notFoundStatus = 'Failed to load resource: the server responded with a status of 404 (Not Found)';
 
+// A list page shows its prerendered first page, then fetches the rows of its kind; no other page requests data.
+const pageData: Readonly<Record<string, readonly string[]>> = {
+  '/skill/': ['/data/v1/kinds/skill.json'],
+  '/plugin/': ['/data/v1/kinds/plugin.json'],
+};
+
 for (const path of sitePages) {
-  test(`${path} loads without a policy violation, an error or a data request`, async ({ page }) => {
+  test(`${path} loads without a policy violation, an error or a data request but its list's rows`, async ({ page }) => {
     const { problems, data } = await watch(page);
     await page.goto(path);
     await hydrated(page);
+    await expect.poll(() => data).toEqual(pageData[path] ?? []);
     expect(problems.filter((problem) => problem !== `console: ${notFoundStatus}`)).toEqual([]);
-    expect(data).toEqual([]);
   });
 
   for (const width of widths) {
@@ -45,7 +51,7 @@ test('a page carries the theme color of each scheme', async ({ page }) => {
   ]);
 });
 
-test('a link from the list opens an item page with its own data files only', async ({ page }) => {
+test('a link from the list opens an item page, which requests only its own data files', async ({ page }) => {
   const { problems, data } = await watch(page);
   await page.goto('/plugin/');
   await hydrated(page);
@@ -55,6 +61,7 @@ test('a link from the list opens an item page with its own data files only', asy
   expect(data.toSorted()).toEqual([
     '/data/site/items/plugin/gh.example-org.plugins.code-review.json',
     '/data/v1/history/plugin/gh.example-org.plugins.code-review.json',
+    '/data/v1/kinds/plugin.json',
     '/data/v1/popularity/gh.example-org.plugins.json',
     '/data/v1/records/plugin/gh.example-org.plugins.code-review.json',
   ]);

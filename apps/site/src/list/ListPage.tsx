@@ -3,13 +3,14 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Badge, Button, Group, NativeSelect, Pagination, Stack, Text, Title } from '@mantine/core';
 import { type ReactNode, type RefObject, useMemo, useRef, useState } from 'react';
 import type { Kind, Row } from '../data-types.ts';
-import { type ChoiceCounts, choiceCounts, filterRows } from '../filter-rows.ts';
+import type { ChoiceCounts } from '../filter-rows.ts';
 import { ToggleButtons } from '../layout/ToggleButtons.tsx';
 import { skillBoardLabels, sortDirectionLabels, sortLabels } from '../labels.ts';
 import {
   boardDefaultSort,
   type ListFilters as Filters,
   type ListSearch,
+  pageSize,
   type SkillBoard,
   type SortId,
   skillBoards,
@@ -18,19 +19,21 @@ import {
   sortIds,
 } from '../list-search.ts';
 import { activePanelFilterCount, clearedPanelFilters } from '../panel-filters.ts';
-import { sortRows } from '../sort-rows.ts';
 import { ItemCard } from './ItemCard.tsx';
 import { ListFilters } from './ListFilters.tsx';
+import { codeUses, type ListView, listView } from './list-view.ts';
 import { SearchInput } from './SearchInput.tsx';
 import './catalog.ts';
 
-const pageSize = 50;
 const skillSortSet: ReadonlySet<string> = new Set(skillSortIds);
 
 interface Props {
   title: ReactNode;
   kind?: Kind;
-  rows: readonly Row[];
+  /** All rows of the list; undefined while it shows its preview. */
+  rows: readonly Row[] | undefined;
+  /** What the default search shows of the list until its rows load. */
+  preview?: ListView | undefined;
   runAt: string;
   search: ListSearch;
   /** Sets search parameters; `replace` keeps typing in the search field out of the history. */
@@ -287,47 +290,50 @@ function ListPagination({ pages, page, onChange }: { pages: number; page: number
   );
 }
 
-// Vite inlines the map at each use of import.meta.env.CODE_USES: read it once.
-const codeUses = import.meta.env.CODE_USES;
-
-/** A list page: search, filters, sort, the item cards and their pages, all held in the search parameters. */
-export function ListPage({ title, kind, rows, runAt, search, onSearchChange }: Props) {
-  const tags = useMemo(() => [...new Set(rows.flatMap((row) => row.tags))].toSorted(), [rows]);
+/**
+ * A list page: search, filters, sort, the item cards and their pages, all held in the search parameters. With a
+ * preview, its controls wait, disabled, for the rows.
+ */
+export function ListPage({ title, kind, rows, preview, runAt, search, onSearchChange }: Props) {
   const filters = useFilters(search, kind);
   const sort = effectiveSort(search.sort, kind);
-  const shown = useMemo(() => filterRows(rows, filters, runAt, codeUses), [rows, filters, runAt]);
-  const counts = useMemo(() => choiceCounts(rows, filters, runAt, codeUses), [rows, filters, runAt]);
-  const sorted = useMemo(() => sortRows(shown, sort), [shown, sort]);
-  const pages = Math.max(1, Math.ceil(shown.length / pageSize));
+  const view = useMemo(
+    () => preview ?? listView(rows ?? [], { filters, sort }, runAt, codeUses),
+    [preview, rows, filters, sort, runAt],
+  );
+  const pages = Math.max(1, Math.ceil(view.shown / pageSize));
   const page = Math.min(search.page, pages);
   // A filter change returns to the first page.
   const onFilterChange = (patch: Partial<Filters>) => onSearchChange({ ...patch, page: 1 }, 'q' in patch);
+  const loading = preview !== undefined;
   return (
-    <Stack gap="md">
-      <Title order={1}>{title}</Title>
-      <SkillBoards
-        kind={kind}
-        board={search.board}
-        onSelect={(board) => onSearchChange({ board, sort: boardDefaultSort[board], page: 1 }, false)}
-      />
-      <div className="list-search">
-        <SearchInput
-          label={<Trans id="filter.q">Search names, repositories, tags and summaries</Trans>}
-          value={search.q}
-          onChange={(q) => onFilterChange({ q })}
+    <fieldset className="list-page" disabled={loading} aria-busy={loading}>
+      <Stack gap="md">
+        <Title order={1}>{title}</Title>
+        <SkillBoards
+          kind={kind}
+          board={search.board}
+          onSelect={(board) => onSearchChange({ board, sort: boardDefaultSort[board], page: 1 }, false)}
         />
-      </div>
-      <FilterControls
-        shown={shown.length}
-        total={rows.length}
-        filters={filters}
-        tags={tags}
-        counts={counts}
-        onChange={onFilterChange}
-      />
-      <SortSelect value={sort} kind={kind} onChange={(next) => onSearchChange({ sort: next }, false)} />
-      <ItemCards rows={sorted.slice((page - 1) * pageSize, page * pageSize)} sortBy={sortField(sort)} />
-      <ListPagination pages={pages} page={page} onChange={(next) => onSearchChange({ page: next }, false)} />
-    </Stack>
+        <div className="list-search">
+          <SearchInput
+            label={<Trans id="filter.q">Search names, repositories, tags and summaries</Trans>}
+            value={search.q}
+            onChange={(q) => onFilterChange({ q })}
+          />
+        </div>
+        <FilterControls
+          shown={view.shown}
+          total={view.total}
+          filters={filters}
+          tags={view.tags}
+          counts={view.counts}
+          onChange={onFilterChange}
+        />
+        <SortSelect value={sort} kind={kind} onChange={(next) => onSearchChange({ sort: next }, false)} />
+        <ItemCards rows={view.sorted.slice((page - 1) * pageSize, page * pageSize)} sortBy={sortField(sort)} />
+        <ListPagination pages={pages} page={page} onChange={(next) => onSearchChange({ page: next }, false)} />
+      </Stack>
+    </fieldset>
   );
 }

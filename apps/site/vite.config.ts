@@ -21,7 +21,7 @@ import type { IndexFile, ItemRecord } from './src/data-types.ts';
 import type { TopSeverity } from './src/flag-severity.ts';
 import { frontTiles, type TileItem, tileItem } from './src/home/front-tiles.ts';
 import { badgePath, scoreBadge } from './src/item/score-badge.ts';
-import { isListedRow, kindPaths } from './src/vocabulary.ts';
+import { isListedRow, kindPaths, kinds } from './src/vocabulary.ts';
 
 const dataFolder = join(import.meta.dirname, 'data/v1');
 
@@ -67,6 +67,8 @@ function validatedData() {
     tileItems.push(tileItem(row, record, history, top));
   }
   if (paths.includes('audit-run.json')) used.add('audit-run.json');
+  // The list pages read the rows of their kind from its slice of the index.
+  for (const kind of kinds) used.add(`kinds/${kind}.json`);
   checkLayout(paths, used);
   const { runAt } = metaFile.parse(readJson('meta.json'));
   return {
