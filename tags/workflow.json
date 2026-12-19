@@ -79,11 +79,11 @@
       "owner": "debpalash",
       "repo": "voicestudio",
       "score": 88.27,
-      "stars": 129772,
+      "stars": 130017,
       "licenseClass": "copyleft",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-18T12:52:39Z",
+      "pushedAt": "2026-12-19T06:56:48Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -210,12 +210,12 @@
       "name": "agent-browser-debug",
       "owner": "sentimony",
       "repo": "skills",
-      "score": 72.53,
+      "score": 72.46,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -226,14 +226,14 @@
         "skills",
         "workflow"
       ],
-      "summary": "Drives a local web app through the agent-browser CLI and collects browser evidence such as accessibility snapshots, console output, page errors, network requests and screenshots. Deployed apps are read-only and used only on the owner's word.",
+      "summary": "Experimental skill that drives a local web app through the agent-browser CLI, acting on accessibility refs and collecting console output, page errors, network requests and screenshots as debugging evidence. It runs only when the user invokes it.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It drives a browser to gather page evidence, while CedarLoom has no browser automation and only shares its debugging and review flow."
+      "fitReason": "It adds browser-based evidence collection through a command line browser, which none of the listed capabilities cover, and it only hands its findings back to a separate debugging method."
     },
     {
       "id": "gh.sentimony.skills.skills.commit-all",
@@ -241,12 +241,12 @@
       "name": "commit-all",
       "owner": "sentimony",
       "repo": "skills",
-      "score": 67.58,
+      "score": 67.54,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -257,14 +257,14 @@
         "skills",
         "workflow"
       ],
-      "summary": "Commits all current changes on the branch in one commit with a generated message, and can push or open a pull request when asked. It runs only on the user's request, and it never merges, forces or rewrites history.",
+      "summary": "Commits all current changes in one commit with a generated message, optionally pushing and opening or refreshing a pull request. It asks before committing to the default branch and stops on interrupted git operations.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the pull request opening step with the plugin's flow for opening GitHub pull requests, and it adds a standalone commit of all changes."
+      "fitReason": "Shares the pull request opening and refreshing work with CedarLoom's review flow and its GitHub pull request steps, while adding a plain commit of all changes."
     },
     {
       "id": "gh.sentimony.skills.skills.cross-review",
@@ -272,12 +272,12 @@
       "name": "cross-review",
       "owner": "sentimony",
       "repo": "skills",
-      "score": 67.28,
+      "score": 67.27,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -288,7 +288,7 @@
         "skills",
         "workflow"
       ],
-      "summary": "Hands a plan or finished implementation to other agent CLIs, by default the opposite one plus Antigravity, for an independent read-only review, then passes their findings to review intake as claims to check.",
+      "summary": "Runs a read-only independent review of a plan or finished implementation by other agent CLIs, by default the opposite CLI and Antigravity, and passes the results to review intake as claims to check.",
       "agents": [
         "claude-code",
         "codex",
@@ -308,7 +308,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -339,7 +339,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -370,7 +370,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -396,12 +396,12 @@
       "name": "maintain-agents-md",
       "owner": "sentimony",
       "repo": "skills",
-      "score": 72.53,
+      "score": 72.65,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -412,14 +412,14 @@
         "skills",
         "workflow"
       ],
-      "summary": "Audits and maintains the agent instruction files, conditional rules and linked docs a repository presents to coding agents, finding stale, duplicated or conflicting content. It edits files only after the user confirms each change.",
+      "summary": "Audits and maintains a repository's whole set of agent instruction files, covering always-loaded context cost, stale or conflicting rules and linked docs. It stays read-only until the owner confirms each change.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares auditing of agent instructions, docs and code and applying the findings the owner confirms, which the plugin's maintenance passes also do."
+      "fitReason": "It overlaps with the instruction and doc audit and maintenance capability, adding a narrower focus on the context architecture and its always-loaded token cost."
     },
     {
       "id": "gh.sentimony.skills.skills.negafix",
@@ -432,7 +432,7 @@
       "licenseClass": "permissive",
       "fit": "not-assessed",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -457,12 +457,12 @@
       "name": "playwright-debug",
       "owner": "sentimony",
       "repo": "skills",
-      "score": 66.73,
+      "score": 66.65,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -473,14 +473,14 @@
         "skills",
         "workflow"
       ],
-      "summary": "Explains how to write Python Playwright scripts that test local web apps, capture screenshots and read browser console logs, and how it pairs with a separate debug skill.",
+      "summary": "Teaches a skill for writing Python Playwright scripts that test local web apps, capture screenshots, and collect browser console and network logs as evidence for debugging.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds browser and runtime evidence gathering beside the session rules, the watcher and the repository setup, and does not start or merge work itself."
+      "fitReason": "It adds browser testing and runtime evidence gathering, which none of the plugin's capabilities cover, and leaves root-cause analysis to the debug skill."
     },
     {
       "id": "gh.sentimony.skills.skills.prose-craft",
@@ -488,12 +488,12 @@
       "name": "prose-craft",
       "owner": "sentimony",
       "repo": "skills",
-      "score": 69.62,
+      "score": 69.65,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -524,7 +524,7 @@
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -550,12 +550,12 @@
       "name": "request-review",
       "owner": "sentimony",
       "repo": "skills",
-      "score": 79.02,
+      "score": 79.13,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -566,7 +566,7 @@
         "skills",
         "workflow"
       ],
-      "summary": "Prepares a branch, commit range or working-tree change for an independent review against its requirements and Git diff, then collects structured findings with verdicts for requirements, scope, quality and risk. It does not fix findings or finish the branch.",
+      "summary": "Independent review of an implementation against its requirements and Git diff, using a bounded review target, a reviewer brief and structured verdicts. The reviewer only inspects and reports, leaving fixes to the caller.",
       "agents": [
         "claude-code",
         "codex",
@@ -581,12 +581,12 @@
       "name": "reverse-cross-review",
       "owner": "sentimony",
       "repo": "skills",
-      "score": 67.64,
+      "score": 67.68,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -617,7 +617,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -643,12 +643,12 @@
       "name": "session-learnings",
       "owner": "sentimony",
       "repo": "skills",
-      "score": 77.96,
+      "score": 77.94,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -659,14 +659,14 @@
         "skills",
         "workflow"
       ],
-      "summary": "Records lasting learnings from a session into a gitignored notes file without asking, and on request sorts those notes into instruction files, global settings or stronger checks, applying only agreed edits.",
+      "summary": "Records lasting session lessons into a gitignored notes file without asking, and on request sorts them into instruction files, global settings or stronger checks and tests, applying only edits the owner accepts.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares instruction-file upkeep and the choice of where a lesson belongs with the maintenance and audit capability, but adds session note capture and triage."
+      "fitReason": "triage applies accepted edits to agent instruction files, which the maintenance capability also does for its findings, and it routes checks that the setup capability also sets up."
     },
     {
       "id": "gh.sentimony.skills.skills.skill-crafting",
@@ -679,7 +679,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -710,7 +710,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -736,12 +736,12 @@
       "name": "transfer-context",
       "owner": "sentimony",
       "repo": "skills",
-      "score": 53.63,
+      "score": 53.64,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -772,7 +772,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -803,7 +803,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-13T11:55:59Z",
+      "pushedAt": "2026-12-19T05:11:46Z",
       "archived": false,
       "flagCount": 1,
       "tags": [

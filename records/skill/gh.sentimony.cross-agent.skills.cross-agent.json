@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-12T12:50:13Z",
+    "pushedAt": "2026-12-19T05:07:02Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.0.19",
-      "date": "2026-12-12"
+      "tag": "v0.0.20",
+      "date": "2026-12-19"
     },
     "archived": false,
-    "headSha": "048bb129a11e421a6880b389686e314b00ed27bb"
+    "headSha": "faa70b97b7a2b9ee67dc4f7760c6ee96a8e59561"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/12779415?v=4",
-  "itemLastCommit": "2026-12-12",
+  "itemLastCommit": "2026-12-19",
   "popularity": [
     {
       "signal": "stars",
@@ -59,7 +59,7 @@
     "progressiveDisclosure": true,
     "installs": 1700,
     "testsShipped": false,
-    "readMinutes": 395,
+    "readMinutes": 396,
     "toolClasses": 0
   },
   "flags": [
@@ -69,7 +69,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the delegation of a review to a separate agent with the review capability, and adds cross-CLI session handling and installed skill runs."
+    "reason": "It shares review and per issue worker delegation with the fresh subagent review and worker starts, adding other agent tools and session resume."
   },
   "score": {
     "rubric": {
@@ -184,15 +184,38 @@
     "github"
   ],
   "summary": {
-    "text": "Delegates one consultation, second opinion or installed skill run to another agent CLI such as Claude Code or Codex, keeping compatible sessions across runs.",
+    "text": "Delegates one consultation, second opinion or installed skill run to another agent command line tool while keeping compatible sessions. Permissions and configuration come from the host and an owner adapter.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "d219fc53401ed024e6cfad56d1da76c64e700875beffb23d8e7c3a0e3a30d936",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "84ca204d4f36f19cc3fb12424d01b809e150fd2af0c08eb57a9547d910e832b0",
+    "generatedAt": "2026-12-19T09:19:35.245Z"
   },
-  "changedAt": "2026-12-18",
-  "ratedCommit": "048bb129a11e421a6880b389686e314b00ed27bb",
-  "instructionHash": "b1bec8065b19822c0badc5974283567b1eb157c1f192c19c495a999e2f4d8718",
+  "changedAt": "2026-12-19",
+  "ratedCommit": "faa70b97b7a2b9ee67dc4f7760c6ee96a8e59561",
+  "sinceLastRating": {
+    "commit": "048bb129a11e421a6880b389686e314b00ed27bb",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      },
+      {
+        "path": "scripts/cross_agent_cli.py",
+        "added": 7,
+        "removed": 0,
+        "flagged": []
+      },
+      {
+        "path": "scripts/test_cross_agent_cli.py",
+        "added": 23,
+        "removed": 0,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "d9c673c751ffcd97fbdaffbbd4c9b34fbe59a1b5238db4cfea7e2008ec646056",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -204,12 +227,12 @@
   ],
   "bodyLines": 158,
   "words": 1615,
-  "scriptLines": 7728,
+  "scriptLines": 7757,
   "instructions": {
     "counts": {
       "command": 0,
       "url": 1,
-      "file-write": 179,
+      "file-write": 180,
       "tool-request": 1
     },
     "lines": [
@@ -246,7 +269,7 @@
       {
         "type": "file-write",
         "path": "scripts/cross_agent_cli.py",
-        "line": 630
+        "line": 637
       },
       {
         "type": "file-write",
@@ -711,7 +734,7 @@
       {
         "type": "file-write",
         "path": "scripts/test_cross_agent_cli.py",
-        "line": 431
+        "line": 376
       }
     ]
   },
@@ -734,32 +757,32 @@
   "copyFrom": {
     "repository": "sentimony/cross-agent",
     "path": "skills/cross-agent",
-    "commit": "048bb129a11e421a6880b389686e314b00ed27bb"
+    "commit": "faa70b97b7a2b9ee67dc4f7760c6ee96a8e59561"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-19T09:19:35.245Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the first steps state that it applies when the user asks a different agent CLI for a consultation, second opinion or skill run."
+        "reason": "It names the trigger, a user request for a different agent CLI consultation, second opinion or installed skill run."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered prepare and dispatch steps, covering configuration, the assignment, host JSON, dry runs and session identity."
+        "reason": "It gives numbered preparation and dispatch steps, with the launcher command order and the host file handling."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It shows concrete run and dry-run commands with agent, model and effort selectors, plus a skill assignment example."
+        "reason": "It shows dry-run and run command examples for a consultation and for a skill assignment."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as read-only review, the no-network narrowing, the git requirement for most agents and unavailable unverified resources."
+        "reason": "It names read-only and no-network modes, the git repository requirement and the experimental status of host coverage."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The default full profile grants network, git writes, Bash and file tools, which exceeds what a read-only review needs, though reviews are set to read-only."
+        "reason": "The default full profile grants network, git writes and Bash beyond what a consultation needs, though reviews default to read-only."
       }
     }
   }

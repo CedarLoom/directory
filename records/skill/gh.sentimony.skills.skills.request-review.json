@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-13T11:55:59Z",
+    "pushedAt": "2026-12-19T05:11:46Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.0.124",
-      "date": "2026-12-12"
+      "tag": "v0.0.125",
+      "date": "2026-12-19"
     },
     "archived": false,
-    "headSha": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74"
+    "headSha": "4d684a323b451265051eee93c96d119e7c2a07e3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/12779415?v=4",
-  "itemLastCommit": "2026-12-08",
+  "itemLastCommit": "2026-12-19",
   "popularity": [
     {
       "signal": "stars",
@@ -47,17 +47,17 @@
     "release": true,
     "nameValid": true,
     "descriptionLength": 200,
-    "bodyLines": 262,
+    "bodyLines": 267,
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 54,
-    "bodyTokens": 3362,
+    "bodyTokens": 3486,
     "whenToUse": true,
     "exampleBlocks": 3,
     "stepCount": 20,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 1200,
+    "installs": 1300,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -81,11 +81,11 @@
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 79.02,
+    "total": 79.13,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.26,
+        "points": 3.37,
         "max": 10
       },
       {
@@ -189,15 +189,26 @@
     "github"
   ],
   "summary": {
-    "text": "Prepares a branch, commit range or working-tree change for an independent review against its requirements and Git diff, then collects structured findings with verdicts for requirements, scope, quality and risk. It does not fix findings or finish the branch.",
+    "text": "Independent review of an implementation against its requirements and Git diff, using a bounded review target, a reviewer brief and structured verdicts. The reviewer only inspects and reports, leaving fixes to the caller.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "6e5f1fb8a0896512562ea6aa17bfd9445f18cd9ed1b04d77163777c58aea3048",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "c43af7ced8b13bc913caa2cbe0802d4c0a02906f7bd436d682548991005b4528",
+    "generatedAt": "2026-12-19T09:19:35.245Z"
   },
-  "changedAt": "2026-12-18",
-  "ratedCommit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
-  "instructionHash": "3c0e507e7eb69d2c47afd9c6d4af5ce907a4678d33d75b59513e05bee6349b43",
+  "changedAt": "2026-12-19",
+  "ratedCommit": "4d684a323b451265051eee93c96d119e7c2a07e3",
+  "sinceLastRating": {
+    "commit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 9,
+        "removed": 4,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "7825eed6e566428ec357dd7bb207bd554a7a1c8bdd2ff35b19294fccf3610394",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -205,8 +216,8 @@
     "metadata",
     "license"
   ],
-  "bodyLines": 262,
-  "words": 2010,
+  "bodyLines": 267,
+  "words": 2078,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -219,7 +230,7 @@
   },
   "tokens": {
     "metadata": 70,
-    "body": 3362
+    "body": 3486
   },
   "allowedTools": [],
   "agents": [
@@ -236,32 +247,32 @@
   "copyFrom": {
     "repository": "sentimony/skills",
     "path": "skills/request-review",
-    "commit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74"
+    "commit": "4d684a323b451265051eee93c96d119e7c2a07e3"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-19T09:19:35.245Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body state when a completed or partial implementation needs review and when a trivial edit can skip it."
+        "reason": "The description and opening text say to use it when an implementation, committed or in the working tree, needs an independent review."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered workflow covers choosing the target, capturing repository state, reconciling requirements, assessing risk, dispatching the reviewer and requiring output."
+        "reason": "The workflow gives numbered steps from choosing the review target through building and dispatching the reviewer to requiring structured output."
       },
       "examples": {
-        "answer": "no",
-        "reason": "It gives a contract table and flow diagrams but no worked example of a request or a set of findings."
+        "answer": "partly",
+        "reason": "It shows a brief layout and specialist examples, but no worked example of a complete review request appears in the visible text."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names degraded reviews, the read-only reviewer rule and the UNASSESSED verdict for gaps, and it states what the skill does not do."
+        "reason": "It names what it does not do, such as fixing findings, running the full verification gate and finishing a branch, and it records degraded independence."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "The reviewer is limited to inspection and the repository commands are read-only, which fits the review task."
+        "reason": "The reviewer is read-only and the repository capture uses read-only commands only, which fits the review task."
       }
     }
   }

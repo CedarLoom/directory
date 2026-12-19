@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-18T01:22:47Z",
+    "pushedAt": "2026-12-19T00:08:31Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v3.1.0",
       "date": "2026-12-18"
     },
     "archived": false,
-    "headSha": "1a92c861aacc48b86edebd914efb034bfeec771e"
+    "headSha": "54f0e8df12e40df5ce621f507cb07c34edaab89a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/215285446?u=8af127f6271f707940754941331c7d20827ab1b0&v=4",
   "itemLastCommit": "2026-12-12",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 7900,
-    "starTrend": 0.86,
+    "starTrend": 0.84,
     "starsGained30d": 0,
     "adoption": 630,
     "sentiment": 0.9,
@@ -66,29 +66,29 @@
   "tags": [
     "agent-skills",
     "ai-agents",
+    "benchmark",
     "claude-code",
     "claude-code-plugin",
+    "cli",
     "codex",
     "developer-tools",
-    "ffi",
     "mcp",
     "mcp-server",
-    "napi-rs",
-    "nodejs",
+    "memory-leak",
     "optimization",
     "performance",
+    "performance-testing",
     "profiler",
-    "pyo3",
+    "profiling",
     "python",
-    "rewrite-it-in-rust",
-    "ruby",
+    "regression-testing",
     "rust",
     "typescript"
   ],
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds profiling and measured performance experiments that CedarLoom does not offer, while its verify step sits beside the risk-classed change flow."
+    "reason": "It adds runtime profiling and measured optimization experiments, which none of the CedarLoom capabilities cover."
   },
   "score": {
     "rubric": {
@@ -229,14 +229,14 @@
     "github"
   ],
   "summary": {
-    "text": "Diagnoses slow projects in Python, Node, Go, Ruby, C plus plus, Java and Rust by profiling a real command and finding the measured bottleneck. It compares optimization options before editing, and can apply measured rewrites in a returned workspace for verification.",
+    "text": "Diagnoses slow projects in many languages by profiling a real command, then tests optimization ideas in a private copy and reports the measured time and memory changes.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "72d76dafe25df82856d83a889829b4e45ffa8ebfa8df19aacf2126f2274fd779",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "0a1f88489c68f7666e0717805f378df43cbe5bc6e88dbbac11a41cc270676bba",
+    "generatedAt": "2026-12-19T09:19:35.245Z"
   },
-  "changedAt": "2026-12-18",
-  "ratedCommit": "1a92c861aacc48b86edebd914efb034bfeec771e",
+  "changedAt": "2026-12-19",
+  "ratedCommit": "54f0e8df12e40df5ce621f507cb07c34edaab89a",
   "sinceLastRating": {
     "commit": "b72f9e1af7571d3150bc01cde26d8c3db23b021e",
     "files": [
@@ -285,32 +285,32 @@
   "copyFrom": {
     "repository": "EL4CTEO/fast-anything",
     "path": "skills/fast-anything",
-    "commit": "1a92c861aacc48b86edebd914efb034bfeec771e"
+    "commit": "54f0e8df12e40df5ce621f507cb07c34edaab89a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-19T09:19:35.245Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it states it applies to profiling, finding a bottleneck or comparing optimization strategies before editing."
+        "reason": "It names profiling, finding a bottleneck and comparing optimizations before editing as its use cases."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives an ordered procedure from inspecting the project through scanning, context, planning, reporting and verification."
+        "reason": "It gives an ordered procedure from inspecting the project through scanning, planning, rewriting and verifying."
       },
       "examples": {
         "answer": "yes",
-        "reason": "it includes a scan argument example and a CLI command for running a scan."
+        "reason": "It shows a concrete scan argument set and a CLI command to run."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "it warns that workloads run local code, can affect external services and need disposable data, but names no unsupported runtimes."
+        "answer": "yes",
+        "reason": "It warns that workloads run local code, can affect external services and need disposable data for jobs that write."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it uses several tools including rewrite and edit steps, which go beyond read-only diagnosis, though they match its optimization task."
+        "reason": "It runs project code and writes in a returned workspace, which profiling needs but goes beyond read-only inspection."
       }
     }
   },
