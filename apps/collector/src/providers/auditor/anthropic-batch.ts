@@ -34,8 +34,7 @@ type Answered = Pick<Message, 'model' | 'stop_reason' | 'content'> & {
 };
 
 export type BatchResult =
-  | Exclude<MessageBatchResult, MessageBatchSucceededResult>
-  | { type: 'succeeded'; message: Answered };
+  Exclude<MessageBatchResult, MessageBatchSucceededResult> | { type: 'succeeded'; message: Answered };
 
 /** The part of the SDK's `client.messages.batches` the auditor uses. */
 export interface BatchClient {

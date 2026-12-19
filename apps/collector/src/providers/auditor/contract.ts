@@ -14,8 +14,7 @@ export interface AuditRequest {
 }
 
 export type AuditAnswer =
-  | { answers: Record<string, { answer: 'yes' | 'partly' | 'no'; reason: string }> }
-  | { unjudged: true };
+  { answers: Record<string, { answer: 'yes' | 'partly' | 'no'; reason: string }> } | { unjudged: true };
 
 /** Why an auditor started no further request. */
 export type AuditStop = 'usage-limit' | 'failures';

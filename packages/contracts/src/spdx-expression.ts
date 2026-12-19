@@ -4,8 +4,7 @@ import { spdxExceptionIds } from './spdx-exception-ids.ts';
 
 /** A parsed SPDX license expression: one license, its + and its exception, or the parts an AND or an OR joins. */
 export type SpdxExpression =
-  | { license: string; plus?: true; exception?: string }
-  | { operator: 'AND' | 'OR'; parts: SpdxExpression[] };
+  { license: string; plus?: true; exception?: string } | { operator: 'AND' | 'OR'; parts: SpdxExpression[] };
 
 // SPDX ids match in any case (SPDX 2.3, Annex D); a parsed expression holds them in the listed case.
 const byLowerCase = (ids: readonly string[]): ReadonlyMap<string, string> =>
