@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-19T09:18:35Z",
+    "pushedAt": "2026-12-20T09:29:58Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.55.0",
+      "tag": "v0.56.0",
       "date": "2026-12-19"
     },
     "archived": false,
-    "headSha": "578f238f777ee0deaf7c2878274c43dc9a0e38ab"
+    "headSha": "23f4add7bfa21f9e86aac87d2a1b3f2442bbb9b0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
-  "itemLastCommit": "2026-12-19",
+  "itemLastCommit": "2026-12-20",
   "popularity": [
     {
       "signal": "stars",
@@ -52,7 +52,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 43,
-    "bodyTokens": 1527,
+    "bodyTokens": 1546,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 5,
@@ -60,7 +60,7 @@
     "progressiveDisclosure": true,
     "installs": 0,
     "testsShipped": false,
-    "readMinutes": 93,
+    "readMinutes": 94,
     "toolClasses": 0
   },
   "flags": [
@@ -189,16 +189,16 @@
     "github"
   ],
   "summary": {
-    "text": "Sets the risk class of a task before the first edit, then runs the matching build, review, fix and pull request flow, including for research, docs passes and batches.",
+    "text": "Picks a risk-based flow for a task, including research, docs passes and batches, and sets the review, fix and pull request steps to follow.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "06e226573398cf0a9dbe6d830cacf1c2727b904e6e667ff3fc7fda770f864c49",
-    "generatedAt": "2026-12-19T09:19:35.245Z"
+    "sourceHash": "a6b40afb1519311d7baaa0ca8e101ca117f04bc2c2bcc96a665fc0805bae5307",
+    "generatedAt": "2026-12-20T09:28:30.032Z"
   },
-  "changedAt": "2026-12-19",
-  "ratedCommit": "578f238f777ee0deaf7c2878274c43dc9a0e38ab",
+  "changedAt": "2026-12-20",
+  "ratedCommit": "23f4add7bfa21f9e86aac87d2a1b3f2442bbb9b0",
   "sinceLastRating": {
-    "commit": "7ebfd23e815af1d444d52134de90ce263522c16b",
+    "commit": "578f238f777ee0deaf7c2878274c43dc9a0e38ab",
     "files": [
       {
         "path": "SKILL.md",
@@ -207,26 +207,20 @@
         "flagged": []
       },
       {
-        "path": "scripts/stale.mts",
-        "added": 27,
-        "removed": 13,
-        "flagged": []
-      },
-      {
-        "path": "scripts/text-kinds.mts",
-        "added": 11,
-        "removed": 5,
+        "path": "scripts/review.mts",
+        "added": 13,
+        "removed": 12,
         "flagged": []
       },
       {
         "path": "scripts/text.mts",
-        "added": 17,
-        "removed": 9,
+        "added": 10,
+        "removed": 0,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "dcc39b476fe20b97128e04a29c94b6bcf79edf37666d7ee041960c78e89c4bcf",
+  "instructionHash": "bdaddbfdac5c1c190834aaa1ea075d14733290a03a90250e17bfa9dff03c4c12",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -235,8 +229,8 @@
     "metadata"
   ],
   "bodyLines": 33,
-  "words": 957,
-  "scriptLines": 1761,
+  "words": 956,
+  "scriptLines": 1770,
   "instructions": {
     "counts": {
       "command": 0,
@@ -278,28 +272,28 @@
       {
         "type": "file-write",
         "path": "scripts/review.mts",
-        "line": 298
+        "line": 299
       },
       {
         "type": "file-write",
         "path": "scripts/text.mts",
-        "line": 308
+        "line": 318
       },
       {
         "type": "file-write",
         "path": "scripts/text.mts",
-        "line": 309
+        "line": 319
       },
       {
         "type": "file-write",
         "path": "scripts/text.mts",
-        "line": 452
+        "line": 462
       }
     ]
   },
   "tokens": {
     "metadata": 90,
-    "body": 1527
+    "body": 1546
   },
   "allowedTools": [],
   "agents": [
@@ -316,32 +310,32 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom/skills/workflow",
-    "commit": "578f238f777ee0deaf7c2878274c43dc9a0e38ab"
+    "commit": "23f4add7bfa21f9e86aac87d2a1b3f2442bbb9b0"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-19T09:19:35.245Z",
+    "generatedAt": "2026-12-20T09:28:30.032Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening line state it applies before the first edit, issue or pull request work, or research of several items."
+        "reason": "It says to use it before the first edit, issue or pull request work, or research of several items."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps from classification through build, review, fix and pull request, with scripts and gates for each."
+        "reason": "It gives numbered steps with commands, review rounds and a pull request procedure."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It points to step templates and flow files for each class, but it includes no worked example of a complete run."
+        "reason": "It shows command lines and template paths, but no worked example of a full run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names critical-class gates, fix round limits, the rule against running full suites locally, and how to handle 403 or 429 responses."
+        "reason": "It names gates that refuse lower risk classes, retry limits on 403 or 429 replies, and that full test suites run only in CI."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs scripts, starts subagents and opens pull requests, which exceeds reading, though each step is tied to the task's flow."
+        "reason": "It runs scripts, commits and opens pull requests, which the build task needs, but it also starts subagents that it does not strictly need for every task."
       }
     }
   },

@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-03T05:46:19Z",
+    "pushedAt": "2026-12-19T18:46:25Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "0.6.19",
-      "date": "2026-12-03"
+      "tag": "0.6.20",
+      "date": "2026-12-19"
     },
     "archived": false,
-    "headSha": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+    "headSha": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/110953?u=c2d209162150834a5e95b533eded1c4fcad72c88&v=4",
-  "itemLastCommit": "2026-11-22",
+  "itemLastCommit": "2026-12-19",
   "popularity": [
     {
       "signal": "stars",
@@ -43,15 +43,15 @@
     "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 13000,
-    "sentiment": 0.8,
+    "sentiment": 0.85,
     "release": true,
     "nameValid": true,
     "descriptionLength": 207,
-    "bodyLines": 391,
+    "bodyLines": 393,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 57,
-    "bodyTokens": 2775,
+    "bodyTokens": 2832,
     "whenToUse": true,
     "exampleBlocks": 15,
     "stepCount": 0,
@@ -76,7 +76,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares pipeline and check setup with the repository setup capability and failure feedback with the pull request follow-up flow."
+    "reason": "It shares repository check and release setup with the setup capability and the watcher's merge flow, while adding pipeline patterns, feature flags and rollback steps."
   },
   "score": {
     "rubric": {
@@ -185,55 +185,40 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 62.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 12.5,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Sets up CI and CD pipelines with quality gates for lint, types, tests, builds and deployments, plus a loop that feeds CI failures back to coding agents.",
+    "text": "Guides setting up CI and CD pipelines with quality gates for lint, types, tests, build and audit, plus feedback loops for agents, preview deployments, feature flags and rollbacks.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "d88788927ddb82f0b54f6cd62222a2906820068335c81a662cea6b041e7563e5",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "08ea1a52925bcdff735d66512c4f8bf1291a35c18e23966d43a6dfb4e009baf0",
+    "generatedAt": "2026-12-20T09:28:30.032Z"
   },
-  "changedAt": "2026-12-18",
-  "ratedCommit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
-  "instructionHash": "0aab4f38e9a65d1e720e2485e2e463c5bfb8aac5bfed84ad87e41e2c51075083",
+  "changedAt": "2026-12-20",
+  "ratedCommit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+  "sinceLastRating": {
+    "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+    "newAuthors": 1,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 3,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "de187bab62cd88d8c8b821e8643c4d8d1605ccf6a50760141a3898bd80a208df",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
-  "bodyLines": 391,
-  "words": 1605,
+  "bodyLines": 393,
+  "words": 1640,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -246,7 +231,7 @@
   },
   "tokens": {
     "metadata": 62,
-    "body": 2775
+    "body": 2832
   },
   "allowedTools": [],
   "agents": [
@@ -263,55 +248,32 @@
   "copyFrom": {
     "repository": "addyosmani/agent-skills",
     "path": "skills/ci-cd-and-automation",
-    "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+    "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-20T09:28:30.032Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the When to Use section list clear triggers, such as setting up pipelines and debugging CI failures."
+        "reason": "The description and a When to Use list name setting up pipelines, adding checks, configuring deployments and debugging CI failures."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered quality gates, workflow YAML and a procedure for feeding CI failures back to an agent."
+        "reason": "It gives a gate order, a feedback loop from CI failures to agents, and staged rollout and rollback steps."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes complete GitHub Actions workflows for basic CI, integration tests, E2E tests and rollback."
+        "reason": "It includes full GitHub Actions workflow files for CI, integration tests, E2E tests, previews and rollback."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It says no gate can be skipped and CI should not hold production secrets, but it names no limits of its own."
+        "reason": "It states that no gate can be skipped and CI should not hold production secrets, but it does not describe its own scope or risks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Examples call deploy and rollback commands with a deployment token, more than a setup task needs, so access should be reviewed."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.511Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "The text uses plain imperative prose without capitals, repeated MUST, threats, role-play or model-era crutches. Its rules are standard CI habits that current models still benefit from."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "The gate pipeline marks E2E as optional yet says no gate can be skipped. It also shows sequential jobs while the optimization section tells readers to run lint, typecheck and test in parallel."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Long YAML blocks repeat checkout and setup steps. The rollback, environment, Dependabot and rationalization sections could live in separate files and be read only when needed."
-      },
-      "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names concrete tasks such as setting up pipelines and configuring test runners in CI, which an agent would match. Much of the body restates general CI and feature flag practice that a capable agent already applies."
+        "reason": "The frontmatter asks for no tool grants, but its examples use deploy tokens and rollback commands that touch production hosting."
       }
     }
   }

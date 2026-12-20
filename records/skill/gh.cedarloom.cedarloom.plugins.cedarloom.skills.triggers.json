@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-19T09:18:35Z",
+    "pushedAt": "2026-12-20T09:29:58Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.55.0",
+      "tag": "v0.56.0",
       "date": "2026-12-19"
     },
     "archived": false,
-    "headSha": "578f238f777ee0deaf7c2878274c43dc9a0e38ab"
+    "headSha": "23f4add7bfa21f9e86aac87d2a1b3f2442bbb9b0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
-  "itemLastCommit": "2026-12-19",
+  "itemLastCommit": "2026-12-20",
   "popularity": [
     {
       "signal": "stars",
@@ -52,7 +52,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 0,
-    "bodyTokens": 610,
+    "bodyTokens": 628,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 5,
@@ -189,15 +189,32 @@
     "github"
   ],
   "summary": {
-    "text": "Creates, changes, switches, tests and removes flow triggers that start a flow run on issue, pull request, release, CI or push events, or at set times. Each entry is previewed and written only after the user approves it.",
+    "text": "Creates, changes, switches, tests and removes a flow trigger that starts a flow run on an issue, pull request, release, CI or push event, or at a set time. Each draft is previewed and written to the user config only after the owner agrees.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "2d86600358cf8d3bfa5b92a47ef9dbc741f5c0aed6fcf88e5c96cf19b34f4829",
-    "generatedAt": "2026-12-19T09:19:35.245Z"
+    "sourceHash": "3c91fb6b28855246d96079039e8371bdaabf45deea0de6c1e4b7fc9cbc91551e",
+    "generatedAt": "2026-12-20T09:28:30.032Z"
   },
-  "changedAt": "2026-12-19",
-  "ratedCommit": "578f238f777ee0deaf7c2878274c43dc9a0e38ab",
-  "instructionHash": "c963b9284fefd801b4e5fa2ee3607762a0d4d83387b1d3493e2e987cf9044980",
+  "changedAt": "2026-12-20",
+  "ratedCommit": "23f4add7bfa21f9e86aac87d2a1b3f2442bbb9b0",
+  "sinceLastRating": {
+    "commit": "578f238f777ee0deaf7c2878274c43dc9a0e38ab",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      },
+      {
+        "path": "scripts/set.mts",
+        "added": 2,
+        "removed": 2,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "35409dc84d6146c425382fcbd5085637ac4fe02f18dc5ce422c6b081c3819f2d",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -207,7 +224,7 @@
     "metadata"
   ],
   "bodyLines": 14,
-  "words": 508,
+  "words": 520,
   "scriptLines": 43,
   "instructions": {
     "counts": {
@@ -220,7 +237,7 @@
   },
   "tokens": {
     "metadata": 173,
-    "body": 610
+    "body": 628
   },
   "allowedTools": [],
   "agents": [
@@ -237,32 +254,32 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom/skills/triggers",
-    "commit": "578f238f777ee0deaf7c2878274c43dc9a0e38ab"
+    "commit": "23f4add7bfa21f9e86aac87d2a1b3f2442bbb9b0"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-19T09:19:35.245Z",
+    "generatedAt": "2026-12-20T09:28:30.032Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and the skill's opening line both say to use it when the user asks for a trigger or for a flow to start on its own."
+        "reason": "The description and the argument hint say when to use it, namely when the user asks for a trigger or for a flow to start on its own."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a numbered procedure from reading the events through dry-running the draft, confirming, writing and then other changes."
+        "reason": "It gives a numbered procedure from reading events and flows through dry run, approval, write and follow-up commands."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows schedule formats and an entry shape, but no complete worked example of a trigger from start to finish."
+        "reason": "It shows schedule formats and a scope snippet, but no complete worked example from request to saved entry."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names the scopes, says the project scope only narrows, limits default triggers to enabled and activeHours, and runs a flow only on the user's word."
+        "reason": "It names its limits; runs only on the user's word, project scope may only switch off or narrow, and refused drafts must be fixed before writing."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "it needs the cedarloom commands and a script to write the entry, but its run command can start flows immediately, which goes beyond editing configuration."
+        "answer": "yes",
+        "reason": "It runs only the cedarloom trigger commands and one bundled script, and writes config only after the user's yes."
       }
     }
   },

@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-19T09:18:35Z",
+    "pushedAt": "2026-12-20T09:29:58Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.55.0",
+      "tag": "v0.56.0",
       "date": "2026-12-19"
     },
     "archived": false,
-    "headSha": "578f238f777ee0deaf7c2878274c43dc9a0e38ab"
+    "headSha": "23f4add7bfa21f9e86aac87d2a1b3f2442bbb9b0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
   "itemLastCommit": "2026-12-19",
@@ -52,7 +52,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 0,
-    "bodyTokens": 526,
+    "bodyTokens": 527,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 7,
@@ -189,15 +189,32 @@
     "github"
   ],
   "summary": {
-    "text": "Creates or changes a flow template, one of its steps, or a rule that picks which flow a run follows. Reads the current flows and rules first and saves a change only after the owner confirms the preview.",
+    "text": "Creates or changes a flow template, one of its steps, or a rule that picks which flow a run follows, saving only after the owner approves the preview.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "322835dc1b687acf018398d7db1f49fcc7e1b62dd55b6b49d23f0363d0036206",
-    "generatedAt": "2026-12-19T09:19:35.245Z"
+    "sourceHash": "012b0263c5b2055d6bafe122d8d19fb087ff46c46743ca523245c0bef174268e",
+    "generatedAt": "2026-12-20T09:28:30.032Z"
   },
-  "changedAt": "2026-12-19",
-  "ratedCommit": "578f238f777ee0deaf7c2878274c43dc9a0e38ab",
-  "instructionHash": "31836dc46f811f54734feb21a85ded5fe6a43dc6b7cb5f25d12710ab8b1d6b0b",
+  "changedAt": "2026-12-20",
+  "ratedCommit": "23f4add7bfa21f9e86aac87d2a1b3f2442bbb9b0",
+  "sinceLastRating": {
+    "commit": "578f238f777ee0deaf7c2878274c43dc9a0e38ab",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      },
+      {
+        "path": "scripts/save.mts",
+        "added": 2,
+        "removed": 2,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "ef4e85cad6e642c30560c78d25a9626473cb2934e10b2ff22dbc8ddc19f48807",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -220,7 +237,7 @@
   },
   "tokens": {
     "metadata": 154,
-    "body": 526
+    "body": 527
   },
   "allowedTools": [],
   "agents": [
@@ -237,32 +254,32 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom/skills/flows",
-    "commit": "578f238f777ee0deaf7c2878274c43dc9a0e38ab"
+    "commit": "23f4add7bfa21f9e86aac87d2a1b3f2442bbb9b0"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-19T09:19:35.245Z",
+    "generatedAt": "2026-12-20T09:28:30.032Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states the triggers, namely a new flow, a changed step, or a task kind that should follow another flow."
+        "reason": "The description and its use clause say when to invoke it, such as a new flow, a changed step, or a kind of task to follow another flow."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Separate numbered procedures cover flows and rules, from reading through drafting, previewing and saving."
+        "reason": "It gives numbered steps for reading, drafting, previewing, showing the change and saving after approval."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill gives no example flow, rule or command output to follow."
+        "reason": "It names commands and arguments but includes no worked example of a flow or rule."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes that builtin flows are read-only, a project rule only tightens and stale previews are refused, but it names no broader risks."
+        "reason": "It refuses changes to builtin flows, requires a fresh preview when a flow has changed, and says a project rule only tightens, but it names no other risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It runs only the cedarloom flow and config commands plus its own save script, which matches the task of editing flows."
+        "reason": "It runs only the cedarloom commands and one save script, and writes only after the owner approves."
       }
     }
   },
