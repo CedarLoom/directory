@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { AnswerStatusError } from './http-client.ts';
+import { AnswerStatusError, createHttpClient } from './http-client.ts';
 import { marketplaceAdapter } from './marketplace-adapter.ts';
 
 /** Runs the adapter on one marketplace file of `example-org/market` and returns its result and log. */
@@ -131,6 +131,30 @@ it('leaves out a repository that is gone and fails on any other error', async ()
   await expect(gone.collect(moved, () => undefined)).rejects.toThrow('answered');
   const failing = { requests: 0, getText: answer(500), postText: answer(500) };
   await expect(gone.collect(failing, () => undefined)).rejects.toThrow('answered');
+});
+
+it('leaves out a gone repository without stopping the client, and fails on a missing file of one that exists', async () => {
+  // Only `kept` and `next` answer; the file and the repository of `gone` are not found.
+  const client = createHttpClient({
+    fetch: async (input) => {
+      const url = new Request(input).url;
+      return new Response('{}', { status: url.endsWith('/kept') || url.endsWith('/next') ? 200 : 404 });
+    },
+    clock: { now: () => 0, sleep: async () => undefined },
+    headers: {},
+    cap: 10,
+    intervalMs: 0,
+    maxRetries: 0,
+    maxDelayMs: 0,
+    maxTotalDelayMs: 0,
+    timeoutMs: 1000,
+    log: () => undefined,
+  });
+  const collect = (repo: string) =>
+    marketplaceAdapter('github', [{ owner: 'example-org', repo }]).collect(client, () => undefined);
+  expect(await collect('gone')).toEqual({ candidates: [], refused: 0 });
+  await expect(collect('kept')).rejects.toThrow('marketplace.json answered 404');
+  expect(await client.getText('https://api.github.com/next', { accept: 'application/json', maxBytes: 10 })).toBe('{}');
 });
 
 it('reads the marketplace file at its own ref, locates the plugins at the default branch head and names no install command', async () => {

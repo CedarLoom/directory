@@ -74,7 +74,8 @@ jobs:
           cache: "true"
       # The data branch holds the collected data; the site tests run on the fixtures.
       - run: cp -R apps/site/fixtures/data apps/site/data
-      - run: pnpm --filter @directory/site run build
+      - id: build
+        run: pnpm --filter @directory/site run build
       - run: pnpm --filter @directory/site run weight
       - run: pnpm --filter @directory/site run build-storybook
         timeout-minutes: 5
@@ -87,26 +88,22 @@ jobs:
           HOME: /root
         run: pnpm --filter @directory/site run e2e
         timeout-minutes: 10
-      # `visual` writes the same two folders and clears them: keep the e2e report and traces apart.
-      - if: ${{ !cancelled() }}
-        working-directory: apps/site
-        run: |
-          for folder in playwright-report test-results; do
-            if [ -e "$folder" ]; then mv "$folder" "e2e-$folder"; fi
-          done
-      - if: ${{ !cancelled() }}
-        run: pnpm --filter @directory/site run visual
+      # Uploaded before `visual`, which clears both folders and may use up the job's time.
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report
           path: |
-            apps/site/e2e-playwright-report
-            apps/site/e2e-test-results
+            apps/site/playwright-report
+            apps/site/test-results
           if-no-files-found: ignore
           retention-days: 7
+      # Only of a complete build, as its renders may become the baselines.
+      - id: visual
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: pnpm --filter @directory/site run visual
       # A missing or changed screenshot fails the run; the artifact holds the new ones for review.
-      - if: failure()
+      - if: ${{ failure() && steps.visual.outcome == 'failure' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: screenshots

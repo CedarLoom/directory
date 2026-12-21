@@ -130,16 +130,19 @@ export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
   return [plugin, ...skills];
 }
 
+const notFound = (failure: unknown) => failure instanceof AnswerStatusError && failure.status === 404;
+
 /** A missing marketplace file in a repository that still exists is an error; only a missing repository drops out. */
 async function repositoryIsGone(client: HttpClient, { owner, repo }: Repository): Promise<boolean> {
   try {
     await client.getText(`https://api.github.com/repos/${owner}/${repo}`, {
       accept: 'application/vnd.github+json',
       maxBytes: 1024 * 1024,
+      handled: notFound,
     });
     return false;
   } catch (error) {
-    if (error instanceof AnswerStatusError && error.status === 404) return true;
+    if (notFound(error)) return true;
     throw error;
   }
 }
@@ -157,15 +160,10 @@ async function readFile(
   log: (line: string) => void,
 ): Promise<string | undefined> {
   try {
-    return await readRepositoryFile(client, repository, path, marketplaceMaxBytes);
+    // A 404 leaves the client running, so the repository can be asked for.
+    return await readRepositoryFile(client, repository, path, { maxBytes: marketplaceMaxBytes, handled: notFound });
   } catch (error) {
-    if (
-      !(error instanceof AnswerStatusError) ||
-      error.status !== 404 ||
-      !(await repositoryIsGone(client, repository))
-    ) {
-      throw error;
-    }
+    if (!notFound(error) || !(await repositoryIsGone(client, repository))) throw error;
     log(`${repository.owner}/${repository.repo}: repository not found, left out`);
     return undefined;
   }

@@ -21,11 +21,11 @@ export function readRepositoryFile(
   client: HttpClient,
   { owner, repo, ref }: Repository & { ref?: string | undefined },
   path: string,
-  maxBytes: number,
+  limits: { maxBytes: number; handled?: (failure: unknown) => boolean },
 ): Promise<string> {
   const query = ref === undefined ? '' : `?ref=${encodeURIComponent(ref)}`;
   return client.getText(`https://api.github.com/repos/${owner}/${repo}/contents/${path}${query}`, {
     accept: 'application/vnd.github.raw+json',
-    maxBytes,
+    ...limits,
   });
 }
