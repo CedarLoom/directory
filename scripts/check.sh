@@ -35,9 +35,9 @@ step rubric-lock pnpm run rubric-lock
 step audit pnpm audit --audit-level high
 # One process: a process pool needs semaphores that some sandboxes do not grant.
 step reuse tool --from reuse --with charset-normalizer reuse --no-multiprocessing lint
-# In CI the reusable gates workflow runs typos, actionlint and zizmor, each once and at its own pinned version.
+# In CI the reusable gates workflow runs actionlint and zizmor, each once and at its own pinned version; typos runs locally only.
 if [ -n "${CI:-}" ]; then
-  echo "==> typos, actionlint, zizmor: skipped, the gates workflow runs them in CI"
+  echo "==> typos, actionlint, zizmor: skipped in CI (the gates workflow runs actionlint and zizmor; typos is a local check)"
   echo "check: all gates passed"
   exit 0
 fi
