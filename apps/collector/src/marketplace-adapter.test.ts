@@ -132,3 +132,25 @@ it('leaves out a repository that is gone and fails on any other error', async ()
   const failing = { requests: 0, getText: answer(500), postText: answer(500) };
   await expect(gone.collect(failing, () => undefined)).rejects.toThrow('answered');
 });
+
+it('reads the marketplace file at its own ref and still locates the plugins at the default branch head', async () => {
+  const urls: string[] = [];
+  const file = JSON.stringify({ name: 'market', plugins: [{ name: 'local', source: './plugins/local' }] });
+  const client = {
+    requests: 0,
+    getText: async (url: string) => {
+      urls.push(url);
+      return file;
+    },
+    postText: async () => file,
+  };
+  const adapter = marketplaceAdapter('github', [{ owner: 'example-org', repo: 'market', marketplaceRef: 'stable' }]);
+  const { candidates } = await adapter.collect(client, () => undefined);
+  expect(urls).toEqual([
+    'https://api.github.com/repos/example-org/market/contents/.claude-plugin/marketplace.json?ref=stable',
+  ]);
+  expect(candidates.map(({ location }) => location)).toEqual([
+    { owner: 'example-org', repo: 'market', path: '', ref: 'HEAD' },
+    { owner: 'example-org', repo: 'market', path: 'plugins/local', ref: 'HEAD' },
+  ]);
+});

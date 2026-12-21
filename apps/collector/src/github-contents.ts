@@ -16,14 +16,15 @@ export function gitHubHeaders(token: string): Record<string, string> {
   };
 }
 
-/** Reads one file of the default branch into memory; the raw media type also serves files over 1 MB. */
+/** Reads one file, of the default branch unless `ref` names another, into memory; the raw media type also serves files over 1 MB. */
 export function readRepositoryFile(
   client: HttpClient,
-  { owner, repo }: Repository,
+  { owner, repo, ref }: Repository & { ref?: string | undefined },
   path: string,
   maxBytes: number,
 ): Promise<string> {
-  return client.getText(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
+  const query = ref === undefined ? '' : `?ref=${encodeURIComponent(ref)}`;
+  return client.getText(`https://api.github.com/repos/${owner}/${repo}/contents/${path}${query}`, {
     accept: 'application/vnd.github.raw+json',
     maxBytes,
   });

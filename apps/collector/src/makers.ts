@@ -1,13 +1,17 @@
 import type { Candidate } from './candidate.ts';
 import type { Repository } from './github-contents.ts';
 import { type GitHubLocation, locationLink, repositoryId } from './github-location.ts';
-import { marketplaceAdapter } from './marketplace-adapter.ts';
+import { type MarketplaceRepository, marketplaceAdapter } from './marketplace-adapter.ts';
 import { currentId, type Renames } from './repository-renames.ts';
 import type { SourceAdapter } from './source-adapter.ts';
 
-/** The makers' repositories with a Claude Code marketplace file, which lists their plugins. */
-const marketplaceRepositories: readonly Repository[] = [
-  { owner: 'CedarLoom', repo: 'cedarloom' },
+/**
+ * The makers' repositories with a Claude Code marketplace file, which lists their plugins. The cedarloom repository's
+ * main holds no marketplace file: the release writes it to `stable`, beside the bundled plugin, and the plugin's source
+ * is on main as well.
+ */
+const marketplaceRepositories: readonly MarketplaceRepository[] = [
+  { owner: 'CedarLoom', repo: 'cedarloom', marketplaceRef: 'stable' },
   { owner: 'CedarLoom', repo: 'vault' },
 ];
 

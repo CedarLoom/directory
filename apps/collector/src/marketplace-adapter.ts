@@ -144,15 +144,20 @@ async function repositoryIsGone(client: HttpClient, { owner, repo }: Repository)
   }
 }
 
+/** A repository whose marketplace file is on another ref than its default branch, whose head still holds the plugins. */
+export interface MarketplaceRepository extends Repository {
+  marketplaceRef?: string;
+}
+
 async function readMarketplace(
   client: HttpClient,
-  repository: Repository,
+  { marketplaceRef, ...repository }: MarketplaceRepository,
   { source, format }: { source: SourceId; format: MarketplaceFormat },
   log: (line: string) => void,
 ): Promise<SourceResult> {
   let text: string;
   try {
-    text = await readRepositoryFile(client, repository, format.path, marketplaceMaxBytes);
+    text = await readRepositoryFile(client, { ...repository, ref: marketplaceRef }, format.path, marketplaceMaxBytes);
   } catch (error) {
     if (
       !(error instanceof AnswerStatusError) ||
@@ -195,7 +200,7 @@ async function readMarketplace(
 /** An adapter that reads the marketplace file of each repository, Claude Code's unless another format is given. */
 export function marketplaceAdapter(
   id: SourceId,
-  repositories: readonly Repository[],
+  repositories: readonly MarketplaceRepository[],
   format = claudeCodeFormat,
 ): SourceAdapter {
   return {
