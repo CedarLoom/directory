@@ -1,5 +1,5 @@
 import { Trans } from '@lingui/react/macro';
-import { Anchor, Menu, UnstyledButton } from '@mantine/core';
+import { Anchor } from '@mantine/core';
 import { products } from '../brand/products.generated.ts';
 
 // This site's entry of the shared list, current on every page of the Directory.
@@ -19,23 +19,19 @@ export function ProductLinks() {
   ));
 }
 
-/** The product switcher of the top bar every CedarLoom site shares: a menu of the CedarLoom products. */
+/**
+ * The product switcher of the top bar every CedarLoom site shares: a disclosure of the CedarLoom products. A native
+ * details element, as a menu component would put about 25 kB on every page, past the shared weight budget.
+ */
 export function ProductMenu() {
   return (
-    // In the header's nav, not a portal: the items belong to its landmark and take its link styles.
-    <Menu position="bottom-start" withinPortal={false}>
-      <Menu.Target>
-        <UnstyledButton className="site-products">
-          <Trans id="nav.products">Products</Trans>
-        </UnstyledButton>
-      </Menu.Target>
-      <Menu.Dropdown>
-        {products.map(({ name, url, experimental }) => (
-          <Menu.Item key={url} component="a" href={url} aria-current={url === ownSite ? 'true' : undefined}>
-            <ProductLabel name={name} experimental={experimental} />
-          </Menu.Item>
-        ))}
-      </Menu.Dropdown>
-    </Menu>
+    <details className="site-products">
+      <summary>
+        <Trans id="nav.products">Products</Trans>
+      </summary>
+      <div className="site-products-list">
+        <ProductLinks />
+      </div>
+    </details>
   );
 }
