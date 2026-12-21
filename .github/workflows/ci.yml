@@ -75,7 +75,10 @@ jobs:
       - run: pnpm --filter @directory/site run build-storybook
       - run: pnpm --filter @directory/site run test-storybook
       # The browser tests report on their own, also when the story tests fail.
+      # Firefox does not start as root unless HOME is root's (https://playwright.dev/docs/ci#docker).
       - if: ${{ !cancelled() }}
+        env:
+          HOME: /root
         run: pnpm --filter @directory/site run e2e
       - if: ${{ !cancelled() }}
         run: pnpm --filter @directory/site run visual
