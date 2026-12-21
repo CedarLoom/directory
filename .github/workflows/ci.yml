@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
           # The rubric-lock and changed-line coverage gates compare with the parent commit, the base branch of a pull request.
           # A merge group holds several pull requests, so its clone has the whole history: they compare with where it left origin/main.
-          fetch-depth: ${{ github.event_name == 'merge_group' && 0 || 2 }}
+          fetch-depth: ${{ github.event_name == 'merge_group' && '0' || '2' }}
       - uses: ./.github/actions/setup
         with:
           cache: "true"
