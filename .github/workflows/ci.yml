@@ -55,7 +55,8 @@ jobs:
     needs: release-pr
     if: ${{ !cancelled() && needs.release-pr.outputs.light != 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The steps before `visual` have their own limits, so a hung one cannot take the time that the screenshots and their upload need.
+    timeout-minutes: 35
     permissions:
       contents: read
     container:
@@ -73,13 +74,16 @@ jobs:
       - run: pnpm --filter @directory/site run build
       - run: pnpm --filter @directory/site run weight
       - run: pnpm --filter @directory/site run build-storybook
+        timeout-minutes: 5
       - run: pnpm --filter @directory/site run test-storybook
+        timeout-minutes: 8
       # The browser tests report on their own, also when the story tests fail.
       # Firefox does not start as root unless HOME is root's (https://playwright.dev/docs/ci#docker).
       - if: ${{ !cancelled() }}
         env:
           HOME: /root
         run: pnpm --filter @directory/site run e2e
+        timeout-minutes: 10
       # `visual` writes the same two folders and clears them: keep the e2e report and traces apart.
       - if: ${{ !cancelled() }}
         working-directory: apps/site
