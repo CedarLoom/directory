@@ -24,7 +24,7 @@ jobs:
       license-allow-list: 0BSD, Apache-2.0, BlueOak-1.0.0, BSD-2-Clause, BSD-3-Clause, CC0-1.0, ISC, MIT, MIT-0, MPL-2.0, LGPL-2.1-or-later, LGPL-3.0-or-later, OFL-1.1, Unlicense
       # @cedarloom/brand passes by name, not by LicenseRef-Brand (its CedarLoom logos, beside MIT tokens and OFL fonts) in the allow-list: a LicenseRef names terms only within its own package, so listing it would pass any package that uses the name. This organization owns the brand package.
       license-allow-packages: pkg:npm/%40cedarloom/brand, pkg:npm/argparse, pkg:npm/caniuse-lite
-  # Light for a release pull request that changes only versions and changelogs: repository, site and visual skip.
+  # Light for a release pull request that changes only versions and changelogs: repository and site skip.
   # Skipped on every other pull request and event, which run everything.
   release-pr:
     if: ${{ github.event_name != 'push' }}
@@ -50,14 +50,21 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
+      # Needs git, which the Playwright image of `site` has not: its checkout comes without a .git folder.
+      - name: The message catalog and the theme match their sources
+        run: pnpm --filter @directory/site run messages && pnpm --filter @directory/site run tokens && git diff --exit-code
       - run: pnpm run check
   site:
     needs: release-pr
     if: ${{ github.event_name != 'push' && !cancelled() && needs.release-pr.outputs.light != 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The steps before `visual` have their own limits, so a hung one cannot take the time that the screenshots and their upload need.
+    timeout-minutes: 35
     permissions:
       contents: read
+    container:
+      # The browsers come with the image, and the screenshots of `visual` are taken in it. `pnpm --filter @directory/site run visual:update` reads this image from here: keep it on one line.
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,44 +74,36 @@ jobs:
           cache: "true"
       # The data branch holds the collected data; the site tests run on the fixtures.
       - run: cp -R apps/site/fixtures/data apps/site/data
-      - name: The message catalog and the theme match their sources
-        run: pnpm --filter @directory/site run messages && pnpm --filter @directory/site run tokens && git diff --exit-code
-      - run: pnpm --filter @directory/site run build
+      - id: build
+        run: pnpm --filter @directory/site run build
       - run: pnpm --filter @directory/site run weight
       - run: pnpm --filter @directory/site run build-storybook
-      - run: pnpm --filter @directory/site exec playwright install --with-deps chromium firefox webkit
+        timeout-minutes: 5
       - run: pnpm --filter @directory/site run test-storybook
+        timeout-minutes: 8
       # The browser tests report on their own, also when the story tests fail.
+      # Firefox does not start as root unless HOME is root's (https://playwright.dev/docs/ci#docker).
       - if: ${{ !cancelled() }}
+        env:
+          HOME: /root
         run: pnpm --filter @directory/site run e2e
+        timeout-minutes: 10
+      # Uploaded before `visual`, which clears both folders and may use up the job's time.
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report
-          path: apps/site/playwright-report
+          path: |
+            apps/site/playwright-report
+            apps/site/test-results
+          if-no-files-found: ignore
           retention-days: 7
-  visual:
-    needs: release-pr
-    if: ${{ github.event_name != 'push' && !cancelled() && needs.release-pr.outputs.light != 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      contents: read
-    container:
-      # `pnpm --filter @directory/site run visual:update` reads this image from here: keep it on one line.
-      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup
-        with:
-          cache: "true"
-      - run: cp -R apps/site/fixtures/data apps/site/data
-      - run: pnpm --filter @directory/site run build
-      - run: pnpm --filter @directory/site run visual
+      # Only of a complete build, as its renders may become the baselines.
+      - id: visual
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: pnpm --filter @directory/site run visual
       # A missing or changed screenshot fails the run; the artifact holds the new ones for review.
-      - if: failure()
+      - if: ${{ failure() && steps.visual.outcome == 'failure' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: screenshots
@@ -121,7 +120,7 @@ jobs:
       languages: '["actions", "javascript-typescript"]'
   check:
     if: ${{ always() && github.event_name != 'push' }}
-    needs: [gates, release-pr, repository, site, visual]
+    needs: [gates, release-pr, repository, site]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -129,7 +128,7 @@ jobs:
         with:
           jobs: ${{ toJSON(needs) }}
           # release-pr skips on every other pull request; the jobs it gates skip only on a light release pull request
-          allowed-skips: ${{ needs.release-pr.outputs.light == 'true' && 'release-pr, repository, site, visual' || 'release-pr' }}
+          allowed-skips: ${{ needs.release-pr.outputs.light == 'true' && 'release-pr, repository, site' || 'release-pr' }}
   failure-issue:
     needs: [check, codeql]
     if: ${{ !cancelled() && github.event_name == 'schedule' }}

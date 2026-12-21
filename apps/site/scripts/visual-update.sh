@@ -1,5 +1,5 @@
 #!/bin/sh
-# Takes the visual screenshots in the Playwright image of CI's visual job, so they match the ones CI compares.
+# Takes the visual screenshots in the Playwright image of CI's site job, so they match the ones CI compares.
 set -eu
 root="$(cd "$(dirname "$0")/../../.." && pwd)"
 shots=apps/site/e2e/__screenshots__
@@ -9,11 +9,11 @@ if command -v podman >/dev/null; then
 elif command -v docker >/dev/null; then
   engine=docker
 else
-  echo "visual:update: needs podman or docker; without either, the visual job of CI is the check" >&2
+  echo "visual:update: needs podman or docker; without either, the site job of CI is the check" >&2
   exit 2
 fi
 
-# The visual job of ci.yml pins the image; this reads it there, so the two cannot drift.
+# The site job of ci.yml pins the image; this reads it there, so the two cannot drift.
 image="$(sed -n 's/^ *image: *\(mcr\.microsoft\.com\/playwright:[^ ]*\) *$/\1/p' "$root/.github/workflows/ci.yml")"
 if [ -z "$image" ]; then
   echo "visual:update: no Playwright image in .github/workflows/ci.yml" >&2

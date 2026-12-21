@@ -58,6 +58,8 @@ interface Listing {
   marketplaceId: string;
   name: string;
   format: MarketplaceFormat;
+  /** The ref the file is on when not the default branch, which `/plugin marketplace add <repository>` reads: no install command then. */
+  fileRef?: string;
 }
 
 /** A skill folder an entry lists, named by its folder. */
@@ -84,6 +86,15 @@ function ownLicense(value: unknown, location: GitHubLocation | undefined, listin
   return own ? licenseField(value) : undefined;
 }
 
+/** What `/plugin install` names, only where `/plugin marketplace add` reads the file: Claude Code's, on the default branch. */
+function installs(listing: Listing, plugin: string) {
+  if (!listing.format.claudeCode || listing.fileRef !== undefined) return {};
+  const { owner, repo } = listing.marketplace;
+  return {
+    installs: [{ marketplace: listing.marketplaceId, repository: `${owner}/${repo}`, name: listing.name, plugin }],
+  };
+}
+
 /** The plugin of one entry and the skills it lists; a plugin without a location of its own is identified by its name. */
 export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
   const entry = marketplaceEntry.parse(raw);
@@ -106,18 +117,7 @@ export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
     ...(location === undefined ? {} : { location }),
     listedIn: [listing.marketplaceId],
     provenance: [listing.source],
-    ...(listing.format.claudeCode
-      ? {
-          installs: [
-            {
-              marketplace: listing.marketplaceId,
-              repository: `${listing.marketplace.owner}/${listing.marketplace.repo}`,
-              name: listing.name,
-              plugin: entry.name,
-            },
-          ],
-        }
-      : {}),
+    ...installs(listing, entry.name),
     source,
     ...(license === undefined ? {} : { entryLicense: license }),
   };
@@ -130,43 +130,63 @@ export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
   return [plugin, ...skills];
 }
 
+const notFound = (failure: unknown) => failure instanceof AnswerStatusError && failure.status === 404;
+
 /** A missing marketplace file in a repository that still exists is an error; only a missing repository drops out. */
 async function repositoryIsGone(client: HttpClient, { owner, repo }: Repository): Promise<boolean> {
   try {
     await client.getText(`https://api.github.com/repos/${owner}/${repo}`, {
       accept: 'application/vnd.github+json',
       maxBytes: 1024 * 1024,
+      handled: notFound,
     });
     return false;
   } catch (error) {
-    if (error instanceof AnswerStatusError && error.status === 404) return true;
+    if (notFound(error)) return true;
     throw error;
+  }
+}
+
+/** A repository whose marketplace file is on another ref than its default branch, whose head still holds the plugins. */
+export interface MarketplaceRepository extends Repository {
+  marketplaceRef?: string;
+}
+
+/** The marketplace file's text, or nothing when its repository is gone. */
+async function readFile(
+  client: HttpClient,
+  repository: Repository & { ref?: string | undefined },
+  path: string,
+  log: (line: string) => void,
+): Promise<string | undefined> {
+  try {
+    // A 404 leaves the client running, so the repository can be asked for.
+    return await readRepositoryFile(client, repository, path, { maxBytes: marketplaceMaxBytes, handled: notFound });
+  } catch (error) {
+    if (!notFound(error) || !(await repositoryIsGone(client, repository))) throw error;
+    log(`${repository.owner}/${repository.repo}: repository not found, left out`);
+    return undefined;
   }
 }
 
 async function readMarketplace(
   client: HttpClient,
-  repository: Repository,
+  { marketplaceRef, ...repository }: MarketplaceRepository,
   { source, format }: { source: SourceId; format: MarketplaceFormat },
   log: (line: string) => void,
 ): Promise<SourceResult> {
-  let text: string;
-  try {
-    text = await readRepositoryFile(client, repository, format.path, marketplaceMaxBytes);
-  } catch (error) {
-    if (
-      !(error instanceof AnswerStatusError) ||
-      error.status !== 404 ||
-      !(await repositoryIsGone(client, repository))
-    ) {
-      throw error;
-    }
-    log(`${repository.owner}/${repository.repo}: repository not found, left out`);
-    return { candidates: [], refused: 0 };
-  }
+  const text = await readFile(client, { ...repository, ref: marketplaceRef }, format.path, log);
+  if (text === undefined) return { candidates: [], refused: 0 };
   const marketplace = { ...repository, path: '', ref: 'HEAD' };
   const file = jsonText.pipe(marketplaceFile).parse(text);
-  const listing = { source, marketplace, marketplaceId: locationId(marketplace), name: file.name, format };
+  const listing = {
+    source,
+    marketplace,
+    marketplaceId: locationId(marketplace),
+    name: file.name,
+    format,
+    ...(marketplaceRef === undefined ? {} : { fileRef: marketplaceRef }),
+  };
   const candidates: Candidate[] = [
     {
       kind: 'marketplace',
@@ -195,7 +215,7 @@ async function readMarketplace(
 /** An adapter that reads the marketplace file of each repository, Claude Code's unless another format is given. */
 export function marketplaceAdapter(
   id: SourceId,
-  repositories: readonly Repository[],
+  repositories: readonly MarketplaceRepository[],
   format = claudeCodeFormat,
 ): SourceAdapter {
   return {
