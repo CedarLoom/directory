@@ -1,13 +1,14 @@
 name: CI
 
 on:
+  # CodeQL only: the merge queue has tested the merged tree.
   push:
     branches: [main]
   pull_request:
     types: [opened, reopened, synchronize]
   merge_group:
   schedule:
-    - cron: "37 5 * * 1" # Monday 05:37, zizmor and the audit on unchanged code
+    - cron: "27 3 * * 1" # Monday 03:27, zizmor and the audit on unchanged code
       timezone: Europe/Berlin
 permissions: {}
 concurrency:
@@ -15,8 +16,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   gates:
+    if: ${{ github.event_name != 'push' }}
     permissions: { contents: read, pull-requests: read }
-    uses: LandinHaus/workflows/.github/workflows/gates.yml@ad3f8c6a16b9a28a3d2638d8731f9b058c7339b2 # v0.10.1
+    uses: LandinHaus/workflows/.github/workflows/gates.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
     # Dependency review takes the two lists of .github/dependency-review-config.json, which `pnpm run licenses` reads: change both places together.
     with:
       license-allow-list: 0BSD, Apache-2.0, BlueOak-1.0.0, BSD-2-Clause, BSD-3-Clause, CC0-1.0, ISC, MIT, MIT-0, MPL-2.0, LGPL-2.1-or-later, LGPL-3.0-or-later, OFL-1.1, Unlicense
@@ -25,11 +27,12 @@ jobs:
   # Light for a release pull request that changes only versions and changelogs: repository and site skip.
   # Skipped on every other pull request and event, which run everything.
   release-pr:
+    if: ${{ github.event_name != 'push' }}
     permissions: { contents: read }
-    uses: LandinHaus/workflows/.github/workflows/release-pr.yml@6e321159371bfeddf2718ba899ec216db65cdb5d # v0.13.2
+    uses: LandinHaus/workflows/.github/workflows/release-pr.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
   repository:
     needs: release-pr
-    if: ${{ !cancelled() && needs.release-pr.outputs.light != 'true' }}
+    if: ${{ github.event_name != 'push' && !cancelled() && needs.release-pr.outputs.light != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -53,7 +56,7 @@ jobs:
       - run: pnpm run check
   site:
     needs: release-pr
-    if: ${{ !cancelled() && needs.release-pr.outputs.light != 'true' }}
+    if: ${{ github.event_name != 'push' && !cancelled() && needs.release-pr.outputs.light != 'true' }}
     runs-on: ubuntu-latest
     # The steps before `visual` have their own limits, so a hung one cannot take the time that the screenshots and their upload need.
     timeout-minutes: 35
@@ -112,12 +115,14 @@ jobs:
             apps/site/test-results
           retention-days: 7
   codeql:
+    # Not in the merge group: the code scanning rule does not gate it, and the push run scans the merged tree.
+    if: ${{ github.event_name != 'merge_group' }}
     permissions: { security-events: write, contents: read, actions: read }
-    uses: LandinHaus/workflows/.github/workflows/codeql.yml@26a015fdbdebcbe478a0db3e9e61f849138b4617 # v0.14.0
+    uses: LandinHaus/workflows/.github/workflows/codeql.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
     with:
       languages: '["actions", "javascript-typescript"]'
   check:
-    if: always()
+    if: ${{ always() && github.event_name != 'push' }}
     needs: [gates, release-pr, repository, site]
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -127,3 +132,10 @@ jobs:
           jobs: ${{ toJSON(needs) }}
           # release-pr skips on every other pull request; the jobs it gates skip only on a light release pull request
           allowed-skips: ${{ needs.release-pr.outputs.light == 'true' && 'release-pr, repository, site' || 'release-pr' }}
+  failure-issue:
+    needs: [check, codeql]
+    if: ${{ !cancelled() && github.event_name == 'schedule' }}
+    permissions: { issues: write }
+    uses: LandinHaus/workflows/.github/workflows/failure-issue.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
+    with:
+      failed: ${{ contains(needs.*.result, 'failure') }}
