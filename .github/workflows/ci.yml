@@ -1,13 +1,14 @@
 name: CI
 
 on:
+  # CodeQL only: the merge queue has tested the merged tree.
   push:
     branches: [main]
   pull_request:
     types: [opened, reopened, synchronize]
   merge_group:
   schedule:
-    - cron: "37 5 * * 1" # Monday 05:37, zizmor and the audit on unchanged code
+    - cron: "27 3 * * 1" # Monday 03:27, zizmor and the audit on unchanged code
       timezone: Europe/Berlin
 permissions: {}
 concurrency:
@@ -15,6 +16,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   gates:
+    if: ${{ github.event_name != 'push' }}
     permissions: { contents: read, pull-requests: read }
     uses: LandinHaus/workflows/.github/workflows/gates.yml@ad3f8c6a16b9a28a3d2638d8731f9b058c7339b2 # v0.10.1
     # Dependency review takes the two lists of .github/dependency-review-config.json, which `pnpm run licenses` reads: change both places together.
@@ -25,11 +27,12 @@ jobs:
   # Light for a release pull request that changes only versions and changelogs: repository, site and visual skip.
   # Skipped on every other pull request and event, which run everything.
   release-pr:
+    if: ${{ github.event_name != 'push' }}
     permissions: { contents: read }
     uses: LandinHaus/workflows/.github/workflows/release-pr.yml@6e321159371bfeddf2718ba899ec216db65cdb5d # v0.13.2
   repository:
     needs: release-pr
-    if: ${{ !cancelled() && needs.release-pr.outputs.light != 'true' }}
+    if: ${{ github.event_name != 'push' && !cancelled() && needs.release-pr.outputs.light != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -50,7 +53,7 @@ jobs:
       - run: pnpm run check
   site:
     needs: release-pr
-    if: ${{ !cancelled() && needs.release-pr.outputs.light != 'true' }}
+    if: ${{ github.event_name != 'push' && !cancelled() && needs.release-pr.outputs.light != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -82,7 +85,7 @@ jobs:
           retention-days: 7
   visual:
     needs: release-pr
-    if: ${{ !cancelled() && needs.release-pr.outputs.light != 'true' }}
+    if: ${{ github.event_name != 'push' && !cancelled() && needs.release-pr.outputs.light != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -115,7 +118,7 @@ jobs:
     with:
       languages: '["actions", "javascript-typescript"]'
   check:
-    if: always()
+    if: ${{ always() && github.event_name != 'push' }}
     needs: [gates, release-pr, repository, site, visual]
     runs-on: ubuntu-latest
     timeout-minutes: 5
