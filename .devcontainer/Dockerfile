@@ -14,7 +14,7 @@ RUN npm install --global pnpm@12.20.0
 
 # The browsers of the playwright version in pnpm-workspace.yaml, with their system libraries, readable by the user node.
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
-RUN npx --yes playwright@1.66.0 install --with-deps chromium firefox webkit \
+RUN npx --yes playwright@1.66.1 install --with-deps chromium firefox webkit \
   && rm -rf /var/lib/apt/lists/* /root/.npm \
   && chmod -R a+rX /ms-playwright
 
