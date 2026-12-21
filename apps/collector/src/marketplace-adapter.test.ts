@@ -133,7 +133,7 @@ it('leaves out a repository that is gone and fails on any other error', async ()
   await expect(gone.collect(failing, () => undefined)).rejects.toThrow('answered');
 });
 
-it('reads the marketplace file at its own ref and still locates the plugins at the default branch head', async () => {
+it('reads the marketplace file at its own ref, locates the plugins at the default branch head and names no install command', async () => {
   const urls: string[] = [];
   const file = JSON.stringify({ name: 'market', plugins: [{ name: 'local', source: './plugins/local' }] });
   const client = {
@@ -153,4 +153,6 @@ it('reads the marketplace file at its own ref and still locates the plugins at t
     { owner: 'example-org', repo: 'market', path: '', ref: 'HEAD' },
     { owner: 'example-org', repo: 'market', path: 'plugins/local', ref: 'HEAD' },
   ]);
+  // `/plugin marketplace add example-org/market` reads the default branch, which has no marketplace file.
+  expect(candidates.map((candidate) => 'installs' in candidate)).toEqual([false, false]);
 });
