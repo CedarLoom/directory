@@ -485,6 +485,7 @@ declare module '@lingui/core' {
       | 'nav.check'
       | 'nav.closeMenu'
       | 'nav.darkTheme'
+      | 'nav.experimental'
       | 'nav.fixtureData'
       | 'nav.home'
       | 'nav.label'

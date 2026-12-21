@@ -3,47 +3,58 @@
 /** The CedarLoom products in the order of the product switcher every CedarLoom site shares. */
 export const products = [
   {
-    "label": "CedarLoom",
-    "url": "https://cedarloom.github.io/cedarloom/"
+    "name": "CedarLoom",
+    "url": "https://cedarloom.github.io/cedarloom/",
+    "experimental": false
   },
   {
-    "label": "Directory",
-    "url": "https://cedarloom.github.io/directory/"
+    "name": "Directory",
+    "url": "https://cedarloom.github.io/directory/",
+    "experimental": false
   },
   {
-    "label": "vault",
-    "url": "https://cedarloom.github.io/vault/"
+    "name": "vault",
+    "url": "https://cedarloom.github.io/vault/",
+    "experimental": false
   },
   {
-    "label": "skills",
-    "url": "https://cedarloom.github.io/skills/"
+    "name": "skills",
+    "url": "https://cedarloom.github.io/skills/",
+    "experimental": false
   },
   {
-    "label": "career",
-    "url": "https://cedarloom.github.io/career/"
+    "name": "career",
+    "url": "https://cedarloom.github.io/career/",
+    "experimental": false
   },
   {
-    "label": "orca-cedarloom",
-    "url": "https://cedarloom.github.io/orca-cedarloom/"
+    "name": "orca-cedarloom",
+    "url": "https://cedarloom.github.io/orca-cedarloom/",
+    "experimental": false
   },
   {
-    "label": "orca-ponytail",
-    "url": "https://cedarloom.github.io/orca-ponytail/"
+    "name": "orca-ponytail",
+    "url": "https://cedarloom.github.io/orca-ponytail/",
+    "experimental": false
   },
   {
-    "label": "orca-cswap",
-    "url": "https://cedarloom.github.io/orca-cswap/"
+    "name": "orca-cswap",
+    "url": "https://cedarloom.github.io/orca-cswap/",
+    "experimental": false
   },
   {
-    "label": "cedarloom-ponytail",
-    "url": "https://cedarloom.github.io/cedarloom-ponytail/"
+    "name": "cedarloom-ponytail",
+    "url": "https://cedarloom.github.io/cedarloom-ponytail/",
+    "experimental": false
   },
   {
-    "label": "cedarloom-cswap",
-    "url": "https://cedarloom.github.io/cedarloom-cswap/"
+    "name": "cedarloom-cswap",
+    "url": "https://cedarloom.github.io/cedarloom-cswap/",
+    "experimental": false
   },
   {
-    "label": "brand",
-    "url": "https://cedarloom.github.io/brand/"
+    "name": "brand",
+    "url": "https://cedarloom.github.io/brand/",
+    "experimental": false
   }
 ] as const;

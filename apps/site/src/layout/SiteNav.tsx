@@ -42,7 +42,7 @@ export function SiteNav({ onNavigate }: { onNavigate: () => void }) {
         aria-label={t({ id: 'nav.productList', message: 'CedarLoom products' })}
         gap={0}
         hiddenFrom="md"
-        className="site-nav-sites"
+        className="site-nav-products"
       >
         <ProductLinks />
       </Stack>
