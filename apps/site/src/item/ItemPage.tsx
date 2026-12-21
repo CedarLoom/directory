@@ -6,7 +6,7 @@ import { MakersMark } from '../glance/GlanceValues.tsx';
 import type { Item } from './load-item.ts';
 import { kindLabels } from '../labels.ts';
 import { ExternalLink } from '../layout/ExternalLink.tsx';
-import { ownSite } from '../layout/SiteLinks.tsx';
+import { ownSite } from '../layout/ProductLinks.tsx';
 import { newIssueUrl } from '../new-issue-url.ts';
 import { kindPaths } from '../vocabulary.ts';
 import { AdaptIt } from './AdaptIt.tsx';

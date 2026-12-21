@@ -3,11 +3,11 @@ import { Anchor, Stack } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import { kindPluralLabels } from '../labels.ts';
 import { kindPaths, kinds } from '../vocabulary.ts';
-import { SiteLinks } from './SiteLinks.tsx';
+import { ProductLinks } from './ProductLinks.tsx';
 
 const NavLink = createLink(Anchor);
 
-/** The sidebar's links: the Directory's own pages, and below the top bar's width for them also the CedarLoom sites. */
+/** The sidebar's links: the Directory's own pages, and below the top bar's width for them also the CedarLoom products. */
 export function SiteNav({ onNavigate }: { onNavigate: () => void }) {
   const { i18n, t } = useLingui();
   return (
@@ -39,12 +39,12 @@ export function SiteNav({ onNavigate }: { onNavigate: () => void }) {
       </Stack>
       <Stack
         component="nav"
-        aria-label={t({ id: 'nav.sites', message: 'CedarLoom sites' })}
+        aria-label={t({ id: 'nav.productList', message: 'CedarLoom products' })}
         gap={0}
         hiddenFrom="md"
         className="site-nav-sites"
       >
-        <SiteLinks />
+        <ProductLinks />
       </Stack>
     </>
   );
