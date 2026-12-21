@@ -47,6 +47,9 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
+      # Needs git, which the Playwright image of `site` has not: its checkout comes without a .git folder.
+      - name: The message catalog and the theme match their sources
+        run: pnpm --filter @directory/site run messages && pnpm --filter @directory/site run tokens && git diff --exit-code
       - run: pnpm run check
   site:
     needs: release-pr
@@ -67,8 +70,6 @@ jobs:
           cache: "true"
       # The data branch holds the collected data; the site tests run on the fixtures.
       - run: cp -R apps/site/fixtures/data apps/site/data
-      - name: The message catalog and the theme match their sources
-        run: pnpm --filter @directory/site run messages && pnpm --filter @directory/site run tokens && git diff --exit-code
       - run: pnpm --filter @directory/site run build
       - run: pnpm --filter @directory/site run weight
       - run: pnpm --filter @directory/site run build-storybook
