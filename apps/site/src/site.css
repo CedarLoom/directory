@@ -75,6 +75,7 @@ body {
 
 /* Top bar and sidebar links take the text color and the current site or page the accent, as on the other CedarLoom sites. */
 .site-header nav a,
+.site-products summary,
 .site-brand,
 .site-nav a {
   gap: var(--cl-space-xs);
@@ -100,7 +101,37 @@ body {
   background: var(--cl-accent-soft);
 }
 
-.site-nav-sites {
+/* The product switcher: a disclosure whose list opens below its summary, over the page. */
+.site-products {
+  position: relative;
+}
+
+.site-products summary {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.site-products-list {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cl-space-xs);
+  min-inline-size: max-content;
+  /* Every product stays reachable on a short screen: the header is fixed, so the page cannot scroll the list into view. */
+  max-block-size: calc(100dvh - var(--app-shell-header-height));
+  overflow-y: auto;
+  padding: var(--cl-space-sm);
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius-md);
+  background: var(--cl-raised);
+  box-shadow: var(--cl-shadow-raised);
+}
+
+.site-nav-products {
   margin-block-start: var(--cl-space-sm);
   padding-block-start: var(--cl-space-sm);
   border-block-start: 1px solid var(--cl-line);
@@ -124,6 +155,7 @@ body {
 }
 
 .site-header a,
+.site-products summary,
 .site-nav a,
 .card-aside a,
 .card-tags a,

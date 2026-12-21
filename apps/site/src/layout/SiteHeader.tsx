@@ -2,11 +2,11 @@ import icon from '@cedarloom/brand/cedarloom-icon.svg?no-inline';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Burger, Group } from '@mantine/core';
 import { RepoWidget } from './RepoWidget.tsx';
-import { SiteLinks } from './SiteLinks.tsx';
+import { ProductMenu } from './ProductLinks.tsx';
 import { ThemeToggle } from './ThemeToggle.tsx';
 
 /**
- * The top bar every CedarLoom site shares: the menu button on a phone, the CedarLoom home link, the sites, the theme
+ * The top bar every CedarLoom site shares: the menu button on a phone, the CedarLoom home link, the product switcher, the theme
  * toggle and the repository link.
  */
 export function SiteHeader({ navOpened, onToggleNav }: { navOpened: boolean; onToggleNav: () => void }) {
@@ -33,11 +33,10 @@ export function SiteHeader({ navOpened, onToggleNav }: { navOpened: boolean; onT
         </Anchor>
         <Group
           component="nav"
-          aria-label={t({ id: 'nav.sites', message: 'CedarLoom sites' })}
-          gap="md"
+          aria-label={t({ id: 'nav.productList', message: 'CedarLoom products' })}
           visibleFrom="md"
         >
-          <SiteLinks />
+          <ProductMenu />
         </Group>
       </Group>
       <Group gap="sm" wrap="nowrap">
