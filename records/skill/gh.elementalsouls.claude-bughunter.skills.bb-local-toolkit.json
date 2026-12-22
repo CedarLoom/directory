@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-20T04:28:36Z",
+    "pushedAt": "2026-12-22T04:29:36Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.1.1",
       "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "aed842f32979bfad9d8e218a794228050834171f"
+    "headSha": "5c820cff3ae3e9926d4e7ae7460b344a5ac3ea99"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/49252733?u=37192882a5d2534ec65c1b6047633675a064d44c&v=4",
   "itemLastCommit": "2026-11-27",
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 40000,
-    "starTrend": 0.55,
+    "starTrend": 0.53,
     "starsGained30d": 0,
-    "adoption": 3700,
+    "adoption": 3500,
     "sentiment": 0.85,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 74,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 920,
+    "installs": 940,
     "testsShipped": false,
     "readMinutes": 53,
     "toolClasses": 0
@@ -88,20 +88,20 @@
     "web-security"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "Its validation and reporting steps resemble the plugin's review flow, while its security testing and local tool paths add a domain the plugin does not cover."
+    "reason": "It adds offensive bug hunting, finding validation and report writing, which the plugin's change review, risk classes and repository watcher do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 56.09,
+    "total": 56.12,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.91,
+        "points": 2.94,
         "max": 10
       },
       {
@@ -231,14 +231,14 @@
     "github"
   ],
   "summary": {
-    "text": "A bug bounty workflow skill covering recon, source audit, web and API vulnerability testing, LLM security, bug chaining, finding validation and reporting, with local paths to wordlists and tools.",
+    "text": "Gives a full bug bounty workflow from recon through reporting, with local paths to tools, wordlists and clones such as SecLists, ffuf and dalfox, covering web, API, OAuth and LLM testing.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "bef57ce6c4b045e108998d109bdd7667ac1aa902cf2cbf58ce4ca38635933732",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "c92148ab861dfb998e7c40f8648924ffca7c61a587eb607973ba70889cacef4a",
+    "generatedAt": "2026-12-22T10:22:11.730Z"
   },
-  "changedAt": "2026-12-20",
-  "ratedCommit": "aed842f32979bfad9d8e218a794228050834171f",
+  "changedAt": "2026-12-22",
+  "ratedCommit": "5c820cff3ae3e9926d4e7ae7460b344a5ac3ea99",
   "instructionHash": "fa176ab8a8bca162a209475a7ef7cae958ee317961caa70b40b210cca57b1c8b",
   "kind": "skill",
   "frontmatterFields": [
@@ -778,7 +778,7 @@
   "copyFrom": {
     "repository": "elementalsouls/Claude-BugHunter",
     "path": "skills/bb-local-toolkit",
-    "commit": "aed842f32979bfad9d8e218a794228050834171f"
+    "commit": "5c820cff3ae3e9926d4e7ae7460b344a5ac3ea99"
   },
   "flagLines": [
     {
@@ -799,27 +799,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-22T10:22:11.730Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the header state when to use the skill and point to the bug-bounty skill for workflow routing without local tooling."
+        "reason": "The description states when to use it, contrasting this full workflow with the general routing skill that lacks local tooling."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a five-phase pipeline and a six-step cluster hunt protocol with ordered actions."
+        "reason": "It lays out a five-stage pipeline of recon, learn, hunt, validate and report, plus numbered protocols such as the six-step cluster hunt."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes worked chain examples with bug signals, follow-on bugs and resulting impact."
+        "reason": "It includes worked chain examples, such as the S3 bundle to OAuth chain and the chatbot stored XSS chain."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It has kill rules and scope checks, but the visible text names no legal or authorization limits on testing."
+        "answer": "yes",
+        "reason": "It sets kill rules for theoretical bugs, requires scope checks and demands proof of harm before reporting."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It names local tools and clones, but the visible text does not state which tool access the workflow needs."
+        "reason": "It points to local tool, wordlist and clone paths, which is broad, and the visible text does not state what access it actually needs."
       }
     }
   },

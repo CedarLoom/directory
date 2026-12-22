@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-20T04:28:36Z",
+    "pushedAt": "2026-12-22T04:29:36Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.1.1",
       "date": "2026-12-15"
     },
     "archived": false,
-    "headSha": "aed842f32979bfad9d8e218a794228050834171f"
+    "headSha": "5c820cff3ae3e9926d4e7ae7460b344a5ac3ea99"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/49252733?u=37192882a5d2534ec65c1b6047633675a064d44c&v=4",
   "itemLastCommit": "2026-11-29",
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 40000,
-    "starTrend": 0.55,
+    "starTrend": 0.53,
     "starsGained30d": 0,
-    "adoption": 3700,
+    "adoption": 3500,
     "sentiment": 0.85,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 9,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 940,
+    "installs": 960,
     "testsShipped": false,
     "readMinutes": 17,
     "toolClasses": 0
@@ -87,7 +87,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds external attack surface recon for bug hunting, which none of the repository workflow, watcher or audit capabilities cover."
+    "reason": "It shares no workflow with the plugin's repository, session or watcher features and adds offensive asset discovery for bug hunting, a separate purpose."
   },
   "score": {
     "rubric": {
@@ -98,7 +98,7 @@
     "parts": [
       {
         "signal": "installs",
-        "points": 2.94,
+        "points": 2.97,
         "max": 10
       },
       {
@@ -228,14 +228,14 @@
     "github"
   ],
   "summary": {
-    "text": "Runs a web2 reconnaissance pipeline that enumerates subdomains, probes live hosts, crawls and fuzzes URLs, analyses JavaScript for endpoints and secrets, and scores targets before deeper testing.",
+    "text": "This skill lays out a recon pipeline for web targets that finds subdomains, probes live hosts, crawls and fuzzes URLs, analyzes JavaScript for hidden endpoints and secrets, and scores bug bounty programs before deeper testing.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "c2821e0347d650b0109b5cff1b5caac3bde02fabccc690200b8a84ed95a987db",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "63e487c7ceb1fcb5e6b43adca9ea22759f2097ea512b124346dcf3b9775dd900",
+    "generatedAt": "2026-12-22T10:22:11.730Z"
   },
-  "changedAt": "2026-12-20",
-  "ratedCommit": "aed842f32979bfad9d8e218a794228050834171f",
+  "changedAt": "2026-12-22",
+  "ratedCommit": "5c820cff3ae3e9926d4e7ae7460b344a5ac3ea99",
   "instructionHash": "3d3c6a6b079d6057b509d3798bc9823cc0b73078f9a7e454928e4b87bed54997",
   "kind": "skill",
   "frontmatterFields": [
@@ -775,32 +775,32 @@
   "copyFrom": {
     "repository": "elementalsouls/Claude-BugHunter",
     "path": "skills/web2-recon",
-    "commit": "aed842f32979bfad9d8e218a794228050834171f"
+    "commit": "5c820cff3ae3e9926d4e7ae7460b344a5ac3ea99"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-22T10:22:11.730Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly that it applies when starting recon on any web2 target or when asked about asset discovery."
+        "reason": "The description and the opening section say to use it when starting recon on any web target or when asked about asset discovery or attack surface mapping."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered pipeline from passive subdomain collection through DNS checks, crawling, scanning and URL triage."
+        "reason": "It gives a numbered pipeline from passive subdomain sources through DNS resolution, URL crawling, nuclei scanning and triage of the results."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes runnable shell commands for each stage, such as subfinder, httpx, katana, ffuf and SecretFinder."
+        "reason": "Each stage includes runnable shell commands with sample targets, file paths and tool flags."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It includes kill signals and a go or no-go score, but it never states authorization limits or the risks of active scanning."
+        "reason": "It names five kill signals and a go or no-go score, but it does not state any authorization or program scope check before active scanning."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs many external tools, API keys and active fuzzing against targets, which goes beyond passive recon unless the owner limits its use."
+        "reason": "It needs many external tools and stored API keys, and its fuzzing and nuclei steps send active traffic, which goes beyond passive lookup but matches the recon task."
       }
     }
   },

@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-15T17:57:07Z",
+    "pushedAt": "2026-12-21T20:12:40Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.1.36",
-      "date": "2026-12-15"
+      "tag": "v0.1.37",
+      "date": "2026-12-21"
     },
     "archived": false,
-    "headSha": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246"
+    "headSha": "0c8af8d291f42416aa86535eaf107b08538eaae0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/240383020?v=4",
-  "itemLastCommit": "2026-12-04",
+  "itemLastCommit": "2026-12-18",
   "popularity": [
     {
       "signal": "stars",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 31000,
-    "starTrend": 0,
+    "starTrend": 0.02,
     "starsGained30d": 0,
     "adoption": 4600,
     "sentiment": 0.7,
@@ -50,13 +50,13 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 22,
-    "bodyTokens": 1620,
+    "bodyTokens": 1630,
     "whenToUse": false,
     "exampleBlocks": 0,
     "stepCount": 17,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 8800,
+    "installs": 9000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -78,18 +78,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares with the watcher only the habit of asking before applying changes, since keyword mapping for SEO is outside its development scope."
+    "reason": "Adds SEO keyword research and page mapping, a domain outside the coding workflows these capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 77.85,
+    "total": 77.87,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.89,
+        "points": 5.91,
         "max": 10
       },
       {
@@ -193,22 +193,33 @@
     "github"
   ],
   "summary": {
-    "text": "Groups search keywords into page-level clusters by intent and maps each cluster to an existing or proposed page, using project context, Search Console data and SERP checks. It delivers the result as a report and asks before applying tags.",
+    "text": "Groups keywords into page-level clusters by search intent and maps each cluster to an existing or proposed page, using SERP checks and Search Console data. It also flags cannibalization and delivers the result as a report.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "508cdab45a23a03abed40b8ba71fc540f371aaad76e8358fa482ebfd44a3d013",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "e95193bbae603c5407e4d8b60ace316abaa7f738592abd6b7d70683dfffc8955",
+    "generatedAt": "2026-12-22T10:22:11.730Z"
   },
-  "changedAt": "2026-12-20",
-  "ratedCommit": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246",
-  "instructionHash": "5736b86fff8968f89f8f9e10493d8a12b4baff9a1d21eaf4266be6a1c4c0d826",
+  "changedAt": "2026-12-22",
+  "ratedCommit": "0c8af8d291f42416aa86535eaf107b08538eaae0",
+  "sinceLastRating": {
+    "commit": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "a879ba7409541790324f6b1315d0c7a24d50ef18667db3ccf878cf0683d622b5",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 83,
-  "words": 1003,
+  "words": 1012,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -227,7 +238,7 @@
   },
   "tokens": {
     "metadata": 28,
-    "body": 1620
+    "body": 1630
   },
   "allowedTools": [],
   "agents": [
@@ -244,32 +255,32 @@
   "copyFrom": {
     "repository": "every-app/open-seo",
     "path": ".agents/skills/keyword-clustering",
-    "commit": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246"
+    "commit": "0c8af8d291f42416aa86535eaf107b08538eaae0"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-22T10:22:11.730Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it states its required inputs and names the cases for saved keywords, seed topics and target domains."
+        "reason": "It states it starts from a keyword list, saved tag, seed topic or target domain, and says which tool to call for each."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a numbered workflow from gathering keywords through clustering, SERP checks, page assignment and tagging."
+        "reason": "It gives a numbered workflow from gathering candidates through cluster assignment and tag confirmation."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it describes the report layout and a title pattern but gives no worked example of inputs or output."
+        "reason": "It shows a report title pattern and a table layout, but no worked keyword example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "its guardrails cover small keyword sets, reliance on SERP intent over word similarity, tag replacement and missing URL data."
+        "reason": "It lists guardrails such as skipping tiny sets, not relying on lexical similarity alone and labelling unconfirmed pages as proposed."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it uses several read tools and some write tools such as saving tags and updating project context, though the write steps match its mapping task."
+        "reason": "It uses many research and Search Console tools, each tied to a workflow step, though some calls spend credits and write back project context."
       }
     }
   }

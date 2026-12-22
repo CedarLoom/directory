@@ -12,14 +12,14 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-20T04:43:06Z",
+    "pushedAt": "2026-12-22T05:13:17Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.7.2",
-      "date": "2026-12-20"
+      "tag": "v0.7.4",
+      "date": "2026-12-21"
     },
     "archived": false,
-    "headSha": "bb5f4ea097c805223b940dcf57467e2011a0d1e2"
+    "headSha": "e0004b77f13e3f0d447a6c227f5f175417706b31"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
   "itemLastCommit": "2026-12-16",
@@ -38,10 +38,10 @@
     }
   ],
   "signals": {
-    "stars": 350,
-    "starTrend": 0,
+    "stars": 370,
+    "starTrend": 0.22,
     "starsGained30d": 0,
-    "adoption": 43,
+    "adoption": 83,
     "sentiment": 0.5,
     "release": true,
     "nameValid": true,
@@ -56,7 +56,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 6400,
+    "installs": 12000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -76,25 +76,25 @@
     "phone-use"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "none of the listed capabilities drives a phone app, so this adds mobile app automation for finding a stay, which CedarLoom does not cover."
+    "reason": "It shares the phone-control idea of the project but adds a stay search workflow for one app, which none of the plugin's capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 77.51,
+    "total": 78.41,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.47,
+        "points": 6.29,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 5.08,
+        "points": 5.16,
         "max": 10
       },
       {
@@ -193,14 +193,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through searching and comparing Airbnb stays on Android and iPhone by destination, dates, guests and price, reading listings and switching map views. It books only when the task explicitly asks.",
+    "text": "Guides a phone agent through searching Airbnb stays on Android and iPhone by destination, dates, guests and price, and reading listings without booking unless asked.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "77f685302a64d05c61b55dcc17d20e97307c3bbc0455419095efb645c4b446c2",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "8e0ae9ec72b82a69face6df2c36eda9bce96cb04d42cd078d1a28a79ad07716f",
+    "generatedAt": "2026-12-22T10:22:11.730Z"
   },
-  "changedAt": "2026-12-20",
-  "ratedCommit": "bb5f4ea097c805223b940dcf57467e2011a0d1e2",
+  "changedAt": "2026-12-22",
+  "ratedCommit": "e0004b77f13e3f0d447a6c227f5f175417706b31",
   "instructionHash": "e8061f1405a36fa2897504055004547aeaa0c0c5e6d9d60a0623b63f08536833",
   "kind": "skill",
   "frontmatterFields": [
@@ -242,32 +242,32 @@
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/airbnb",
-    "commit": "bb5f4ea097c805223b940dcf57467e2011a0d1e2"
+    "commit": "e0004b77f13e3f0d447a6c227f5f175417706b31"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-22T10:22:11.730Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill names the task types it covers, such as finding a stay by destination, dates and guests or filtering by price."
+        "reason": "It states clearly that it applies when finding a place to stay by destination, dates, guests, price or amenities."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives numbered steps for the search sheet and ordered steps for filters and map views."
+        "reason": "It gives numbered search steps for the destination, dates and guests, then filters and result reading."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows device call snippets for opening the app and filling fields but no full worked run from start to finish."
+        "reason": "It shows tool calls for opening the app and setting a price range such as 50 to 200, but gives no full worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it forbids booking unless asked, stops at sign-in prompts and requires reading values back before applying filters."
+        "reason": "It names clear limits, such as never booking unless asked, stopping at sign-in prompts and asking the person when unsure."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it relies only on device app control calls needed to search, filter and read listings."
+        "reason": "It needs only device control for searching and reading, and it gates booking, sign-in and location access behind explicit task requests."
       }
     }
   }

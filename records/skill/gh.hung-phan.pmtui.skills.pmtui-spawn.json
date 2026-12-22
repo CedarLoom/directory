@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-20T09:27:47Z",
+    "pushedAt": "2026-12-22T10:17:56Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.4.3",
-      "date": "2026-12-20"
+      "tag": "v0.4.9",
+      "date": "2026-12-22"
     },
     "archived": false,
-    "headSha": "3688983dd96a7cac1362d36ae309dc32f21a7114"
+    "headSha": "f4160d785f607223b5b81ec8635a098404bbd8a7"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/3093244?u=2c06ed193ef149fa3dfe3e3c8f68ccb2348aecee&v=4",
-  "itemLastCommit": "2026-12-19",
+  "itemLastCommit": "2026-12-22",
   "popularity": [
     {
       "signal": "stars",
@@ -46,19 +46,19 @@
     "release": true,
     "nameValid": true,
     "descriptionLength": 396,
-    "bodyLines": 150,
+    "bodyLines": 168,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 102,
-    "bodyTokens": 1938,
+    "bodyTokens": 2327,
     "whenToUse": true,
     "exampleBlocks": 5,
     "stepCount": 12,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 2,
+    "installs": 8,
     "testsShipped": false,
-    "readMinutes": 8,
+    "readMinutes": 9,
     "toolClasses": 0
   },
   "flags": [],
@@ -79,14 +79,14 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the spawning of worker agents and tracking their results, since the plugin starts one worker per issue and tracks it to its pull request."
+    "reason": "It shares the per-issue worker idea of starting a separate run and tracking it to its outcome, but adds a headless one-shot child job model with request ids and polling."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 72.87,
+    "total": 72.83,
     "parts": [
       {
         "signal": "installs",
@@ -150,7 +150,7 @@
       },
       {
         "signal": "readMinutes",
-        "points": 0.88,
+        "points": 0.84,
         "max": 1
       },
       {
@@ -191,26 +191,36 @@
     ]
   },
   "provenance": [
-    "github",
-    "skills-sh"
+    "github"
   ],
   "summary": {
-    "text": "Lets an agent hand one independent part of its task to a headless child job in pmtui, poll for its JSON result, or start a persistent session instead.",
+    "text": "Dispatches one independent part of a task to a headless child job run by pmtui, then polls it by request id, acts on each result state and error code, and checks the files the child touched.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "13042fa6eab921fb72d5305eff3e12d82d8e11a09d19993a8a2cdaeb4359baa7",
-    "generatedAt": "2026-12-20T09:28:30.032Z"
+    "sourceHash": "0bcfcc46646be3db52dd95d07e14be5c2180596434ff72c616a5f7b4e6beac23",
+    "generatedAt": "2026-12-22T10:22:11.730Z"
   },
-  "changedAt": "2026-12-20",
-  "ratedCommit": "3688983dd96a7cac1362d36ae309dc32f21a7114",
-  "instructionHash": "3bde4587663b0639a23c53cf998f0fbe51b5d37bb5b4677f70fc423a7675f2b5",
+  "changedAt": "2026-12-22",
+  "ratedCommit": "f4160d785f607223b5b81ec8635a098404bbd8a7",
+  "sinceLastRating": {
+    "commit": "3688983dd96a7cac1362d36ae309dc32f21a7114",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 22,
+        "removed": 4,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "f9ac53a2fd0c00114b9294002547b6918493bc3012856b25aab64fe3d17aaa1b",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
-  "bodyLines": 150,
-  "words": 1415,
+  "bodyLines": 168,
+  "words": 1692,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -278,23 +288,23 @@
       {
         "type": "command",
         "path": "SKILL.md",
-        "line": 58
+        "line": 60
       },
       {
         "type": "command",
         "path": "SKILL.md",
-        "line": 132
+        "line": 150
       },
       {
         "type": "file-write",
         "path": "SKILL.md",
-        "line": 132
+        "line": 150
       }
     ]
   },
   "tokens": {
     "metadata": 107,
-    "body": 1938
+    "body": 2327
   },
   "allowedTools": [],
   "agents": [
@@ -311,32 +321,32 @@
   "copyFrom": {
     "repository": "hung-phan/pmtui",
     "path": "skills/pmtui-spawn",
-    "commit": "3688983dd96a7cac1362d36ae309dc32f21a7114"
+    "commit": "f4160d785f607223b5b81ec8635a098404bbd8a7"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-20T09:28:30.032Z",
+    "generatedAt": "2026-12-22T10:22:11.730Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states when to invoke the skill, when another agent could do the part, and when to ask for a session instead."
+        "reason": "The skill says it applies when another agent could do an independent part without the caller, and it contrasts this with the persistent session option."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps covering the Message, dispatch, polling, cancel and handling each state."
+        "reason": "It gives numbered steps for writing the message, spawning, polling, cancelling and reading each state."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes shell commands for dispatching, polling, cancelling and starting a session."
+        "reason": "It includes bash command examples for a single spawn, spawning several children and cancelling one."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as children that cannot ask questions, sessions that cannot be cancelled, and cut lists that prove nothing."
+        "reason": "It names limits such as the 120 second wait cap, that a child cannot spawn, and that unreadable receipts must not be retried."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It mainly runs the pmtui command, but it also has children run git show and git checkout, which reaches beyond the spawn task."
+        "answer": "yes",
+        "reason": "It needs only shell access to the pmtui binary, which matches its task of spawning and polling child jobs."
       }
     }
   }

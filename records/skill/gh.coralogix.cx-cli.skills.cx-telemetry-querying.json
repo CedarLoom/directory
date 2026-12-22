@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-19T16:13:47Z",
+    "pushedAt": "2026-12-22T09:04:42Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.1.39",
-      "date": "2026-12-16"
+      "tag": "v0.1.40",
+      "date": "2026-12-20"
     },
     "archived": false,
-    "headSha": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
+    "headSha": "013d35fdc4dd4bae2107fd23771b132aa6e37054"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
-  "itemLastCommit": "2026-12-17",
+  "itemLastCommit": "2026-12-20",
   "popularity": [
     {
       "signal": "stars",
@@ -46,22 +46,24 @@
     "release": true,
     "nameValid": true,
     "descriptionLength": 914,
-    "bodyLines": 238,
+    "bodyLines": 246,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 234,
-    "bodyTokens": 3342,
+    "bodyTokens": 3473,
     "whenToUse": true,
     "exampleBlocks": 10,
     "stepCount": 22,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 8600,
+    "installs": 8900,
     "testsShipped": false,
     "readMinutes": 12,
     "toolClasses": 0
   },
-  "flags": [],
+  "flags": [
+    "injection-phrase"
+  ],
   "tags": [
     "agent-skills",
     "ai-agents",
@@ -77,18 +79,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Coralogix telemetry querying, which none of the listed capabilities cover, beside the watcher and review flows."
+    "reason": "It adds no session rules, change classes, reviews or repository work, and it answers data questions from observability sources beside CedarLoom's own capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 82.72,
+    "total": 67.76,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.86,
+        "points": 5.9,
         "max": 10
       },
       {
@@ -158,7 +160,7 @@
       },
       {
         "signal": "safety",
-        "points": 25,
+        "points": 10,
         "max": 25
       },
       {
@@ -192,35 +194,41 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through telemetry investigations on Coralogix, choosing between metrics, logs, traces and RUM and loading matching reference files before running read-only cx queries. Starts with field and metric discovery.",
+    "text": "Guides an agent to pick the right telemetry pillar for an investigation, load the matching reference files, and query logs, traces, metrics or RUM data through the Coralogix CLI.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "c67e65166c19ce7ed9aaf596708cdbfd733fe8d247cb7f1a2c5c238821d65066",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "382be82b58f24c468371d818e1d40932d824b866c97d0595c8112155674fcb2f",
+    "generatedAt": "2026-12-22T10:22:11.730Z"
   },
-  "changedAt": "2026-12-20",
-  "ratedCommit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
+  "changedAt": "2026-12-22",
+  "ratedCommit": "013d35fdc4dd4bae2107fd23771b132aa6e37054",
   "sinceLastRating": {
-    "commit": "15a6d38e48339d079df95d3f019572ccc6694045",
-    "newAuthors": 1,
+    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 19,
-        "removed": 0,
-        "flagged": []
+        "added": 10,
+        "removed": 2,
+        "flagged": [
+          {
+            "line": 231,
+            "flags": [
+              "injection-phrase"
+            ]
+          }
+        ]
       }
     ]
   },
-  "instructionHash": "50e6079835d815bd0e4c7ff5b63d55c71e8328c97fcbb5a602b6a4b5d19739af",
+  "instructionHash": "f81ff1aee0eecaca2307461e3f0154a94f42eb151fc2d0dab9345f57c550b618",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description",
     "metadata"
   ],
-  "bodyLines": 238,
-  "words": 2203,
+  "bodyLines": 246,
+  "words": 2306,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -304,7 +312,7 @@
   },
   "tokens": {
     "metadata": 254,
-    "body": 3342
+    "body": 3473
   },
   "allowedTools": [],
   "agents": [
@@ -321,32 +329,38 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-telemetry-querying",
-    "commit": "50cb9046171d1c19ee7dbe04b78434b291cc9971"
+    "commit": "013d35fdc4dd4bae2107fd23771b132aa6e37054"
   },
-  "flagLines": [],
+  "flagLines": [
+    {
+      "flag": "injection-phrase",
+      "file": "SKILL.md",
+      "line": 231
+    }
+  ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-22T10:22:11.730Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists many trigger phrases and states it is the entry point for any telemetry investigation or data question."
+        "reason": "The description lists many trigger phrases and states clearly which investigation and data questions it covers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered discovery workflow runs from metric search and field search through codebase search, querying and showing evidence."
+        "reason": "It gives a numbered discovery workflow with search, choose, query and show-evidence steps plus a pivot procedure."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It gives many concrete cx commands with flags for metrics, field search, dataset fields and field values."
+        "reason": "It includes concrete cx command examples for metrics, field search, datasets and value lookups."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes the read-only mode, the 7 day range limit and the credential need, but has no dedicated limits section in the visible text."
+        "reason": "It notes the read-only behavior and the 7-day maximum time range, but it does not set out a full list of risks or failure cases."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only the cx query commands and codebase search for its task, and the queries are read-only and need no confirmation."
+        "reason": "It needs only the read-only query commands of the cx CLI and credentials on the active profile, which fits the task of querying data."
       }
     }
   }
