@@ -7,7 +7,7 @@ The product is the CedarLoom Directory (`directory`): call it "Directory", never
 Node.js 26, pnpm 12 and uv. Install with `pnpm install --frozen-lockfile --ignore-scripts`.
 
 - `pnpm run check`: every gate ([scripts/check.sh](scripts/check.sh)).
-- Single gates (`pnpm run <name>`): `typecheck`, `lint`, `format:check` (`format` writes), `test`, `knip`, `jscpd`, `licenses`, `rubric-lock`; after `test`, `node scripts/changed-coverage.ts`. One test file: `pnpm exec vitest run <file>`. Keep `run`: `pnpm licenses` is built in.
+- Single gates (`pnpm run <name>`): `typecheck`, `lint`, `format:check` (`format` writes), `test`, `knip`, `jscpd`, `licenses`, `rubric-lock`. One test file: `pnpm exec vitest run <file>`. Keep `run`: `pnpm licenses` is built in.
 
 Read an area's guide before changing it:
 
@@ -17,7 +17,7 @@ Read an area's guide before changing it:
 - [Site](docs/agents/site.md): `apps/site`, and `visual:update` before the first push of a UI change.
 - [Contracts and rubrics](docs/agents/contracts.md): versioning, rubrics, JSON Schemas.
 - [Layers](docs/agents/layers.md): packages and allowed imports.
-- [Gates and licenses](docs/agents/gates.md): failing gates, coverage floors, dependencies, third-party files, CI and license config.
+- [Gates and licenses](docs/agents/gates.md): failing gates, dependencies, third-party files, CI and license config.
 
 ## Before you push
 

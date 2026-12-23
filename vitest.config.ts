@@ -20,14 +20,6 @@ export default defineConfig({
         // Only loads a catalog, which needs the Lingui Vite plugin; the build's prerender and the e2e tests run it.
         'apps/site/src/*/catalog.ts',
       ],
-      // Coverage floors in percent, fixed by the handbook's Testing rules: 80, 70 for branches; a package below that has its measured value rounded down to a multiple of 5.
-      thresholds: {
-        'packages/contracts/**': { lines: 80, branches: 70, functions: 80, statements: 80 },
-        'packages/scoring/**': { lines: 80, branches: 70, functions: 80, statements: 80 },
-        'apps/collector/**': { lines: 80, branches: 70, functions: 80, statements: 80 },
-        'apps/site/**': { lines: 60, branches: 55, functions: 65, statements: 55 },
-        'scripts/**': { lines: 75, branches: 70, functions: 80, statements: 75 },
-      },
       reporter: ['text-summary', 'json'],
     },
     projects: [

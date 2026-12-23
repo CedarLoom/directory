@@ -41,8 +41,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The rubric-lock and changed-line coverage gates compare with the parent commit, the base branch of a pull request.
-          # A merge group holds several pull requests, so its clone has the whole history: they compare with where it left origin/main.
+          # The rubric-lock gate compares with the parent commit, the base branch of a pull request.
+          # A merge group holds several pull requests, so its clone has the whole history: it compares with where it left origin/main.
           fetch-depth: ${{ github.event_name == 'merge_group' && '0' || '2' }}
       - uses: ./.github/actions/setup
         with:
