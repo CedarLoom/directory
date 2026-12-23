@@ -43,7 +43,7 @@ const requestIntervalMs = 1000;
 const requestTimeoutMs = 30_000;
 // The retry waits of each client in a run, so rate limits cannot hold the collect job until its timeout.
 const maxTotalDelayMs = 10 * 60_000;
-// Three boards and one page per skill repository of a run, with headroom for retries.
+// The front page and one page per skill repository of a run, with headroom for retries.
 const skillsShRequestCap = 2500;
 // The cheapest current Claude model: https://platform.claude.com/docs/en/about-claude/pricing
 const defaultSummaryModel = 'claude-haiku-5-5';

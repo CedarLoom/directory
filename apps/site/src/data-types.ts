@@ -25,7 +25,7 @@ type V7Row = Extract<IndexFile, { schemaVersion: 7 }>['items'][number];
 // An extension's row has no agents, as no coding agent runs it.
 type ExtensionRow = Extract<V7Row, { kind: 'extension' }> & { agents?: undefined };
 export type Row = SkillRow | (BaseRow & { kind: 'plugin' }) | ExtensionRow;
-export type SkillInstalls = Pick<SkillRow, 'installs' | 'installs24h' | 'hotChange24h' | 'hotRank'>;
+export type SkillInstalls = Pick<SkillRow, 'installs'>;
 /**
  * An extension's record, with the fields of the scored kinds that it never has, so that a page reads every record
  * alike: no rubric scores or audits an extension, and no coding agent runs it.

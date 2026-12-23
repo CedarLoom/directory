@@ -41,8 +41,8 @@ type Story = StoryObj<typeof meta>;
 
 export const AllItems: Story = {};
 
-export const SkillsTrending: Story = {
-  args: { kind: 'skill', initial: listSearch.parse({ board: 'trending', sort: 'installs24h.desc' }) },
+export const SkillsAllTime: Story = {
+  args: { kind: 'skill', initial: listSearch.parse({ board: 'all-time', sort: 'installs.desc' }) },
 };
 
 export const StarRangeSortedByGain: Story = {

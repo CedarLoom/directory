@@ -46,10 +46,7 @@ function oneOf<T>(selected: readonly T[], value: T): boolean {
 }
 
 function matchesBoard(row: Row, board: SkillBoard): boolean {
-  if (row.kind !== 'skill' || board === 'all') return true;
-  if (board === 'all-time') return row.installs !== undefined;
-  if (board === 'trending') return row.installs24h !== undefined;
-  return row.hotRank !== undefined;
+  return row.kind !== 'skill' || board === 'all' || row.installs !== undefined;
 }
 
 /** The rows that pass every filter; an empty choice or an absent bound does not filter. */

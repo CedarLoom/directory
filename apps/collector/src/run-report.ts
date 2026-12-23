@@ -63,7 +63,7 @@ export const lineFlagRun = z.strictObject({
 /** The run report the `collect` command prints as JSON; `validate` and `publish` read it back. */
 export const runReport = z.strictObject({
   format: z.literal('directory-run-report'),
-  schemaVersion: z.literal(16),
+  schemaVersion: z.literal(17),
   /** The run's start; its date is the run date. */
   runAt: dateTime,
   /** Requests to GitHub and skills.sh, retries included. */
@@ -75,6 +75,15 @@ export const runReport = z.strictObject({
   /** Records built. */
   items: byKind,
   summaries: summaryRun,
+  /** What the run read of skills.sh; a failed read keeps the last published figures. */
+  skillsSh: z.strictObject({
+    /** Skills the front page listed. */
+    entries: count,
+    /** Why the front page could not be read; absent when it was. */
+    unread: z.string().min(1).optional(),
+    /** Repository pages that could not be read. */
+    unreadPages: count,
+  }),
   lineFlags: lineFlagRun,
   /** Plugins each flag of the checks of a skill's instruction text was raised for. */
   pluginFlags: z.record(z.enum(instructionFlags), count),

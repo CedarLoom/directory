@@ -24,19 +24,11 @@ it('puts a row without the value last in both directions', () => {
 
 it('sorts names without regard to case', () => expect(ids(sortRows(rows, 'name.asc'))).toEqual(['b', 'a', 'c']));
 
-it('sorts skills by skills.sh installs, 24h trending installs and hot rank, keeping unmatched rows last', () => {
+it('sorts skills by skills.sh installs, keeping unmatched rows last', () => {
   const skills = [
     row('plain', 'plain'),
-    row('second-hot', 'second-hot', undefined, { installs: 500, installs24h: 80, hotChange24h: 19, hotRank: 2 }),
-    row('first-hot', 'first-hot', undefined, { installs: 200, installs24h: 150, hotChange24h: 19, hotRank: 1 }),
+    row('few', 'few', undefined, { installs: 200 }),
+    row('many', 'many', undefined, { installs: 500 }),
   ];
-  expect({
-    installs: ids(sortRows(skills, 'installs.desc')),
-    trending: ids(sortRows(skills, 'installs24h.desc')),
-    hot: ids(sortRows(skills, 'hotRank.asc')),
-  }).toEqual({
-    installs: ['second-hot', 'first-hot', 'plain'],
-    trending: ['first-hot', 'second-hot', 'plain'],
-    hot: ['first-hot', 'second-hot', 'plain'],
-  });
+  expect(ids(sortRows(skills, 'installs.desc'))).toEqual(['many', 'few', 'plain']);
 });

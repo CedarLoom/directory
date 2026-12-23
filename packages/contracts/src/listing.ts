@@ -50,9 +50,13 @@ const row = z.strictObject({
 
 const mcpServerRow = row.extend({ kind: z.literal('mcp-server'), name: registryName });
 
-const v2SkillRow = row.extend({
+const skillRow = row.extend({
   kind: z.literal('skill'),
   installs: count.optional().describe("All-time installs reported on skills.sh, part of a skill's score."),
+});
+
+// Versions 2 to 7 also hold the figures of the skills.sh Trending and Hot boards.
+const v2SkillRow = skillRow.extend({
   installs24h: count
     .optional()
     .describe('24-hour installs on the skills.sh Trending board; never counted in the score.'),
@@ -103,12 +107,19 @@ const v5Fields = {
   ...v5Extra,
 };
 
+const reasonedServerRow = reasonedRow(mcpServerRow);
+const reasonedPluginRow = reasonedRow(row.extend({ kind: z.literal('plugin'), ...v5Extra }));
+const reasonedOtherRow = reasonedRow(row.extend({ kind: v1Kind.exclude(['mcp-server', 'skill', 'plugin']) }));
+const extensionRow = reasonedRow(
+  row.extend({ kind: z.literal('extension'), score: z.never().optional(), category: v5Extra.category }),
+);
+
 // The rows of version 6, which version 7 keeps.
 const v6Rows = [
-  reasonedRow(mcpServerRow),
+  reasonedServerRow,
   reasonedRow(v2SkillRow.extend(v5Extra)),
-  reasonedRow(row.extend({ kind: z.literal('plugin'), ...v5Extra })),
-  reasonedRow(row.extend({ kind: v1Kind.exclude(['mcp-server', 'skill', 'plugin']) })),
+  reasonedPluginRow,
+  reasonedOtherRow,
 ] as const;
 
 /** `index.json`: one compact row per item for the list page. */
@@ -170,12 +181,18 @@ export const indexFile = z.discriminatedUnion('schemaVersion', [
   // Version 7 adds the rows of CedarLoom extensions, with a category and no score.
   z.strictObject({
     schemaVersion: z.literal(7),
+    items: z.array(z.discriminatedUnion('kind', [...v6Rows, extensionRow])),
+  }),
+  // Version 8 drops the figures of the skills.sh Trending and Hot boards.
+  z.strictObject({
+    schemaVersion: z.literal(8),
     items: z.array(
       z.discriminatedUnion('kind', [
-        ...v6Rows,
-        reasonedRow(
-          row.extend({ kind: z.literal('extension'), score: z.never().optional(), category: v5Extra.category }),
-        ),
+        reasonedServerRow,
+        reasonedRow(skillRow.extend(v5Extra)),
+        reasonedPluginRow,
+        reasonedOtherRow,
+        extensionRow,
       ]),
     ),
   }),

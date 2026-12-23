@@ -6,7 +6,7 @@ describe('activePanelFilterCount', () => {
   it('counts each chosen option and each set field of the panel, but not the search text or the board', () => {
     const search = listSearch.parse({
       q: 'review',
-      board: 'hot',
+      board: 'all-time',
       tag: 'testing',
       agent: ['claude-code', 'codex'],
       license: ['permissive'],
@@ -23,10 +23,10 @@ describe('activePanelFilterCount', () => {
   });
 
   it('clearing the panel leaves no filter of it set and keeps the search text and the board', () => {
-    const search = listSearch.parse({ q: 'review', board: 'hot', tag: 'testing', starsMax: 10, noFlags: true });
+    const search = listSearch.parse({ q: 'review', board: 'all-time', tag: 'testing', starsMax: 10, noFlags: true });
     const cleared = { ...search, ...clearedPanelFilters };
     expect(activePanelFilterCount(cleared)).toBe(0);
     expect(cleared.q).toBe('review');
-    expect(cleared.board).toBe('hot');
+    expect(cleared.board).toBe('all-time');
   });
 });

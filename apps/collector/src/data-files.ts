@@ -14,7 +14,6 @@ import { byCodeUnits } from './code-unit-order.ts';
 import { starsGained30d, withSnapshot } from './popularity-file.ts';
 import type { ItemRecord } from './records.ts';
 import type { RepositoryFacts } from './repository-facts.ts';
-import type { SkillsShMetrics } from './skills-sh.ts';
 
 /** Published data files by path relative to the data folder; every file is written by the collector itself. */
 export type DataFiles = ReadonlyMap<string, string>;
@@ -72,22 +71,18 @@ function popularityFiles(
   return { files, popularity };
 }
 
-function popularityFields(
-  kind: ItemRecord['kind'],
-  popularity: Popularity | undefined,
-  skillsSh: SkillsShMetrics | undefined,
-) {
+function popularityFields(popularity: Popularity | undefined, installs: number | undefined) {
   return {
     ...(popularity === undefined ? {} : { stars: popularity.stars }),
     ...(popularity?.gained === undefined ? {} : { starsGained30d: popularity.gained }),
-    ...(kind === 'skill' && skillsSh !== undefined ? skillsSh : {}),
+    ...(installs === undefined ? {} : { installs }),
   };
 }
 
 function indexRow(
-  { kind, value, owner, location }: ItemRecord,
+  { value, owner, location }: ItemRecord,
   popularity: Popularity | undefined,
-  skillsSh: SkillsShMetrics | undefined,
+  installs: number | undefined,
 ) {
   return {
     id: value.id,
@@ -96,7 +91,7 @@ function indexRow(
     owner,
     repo: location.repo,
     ...scoreFields(value),
-    ...popularityFields(kind, popularity, skillsSh),
+    ...popularityFields(popularity, installs),
     licenseClass: value.license.withheld === true ? 'withheld' : value.license.class,
     fit: value.cedarloomFit.label,
     ...('reason' in value.cedarloomFit && value.cedarloomFit.reason !== undefined
@@ -146,7 +141,8 @@ export function indexSlices({ schemaVersion, items }: z.infer<typeof indexFile>)
 export interface DataFileOptions {
   previous: DataFiles;
   runDate: string;
-  metrics?: ReadonlyMap<string, SkillsShMetrics>;
+  /** The installs of the skill rows, by id. */
+  installs?: ReadonlyMap<string, number>;
   auditRun?: AuditRunFile | undefined;
 }
 
@@ -154,7 +150,7 @@ export interface DataFileOptions {
 export function dataFiles(
   records: readonly ItemRecord[],
   facts: ReadonlyMap<string, RepositoryFacts>,
-  { previous, runDate, metrics, auditRun }: DataFileOptions,
+  { previous, runDate, installs, auditRun }: DataFileOptions,
 ): Map<string, string> {
   const sorted = records.toSorted(
     (first, second) => byCodeUnits(first.kind, second.kind) || byCodeUnits(first.id, second.id),
@@ -171,9 +167,9 @@ export function dataFiles(
   const repositories = new Set(sorted.map((record) => record.repository));
   const { files: popularity, popularity: counts } = popularityFiles(repositories, facts, previous, runDate);
   const index = indexFile.parse({
-    schemaVersion: 7,
+    schemaVersion: 8,
     items: sorted.map((record) =>
-      indexRow(record, counts.get(record.repository), record.kind === 'skill' ? metrics?.get(record.id) : undefined),
+      indexRow(record, counts.get(record.repository), record.kind === 'skill' ? installs?.get(record.id) : undefined),
     ),
   });
   return new Map([

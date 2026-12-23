@@ -8,18 +8,12 @@ function readJson(folder: string, path: string): unknown {
   return JSON.parse(readFileSync(join(folder, path), 'utf8'));
 }
 
-/** Sparse map of public skills.sh figures keyed by `skill/<id>`, omitting skills with no skills.sh metrics. */
+/** Sparse map of public skills.sh installs keyed by `skill/<id>`, omitting skills without them. */
 export function skillInstalls(items: readonly Row[]): Record<string, SkillInstalls> {
   const byKey: Record<string, SkillInstalls> = {};
   for (const row of items) {
-    if (row.kind !== 'skill') continue;
-    const stats: SkillInstalls = {
-      ...(row.installs === undefined ? {} : { installs: row.installs }),
-      ...(row.installs24h === undefined ? {} : { installs24h: row.installs24h }),
-      ...(row.hotChange24h === undefined ? {} : { hotChange24h: row.hotChange24h }),
-      ...(row.hotRank === undefined ? {} : { hotRank: row.hotRank }),
-    };
-    if (Object.keys(stats).length > 0) byKey[`${row.kind}/${row.id}`] = stats;
+    if (row.kind !== 'skill' || row.installs === undefined) continue;
+    byKey[`${row.kind}/${row.id}`] = { installs: row.installs };
   }
   return byKey;
 }
