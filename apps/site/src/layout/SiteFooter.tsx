@@ -3,7 +3,7 @@ import { Anchor, Container, Text } from '@mantine/core';
 import { runMeta } from '../meta-data.ts';
 import { SponsorLink } from './SponsorLink.tsx';
 
-/** The data date, the link to the data for agents and the independence statement on every page. */
+/** The data date, the link to the data for agents, the independence statement and the sponsor link on every page. */
 export function SiteFooter() {
   const { i18n } = useLingui();
   const runDate = i18n.date(runMeta.runAt, { dateStyle: 'long', timeZone: 'UTC' });

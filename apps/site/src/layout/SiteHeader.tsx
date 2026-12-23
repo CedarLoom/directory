@@ -7,8 +7,8 @@ import { SponsorLink } from './SponsorLink.tsx';
 import { ThemeToggle } from './ThemeToggle.tsx';
 
 /**
- * The top bar every CedarLoom site shares: the menu button on a phone, the CedarLoom home link, the product switcher, the theme
- * toggle, the sponsor link and the repository link.
+ * The top bar every CedarLoom site shares: the menu button on a phone, the CedarLoom home link, the product switcher, the sponsor
+ * link, the theme toggle and the repository link.
  */
 export function SiteHeader({ navOpened, onToggleNav }: { navOpened: boolean; onToggleNav: () => void }) {
   const { t } = useLingui();
