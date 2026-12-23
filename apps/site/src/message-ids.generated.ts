@@ -485,6 +485,7 @@ declare module '@lingui/core' {
       | 'nav.productList'
       | 'nav.products'
       | 'nav.skip'
+      | 'nav.sponsor'
       | 'notFound.body'
       | 'notFound.heading'
       | 'notFound.home'

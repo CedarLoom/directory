@@ -4,6 +4,7 @@ import { createLink } from '@tanstack/react-router';
 import { kindPluralLabels } from '../labels.ts';
 import { kindPaths, kinds } from '../vocabulary.ts';
 import { ProductLinks } from './ProductLinks.tsx';
+import { SponsorLink } from './SponsorLink.tsx';
 
 const NavLink = createLink(Anchor);
 
@@ -36,6 +37,7 @@ export function SiteNav({ onNavigate }: { onNavigate: () => void }) {
         <NavLink to="/for-agents/">
           <Trans id="nav.agents">Data for agents</Trans>
         </NavLink>
+        <SponsorLink hiddenFrom="md" />
       </Stack>
       <Stack
         component="nav"
