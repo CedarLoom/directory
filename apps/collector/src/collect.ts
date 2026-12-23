@@ -56,13 +56,13 @@ import { internalSkill } from './skill-analyzer.ts';
 import { lineFlags } from './skill-safety.ts';
 import { instructionFlags } from './item-signals.ts';
 import {
+  boardInstalls,
   currentSkillsSh,
   matchSkillsSh,
   readSkillInstalls,
   readSkillsSh,
   type SkillsShBoard,
   skillsShCandidateKey,
-  skillsShMetrics,
 } from './skills-sh.ts';
 import { inspectPlaces } from './place-inspection.ts';
 import { lineFlagRun, type RunReport, runReport } from './run-report.ts';
@@ -73,7 +73,7 @@ import { searchTopics } from './topic-search.ts';
 export interface CollectOptions {
   /** The adapters that read GitHub through the run's client. */
   adapters: readonly SourceAdapter[];
-  /** The skills.sh client, which reads the public HTML boards without any GitHub token. */
+  /** The skills.sh client, which reads the public HTML pages without any GitHub token. */
   skillsShClient: HttpClient;
   topics: readonly string[];
   excluded: Exclusions;
@@ -944,7 +944,7 @@ interface SkillSelection {
 
 /**
  * Selects non-makers skills: retains all previously published live skills up to `perSkill`, adds up to
- * `newSkillsShPerRun` new skills from skills.sh in interleaved board order (skipping mirrors of already-retained
+ * `newSkillsShPerRun` new skills from skills.sh in board order (skipping mirrors of already-retained
  * skills), and fills up to `perGitHubSkills` baseline places in turns by repository stars when fewer are retained.
  */
 async function selectSkills(
@@ -1117,21 +1117,6 @@ function mergedRun(candidates: readonly Candidate[], excluded: Exclusions, refus
   return merged;
 }
 
-/** Reads the source adapters and skills.sh in parallel; one failure aborts the others. */
-async function readAllSources(client: HttpClient, options: CollectOptions) {
-  const failed = new AbortController();
-  try {
-    const [results, skillsSh] = await Promise.all([
-      Promise.all(options.adapters.map((adapter) => adapter.collect(client, options.log))),
-      readSkillsSh(options.skillsShClient, options.log, failed.signal),
-    ]);
-    return { results, skillsSh };
-  } catch (error) {
-    failed.abort();
-    throw error;
-  }
-}
-
 /** Inspects skills.sh repositories not already inspected at root (without parsing marketplace files) and returns canonical matched skills. */
 async function inspectSkillsSh(
   client: HttpClient,
@@ -1183,11 +1168,12 @@ function buildReport(
     kept: readonly Candidate[];
     records: readonly ItemRecord[];
     summaries: RunReport['summaries'];
+    skillsSh: RunReport['skillsSh'];
   },
 ): RunReport {
   return {
     format: 'directory-run-report',
-    schemaVersion: 16,
+    schemaVersion: 17,
     runAt: options.runAt,
     requests: data.requests,
     refused: data.refused,
@@ -1195,6 +1181,7 @@ function buildReport(
     discovered: countByKind(data.kept),
     items: countByKind(data.records),
     summaries: data.summaries,
+    skillsSh: data.skillsSh,
     lineFlags: lineFlagReport(data.records),
     pluginFlags: pluginFlagCounts(data.records),
     ...(options.latestAuditRun === undefined ? {} : { auditRun: options.latestAuditRun }),
@@ -1226,7 +1213,10 @@ function lineFlagReport(records: readonly ItemRecord[]): RunReport['lineFlags'] 
 /** Reads the sources, topic search, previous skills and repository facts before plugin and skill inspection. */
 async function discoverRun(client: HttpClient, options: CollectOptions, refuse: Refuse, counter: { refused: number }) {
   const { log } = options;
-  const { results, skillsSh } = await readAllSources(client, options);
+  const [results, skillsSh] = await Promise.all([
+    Promise.all(options.adapters.map((adapter) => adapter.collect(client, log))),
+    readSkillsSh(options.skillsShClient, log),
+  ]);
   counter.refused += results.reduce((sum, result) => sum + result.refused, 0) + skillsSh.refused;
   const fromSources = results.flatMap((result) => result.candidates).filter(fromMakersOrOthers(log));
   const previousSkills = readPreviousSkills(options.previous, log);
@@ -1342,6 +1332,23 @@ function previousInstalls(previous: DataFiles, ids: readonly string[]): number |
   return text === undefined ? undefined : previousSignals.parse(JSON.parse(text)).signals.installs;
 }
 
+const publishedRows = z.object({
+  items: z.array(z.object({ kind: z.string(), id: z.string(), installs: count.optional() })),
+});
+
+/** The installs of the published index rows by the current id of each skill, kept while the skills.sh board is unread. */
+function publishedInstalls(previous: DataFiles, renames: Renames): Map<string, number> {
+  const text = previous.get('index.json');
+  if (text === undefined) return new Map();
+  return new Map(
+    publishedRows
+      .parse(JSON.parse(text))
+      .items.flatMap(({ kind, id, installs }) =>
+        kind === 'skill' && installs !== undefined ? [[currentId(id, renames), installs] as const] : [],
+      ),
+  );
+}
+
 const previousLastCommit = z.looseObject({ itemLastCommit: z.iso.date().optional() });
 
 /** The last commit date of the item's published record, under its id or an earlier name, kept while GitHub refuses its read. */
@@ -1365,7 +1372,7 @@ async function summarizedWithInstalls(
   const failed = new AbortController();
   const earlier = earlierNames(renames);
   try {
-    const [{ records: summarized, run: summaries, extensions }, installs] = await Promise.all([
+    const [{ records: summarized, run: summaries, extensions }, { installs, unreadPages }] = await Promise.all([
       withLastCommits(client, built, {
         runDate: options.runAt.slice(0, 10),
         published: ({ kind, id, repository }) =>
@@ -1389,7 +1396,7 @@ async function summarizedWithInstalls(
         previousInstalls(options.previous, idsUnderEveryName(record.id, record.repository, earlier));
       return shown === undefined ? record : withInstalls(record, shown, runDate);
     });
-    return { installed, summaries, extensions };
+    return { installed, summaries, extensions, unreadPages };
   } catch (error) {
     failed.abort();
     throw error;
@@ -1446,7 +1453,12 @@ export async function collect(
     skillTexts: new Map(),
   };
   const { all, kept, built } = await inspectAndSelect(reading, discovered, log);
-  const { installed, summaries, extensions } = await summarizedWithInstalls(reading, built, discovered, options);
+  const { installed, summaries, extensions, unreadPages } = await summarizedWithInstalls(
+    reading,
+    built,
+    discovered,
+    options,
+  );
   const { audited: judged, audits, auditRun } = await auditedRecords(installed, options, runDate);
   const audited = [...judged, ...extensions].map((record) => withCategory(record, options.categories, runDate));
   const report = buildReport(options, {
@@ -1456,19 +1468,41 @@ export async function collect(
     kept,
     records: audited,
     summaries,
+    skillsSh: {
+      entries: board.entries.length,
+      ...(board.unread === undefined ? {} : { unread: board.unread }),
+      unreadPages,
+    },
   });
-  const metrics = skillsShMetrics(audited.filter(isScored), board);
+  const installs =
+    board.unread === undefined
+      ? boardInstalls(audited.filter(isScored), board)
+      : publishedInstalls(previous, discovered.renames);
   return {
     report,
-    files: dataFiles(audited, facts, { previous, runDate, metrics, auditRun: latestAuditRun }),
+    files: dataFiles(audited, facts, { previous, runDate, installs, auditRun: latestAuditRun }),
     audits,
     auditRun,
   };
 }
 
-export function summaryLine({ items, discovered, excluded, refused, requests, summaries }: RunReport): string {
+/** What the run read of skills.sh, and what it kept of the last published figures instead. */
+function skillsShLine({ entries, unread, unreadPages }: RunReport['skillsSh']): string {
+  const board = unread === undefined ? `${entries} skills listed` : 'front page unread, last published figures kept';
+  return `skills.sh: ${board}, ${unreadPages} repository pages unread`;
+}
+
+export function summaryLine({
+  items,
+  discovered,
+  excluded,
+  refused,
+  requests,
+  summaries,
+  skillsSh,
+}: RunReport): string {
   const counts = listedKinds.map((kind) => `${items[kind]} of ${discovered[kind]} ${kind}`).join(', ');
   const { calls, generated, gained, reused, kept, dropped, truncated, stopped } = summaries;
   const summaryCounts = `summaries: ${generated} generated (${gained} gained), ${reused} reused, ${kept} kept, ${dropped} dropped, ${truncated} truncated in ${calls} calls${stopped === undefined ? '' : `, stopped: ${stopped}`}`;
-  return `collect: ${counts} items; ${excluded} excluded, ${refused} refused; ${requests} requests; ${summaryCounts}`;
+  return `collect: ${counts} items; ${excluded} excluded, ${refused} refused; ${requests} requests; ${skillsShLine(skillsSh)}; ${summaryCounts}`;
 }

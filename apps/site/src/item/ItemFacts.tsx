@@ -336,28 +336,14 @@ interface Props {
   rubric: Rubric | undefined;
 }
 
-/** Public skills.sh install and 24h momentum figures for a skill; the all-time installs count in its score. */
+/** The all-time skills.sh installs of a skill, which count in its score. */
 function SkillInstallFacts({ stats }: { stats: SkillInstalls | undefined }) {
   const { i18n } = useLingui();
-  if (stats === undefined) return null;
+  if (stats?.installs === undefined) return null;
   return (
-    <>
-      {stats.installs !== undefined && (
-        <GlanceFact label={<Trans id="item.installs">Installs (skills.sh)</Trans>}>
-          {i18n.number(stats.installs)}
-        </GlanceFact>
-      )}
-      {stats.installs24h !== undefined && (
-        <GlanceFact label={<Trans id="item.trending24h">Trending 24h (skills.sh)</Trans>}>
-          {i18n.number(stats.installs24h)}
-        </GlanceFact>
-      )}
-      {stats.hotChange24h !== undefined && (
-        <GlanceFact label={<Trans id="item.hot24h">Hot 24h (skills.sh)</Trans>}>
-          {i18n.number(stats.hotChange24h, { signDisplay: 'always' })}
-        </GlanceFact>
-      )}
-    </>
+    <GlanceFact label={<Trans id="item.installs">Installs (skills.sh)</Trans>}>
+      {i18n.number(stats.installs)}
+    </GlanceFact>
   );
 }
 

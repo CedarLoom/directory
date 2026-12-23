@@ -52,9 +52,6 @@ function CardTags({ row }: { row: Row }) {
 
 const sortFactValues: Partial<Record<SortId, (row: Row, i18n: I18n) => ReactNode>> = {
   installs: (row, i18n) => (row.kind === 'skill' && row.installs !== undefined ? i18n.number(row.installs) : null),
-  installs24h: (row, i18n) =>
-    row.kind === 'skill' && row.installs24h !== undefined ? i18n.number(row.installs24h) : null,
-  hotRank: (row, i18n) => (row.kind === 'skill' && row.hotRank !== undefined ? i18n.number(row.hotRank) : null),
   licenseClass: (row, i18n) => i18n._(licenseClassLabels[row.licenseClass]),
   starsGained30d: (row, i18n) =>
     row.starsGained30d === undefined ? null : i18n.number(row.starsGained30d, { signDisplay: 'exceptZero' }),

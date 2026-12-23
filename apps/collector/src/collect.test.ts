@@ -5,7 +5,7 @@ import { z } from 'zod';
 import type { AuditSettings } from './audit-step.ts';
 import { skillAuditText } from './audit-text.ts';
 import { byCodeUnits } from './code-unit-order.ts';
-import { collect } from './collect.ts';
+import { collect, summaryLine } from './collect.ts';
 import { createHttpClient } from './http-client.ts';
 import type { SummaryAnswer, SummaryRequest, SummarySettings } from './item-summaries.ts';
 import { makersAdapter } from './makers.ts';
@@ -270,25 +270,29 @@ function fakeFetch(
 }
 
 interface FakeSkillsSh {
-  allTime?: readonly unknown[];
-  trending?: readonly unknown[];
-  hot?: readonly unknown[];
+  /** The front page's skills, or the error status it answers. */
+  board?: readonly unknown[] | number;
   /** Repository pages by path, as their HTML or an error status; any other path answers 404. */
   repositories?: Readonly<Record<string, string | number>>;
 }
 
+/** The skills that fill a front page up to the least it lists, of a repository GitHub does not know. */
+const filler = Array.from({ length: 480 }, (_, index) => ({
+  source: 'example-org/sh-filler',
+  skillId: `filler-${index}`,
+  installs: 1,
+}));
+
 function skillsShHtml(entries: readonly unknown[]): string {
-  const payload = `53:["$","$L61",null,{"initialSkills":${JSON.stringify(entries)}}]`;
+  const payload = `53:["$","$L61",null,{"initialSkills":${JSON.stringify([...entries, ...filler])}}]`;
   return `<!doctype html><script>self.__next_f.push([1,${JSON.stringify(payload)}])</script>`;
 }
 
-function skillsShFetch({ allTime = [], trending = [], hot = [], repositories = {} }: FakeSkillsSh = {}) {
-  const pages: Readonly<Record<string, readonly unknown[]>> = { '/': allTime, '/trending': trending, '/hot': hot };
+function skillsShFetch({ board = [], repositories = {} }: FakeSkillsSh = {}) {
+  const pages = { ...repositories, '/': typeof board === 'number' ? board : skillsShHtml(board) };
   return async (input: string | URL | Request): Promise<Response> => {
     const path = new URL(new Request(input).url).pathname;
-    const entries = pages[path];
-    if (entries !== undefined) return new Response(skillsShHtml(entries));
-    const page = repositories[path] ?? 404;
+    const page = new Map(Object.entries(pages)).get(path) ?? 404;
     return typeof page === 'string' ? new Response(page) : new Response(null, { status: page });
   };
 }
@@ -401,7 +405,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
   const { pluginFlags: _pluginFlags, ...rest } = report;
   expect({ ...rest, requests: report.requests < 300, lineFlags: report.lineFlags.counts }).toEqual({
     format: 'directory-run-report',
-    schemaVersion: 16,
+    schemaVersion: 17,
     runAt: '2026-11-16T06:00:00Z',
     requests: true,
     refused: 1,
@@ -421,6 +425,7 @@ it('builds a first batch of each kind in under 300 requests', async () => {
       stopped: 'no-api-key',
     },
     // The fake text of every plugin's skill holds an injection phrase, which flags the skill and its plugin.
+    skillsSh: { entries: 480, unreadPages: 0 },
     lineFlags: {
       'injection-phrase': 118,
       'hidden-html-comment': 0,
@@ -2838,11 +2843,11 @@ it('retains previously published live skills across runs (including unlicensed o
 function skillsShEntries(prefix: string, count: number) {
   return Array.from({ length: count }, (_, index) => {
     const skillId = `${prefix}-${String(index).padStart(3, '0')}`;
-    return { source: 'example-org/sh-pack', skillId, installs: 1000 - index, change: 20 - index };
+    return { source: 'example-org/sh-pack', skillId, installs: 1000 - index };
   });
 }
 
-it('adds up to 100 new skills per run from skills.sh in interleaved board order and does not dump root-manifest topic skills', async () => {
+it('adds up to 100 new skills per run from skills.sh in board order and does not dump root-manifest topic skills', async () => {
   const world = fakeWorld();
   // 260 topic skills plus 59 plugin skills fill the baseline 300 on run 1; a root plugin.json must not unlock unbounded growth.
   world.set('example-org/baseline', {
@@ -2851,37 +2856,30 @@ it('adds up to 100 new skills per run from skills.sh in interleaved board order 
   });
   const dayOne = await run(world, '2026-11-16', new Map(), { topicRepositories: ['example-org/baseline'] });
   expect(dayOne.report.items.skill).toBe(300);
-  // 120 skills across All time, Trending and Hot on skills.sh; also an unlisted skill in the same repo.
-  const [allTime, trending, hot] = [
-    skillsShEntries('all', 40),
-    skillsShEntries('trend', 40),
-    skillsShEntries('hot', 40),
-  ];
+  // 120 skills on skills.sh; also an unlisted skill in the same repo.
+  const board = skillsShEntries('listed', 120);
   const files: Record<string, string> = { 'skills/unlisted/SKILL.md': skill('unlisted') };
-  for (const entry of [...allTime, ...trending, ...hot])
-    files[`skills/${entry.skillId}/SKILL.md`] = skill(entry.skillId);
+  for (const entry of board) files[`skills/${entry.skillId}/SKILL.md`] = skill(entry.skillId);
   world.set('example-org/sh-pack', { stars: 50, files });
   const dayTwo = await run(world, '2026-11-17', dayOne.files, {
     topicRepositories: ['example-org/baseline'],
-    skillsSh: { allTime, trending, hot },
+    skillsSh: { board },
   });
   const dayThree = await run(world, '2026-11-18', dayTwo.files, {
     topicRepositories: ['example-org/baseline'],
-    skillsSh: { allTime, trending, hot },
+    skillsSh: { board },
   });
   expect({
     dayTwoSkills: dayTwo.report.items.skill,
     dayThreeSkills: dayThree.report.items.skill,
-    hasTopAll: dayTwo.files.has('records/skill/gh.example-org.sh-pack.skills.all-000.json'),
-    hasTopTrending: dayTwo.files.has('records/skill/gh.example-org.sh-pack.skills.trend-000.json'),
-    hasTopHot: dayTwo.files.has('records/skill/gh.example-org.sh-pack.skills.hot-000.json'),
+    hasHundredth: dayTwo.files.has('records/skill/gh.example-org.sh-pack.skills.listed-099.json'),
+    hasNext: dayTwo.files.has('records/skill/gh.example-org.sh-pack.skills.listed-100.json'),
     unlisted: dayThree.files.has('records/skill/gh.example-org.sh-pack.skills.unlisted.json'),
   }).toEqual({
     dayTwoSkills: 400,
     dayThreeSkills: 420,
-    hasTopAll: true,
-    hasTopTrending: true,
-    hasTopHot: true,
+    hasHundredth: true,
+    hasNext: false,
     unlisted: false,
   });
 });
@@ -2901,9 +2899,7 @@ it('enforces a root plugin.json withholding license on a skills.sh repo even whe
     },
   });
   const skillsSh = {
-    allTime: [{ source: 'example-org/sh-closed', skillId: 'cool', installs: 500 }],
-    trending: [],
-    hot: [],
+    board: [{ source: 'example-org/sh-closed', skillId: 'cool', installs: 500 }],
   };
   const dayOne = await run(world, '2026-11-16', new Map(), { skillsSh });
   // Day 2 drops off skills.sh; retained skill must keep its root container and withheld license.
@@ -3072,15 +3068,21 @@ it('does not blindly retain an unrediscovered containerless skill sitting under 
   expect(dayTwo.files.has('records/skill/gh.example-org.covered.skills.inner.json')).toBe(false);
 });
 
-function skillsShRunOptions(installs: number, installs24h: number, change: number) {
-  return {
-    skillsSh: {
-      allTime: [{ source: 'example-org/sh-stats', skillId: 'alpha', installs }],
-      trending: [{ source: 'example-org/sh-stats', skillId: 'alpha', installs: installs24h }],
-      hot: [{ source: 'example-org/sh-stats', skillId: 'alpha', installs: installs24h, change }],
-    },
-  };
-}
+const statsPath = '/example-org/sh-stats';
+
+/** The front page lists the skill `alpha` with `installs`, or answers a status; its repository page shows `shown`. */
+const statsRun = (board: number | { installs: number }, shown = '530'): RunOptions => ({
+  skillsSh: {
+    board: typeof board === 'number' ? board : [{ source: 'example-org/sh-stats', skillId: 'alpha', ...board }],
+    repositories: { [statsPath]: repositoryPage(statsPath, { alpha: shown }) },
+  },
+});
+
+const indexInstalls = (files: ReadonlyMap<string, string>, path = 'index.json') =>
+  z
+    .object({ items: z.array(z.object({ kind: z.string(), id: z.string(), installs: z.number().optional() })) })
+    .parse(JSON.parse(files.get(path) ?? ''))
+    .items.flatMap(({ kind, id, installs }) => (installs === undefined ? [] : [[kind, id, installs]]));
 
 it('writes signals.installs from the skill repository page of skills.sh and keeps the last count when the page read fails, also after a rename', async () => {
   const world = fakeWorld();
@@ -3089,21 +3091,21 @@ it('writes signals.installs from the skill repository page of skills.sh and keep
     files: { 'skills/alpha/SKILL.md': skill('alpha'), 'skills/beta/SKILL.md': skill('beta') },
   };
   world.set('example-org/sh-pages', repository);
-  const boards = {
-    allTime: ['alpha', 'beta'].map((skillId) => ({ source: 'example-org/sh-pages', skillId, installs: 10 })),
+  const front = {
+    board: ['alpha', 'beta'].map((skillId) => ({ source: 'example-org/sh-pages', skillId, installs: 10 })),
   };
   const page = repositoryPage('/example-org/sh-pages', { alpha: '1.2M', other: '534' });
   const dayOne = await run(world, '2026-11-16', new Map(), {
-    skillsSh: { ...boards, repositories: { '/example-org/sh-pages': page } },
+    skillsSh: { ...front, repositories: { '/example-org/sh-pages': page } },
   });
   const dayTwo = await run(world, '2026-11-17', dayOne.files, {
-    skillsSh: { ...boards, repositories: { '/example-org/sh-pages': 500 } },
+    skillsSh: { ...front, repositories: { '/example-org/sh-pages': 500 } },
   });
   const renamed = fakeWorld();
   renamed.set('example-org/sh-moved', repository);
   renamed.set('example-org/sh-pages', { ...repository, renamedTo: 'example-org/sh-moved' });
   const dayThree = await run(renamed, '2026-11-18', dayTwo.files, {
-    skillsSh: { ...boards, repositories: { '/example-org/sh-moved': 500 } },
+    skillsSh: { ...front, repositories: { '/example-org/sh-moved': 500 } },
   });
   const installs = z.object({ signals: z.object({ installs: z.number() }) });
   expect(
@@ -3127,18 +3129,12 @@ it('writes signals.installs from the skill repository page of skills.sh and keep
   ]);
 });
 
-it('writes skills.sh metrics to index v7 and slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
+it('writes the skills.sh installs to the index and its slices without churning skill records when counts change, and lists skills-sh in meta.json', async () => {
   const world = fakeWorld();
   world.set('example-org/sh-stats', { stars: 50, files: { 'skills/alpha/SKILL.md': skill('alpha') } });
-  const dayOne = await run(world, '2026-11-16', new Map(), skillsShRunOptions(1200, 90, 15));
-  const dayTwo = await run(world, '2026-11-17', dayOne.files, skillsShRunOptions(1500, 140, 28));
+  const dayOne = await run(world, '2026-11-16', new Map(), statsRun({ installs: 1200 }));
+  const dayTwo = await run(world, '2026-11-17', dayOne.files, statsRun({ installs: 1500 }));
   const recordPath = 'records/skill/gh.example-org.sh-stats.skills.alpha.json';
-  const index = indexFile.parse(JSON.parse(dayTwo.files.get('index.json') ?? ''));
-  const skillRow =
-    index.schemaVersion === 7
-      ? index.items.find((item) => item.kind === 'skill' && item.id === 'gh.example-org.sh-stats.skills.alpha')
-      : undefined;
-  const pluginRow = index.items.find(({ kind }) => kind === 'plugin');
   const published = publication(dayTwo.files, new Map(), dayTwo.report, {
     excluded: new Set(),
     license: 'MIT License',
@@ -3148,26 +3144,43 @@ it('writes skills.sh metrics to index v7 and slices without churning skill recor
     .object({ schemaVersion: z.number(), sources: z.array(z.object({ id: z.string() })) })
     .parse(JSON.parse(published.get('meta.json') ?? ''));
   expect({
-    schemaVersion: index.schemaVersion,
+    schemaVersion: indexFile.parse(JSON.parse(dayTwo.files.get('index.json') ?? '')).schemaVersion,
     recordUnchanged: dayOne.files.get(recordPath) === dayTwo.files.get(recordPath),
-    skillMetrics:
-      skillRow?.kind === 'skill'
-        ? {
-            installs: skillRow.installs,
-            installs24h: skillRow.installs24h,
-            hotChange24h: skillRow.hotChange24h,
-            hotRank: skillRow.hotRank,
-          }
-        : undefined,
-    pluginHasInstalls: pluginRow !== undefined && 'installs' in pluginRow,
+    index: indexInstalls(dayTwo.files),
+    slice: indexInstalls(dayTwo.files, 'kinds/skill.json'),
+    skillsSh: dayTwo.report.skillsSh,
     metaVersion: meta.schemaVersion,
     metaHasSkillsSh: meta.sources.some(({ id }) => id === 'skills-sh'),
   }).toEqual({
-    schemaVersion: 7,
+    schemaVersion: 8,
     recordUnchanged: true,
-    skillMetrics: { installs: 1500, installs24h: 140, hotChange24h: 28, hotRank: 1 },
-    pluginHasInstalls: false,
+    index: [['skill', 'gh.example-org.sh-stats.skills.alpha', 1500]],
+    slice: [['skill', 'gh.example-org.sh-stats.skills.alpha', 1500]],
+    skillsSh: { entries: 481, unreadPages: 0 },
     metaVersion: 5,
     metaHasSkillsSh: true,
+  });
+});
+
+it('finishes the run and keeps the published skills and installs when the skills.sh front page redirects', async () => {
+  const world = fakeWorld();
+  world.set('example-org/sh-stats', { stars: 50, files: { 'skills/alpha/SKILL.md': skill('alpha') } });
+  const dayOne = await run(world, '2026-11-16', new Map(), statsRun({ installs: 1200 }));
+  const dayTwo = await run(world, '2026-11-17', dayOne.files, statsRun(307, '990'));
+  const record = z
+    .object({ signals: z.object({ installs: z.number() }) })
+    .parse(JSON.parse(dayTwo.files.get('records/skill/gh.example-org.sh-stats.skills.alpha.json') ?? ''));
+  expect({
+    items: dayTwo.report.items,
+    index: indexInstalls(dayTwo.files),
+    signal: record.signals.installs,
+    unread: dayTwo.report.skillsSh.unread,
+    summary: summaryLine(dayTwo.report).includes('skills.sh: front page unread, last published figures kept'),
+  }).toEqual({
+    items: dayOne.report.items,
+    index: [['skill', 'gh.example-org.sh-stats.skills.alpha', 1200]],
+    signal: 530,
+    unread: 'GET skills.sh / answered 307',
+    summary: true,
   });
 });

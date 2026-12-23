@@ -16,45 +16,38 @@ export const skillsShHeaders: Readonly<Record<string, string>> = { 'user-agent':
 const baseUrl = 'https://www.skills.sh';
 // The public front page is ~1 MB of SSR HTML; 4 MB leaves room while stopping a runaway answer.
 const maxPageBytes = 4 * 1024 * 1024;
-// Inspecting 250 repositories takes 25 GraphQL queries and covers every GitHub repository across the three boards.
+// Inspecting 250 repositories takes 25 GraphQL queries and covers every GitHub repository of the board.
 const maxRepositories = 250;
 
-const boardPaths = ['/', '/trending', '/hot'] as const;
+// The front page lists 600 skills; a board that lost more than 20 percent of them counts as unread.
+const leastEntries = 480;
 
 const rawEntry = z.object({
   source: z.string(),
   skillId: z.string().min(1),
   installs: count,
-  change: z.int().optional(),
 });
 
 interface SkillsShEntry {
   repository: Repository;
   skillId: string;
   installs: number;
-  change?: number;
 }
 
-/** Public popularity figures from skills.sh for one skill; never counted in the Directory score. */
-export interface SkillsShMetrics {
-  installs?: number;
-  installs24h?: number;
-  hotChange24h?: number;
-  hotRank?: number;
-}
-
-/** Parsed public leaderboards of skills.sh with their GitHub repositories, interleaved ranks and metrics. */
+/** The public All time board of skills.sh with its GitHub repositories, ranks and installs; empty when `unread`. */
 export interface SkillsShBoard {
-  boards: readonly [SkillsShEntry[], SkillsShEntry[], SkillsShEntry[]];
-  /** Unique GitHub repositories across the three boards, ordered by earliest interleaved skill rank. */
+  entries: readonly SkillsShEntry[];
+  /** Unique GitHub repositories, ordered by their earliest skill. */
   repositories: Repository[];
-  /** Earliest 0-based interleaved rank across All time, Trending and Hot, keyed by `<repo-id>/<skillId>`. */
+  /** Earliest 0-based rank, keyed by `<repo-id>/<skillId>`. */
   ranks: ReadonlyMap<string, number>;
   /** Repositories whose skills.sh listings hold a single skill, keyed by `<repo-id>` -> lowercase skillId. */
   soleSkillIds: ReadonlyMap<string, string>;
-  /** Public popularity metrics per `<repo-id>/<lowercase skillId>`; first occurrence wins on each board. */
-  metrics: ReadonlyMap<string, SkillsShMetrics>;
+  /** All-time installs per `<repo-id>/<lowercase skillId>`. */
+  installs: ReadonlyMap<string, number>;
   refused: number;
+  /** Why the board could not be read. */
+  unread?: string;
 }
 
 /** Stable lookup key for a skill on skills.sh: `<repo-id>/<lowercase skillId>`. */
@@ -119,14 +112,13 @@ function extractInitialSkills(html: string, label: string): unknown {
   }
 }
 
-/** Converts valid GitHub entries of one board; non-GitHub hosts are skipped and malformed or overlong entries refused. */
+/** Converts the valid GitHub entries; non-GitHub hosts are skipped and malformed or overlong entries refused. */
 function parseBoardEntries(
   raw: readonly unknown[],
   label: string,
   log: (line: string) => void,
 ): { entries: SkillsShEntry[]; refused: number } {
   const entries: SkillsShEntry[] = [];
-  let valid = 0;
   let refused = 0;
   for (const item of raw) {
     const parsed = rawEntry.safeParse(item);
@@ -135,8 +127,7 @@ function parseBoardEntries(
       log(`${label}: refused a skill: ${issueSummary(parsed.error, 'value')}`);
       continue;
     }
-    valid += 1;
-    const { source, skillId, installs, change } = parsed.data;
+    const { source, skillId, installs } = parsed.data;
     const repository = githubRepository.safeParse(source).success ? parseRepository(source) : undefined;
     if (repository === undefined) continue;
     try {
@@ -147,90 +138,44 @@ function parseBoardEntries(
       log(`${label}: refused a skill: ${issueSummary(error, 'value')}`);
       continue;
     }
-    entries.push({ repository, skillId, installs, ...(change === undefined ? {} : { change }) });
+    entries.push({ repository, skillId, installs });
   }
-  if (raw.length > 0 && valid === 0) throw new RequestError(`${label}: unexpected entries`);
+  if (entries.length < leastEntries)
+    throw new RequestError(`${label}: ${entries.length} GitHub skills, fewer than ${leastEntries}`);
   return { entries, refused };
 }
 
-/** Yields the entries of the three boards interleaved, row by row. */
-function interleavedEntries(lists: readonly (readonly SkillsShEntry[])[]): SkillsShEntry[] {
-  const longest = Math.max(0, ...lists.map((list) => list.length));
-  const ordered: SkillsShEntry[] = [];
-  for (let row = 0; row < longest; row += 1) {
-    for (const list of lists) {
-      const entry = list[row];
-      if (entry !== undefined) ordered.push(entry);
-    }
-  }
-  return ordered;
-}
-
-/** Builds per-skill metrics across All time, Trending and Hot; the first occurrence on each board wins. */
-function boardMetrics([allTime, trending, hot]: readonly [
-  readonly SkillsShEntry[],
-  readonly SkillsShEntry[],
-  readonly SkillsShEntry[],
-]): Map<string, SkillsShMetrics> {
-  const metrics = new Map<string, SkillsShMetrics>();
-  const touch = (entry: SkillsShEntry) => {
-    const key = skillsShKey(entry.repository, entry.skillId);
-    const current = metrics.get(key) ?? {};
-    metrics.set(key, current);
-    return current;
-  };
-  for (const entry of allTime) {
-    const item = touch(entry);
-    item.installs ??= entry.installs;
-  }
-  for (const entry of trending) {
-    const item = touch(entry);
-    item.installs24h ??= entry.installs;
-  }
-  let hotRank = 0;
-  for (const entry of hot) {
-    const item = touch(entry);
-    if (item.hotRank !== undefined) continue;
-    hotRank += 1;
-    item.hotRank = hotRank;
-    if (entry.change !== undefined) item.hotChange24h = entry.change;
-  }
-  return metrics;
-}
-
-/** Interleaves the three boards so All time, Trending and Hot all advance together in each daily run. */
-function indexBoards(lists: readonly [readonly SkillsShEntry[], readonly SkillsShEntry[], readonly SkillsShEntry[]]) {
+/** The repositories, ranks and installs of the entries in board order; the first occurrence of a skill wins. */
+function indexBoard(entries: readonly SkillsShEntry[]) {
   const ranks = new Map<string, number>();
+  const installs = new Map<string, number>();
   const repositories = new Map<string, Repository>();
   const repoSkillIds = new Map<string, Set<string>>();
-  for (const entry of interleavedEntries(lists)) {
+  for (const entry of entries) {
     const repoId = repositoryId(entry.repository);
     if (!repositories.has(repoId) && repositories.size < maxRepositories) repositories.set(repoId, entry.repository);
-    const skillLower = entry.skillId.toLowerCase();
     const ids = repoSkillIds.get(repoId) ?? new Set<string>();
-    ids.add(skillLower);
+    ids.add(entry.skillId.toLowerCase());
     repoSkillIds.set(repoId, ids);
-    const key = `${repoId}/${skillLower}`;
-    if (!ranks.has(key)) ranks.set(key, ranks.size);
+    const key = skillsShKey(entry.repository, entry.skillId);
+    if (ranks.has(key)) continue;
+    ranks.set(key, ranks.size);
+    installs.set(key, entry.installs);
   }
   const soleSkillIds = new Map<string, string>();
   for (const [repoId, ids] of repoSkillIds) {
     const [only, ...rest] = ids;
     if (only !== undefined && rest.length === 0) soleSkillIds.set(repoId, only);
   }
-  return { repositories: [...repositories.values()], ranks, soleSkillIds, metrics: boardMetrics(lists) };
+  return { entries, repositories: [...repositories.values()], ranks, soleSkillIds, installs };
 }
 
 async function readBoard(
   client: HttpClient,
-  path: string,
   log: (line: string) => void,
-  signal: AbortSignal,
 ): Promise<{ entries: SkillsShEntry[]; refused: number }> {
-  signal.throwIfAborted();
-  const url = `${baseUrl}${path}`;
-  const label = `skills.sh ${path}`;
-  const html = await client.getText(url, { accept: 'text/html', maxBytes: maxPageBytes, label });
+  const label = 'skills.sh /';
+  const html = await client.getText(`${baseUrl}/`, { accept: 'text/html', maxBytes: maxPageBytes, label });
   const parsed = z.array(z.unknown()).safeParse(extractInitialSkills(html, label));
   if (!parsed.success) throw new RequestError(`${label}: unexpected entries: ${issueSummary(parsed.error, 'value')}`);
   return parseBoardEntries(parsed.data, label, log);
@@ -239,10 +184,11 @@ async function readBoard(
 /** Translates a skills.sh board to the current names of any repositories GitHub reported as renamed. */
 export function currentSkillsSh(board: SkillsShBoard, renames: Renames): SkillsShBoard {
   if (renames.size === 0) return board;
-  const rename = (entries: readonly SkillsShEntry[]) =>
-    entries.map((entry) => ({ ...entry, repository: currentRepository(entry.repository, renames) }));
-  const boards = [rename(board.boards[0]), rename(board.boards[1]), rename(board.boards[2])] as const;
-  return { boards, ...indexBoards(boards), refused: board.refused };
+  const entries = board.entries.map((entry) => ({
+    ...entry,
+    repository: currentRepository(entry.repository, renames),
+  }));
+  return { ...board, ...indexBoard(entries) };
 }
 
 /** Prefers standard `skills/`, then `.agents/skills/`, then `.claude/skills/`, so symlinked copies collapse to one item. */
@@ -276,7 +222,7 @@ export function skillsShCandidateKey({ location, name }: Located, board: SkillsS
 
 /**
  * Matches located skill candidates against `board`, keeping at most one canonical path per `(repository, skillId)` in
- * `pathPriority` then code-unit order, and returns the matched candidates and their interleaved board rank by id.
+ * `pathPriority` then code-unit order, and returns the matched candidates and their board rank by id.
  */
 export function matchSkillsSh(
   candidates: readonly Located[],
@@ -305,24 +251,24 @@ function skillFolder({ repo, path }: GitHubLocation): string {
 }
 
 /**
- * Maps built skill records to their skills.sh metrics, keeping at most one canonical record per `(repository, skillId)`
- * in `pathPriority` then code-unit order so mirrored copies never duplicate install counts or `hotRank`.
+ * Maps built skill records to their installs on the board, keeping at most one canonical record per
+ * `(repository, skillId)` in `pathPriority` then code-unit order so mirrored copies never duplicate install counts.
  */
-export function skillsShMetrics(
+export function boardInstalls(
   records: readonly Pick<ScoredRecord, 'kind' | 'id' | 'location'>[],
   board: SkillsShBoard,
-): Map<string, SkillsShMetrics> {
-  const best = new Map<string, { id: string; path: string; metrics: SkillsShMetrics }>();
+): Map<string, number> {
+  const best = new Map<string, { id: string; path: string; installs: number }>();
   for (const record of records) {
     if (record.kind !== 'skill') continue;
     const key = lookupKey(record.location, skillFolder(record.location), board);
-    const metrics = key === undefined ? undefined : board.metrics.get(key);
-    if (key === undefined || metrics === undefined) continue;
+    const installs = key === undefined ? undefined : board.installs.get(key);
+    if (key === undefined || installs === undefined) continue;
     const seen = best.get(key);
     if (seen === undefined || isPreferredPath(record.location.path, seen.path))
-      best.set(key, { id: record.id, path: record.location.path, metrics });
+      best.set(key, { id: record.id, path: record.location.path, installs });
   }
-  return new Map([...best.values()].map(({ id, metrics }) => [id, metrics]));
+  return new Map([...best.values()].map(({ id, installs }) => [id, installs]));
 }
 
 // A row of a repository page links a skill of the repository and ends with its install count.
@@ -408,15 +354,15 @@ function pageCount({ location, value }: PagedSkill, page: ReadonlyMap<string, nu
 
 /**
  * The installs of each skill record as its repository's skills.sh page shows them, 0 when the page does not list the
- * skill. The skills of a page that could not be read get no count; a failed request stops the client, so the later
- * pages go unrequested.
+ * skill, and the count of unread pages. The skills of a page that could not be read get no count; a failed request stops
+ * the client, so the later pages go unrequested.
  */
 export async function readSkillInstalls(
   client: HttpClient,
   records: readonly PagedSkill[],
   log: (line: string) => void,
   signal: AbortSignal,
-): Promise<Map<string, number>> {
+): Promise<{ installs: Map<string, number>; unreadPages: number }> {
   const skills = records.filter((record) => record.kind === 'skill');
   const repositories = [...new Map(skills.map(({ location }) => [repositoryId(location), location]))].toSorted(
     ([first], [second]) => byCodeUnits(first, second),
@@ -435,23 +381,23 @@ export async function readSkillInstalls(
   }, Promise.resolve([]));
   const [first] = failures;
   if (first !== undefined) log(`skills.sh: ${failures.length} repository pages unread, the first: ${first.message}`);
-  return new Map(
+  const installs = new Map(
     skills.flatMap((skill) => {
       const page = pages.get(repositoryId(skill.location));
       return page === undefined ? [] : [[skill.id, pageCount(skill, page)] as const];
     }),
   );
+  return { installs, unreadPages: failures.length };
 }
 
-/** Reads the public All time, Trending and Hot pages of skills.sh sequentially through its own client, without any GitHub token. */
-export async function readSkillsSh(
-  client: HttpClient,
-  log: (line: string) => void,
-  signal: AbortSignal,
-): Promise<SkillsShBoard> {
-  const allTime = await readBoard(client, boardPaths[0], log, signal);
-  const trending = await readBoard(client, boardPaths[1], log, signal);
-  const hot = await readBoard(client, boardPaths[2], log, signal);
-  const boards = [allTime.entries, trending.entries, hot.entries] as const;
-  return { boards, ...indexBoards(boards), refused: allTime.refused + trending.refused + hot.refused };
+/** Reads the All time board on the front page of skills.sh; a failed read is logged and leaves the board empty and `unread`. */
+export async function readSkillsSh(client: HttpClient, log: (line: string) => void): Promise<SkillsShBoard> {
+  try {
+    const { entries, refused } = await readBoard(client, log);
+    return { ...indexBoard(entries), refused };
+  } catch (error) {
+    if (!(error instanceof RequestError)) throw error;
+    log(`skills.sh: front page unread, the run keeps the last published figures: ${error.message}`);
+    return { ...indexBoard([]), refused: 0, unread: error.message };
+  }
 }

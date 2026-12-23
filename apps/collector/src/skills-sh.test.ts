@@ -1,12 +1,16 @@
 import { expect, it } from 'vitest';
 import type { Located } from './candidate.ts';
 import { locationId, locationLink } from './github-location.ts';
-import { createHttpClient, RequestError } from './http-client.ts';
-import { currentSkillsSh, matchSkillsSh, readSkillInstalls, readSkillsSh, skillsShMetrics } from './skills-sh.ts';
+import { createHttpClient } from './http-client.ts';
+import { boardInstalls, currentSkillsSh, matchSkillsSh, readSkillInstalls, readSkillsSh } from './skills-sh.ts';
+
+/** The skills that fill a front page up to the least it lists, all of one repository. */
+const filler = (length: number) =>
+  Array.from({ length }, (_, index) => ({ source: 'acme/filler', skillId: `filler-${index}`, installs: 1 }));
 
 /** Wraps an `initialSkills` array in a minimal Next.js RSC push script matching skills.sh HTML. */
-function ssrPage(skills: readonly unknown[]): string {
-  const payload = `53:["$","$L61",null,{"initialSkills":${JSON.stringify(skills)}}]`;
+function ssrPage(skills: readonly unknown[], filled = 480): string {
+  const payload = `53:["$","$L61",null,{"initialSkills":${JSON.stringify([...skills, ...filler(filled)])}}]`;
   return `<!doctype html><html><body><script>self.__next_f.push([1,${JSON.stringify(payload)}])</script></body></html>`;
 }
 
@@ -31,36 +35,28 @@ function client(pages: Readonly<Record<string, string | number>>) {
   });
 }
 
-const samplePages = {
-  '/': ssrPage([
+it('reads the front page in board order, refuses malformed entries and keeps the first occurrence of a skill', async () => {
+  const lines: string[] = [];
+  const page = ssrPage([
     { source: 'vercel-labs/skills', skillId: 'find-skills', installs: 4_000_000 },
     { source: 'vercel-labs/skills', skillId: 'find-skills', installs: 1 },
     { source: 'open.feishu.cn', skillId: 'lark-doc', installs: 900_000 },
     { source: `example-org/${'_'.repeat(70)}`, skillId: 'too-long', installs: 500 },
     { source: 'acme/broken', skillId: '', installs: 10 },
     { source: 'acme/neg', skillId: 'neg', installs: -5 },
-  ]),
-  '/trending': ssrPage([
-    { source: 'acme/tools', skillId: 'deploy', installs: 12_000 },
-    { source: 'vercel-labs/skills', skillId: 'find-skills', installs: 9_000 },
-  ]),
-  '/hot': ssrPage([
-    { source: 'superagent-ai/skills', skillId: 'ci-cd-security', installs: 42, change: 41 },
-    { source: 'vercel-labs/skills', skillId: 'find-skills', installs: 9_000, change: 41 },
-  ]),
-};
-
-it('reads All time, Trending and Hot, refuses malformed entries, keeps first occurrence per board and interleaves ranks', async () => {
-  const lines: string[] = [];
-  const board = await readSkillsSh(client(samplePages), (line) => lines.push(line), new AbortController().signal);
+    { source: 'acme/repo', skillId: 'a]b', name: 'a]"[b', installs: 10 },
+  ]);
+  const board = await readSkillsSh(client({ '/': page }), (line) => lines.push(line));
   expect({
+    unread: board.unread,
     refused: board.refused,
     lines,
     repositories: board.repositories,
-    ranks: [...board.ranks.entries()],
-    metrics: [...board.metrics.entries()],
-    soleSkillIds: [...board.soleSkillIds.entries()],
+    ranks: [...board.ranks].slice(0, 3),
+    installs: [...board.installs].slice(0, 3),
+    soleSkillIds: [...board.soleSkillIds],
   }).toEqual({
+    unread: undefined,
     refused: 3,
     lines: [
       'skills.sh /: refused a skill: value too_big',
@@ -69,77 +65,44 @@ it('reads All time, Trending and Hot, refuses malformed entries, keeps first occ
     ],
     repositories: [
       { owner: 'vercel-labs', repo: 'skills' },
-      { owner: 'acme', repo: 'tools' },
-      { owner: 'superagent-ai', repo: 'skills' },
+      { owner: 'acme', repo: 'repo' },
+      { owner: 'acme', repo: 'filler' },
     ],
     ranks: [
       ['gh.vercel-labs.skills/find-skills', 0],
-      ['gh.acme.tools/deploy', 1],
-      ['gh.superagent-ai.skills/ci-cd-security', 2],
+      ['gh.acme.repo/a]b', 1],
+      ['gh.acme.filler/filler-0', 2],
     ],
-    metrics: [
-      ['gh.vercel-labs.skills/find-skills', { installs: 4_000_000, installs24h: 9_000, hotChange24h: 41, hotRank: 2 }],
-      ['gh.acme.tools/deploy', { installs24h: 12_000 }],
-      ['gh.superagent-ai.skills/ci-cd-security', { hotChange24h: 41, hotRank: 1 }],
+    installs: [
+      ['gh.vercel-labs.skills/find-skills', 4_000_000],
+      ['gh.acme.repo/a]b', 10],
+      ['gh.acme.filler/filler-0', 1],
     ],
     soleSkillIds: [
       ['gh.vercel-labs.skills', 'find-skills'],
-      ['gh.acme.tools', 'deploy'],
-      ['gh.superagent-ai.skills', 'ci-cd-security'],
+      ['gh.acme.repo', 'a]b'],
     ],
   });
 });
 
-it('handles brackets and quotes inside skill values when scanning the embedded array', async () => {
-  const board = await readSkillsSh(
-    client({
-      '/': ssrPage([{ source: 'acme/repo', skillId: 'a]b', name: 'a]"[b', installs: 10 }]),
-      '/trending': ssrPage([]),
-      '/hot': ssrPage([]),
-    }),
-    () => undefined,
-    new AbortController().signal,
-  );
-  expect([...board.ranks.entries()]).toEqual([['gh.acme.repo/a]b', 0]]);
-});
-
-it('throws RequestError on missing initialSkills, invalid RSC chunk escape or all-malformed entries', async () => {
-  const empty = '<html><body>nothing here</body></html>';
-  const badChunk = `<html><body><script>self.__next_f.push([1,"\\x3c"])</script></body></html>`;
-  const allBad = ssrPage([{ nope: true }]);
-  const signal = new AbortController().signal;
-  await Promise.all(
-    [empty, badChunk, allBad].map((page) =>
-      expect(
-        readSkillsSh(client({ '/': page, '/trending': page, '/hot': page }), () => undefined, signal),
-      ).rejects.toThrow(RequestError),
-    ),
-  );
-});
-
-it('stops reading further boards once the signal is aborted', async () => {
-  const seen: string[] = [];
-  const abort = new AbortController();
-  const clock = { now: () => 0, sleep: async () => undefined };
-  const tracking = createHttpClient({
-    fetch: async (input) => {
-      const path = new URL(new Request(input).url).pathname;
-      seen.push(path);
-      abort.abort();
-      return new Response(ssrPage([]));
-    },
-    clock,
-    headers: {},
-    cap: 10,
-    intervalMs: 0,
-    maxRetries: 0,
-    maxDelayMs: 0,
-    maxTotalDelayMs: 0,
-    timeoutMs: 1000,
-    log: () => undefined,
+it.each([
+  ['a redirect', 307, 'GET skills.sh / answered 307'],
+  ['a page without entries', '<html><body>nothing here</body></html>', 'skills.sh /: no initialSkills payload'],
+  [
+    'an invalid payload string',
+    '<script>self.__next_f.push([1,"\\x3c"])</script>',
+    'skills.sh /: invalid Next.js payload string',
+  ],
+  ['an empty board', ssrPage([], 0), 'skills.sh /: 0 GitHub skills, fewer than 480'],
+  ['a board that shrank', ssrPage([], 479), 'skills.sh /: 479 GitHub skills, fewer than 480'],
+])('leaves the board unread and says why for %s', async (_, page, unread) => {
+  const lines: string[] = [];
+  const board = await readSkillsSh(client({ '/': page }), (line) => lines.push(line));
+  expect({ unread: board.unread, ranks: board.ranks.size, last: lines.at(-1) }).toEqual({
+    unread,
+    ranks: 0,
+    last: `skills.sh: front page unread, the run keeps the last published figures: ${unread}`,
   });
-  await expect(readSkillsSh(tracking, () => undefined, abort.signal)).rejects.toThrow();
-  expect(seen).toEqual(['/']);
 });
 
 function skillCandidate(owner: string, repo: string, path: string, name: string): Located {
@@ -155,18 +118,15 @@ function skillCandidate(owner: string, repo: string, path: string, name: string)
   };
 }
 
-it('deduplicates mirrored folders by path priority, falls back to sole root skills, follows renames and deduplicates metrics', async () => {
+it('deduplicates mirrored folders by path priority, falls back to sole root skills, follows renames and counts installs once', async () => {
   const board = await readSkillsSh(
     client({
       '/': ssrPage([
         { source: 'old-org/mirror', skillId: 'alpha', installs: 100 },
         { source: 'acme/sole-repo', skillId: 'custom-name', installs: 50 },
       ]),
-      '/trending': ssrPage([{ source: 'old-org/mirror', skillId: 'alpha', installs: 12 }]),
-      '/hot': ssrPage([{ source: 'old-org/mirror', skillId: 'alpha', installs: 12, change: 8 }]),
     }),
     () => undefined,
-    new AbortController().signal,
   );
   const renamed = currentSkillsSh(board, new Map([['gh.old-org.mirror', { owner: 'new-org', repo: 'mirror' }]]));
   const candidates = [
@@ -177,23 +137,23 @@ it('deduplicates mirrored folders by path priority, falls back to sole root skil
     skillCandidate('acme', 'other', 'skills/unlisted', 'unlisted'),
   ];
   const { matched, rankById } = matchSkillsSh(candidates, renamed);
-  const metrics = skillsShMetrics(
+  const installs = boardInstalls(
     candidates.flatMap(({ kind, id, location }) => (kind === 'skill' ? [{ kind, id, location }] : [])),
     renamed,
   );
   expect({
     matched: matched.map(({ id }) => id),
     rankById: [...rankById.entries()],
-    metrics: [...metrics.entries()],
+    installs: [...installs.entries()],
   }).toEqual({
     matched: ['gh.new-org.mirror.skills.alpha', 'gh.acme.sole-repo'],
     rankById: [
       ['gh.new-org.mirror.skills.alpha', 0],
       ['gh.acme.sole-repo', 1],
     ],
-    metrics: [
-      ['gh.new-org.mirror.skills.alpha', { installs: 100, installs24h: 12, hotChange24h: 8, hotRank: 1 }],
-      ['gh.acme.sole-repo', { installs: 50 }],
+    installs: [
+      ['gh.new-org.mirror.skills.alpha', 100],
+      ['gh.acme.sole-repo', 50],
     ],
   });
 });
@@ -213,7 +173,7 @@ function skillAt(id: string, repository: string, path = '', name = id) {
 
 it('reads the installs of each skill from the row of its name or folder on its repository page, and no count for a page it could not read', async () => {
   const lines: string[] = [];
-  const installs = await readSkillInstalls(
+  const { installs, unreadPages } = await readSkillInstalls(
     client({
       '/acme/a-multi': repositoryPage('/Acme/A-Multi', {
         Alpha: '986.4K',
@@ -241,7 +201,7 @@ it('reads the installs of each skill from the row of its name or folder on its r
     (line) => lines.push(line),
     new AbortController().signal,
   );
-  expect({ installs: [...installs.entries()], lines }).toEqual({
+  expect({ installs: [...installs.entries()], unreadPages, lines }).toEqual({
     installs: [
       ['alpha', 986_400],
       ['gamma', 0],
@@ -250,6 +210,7 @@ it('reads the installs of each skill from the row of its name or folder on its r
       ['missing', 0],
       ['later', 7],
     ],
+    unreadPages: 3,
     lines: ['skills.sh: 3 repository pages unread, the first: skills.sh /acme/c-moved: no skill rows'],
   });
 });

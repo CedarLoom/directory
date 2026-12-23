@@ -97,6 +97,9 @@ jobs:
           if [ -d "$RUNNER_TEMP/summaries/candidate" ]; then set -- --summaries-from "$RUNNER_TEMP/summaries/candidate"; fi
           node apps/collector/src/index.ts collect --out "$RUNNER_TEMP/run/candidate" \
             --previous "$RUNNER_TEMP/published" "$@" > "$RUNNER_TEMP/run/report.json"
+          jq -r '.skillsSh | select(.unread or .unreadPages > 0)
+            | "::warning title=skills.sh::\(if .unread then "The front page" else "\(.unreadPages) repository pages" end) could not be read; the last published figures stay. The Collect log names the cause."' \
+            "$RUNNER_TEMP/run/report.json"
       - name: Validate
         env:
           # Only a manual run sets it; a scheduled run has no inputs.

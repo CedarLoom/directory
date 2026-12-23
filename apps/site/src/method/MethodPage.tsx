@@ -26,7 +26,7 @@ const sourceLabels: Readonly<Record<string, MessageDescriptor>> = {
   }),
   'codex-marketplace': msg({ id: 'source.codex-marketplace', message: 'The official Codex plugin catalog' }),
   github: msg({ id: 'source.github', message: 'GitHub: repository facts, stars and a search by topic' }),
-  'skills-sh': msg({ id: 'source.skills-sh', message: 'skills.sh: All time, Trending and Hot skill lists' }),
+  'skills-sh': msg({ id: 'source.skills-sh', message: 'skills.sh: All time skill list and repository pages' }),
   seeds: msg({ id: 'source.seeds', message: 'A curated list of repositories' }),
 };
 
@@ -137,9 +137,8 @@ function Places() {
     <Text>
       <Trans id="method.places">
         Skills grow up to 2,000 places. A listed skill stays while it is live on GitHub and not excluded. Each daily run
-        reads the public All time, Trending and Hot lists on skills.sh and adds up to 100 new skills across all three
-        lists, and fills up to 300 baseline places in turns by repository stars when fewer than 300 skills stay from
-        earlier runs.
+        reads the public All time list on skills.sh and adds up to 100 new skills from it, and fills up to 300 baseline
+        places in turns by repository stars when fewer than 300 skills stay from earlier runs.
       </Trans>
     </Text>
   );
@@ -209,8 +208,7 @@ function NotMeasured() {
         <List.Item>
           <Trans id="method.notMeasured.stars">
             Per-item popularity beyond installs: stars and the star gain count for the whole repository, not for one
-            item inside a multi-item repository. Only a skill's skills.sh install count is its own. Trending or Hot
-            rankings on skills.sh leave the score as it is.
+            item inside a multi-item repository. Only a skill's skills.sh install count is its own.
           </Trans>
         </List.Item>
         <List.Item>

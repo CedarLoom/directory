@@ -12,10 +12,10 @@ const base: Omit<Extract<Row, { kind: 'plugin' }>, 'id' | 'kind'> = {
   tags: [],
 };
 
-it('keys skills.sh metrics by skill/<id>, skips unmatched skills, and never emits plugin keys even on shared ids', () => {
+it('keys skills.sh installs by skill/<id>, skips unmatched skills, and never emits plugin keys even on shared ids', () => {
   const sharedId = 'gh.example-org.shared';
   const rows: Row[] = [
-    { ...base, kind: 'skill', id: sharedId, installs: 1200, installs24h: 45, hotChange24h: 9, hotRank: 1 },
+    { ...base, kind: 'skill', id: sharedId, installs: 1200 },
     { ...base, kind: 'plugin', id: sharedId },
     { ...base, kind: 'skill', id: 'gh.example-org.unmatched' },
   ];
@@ -26,7 +26,7 @@ it('keys skills.sh metrics by skill/<id>, skips unmatched skills, and never emit
     plugin: map[`plugin/${sharedId}`],
   }).toEqual({
     keys: [`skill/${sharedId}`],
-    skill: { installs: 1200, installs24h: 45, hotChange24h: 9, hotRank: 1 },
+    skill: { installs: 1200 },
     plugin: undefined,
   });
 });

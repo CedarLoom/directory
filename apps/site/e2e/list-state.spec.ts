@@ -127,7 +127,7 @@ test('text that is not a number marks a bound invalid, says which numbers it tak
   await expect(page).toHaveURL(/starsMin=100/);
 });
 
-test('the Skills board switcher filters All time, Trending and Hot, persists across reload and copied URL, and composes with search', async ({
+test('the Skills board switcher filters All time, persists across reload and copied URL, and composes with search', async ({
   page,
   browser,
 }) => {
@@ -140,43 +140,35 @@ test('the Skills board switcher filters All time, Trending and Hot, persists acr
   await expect(sortSelect(page)).toHaveValue('installs.desc');
   await expect(cards(page).first().locator('dl dt')).toHaveCount(6);
   await expect(cards(page).first()).toContainText('124,500');
-
-  await boards.getByRole('button', { name: 'Trending', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText('3 of 4 items');
-  await expect(sortSelect(page)).toHaveValue('installs24h.desc');
-  await expect(cards(page).first()).toContainText('pdf-forms');
-  await expect(cards(page).first().locator('dl dt')).toHaveCount(6);
-  await expect(cards(page).first()).toContainText('3,420');
 
-  await boards.getByRole('button', { name: 'Hot', exact: true }).click();
-  await expect(sortSelect(page)).toHaveValue('hotRank.asc');
   await page.getByLabel('Search names, repositories, tags and summaries').fill('brainstorm');
   await expect(page.getByRole('status')).toHaveText('1 of 4 items');
   await expect(cards(page).first()).toContainText('brainstorm');
   await expect(cards(page).first().locator('dl dt')).toHaveCount(6);
-  await expect(cards(page).first().locator('dl dd').last()).toHaveText('2');
+  await expect(cards(page).first().locator('dl dd').last()).toHaveText('48,200');
 
   await sortSelect(page).selectOption('licenseClass.desc');
   await expect(cards(page).first().locator('dl dt')).toHaveCount(6);
   await sortSelect(page).selectOption('score.desc');
   await expect(cards(page).first().locator('dl dt')).toHaveCount(5);
-  await sortSelect(page).selectOption('hotRank.asc');
-  await expect(sortSelect(page)).toHaveValue('hotRank.asc');
+  await sortSelect(page).selectOption('installs.asc');
+  await expect(sortSelect(page)).toHaveValue('installs.asc');
 
   await reload(page);
   await expect(page.getByRole('status')).toHaveText('1 of 4 items');
-  await expect(boards.getByRole('button', { name: 'Hot', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(sortSelect(page)).toHaveValue('hotRank.asc');
+  await expect(boards.getByRole('button', { name: 'All time', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(sortSelect(page)).toHaveValue('installs.asc');
 
   const copied = await openCopiedOneOfFour(browser, page.url());
   await expect(
-    copied.getByRole('group', { name: 'Skill lists' }).getByRole('button', { name: 'Hot', exact: true }),
+    copied.getByRole('group', { name: 'Skill lists' }).getByRole('button', { name: 'All time', exact: true }),
   ).toHaveAttribute('aria-pressed', 'true');
   await copied.close();
 });
 
 test('non-skill lists hide skill boards and sorts and ignore skill query parameters', async ({ page }) => {
-  await openList(page, '/plugin/?board=hot&sort=installs.desc');
+  await openList(page, '/plugin/?board=all-time&sort=installs.desc');
   await expect(page.getByRole('group', { name: 'Skill lists' })).toHaveCount(0);
   await expect(page.getByRole('status')).toHaveText('3 of 3 items');
   await expect(sortSelect(page)).toHaveValue('score.desc');
@@ -186,9 +178,9 @@ test('pressed skill board button stays visually distinct from unpressed buttons 
   page,
 }) => {
   await page.emulateMedia({ forcedColors: 'active' });
-  await openList(page, '/skill/?board=trending&sort=installs24h.desc');
+  await openList(page, '/skill/?board=all-time&sort=installs.desc');
   const boards = page.getByRole('group', { name: 'Skill lists' });
-  const pressed = await boards.getByRole('button', { name: 'Trending', exact: true }).evaluate((element) => ({
+  const pressed = await boards.getByRole('button', { name: 'All time', exact: true }).evaluate((element) => ({
     borderWidth: getComputedStyle(element).borderTopWidth,
     fontWeight: getComputedStyle(element).fontWeight,
   }));

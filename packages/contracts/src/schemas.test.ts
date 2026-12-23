@@ -359,6 +359,18 @@ describe('skills.sh versioning', () => {
     ]).toEqual([false, true, false, false]);
   });
 
+  it('keeps the Trending and Hot figures valid in index v7 and refuses them in v8, which keeps the installs', () => {
+    const listed = { ...skillRow, agents: ['claude-code'], installs: 4200 };
+    const boardFigures = { installs24h: 120, hotChange24h: 15, hotRank: 1 };
+    const accepted = (schemaVersion: number, figures: object) =>
+      indexFile.safeParse({ schemaVersion, items: [{ ...listed, ...figures }] }).success;
+    expect([
+      accepted(7, boardFigures),
+      accepted(8, {}),
+      ...Object.entries(boardFigures).map(([name, figure]) => accepted(8, { [name]: figure })),
+    ]).toEqual([true, true, false, false, false]);
+  });
+
   it('requires meta v2 and skillRecord v3 for skills-sh provenance while keeping closed gates enforced on v3', () => {
     const metaSource = { id: 'skills-sh', readAt: '2026-11-16T06:00:00Z' };
     const gatedV3 = {

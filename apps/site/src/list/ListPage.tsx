@@ -94,7 +94,7 @@ function useFilters(search: ListSearch, kind: Kind | undefined): Filters {
   );
 }
 
-/** Accessible board switcher on the Skills list for All, All time, Trending and Hot views. */
+/** Accessible board switcher on the Skills list for the All and All time views. */
 function SkillBoards({
   kind,
   board,
@@ -117,7 +117,7 @@ function SkillBoards({
       {board !== 'all' && (
         <Text size="sm" c="dimmed">
           <Trans id="list.boardsNote">
-            All time, Trending and Hot rankings come from skills.sh and are not counted in the Directory score.
+            The All time ranking comes from skills.sh and is not counted in the Directory score.
           </Trans>
         </Text>
       )}

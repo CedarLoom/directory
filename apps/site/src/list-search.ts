@@ -5,19 +5,14 @@ import { categories, codeUses, codingAgents, licenseClasses, maintenanceStates, 
 // The page policy allows no eval, and zod's `new Function` probe would be reported as a violation.
 z.config({ jitless: true });
 
-export const skillBoards = ['all', 'all-time', 'trending', 'hot'] as const;
+export const skillBoards = ['all', 'all-time'] as const;
 export type SkillBoard = (typeof skillBoards)[number];
 
 /** Default sort applied when switching to a skill board view. */
 export const boardDefaultSort: Readonly<Record<SkillBoard, string>> = {
   all: 'score.desc',
   'all-time': 'installs.desc',
-  trending: 'installs24h.desc',
-  hot: 'hotRank.asc',
 };
-
-/** Sort fields available only on the Skills list. */
-const skillSortIds = ['installs', 'installs24h', 'hotRank'] as const;
 
 const sortIds = [
   'score',
@@ -30,7 +25,7 @@ const sortIds = [
   'flagCount',
   'stars',
   'starsGained30d',
-  ...skillSortIds,
+  'installs',
 ] as const;
 export type SortId = (typeof sortIds)[number];
 
@@ -102,16 +97,14 @@ export const listSearch = z.object({
 export type ListSearch = z.output<typeof listSearch>;
 export type ListFilters = Omit<ListSearch, 'sort' | 'page'>;
 
-const skillSortSet: ReadonlySet<string> = new Set(skillSortIds);
-
 /** Whether the items of a list have a score and name the agents they work in: every kind but extensions. */
 export function scoredList(kind: Kind | undefined): boolean {
   return kind === undefined || scoredKinds.some((scored) => scored === kind);
 }
 
-/** The sorts a list of kind offers: the skills.sh ones on the Skills list only, and score on a scored list only. */
+/** The sorts a list of kind offers: installs on the Skills list only, and score on a scored list only. */
 export function kindSortIds(kind: Kind | undefined): readonly SortId[] {
-  return sortIds.filter((id) => (kind === 'skill' || !skillSortSet.has(id)) && (scoredList(kind) || id !== 'score'));
+  return sortIds.filter((id) => (kind === 'skill' || id !== 'installs') && (scoredList(kind) || id !== 'score'));
 }
 
 /** The sort a list of kind shows for sort: one it does not offer falls back to score, or to name on a list without one. */

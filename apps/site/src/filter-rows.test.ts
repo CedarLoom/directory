@@ -95,25 +95,16 @@ describe('filterRows', () => {
 
 describe('filterRows skill boards', () => {
   it('filters skills by skills.sh board and leaves non-skill rows unfiltered by board', () => {
-    const skills = [
-      skillRow('all-only', { installs: 100 }),
-      skillRow('trend-only', { installs24h: 25 }),
-      skillRow('hot-only', { hotChange24h: 12, hotRank: 1 }),
-      skillRow('plain'),
-    ];
+    const skills = [skillRow('listed', { installs: 100 }), skillRow('plain')];
     const skillIds = (board: typeof defaultSearch.board) =>
       filterRows(skills, { ...defaultSearch, board }, runAt, {}).map((match) => match.id);
     expect({
       all: skillIds('all'),
       allTime: skillIds('all-time'),
-      trending: skillIds('trending'),
-      hot: skillIds('hot'),
-      pluginsIgnored: ids({ board: 'hot' }),
+      pluginsIgnored: ids({ board: 'all-time' }),
     }).toEqual({
-      all: ['all-only', 'trend-only', 'hot-only', 'plain'],
-      allTime: ['all-only'],
-      trending: ['trend-only'],
-      hot: ['hot-only'],
+      all: ['listed', 'plain'],
+      allTime: ['listed'],
       pluginsIgnored: ['few-stars', 'mid-stars', 'many-stars', 'no-stars', 'losing-stars'],
     });
   });

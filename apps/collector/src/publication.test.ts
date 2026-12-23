@@ -6,7 +6,7 @@ const license = 'MIT License';
 const none = { marketplace: 0, plugin: 0, skill: 0, extension: 0 };
 const report: RunReport = {
   format: 'directory-run-report',
-  schemaVersion: 16,
+  schemaVersion: 17,
   runAt: '2026-11-23T06:00:00Z',
   requests: 0,
   refused: 0,
@@ -24,6 +24,7 @@ const report: RunReport = {
     droppedByRule: {},
     truncated: 0,
   },
+  skillsSh: { entries: 0, unreadPages: 0 },
   lineFlags: {
     counts: {
       'injection-phrase': 0,

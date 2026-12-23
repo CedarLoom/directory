@@ -72,10 +72,6 @@ test('shows skills.sh install facts only on matched skills and never on unmatche
   const facts = page.getByRole('complementary', { name: 'Facts' });
   await expect(facts).toContainText('Installs (skills.sh)');
   await expect(facts).toContainText('124,500');
-  await expect(facts).toContainText('Trending 24h (skills.sh)');
-  await expect(facts).toContainText('3,420');
-  await expect(facts).toContainText('Hot 24h (skills.sh)');
-  await expect(facts).toContainText('+85');
 
   await page.goto('/skill/gh.example-org.skills.sql-review/');
   await expect(page.getByRole('complementary', { name: 'Facts' })).not.toContainText('Installs (skills.sh)');
