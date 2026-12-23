@@ -1,6 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Container, Text } from '@mantine/core';
 import { runMeta } from '../meta-data.ts';
+import { SponsorLink } from './SponsorLink.tsx';
 
 /** The data date, the link to the data for agents and the independence statement on every page. */
 export function SiteFooter() {
@@ -17,7 +18,8 @@ export function SiteFooter() {
           .{' '}
           <Trans id="footer.affiliation">
             The CedarLoom Directory is not affiliated with or endorsed by Anthropic.
-          </Trans>
+          </Trans>{' '}
+          <SponsorLink className="site-footer-sponsor" underline="always" />
         </Text>
       </Container>
     </footer>

@@ -3,11 +3,12 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Burger, Group } from '@mantine/core';
 import { RepoWidget } from './RepoWidget.tsx';
 import { ProductMenu } from './ProductLinks.tsx';
+import { SponsorLink } from './SponsorLink.tsx';
 import { ThemeToggle } from './ThemeToggle.tsx';
 
 /**
  * The top bar every CedarLoom site shares: the menu button on a phone, the CedarLoom home link, the product switcher, the theme
- * toggle and the repository link.
+ * toggle, the sponsor link and the repository link.
  */
 export function SiteHeader({ navOpened, onToggleNav }: { navOpened: boolean; onToggleNav: () => void }) {
   const { t } = useLingui();
@@ -40,6 +41,7 @@ export function SiteHeader({ navOpened, onToggleNav }: { navOpened: boolean; onT
         </Group>
       </Group>
       <Group gap="sm" wrap="nowrap">
+        <SponsorLink className="site-sponsor" visibleFrom="md" />
         <ThemeToggle />
         <RepoWidget facts={import.meta.env.REPO_FACTS ?? {}} />
       </Group>
