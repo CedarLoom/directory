@@ -344,6 +344,23 @@ describe('ownerAvatarUrl', () => {
   );
 });
 
+it('keeps the Trending and Hot figures valid in index v7 and refuses them in v8, which keeps the installs', () => {
+  const listed = {
+    ...indexFixture.items.find((item) => item.kind === 'plugin'),
+    kind: 'skill',
+    agents: ['claude-code'],
+    installs: 4200,
+  };
+  const boardFigures = { installs24h: 120, hotChange24h: 15, hotRank: 1 };
+  const accepted = (schemaVersion: number, figures: object) =>
+    indexFile.safeParse({ schemaVersion, items: [{ ...listed, ...figures }] }).success;
+  expect([
+    accepted(7, boardFigures),
+    accepted(8, {}),
+    ...Object.entries(boardFigures).map(([name, figure]) => accepted(8, { [name]: figure })),
+  ]).toEqual([true, true, false, false, false]);
+});
+
 describe('skills.sh versioning', () => {
   const pluginRow = indexFixture.items.find((item) => item.kind === 'plugin');
   const serverRow = indexFixture.items.find((item) => item.kind === 'mcp-server');
@@ -357,18 +374,6 @@ describe('skills.sh versioning', () => {
       indexFile.safeParse({ schemaVersion: 2, items: [{ ...pluginRow, installs: 10 }] }).success,
       indexFile.safeParse({ schemaVersion: 2, items: [{ ...serverRow, installs: 10 }] }).success,
     ]).toEqual([false, true, false, false]);
-  });
-
-  it('keeps the Trending and Hot figures valid in index v7 and refuses them in v8, which keeps the installs', () => {
-    const listed = { ...skillRow, agents: ['claude-code'], installs: 4200 };
-    const boardFigures = { installs24h: 120, hotChange24h: 15, hotRank: 1 };
-    const accepted = (schemaVersion: number, figures: object) =>
-      indexFile.safeParse({ schemaVersion, items: [{ ...listed, ...figures }] }).success;
-    expect([
-      accepted(7, boardFigures),
-      accepted(8, {}),
-      ...Object.entries(boardFigures).map(([name, figure]) => accepted(8, { [name]: figure })),
-    ]).toEqual([true, true, false, false, false]);
   });
 
   it('requires meta v2 and skillRecord v3 for skills-sh provenance while keeping closed gates enforced on v3', () => {

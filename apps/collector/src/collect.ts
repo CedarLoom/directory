@@ -1168,7 +1168,8 @@ function buildReport(
     kept: readonly Candidate[];
     records: readonly ItemRecord[];
     summaries: RunReport['summaries'];
-    skillsSh: RunReport['skillsSh'];
+    board: SkillsShBoard;
+    unreadPages: number;
   },
 ): RunReport {
   return {
@@ -1181,7 +1182,11 @@ function buildReport(
     discovered: countByKind(data.kept),
     items: countByKind(data.records),
     summaries: data.summaries,
-    skillsSh: data.skillsSh,
+    skillsSh: {
+      entries: data.board.entries.length,
+      ...(data.board.unread === undefined ? {} : { unread: data.board.unread }),
+      unreadPages: data.unreadPages,
+    },
     lineFlags: lineFlagReport(data.records),
     pluginFlags: pluginFlagCounts(data.records),
     ...(options.latestAuditRun === undefined ? {} : { auditRun: options.latestAuditRun }),
@@ -1444,21 +1449,16 @@ export async function collect(
   const counter = { refused: 0 };
   const refuse = refusalLogger(log, counter);
   const discovered = await discoverRun(client, options, refuse, counter);
-  const { board, facts, containers } = discovered;
+  const { board, facts, containers, renames } = discovered;
   const reading: Reading = {
     client,
     refuse,
-    build: recordBuilder(runDate, refuse, { containers, previous, makers: currentMakersIds(discovered.renames) }),
+    build: recordBuilder(runDate, refuse, { containers, previous, makers: currentMakersIds(renames) }),
     containers,
     skillTexts: new Map(),
   };
   const { all, kept, built } = await inspectAndSelect(reading, discovered, log);
-  const { installed, summaries, extensions, unreadPages } = await summarizedWithInstalls(
-    reading,
-    built,
-    discovered,
-    options,
-  );
+  const { installed, extensions, ...read } = await summarizedWithInstalls(reading, built, discovered, options);
   const { audited: judged, audits, auditRun } = await auditedRecords(installed, options, runDate);
   const audited = [...judged, ...extensions].map((record) => withCategory(record, options.categories, runDate));
   const report = buildReport(options, {
@@ -1467,17 +1467,11 @@ export async function collect(
     excluded: all.length - kept.length,
     kept,
     records: audited,
-    summaries,
-    skillsSh: {
-      entries: board.entries.length,
-      ...(board.unread === undefined ? {} : { unread: board.unread }),
-      unreadPages,
-    },
+    board,
+    ...read,
   });
-  const installs =
-    board.unread === undefined
-      ? boardInstalls(audited.filter(isScored), board)
-      : publishedInstalls(previous, discovered.renames);
+  // An unread board keeps the installs the published index holds.
+  const installs = board.unread === undefined ? boardInstalls(judged, board) : publishedInstalls(previous, renames);
   return {
     report,
     files: dataFiles(audited, facts, { previous, runDate, installs, auditRun: latestAuditRun }),
