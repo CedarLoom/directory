@@ -8,9 +8,9 @@ Node.js 26, pnpm 12 and uv.
 
 - `pnpm install --frozen-lockfile --ignore-scripts`: install.
 - `pnpm run check`: every gate. Run it after your last edit, before every push. Never use `--no-verify`.
-- `pnpm run <name>`: one gate of [scripts/check.sh](scripts/check.sh). `format` writes. Keep `run`: `pnpm licenses` is built in.
+- `pnpm run <name>`: one gate that is a script of `package.json`, such as `typecheck`, `lint` or `knip`. [scripts/check.sh](scripts/check.sh) has the commands of the others. `format` writes. Keep `run`: `pnpm licenses` is built in.
 - `pnpm exec vitest run <file>`: one test file.
-- `gh pr checks --watch --interval 30`: wait for CI with this, don't poll.
+- `gh pr checks --watch --interval 30`: wait for CI with this, don't poll. For a run without a pull request: `gh run watch <run-id> --interval 30 --compact --exit-status`.
 
 Read an area's guide before changing it:
 
