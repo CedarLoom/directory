@@ -10,17 +10,19 @@ function ProductLabel({ name, experimental }: { name: string; experimental: bool
   return experimental ? <Trans id="nav.experimental">{name} (Experimental)</Trans> : name;
 }
 
-/** The CedarLoom products, each in the same tab, so they read as one site: the sidebar's list. */
+/** The main CedarLoom products, each with its line and in the same tab, so they read as one site: the sidebar's list. */
 export function ProductLinks() {
-  return products.map(({ name, url, experimental }) => (
+  return products.map(({ name, line, url, experimental }) => (
     <Anchor key={url} href={url} aria-current={url === ownSite ? 'true' : undefined}>
-      <ProductLabel name={name} experimental={experimental} />
+      <span>
+        <ProductLabel name={name} experimental={experimental} /> <span className="site-product-line">{line}</span>
+      </span>
     </Anchor>
   ));
 }
 
 /**
- * The product switcher of the top bar every CedarLoom site shares: a disclosure of the CedarLoom products. A native
+ * The product switcher of the top bar every CedarLoom site shares: a disclosure of the main CedarLoom products. A native
  * details element, as a menu component would put about 25 kB on every page, past the shared weight budget.
  */
 export function ProductMenu() {
