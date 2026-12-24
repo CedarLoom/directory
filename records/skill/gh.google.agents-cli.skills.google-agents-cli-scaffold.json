@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-18T18:28:43Z",
+    "pushedAt": "2026-12-23T10:19:51Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.18.1",
-      "date": "2026-12-18"
+      "tag": "v1.19.0",
+      "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
+    "headSha": "e03bee121cbfe5761964b3ddbdc1ac252f45b756"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1342004?v=4",
-  "itemLastCommit": "2026-12-18",
+  "itemLastCommit": "2026-12-23",
   "popularity": [
     {
       "signal": "stars",
@@ -57,7 +57,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 650000,
+    "installs": 660000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -78,7 +78,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the template-based project setup that the repository setup capability provides, but it is specific to agents-cli agent projects and their Google framework templates."
+    "reason": "it shares repository setup with agent instructions and checks, and adds template upgrades and enhancement of hand-written agent code."
   },
   "score": {
     "rubric": {
@@ -194,16 +194,17 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Creates, enhances and upgrades agents-cli projects from a framework template for AI agents on Google Cloud. It covers template choice, the project manifest, deployment wiring and handoffs to the related workflow and deploy skills.",
+    "text": "Creates, enhances and upgrades agents-cli projects from framework templates, choosing the language, template and deployment target before handing off to the workflow and deploy skills.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "4dc3bc353cf9df7c46b13c0157db64547b9639bebe3ec1d8076e5b093f85256e",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "3097888681a2c0cc51ea23487246f1333b23abb1e464c5866f57cc94cebb18fd",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "e03bee121cbfe5761964b3ddbdc1ac252f45b756",
   "sinceLastRating": {
-    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
+    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+    "newAuthors": 1,
     "files": [
       {
         "path": "SKILL.md",
@@ -213,7 +214,7 @@
       }
     ]
   },
-  "instructionHash": "c4b0851240648e591dad769f115f70bfe0a89f079370dd4f63ed52fd23d7c3a8",
+  "instructionHash": "07802f245bbacb73df0ec03626f007a3e852d0d921d322f7fc756047a3933e7a",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -257,7 +258,7 @@
   "copyFrom": {
     "repository": "google/agents-cli",
     "path": "skills/google-agents-cli-scaffold",
-    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
+    "commit": "e03bee121cbfe5761964b3ddbdc1ac252f45b756"
   },
   "flagLines": [
     {
@@ -265,5 +266,31 @@
       "file": "SKILL.md",
       "line": 35
     }
-  ]
+  ],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names three clear cases, a new agent design, an existing agent brought under agents-cli and a template upgrade."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps for creating, enhancing and upgrading projects, with a closing check that the project is ready."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows command lines with flags, but it has no worked example of a full run from start to finish."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as prototype mode skipping CI and CD, and enhance needing manual dependency fixes for some targets."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell commands and the Skill tool, which fit scaffolding, but it also writes to temporary directories and edits project files outside the new project."
+      }
+    }
+  }
 }

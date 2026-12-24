@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-18T18:28:43Z",
+    "pushedAt": "2026-12-23T10:19:51Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.18.1",
-      "date": "2026-12-18"
+      "tag": "v1.19.0",
+      "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
+    "headSha": "e03bee121cbfe5761964b3ddbdc1ac252f45b756"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1342004?v=4",
-  "itemLastCommit": "2026-12-18",
+  "itemLastCommit": "2026-12-23",
   "popularity": [
     {
       "signal": "stars",
@@ -57,7 +57,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 650000,
+    "installs": 660000,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -79,7 +79,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds scored agent evaluation with metrics and a fix loop, which CedarLoom does not cover beside its review, audit and maintenance steps."
+    "reason": "It adds agent evaluation with eval cases and judge metrics, which CedarLoom does not cover, and shares only the idea of a repeated fix loop."
   },
   "score": {
     "rubric": {
@@ -195,16 +195,17 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides evaluation of AI agents built with agents-cli, covering eval cases, LLM-judge metrics, scored runs, a fix loop and hill climbing toward quality or cost goals.",
+    "text": "Guides an agent through evaluating an AI agent built with agents-cli, covering eval cases, LLM judge metrics, scores, and a fix loop that repeats until every case meets the pass bar.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "f6e10a32eb3711635dd6633f891c1d0a572ca246ca4ff38aeadc60341c35af1a",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "d077aad0b418ed79926743f10f5cc95866cbcd2ecd1b80c77088b87a8edc51ae",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "e03bee121cbfe5761964b3ddbdc1ac252f45b756",
   "sinceLastRating": {
-    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
+    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+    "newAuthors": 1,
     "files": [
       {
         "path": "SKILL.md",
@@ -214,7 +215,7 @@
       }
     ]
   },
-  "instructionHash": "323f602f0add354655cba8b0c2334f1e38ba5c72129413a81c2f74eedee95f89",
+  "instructionHash": "a75d911edd07a69dc024cb5031c8b566f2483844581d20e1cda7a32d57172c36",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -258,7 +259,7 @@
   "copyFrom": {
     "repository": "google/agents-cli",
     "path": "skills/google-agents-cli-eval",
-    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
+    "commit": "e03bee121cbfe5761964b3ddbdc1ac252f45b756"
   },
   "flagLines": [
     {
@@ -269,27 +270,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description names clear triggers such as writing eval cases, measuring hallucination and comparing runs after a change."
+        "reason": "the description and body say to use it when the user wants to evaluate, test, or compare an agent's answers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the loop gives numbered steps from writing cases through rerunning and comparing results files."
+        "reason": "the loop gives numbered steps from writing cases through running, reading failures, fixing, and rerunning."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows command lines and a results file layout but few complete worked examples."
+        "reason": "it shows command forms and result fields, but gives no complete worked example of a case or run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names metric restrictions, the session store problem and the rule to keep the pass bar fixed."
+        "reason": "it names limits such as multi-turn metric restrictions, the session store override, and the rule to change the agent rather than the bar."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it needs only the agents-cli binary and file reads to run evaluations on the agent."
+        "reason": "it needs the agents-cli binary and the Skill tool, which fit the task of running evaluations."
       }
     }
   }

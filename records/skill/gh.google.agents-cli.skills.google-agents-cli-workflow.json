@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-18T18:28:43Z",
+    "pushedAt": "2026-12-23T10:19:51Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.18.1",
-      "date": "2026-12-18"
+      "tag": "v1.19.0",
+      "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
+    "headSha": "e03bee121cbfe5761964b3ddbdc1ac252f45b756"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1342004?v=4",
-  "itemLastCommit": "2026-12-18",
+  "itemLastCommit": "2026-12-23",
   "popularity": [
     {
       "signal": "stars",
@@ -57,7 +57,7 @@
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 650000,
+    "installs": 660000,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -80,7 +80,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It covers the agent build lifecycle from design to observability, which CedarLoom's repository setup and maintenance capabilities do not cover."
+    "reason": "It follows a similar spec and build flow, but targets Google agent creation rather than reviewing a repository's branches or running a watcher."
   },
   "score": {
     "rubric": {
@@ -196,16 +196,17 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides an agent through planning, scaffolding, building, evaluating, deploying and publishing a new AI agent on Google Cloud with the agents-cli tool, starting from a design interview and a spec the user must confirm.",
+    "text": "Guides building new AI agents with the agents-cli tool, from a design spec through scaffolding, build and evaluation to deployment, in ADK or a framework with an agents-cli extension.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "ee24c2ffa1c38591afc8ab14e0529982130c1164db5374b0c3b5ceaf1944ccb8",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "caaf9494c82391fe109b71cdd0afd47496847165194774ff3ce968376c8f9b1f",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "e03bee121cbfe5761964b3ddbdc1ac252f45b756",
   "sinceLastRating": {
-    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
+    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+    "newAuthors": 1,
     "files": [
       {
         "path": "SKILL.md",
@@ -215,7 +216,7 @@
       }
     ]
   },
-  "instructionHash": "36d2fac0492166327b5f868a4c89556cdca7402115802b2d280fb89a58990a3b",
+  "instructionHash": "36a975455950ba1b8c74ab86f1fc985f05bacb3e9a442f78ddecdbd7ed436eaf",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -264,7 +265,7 @@
   "copyFrom": {
     "repository": "google/agents-cli",
     "path": "skills/google-agents-cli-workflow",
-    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
+    "commit": "e03bee121cbfe5761964b3ddbdc1ac252f45b756"
   },
   "flagLines": [
     {
@@ -275,27 +276,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and trigger list state when to build, extend or resume an agent."
+        "reason": "The triggers are clear, such as building a new agent, adding memory or OAuth, or resuming from the spec file."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the skill sets out numbered stages with a clear done condition for each."
+        "reason": "It gives ordered stages, each with a skill to call and a done condition."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows a few command lines such as agents-cli run with a prompt, but no fuller worked examples."
+        "reason": "It shows several agents-cli commands and a sample prompt, but no complete worked example."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it sets some rules such as code preservation and model fallback, but has no dedicated limits section."
+        "reason": "It notes that tests must not assert on model output and warns about retired model names, but has no dedicated limits section."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "it needs the agents-cli binary and Skill tool calls, and its install step goes beyond what a read-only task needs."
+        "answer": "yes",
+        "reason": "It needs the agents-cli binary, the Skill tool and file edits, all of which the build task requires."
       }
     }
   }

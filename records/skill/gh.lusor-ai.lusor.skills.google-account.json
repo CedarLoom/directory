@@ -7,19 +7,19 @@
   },
   "listedIn": [],
   "license": {
-    "spdx": "AGPL-3.0",
+    "spdx": "MIT",
     "source": "github-detected",
-    "class": "copyleft"
+    "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-22T05:13:17Z",
+    "pushedAt": "2026-12-24T09:43:26Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.7.4",
-      "date": "2026-12-21"
+      "tag": "v0.7.6",
+      "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "e0004b77f13e3f0d447a6c227f5f175417706b31"
+    "headSha": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
   "itemLastCommit": "2026-12-16",
@@ -38,10 +38,10 @@
     }
   ],
   "signals": {
-    "stars": 370,
-    "starTrend": 0.22,
+    "stars": 680,
+    "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 83,
+    "adoption": 140,
     "sentiment": 0.5,
     "release": true,
     "nameValid": true,
@@ -56,7 +56,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 12000,
+    "installs": 18000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -79,7 +79,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It covers phone account sign-in, which none of CedarLoom's coding workflow capabilities cover, though it shares the rule of never handling credential values directly."
+    "reason": "It covers phone sign-in, which none of the repository, session or watcher capabilities handle, though it shares their rule of keeping credentials out of typed input."
   },
   "score": {
     "rubric": {
@@ -90,12 +90,12 @@
     "parts": [
       {
         "signal": "installs",
-        "points": 6.29,
+        "points": 6.83,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 5.16,
+        "points": 6.06,
         "max": 10
       },
       {
@@ -194,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Signs the user's own Google account in on an Android phone, through Settings or an app's Sign in with Google button, taking the email and password from the credential vault. It asks the owner for help when no Google credential is available.",
+    "text": "Guides an agent through adding or signing in to the user's own Google account on an Android phone, using the credential vault and stopping for human help when verification fails.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "edce935323c6d152f9db4ec700ae40d960a88d4ef2db85c2ae8bf25554b60224",
-    "generatedAt": "2026-12-22T10:22:11.730Z"
+    "sourceHash": "48fe156f656309696749930a00eb3fe117a846b91269464470dcc0a466215074",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "e0004b77f13e3f0d447a6c227f5f175417706b31",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24",
   "instructionHash": "8192a166c155a361a54e821bd0188b032a4294ebd7ec39ad8ff83fedecab4e90",
   "kind": "skill",
   "frontmatterFields": [
@@ -242,32 +242,32 @@
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/google-account",
-    "commit": "e0004b77f13e3f0d447a6c227f5f175417706b31"
+    "commit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-22T10:22:11.730Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that a task needing the user's Google account signed in on the device or inside an app is the trigger."
+        "reason": "it states that it applies when a task needs the user's own Google account signed in on the device or inside an app."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered steps for the sign-in route, skipping the phone number screen, entering email, then password and verification."
+        "reason": "it gives numbered steps for the settings route, the in-app route, email entry, password entry and confirming success."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows the tool call form for entering secrets and the back key call, but gives no complete worked run."
+        "reason": "it shows the exact tool calls and field names for email and password entry but has no complete worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names the stuck phone number screen, 2-step verification handoff, lockout risk from repeated guesses and the rule against inventing accounts."
+        "reason": "it names the carrier lookup trap, the 2-step verification stop, the lockout risk of repeated attempts and the rule against inventing accounts."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only the vault entry, screen taps, back key and the handoff call, all tied to this sign-in task."
+        "reason": "it needs only screen taps, key presses, secret typing and the human request call, which fits the sign-in task."
       }
     }
   }

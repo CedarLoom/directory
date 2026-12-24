@@ -12,14 +12,14 @@
     "class": "copyleft"
   },
   "maintenance": {
-    "pushedAt": "2026-12-22T10:23:51Z",
+    "pushedAt": "2026-12-24T10:11:59Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.2.10",
-      "date": "2026-12-21"
+      "tag": "v2.2.11",
+      "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "a67b139725ade9f66101b29b3efaa820573688f9"
+    "headSha": "80e91d519b0a5ce61add1721dffce2307974725f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/187777663?v=4",
   "itemLastCommit": "2026-11-17",
@@ -56,7 +56,7 @@
     "stepCount": 7,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 16,
+    "installs": 18,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -65,22 +65,22 @@
   "tags": [
     "agent-skills",
     "agent-workspace",
-    "agentic-workspace",
-    "ai-agents",
-    "ai-models",
-    "ai-productivity",
+    "ai-assistant",
+    "ai-automation",
+    "ai-chat",
     "ai-workspace",
+    "browser-use",
     "computer-use",
-    "llm",
+    "llm-client",
+    "local-ai",
     "mcp",
     "mcp-client",
-    "ollama",
-    "rag"
+    "workflow-automation"
   ],
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares the pull request and stacked change flow with the watcher, but adds its own Spec and note lifecycle rules that CedarLoom does not cover."
+    "reason": "Adds a decision record lifecycle and Spec workflow for one repository, beside the plugin's pull request and review flow, without changing how those run."
   },
   "score": {
     "rubric": {
@@ -221,14 +221,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through Cherry Studio's Agent Note rules; deciding whether a change needs a note, writing Specs with acceptance criteria, stacking implementation layers, and moving notes between proposed, implemented and rejected states.",
+    "text": "Guides agents on whether a Cherry Studio change needs an Agent Note, and on writing Specs, recording bug-fix decisions, moving notes between proposed, implemented and rejected states, and checking supersession.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "3a016debcec1b1ee25ef99b391ffee0d995da63f3d7f727b2c241f27c1ca5773",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "1c7c67d0613aaa221e88f9633d4519cba0c1d38db7cdebb86db4cd100577f7cc",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "a67b139725ade9f66101b29b3efaa820573688f9",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "80e91d519b0a5ce61add1721dffce2307974725f",
   "instructionHash": "0783e8c557dc6389a49a6ebf4763b388f680a24d7c50dce151c4f91424485d1f",
   "kind": "skill",
   "frontmatterFields": [
@@ -266,32 +266,32 @@
   "copyFrom": {
     "repository": "CherryHQ/cherry-studio",
     "path": ".agents/skills/agent-notes",
-    "commit": "a67b139725ade9f66101b29b3efaa820573688f9"
+    "commit": "80e91d519b0a5ce61add1721dffce2307974725f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The opening description and first section state when to apply it, such as deciding whether a change needs a note or authoring a Spec."
+        "reason": "The description and opening section state the triggers clearly, such as deciding if a change needs a note or moving a note between states."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered Spec stack steps and a validation sequence to run for lifecycle moves."
+        "reason": "The Spec-first stack and validation sections give ordered steps and the commands to run for each lifecycle move."
       },
       "examples": {
         "answer": "no",
-        "reason": "The text gives no worked examples of notes, Specs or stack commands."
+        "reason": "The skill gives no worked examples or sample notes, only rules and commands."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as no archive lifecycle, rejection only by an explicit human decision, and no note deletion without explicit human sign off."
+        "reason": "It names limits such as no archive lifecycle, no rejection without a human decision, and no deletion of notes without explicit approval."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It relies on gh, gh-stack and pnpm commands that its task needs, but does not state the scope of that access."
+        "answer": "yes",
+        "reason": "It uses only the git stack, pull request and repository check commands that the lifecycle steps require."
       }
     }
   },

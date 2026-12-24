@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-16T15:04:16Z",
+    "pushedAt": "2026-12-23T00:39:39Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.1.1",
-      "date": "2026-12-16"
+      "tag": "v2.1.2",
+      "date": "2026-12-22"
     },
     "archived": false,
-    "headSha": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+    "headSha": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/215285446?u=8af127f6271f707940754941331c7d20827ab1b0&v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-22",
   "popularity": [
     {
       "signal": "stars",
@@ -39,11 +39,11 @@
     }
   ],
   "signals": {
-    "stars": 7100,
-    "starTrend": 0.42,
+    "stars": 7300,
+    "starTrend": 0.44,
     "starsGained30d": 0,
-    "adoption": 630,
-    "sentiment": 0.6,
+    "adoption": 640,
+    "sentiment": 0.7,
     "release": true,
     "nameValid": true,
     "descriptionLength": 207,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 690,
+    "installs": 870,
     "testsShipped": false,
     "readMinutes": 34,
     "toolClasses": 0
@@ -87,23 +87,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Blender camera framing checks, a domain that the plugin's session rules, risk classes and repository workflows do not cover."
+    "reason": "Adds Blender shot framing checks that CedarLoom does not cover, sharing only its habit of measuring evidence before changes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 79.03,
+    "total": 79.38,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.53,
+        "points": 2.84,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.5,
+        "points": 9.54,
         "max": 10
       },
       {
@@ -202,33 +202,26 @@
     "github"
   ],
   "summary": {
-    "text": "Frames Blender cameras for animated shots by checking subject edges across sampled frames, fitting new static cameras, and reporting clipping and fill evidence.",
+    "text": "Fits a new Blender camera or checks shot framing across animation frames, measuring subject bounds against edge margins, clipping and minimum fill.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "ec7845a0071360d89407a115389b41cb9af270bc2c1f3354e8fb4073b32ec81a",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "7f05497cbcc696ab8867817b2aefa9000771101654fc0647687e594a62ed59f5",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "164b01d081a3a45920402b527c0dddb4b02a3b14",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
   "sinceLastRating": {
-    "commit": "1c54784c5d8fa96e542fa0d570c0db1124cf7073",
-    "newAuthors": 1,
+    "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14",
     "files": [
       {
         "path": "SKILL.md",
         "added": 1,
         "removed": 1,
         "flagged": []
-      },
-      {
-        "path": "scripts/_bpyx.py",
-        "added": 8,
-        "removed": 0,
-        "flagged": []
       }
     ]
   },
-  "instructionHash": "f0920d101044c47f9ef161d8d77d8c38c17ab458a8a64cb7d97fbfac3e1ffad8",
+  "instructionHash": "786af8a9cdc2a3e3776a3688fd4f47fa07a65fb761c0870bda789880e1c38d7d",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -288,32 +281,32 @@
   "copyFrom": {
     "repository": "el4cteo/blender-skills",
     "path": "skills/blender-camera-framing",
-    "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+    "commit": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "Lists clear cases such as cropped subjects, margins, product coverage, copy space and lens shift."
+        "reason": "Names clear use cases such as cropped subjects, edge margins, product coverage, portrait or orthographic layouts and lens shift."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Gives an ordered procedure of checking the shot, fitting a camera, then reading the pass and tightest-frame evidence."
+        "reason": "Gives an ordered procedure, from reading the scene and running the check to fitting a camera and reading the evidence."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Includes concrete command lines for checking existing cameras and creating new ones with lens and placement settings."
+        "reason": "Includes concrete command lines with options for checking and creating cameras."
       },
       "limits": {
         "answer": "yes",
-        "reason": "Names limits such as occlusion, rotated boxes overestimating silhouettes, and panoramic cameras needing a rendered review."
+        "reason": "Notes that occlusion, render-only geometry and panoramic cameras need rendered review, and that time-dependent geometry must be baked first."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "Runs a local Blender script that can save new blend files, which the framing task requires."
+        "answer": "partly",
+        "reason": "Runs shell commands and saves blend files, which goes beyond read-only checks but fits the task of rendering and reviewing shots."
       }
     }
   }

@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-18T18:28:43Z",
+    "pushedAt": "2026-12-23T10:19:51Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.18.1",
-      "date": "2026-12-18"
+      "tag": "v1.19.0",
+      "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
+    "headSha": "e03bee121cbfe5761964b3ddbdc1ac252f45b756"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1342004?v=4",
-  "itemLastCommit": "2026-12-18",
+  "itemLastCommit": "2026-12-23",
   "popularity": [
     {
       "signal": "stars",
@@ -57,7 +57,7 @@
     "stepCount": 5,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 650000,
+    "installs": 660000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -76,7 +76,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a publishing step for Google Cloud agents, while CedarLoom covers session rules, change risk, reviews and repository watching rather than agent registration."
+    "reason": "It adds publishing to Gemini Enterprise and Agent Registry, which none of the directory's own capabilities cover."
   },
   "score": {
     "rubric": {
@@ -192,16 +192,17 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Registers agents built with Google's agents CLI in Gemini Enterprise and Agent Registry. It covers Agent Runtime and A2A card registration on Cloud Run or GKE, CI use, and common registration errors.",
+    "text": "Publishes a deployed agent to Gemini Enterprise over A2A or the ADK runtime type, and lists, updates or removes agents and MCP servers in Agent Registry. It covers prerequisites, CI flags and troubleshooting for each registration path.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "89637013680f63f21743ee38e6d2ea961a5a850b15baf154bdfc2ba1733b73a8",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "18e667c9bd06c27d299c5e5c12b703f487d67cec005b8b2838f7cb540284fefa",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "e03bee121cbfe5761964b3ddbdc1ac252f45b756",
   "sinceLastRating": {
-    "commit": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
+    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+    "newAuthors": 1,
     "files": [
       {
         "path": "SKILL.md",
@@ -211,7 +212,7 @@
       }
     ]
   },
-  "instructionHash": "91c69d65c6984ce2d953836acf597dd0dfd24e05c63ae95ccd2dc3b66e44d10e",
+  "instructionHash": "966366f6c45c909937bca3699b191a4bda74d5b9c5c932d3e39b5407f115011c",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -285,32 +286,32 @@
   "copyFrom": {
     "repository": "google/agents-cli",
     "path": "skills/google-agents-cli-publish",
-    "commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d"
+    "commit": "e03bee121cbfe5761964b3ddbdc1ac252f45b756"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and body state clearly to use it for publishing to Gemini Enterprise or managing Agent Registry entries."
+        "reason": "The description and body state plainly when to publish the agent or manage Agent Registry entries."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered prerequisites, the registration commands and a stated done condition."
+        "reason": "It gives a prerequisite checklist, ordered commands for each registration path and a troubleshooting table."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete agents-cli publish commands with flags, environment variables and a Terraform reference."
+        "reason": "It includes runnable command examples for Agent Runtime, Cloud Run A2A and CI use."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names Live agent exclusion, Cloud Run invoker grant needs, Preview status of Agent Registry and asks the user before deleting runtime agents."
+        "reason": "It names prerequisites, text-only agent limits, the need to ask before deleting runtime agents and the required IAM roles."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It runs the agents-cli and gcloud commands and suggests IAM grants, which goes beyond reading, though it stays within publishing tasks."
+        "answer": "yes",
+        "reason": "It needs only the agents-cli and gcloud tools plus the skill files it points to, which matches publishing and registry work."
       }
     }
   }

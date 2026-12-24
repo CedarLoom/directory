@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-22T09:04:42Z",
+    "pushedAt": "2026-12-24T10:18:45Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.1.40",
-      "date": "2026-12-20"
+      "tag": "v0.1.41",
+      "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "013d35fdc4dd4bae2107fd23771b132aa6e37054"
+    "headSha": "397c5cc540b6d35ae7d03635e2e1b367544e8a89"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/35295744?v=4",
-  "itemLastCommit": "2026-11-15",
+  "itemLastCommit": "2026-12-23",
   "popularity": [
     {
       "signal": "stars",
@@ -39,7 +39,7 @@
   ],
   "signals": {
     "stars": 250,
-    "starTrend": 0,
+    "starTrend": -0.01,
     "starsGained30d": 0,
     "adoption": 12,
     "sentiment": 0.45,
@@ -56,7 +56,7 @@
     "stepCount": 26,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 6900,
+    "installs": 7000,
     "testsShipped": false,
     "readMinutes": 9,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Coralogix data pipeline configuration such as parsing, enrichment and metric rules, which none of the listed capabilities cover."
+    "reason": "Adds Coralogix data pipeline setup for parsing, enrichment and metric derivation, which the plugin's agent workflow and repository capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 82.58,
+    "total": 82.6,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.56,
+        "points": 5.58,
         "max": 10
       },
       {
@@ -192,15 +192,26 @@
     "github"
   ],
   "summary": {
-    "text": "Guides configuring Coralogix log parsing rules, enrichment tables and rules, Events2Metrics definitions and recording rules through the cx command line tool. Covers listing, templating from existing resources, checking results and checking limits.",
+    "text": "Guides the Coralogix CLI through configuring how log and span data is parsed, enriched and converted to metrics, covering parsing rules, custom enrichment tables and recording rules.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "58a035dba8c0be69e8e9301a3b70e03601e8b4a1bc2d3092771b64d8514690ec",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "778562395845848348605cee16ba6f618efa66056e973e538b468e6900866ab4",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "013d35fdc4dd4bae2107fd23771b132aa6e37054",
-  "instructionHash": "32a9b3b3951da8f9e7fa1bd81434c6553b5920ef27261e4eb541903fe7539fc1",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "397c5cc540b6d35ae7d03635e2e1b367544e8a89",
+  "sinceLastRating": {
+    "commit": "013d35fdc4dd4bae2107fd23771b132aa6e37054",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "0566ca963f43b1317411ed47170a18b00077e9a35575fffd542fcc2356a4e11a",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -409,32 +420,32 @@
   "copyFrom": {
     "repository": "coralogix/cx-cli",
     "path": "skills/cx-data-pipeline",
-    "commit": "013d35fdc4dd4bae2107fd23771b132aa6e37054"
+    "commit": "397c5cc540b6d35ae7d03635e2e1b367544e8a89"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text lists many explicit trigger phrases and states when to configure data processing."
+        "reason": "The description lists many specific trigger phrases and states plainly that it applies to configuring how Coralogix processes and transforms data."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Each area has numbered workflows with commands in order, such as list, template, create and check."
+        "reason": "It gives numbered workflows for parsing rules, enrichments and Events2Metrics, with the order of listing, templating, creating and verifying."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes shell commands, jq filters and JSON payload examples for each resource type."
+        "reason": "It includes CLI command lines and JSON payload examples for enrichment rules and custom tables."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It names some limits, such as forward-only Events2Metrics and tier caveats, but the rest of the file is cut off."
+        "answer": "yes",
+        "reason": "It names limits such as no backfill for Events2Metrics, tier restrictions, and cardinality risks from high-cardinality labels."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "The cx commands include create, update and bulk delete, which the task needs, but the text does not say when the owner must confirm them."
+        "answer": "yes",
+        "reason": "It uses only the cx command line tool, whose create, update and delete actions are needed for pipeline configuration."
       }
     }
   }

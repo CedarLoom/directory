@@ -10,13 +10,13 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-22T10:15:19Z",
+    "pushedAt": "2026-12-23T08:56:53Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "de35d75b85fb618b8a9d23c1097c6c20b5a67b1a"
+    "headSha": "750cb27849ad2fc0dda8513573cf2360fb4b6a7c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/159787687?u=df3a44ce07a9fcfd9c198a5f6b1d8a6ebb014853&v=4",
-  "itemLastCommit": "2026-12-08",
+  "itemLastCommit": "2026-12-23",
   "popularity": [
     {
       "signal": "stars",
@@ -50,7 +50,7 @@
     "stepCount": 44,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 59,
+    "installs": 66,
     "testsShipped": false,
     "readMinutes": 27,
     "toolClasses": 0
@@ -63,7 +63,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the repository setup capability, which also adds agent instructions and checks, but this skill focuses on the check harness and its hooks."
+    "reason": "It shares the owner-picked setup of checks and agent instructions with the repository setup capability, while adding hooks, a cloud setup and language server vendoring."
   },
   "score": {
     "rubric": {
@@ -172,47 +172,32 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Sets up a repository's agent harness for Claude Code, with one check script, a pre-commit runner, linters, formatters, typecheckers, tests, edit and turn-end hooks and pinned language servers, after a confirmed diff and install check.",
+    "text": "Sets up a repository's Claude Code agent harness with one check script, a pre-commit runner, linters, typecheckers, tests, edit and stop hooks, and pinned language servers, then reports gaps on re-runs.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "fd41bde8da6561ec3f67b2ae109442db352245c39ba8f9cb3d5394143862a161",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "66966c2d79275757c7cbe360a07a59445701b0c4dfde54e50fcec4e001c73cd8",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "de35d75b85fb618b8a9d23c1097c6c20b5a67b1a",
-  "instructionHash": "4d93a72b38a66dff1cf258ab28184eb670cf01d4e9f8e13f93ffc217b589f278",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "750cb27849ad2fc0dda8513573cf2360fb4b6a7c",
+  "sinceLastRating": {
+    "commit": "de35d75b85fb618b8a9d23c1097c6c20b5a67b1a",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "28c7a0f92ed3bf456b3c4195bda0fd1b6868f8342ca9bd87264127c906a2bf14",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -392,55 +377,32 @@
   "copyFrom": {
     "repository": "gharib89/skills",
     "path": "skills/setup-harness",
-    "commit": "de35d75b85fb618b8a9d23c1097c6c20b5a67b1a"
+    "commit": "750cb27849ad2fc0dda8513573cf2360fb4b6a7c"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states to run it before setup-skills and to re-run it any time for a gap report."
+        "reason": "it states to run it before setup-skills and to re-run any time for a gap report."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered procedure of explore, present, confirm, write and prove, with preconditions first."
+        "reason": "it gives a numbered explore, present, confirm, write and prove procedure."
       },
       "examples": {
         "answer": "no",
-        "reason": "No usage examples appear in the shown text, and the rest of the file is cut off."
+        "reason": "the text shown includes no worked examples of inputs or outputs."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It names preconditions, stop conditions and a refusal to write before confirmation, but no explicit risk section appears in the shown text."
+        "answer": "yes",
+        "reason": "it names its preconditions, stop conditions and fixed file paths, and nothing is written before the owner confirms a diff."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Writing hooks, settings and packages fits its setup task, but it needs broad write and install access across the repository."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.583Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "The text carries no dated model habits such as shouty capitals or role-play preambles. It relies on explicit ordered steps and plain rules that suit current models."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Most steps agree with each other and with the description. Several cross-references between profile lines, the gap report and the cloud steps are hard to follow, so a reader could misapply a rule."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "The file is very long and packs detailed report layouts, verdict lists and rung-by-rung procedure into the main text. Some of that could move to the reference files the skill already uses."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names the task in plain words such as setting up the agent harness and re-running for a gap report. The steps add repo-specific procedure, install checks and proofs that an agent would not apply as well unaided."
+        "reason": "it runs shell commands, installs third-party tools and writes hook and config files, which is broad but tied to its setup task."
       }
     }
   }

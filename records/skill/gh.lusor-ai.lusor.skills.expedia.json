@@ -7,19 +7,19 @@
   },
   "listedIn": [],
   "license": {
-    "spdx": "AGPL-3.0",
+    "spdx": "MIT",
     "source": "github-detected",
-    "class": "copyleft"
+    "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-22T05:13:17Z",
+    "pushedAt": "2026-12-24T09:43:26Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.7.4",
-      "date": "2026-12-21"
+      "tag": "v0.7.6",
+      "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "e0004b77f13e3f0d447a6c227f5f175417706b31"
+    "headSha": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
   "itemLastCommit": "2026-12-16",
@@ -38,10 +38,10 @@
     }
   ],
   "signals": {
-    "stars": 370,
-    "starTrend": 0.22,
+    "stars": 680,
+    "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 83,
+    "adoption": 140,
     "sentiment": 0.5,
     "release": true,
     "nameValid": true,
@@ -56,7 +56,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 12000,
+    "installs": 18000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -78,23 +78,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds phone app stay search, which none of the repository's workflows cover."
+    "reason": "It adds phone app searching for stays, which none of the repository, session, subagent or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 78.45,
+    "total": 79.89,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.29,
+        "points": 6.83,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 5.16,
+        "points": 6.06,
         "max": 10
       },
       {
@@ -193,14 +193,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through searching and comparing hotel and home stays in the Expedia app on Android or iPhone, including sorting, filtering and reading listing prices. It leaves bookings alone unless the task explicitly asks for one.",
+    "text": "Searches and compares stays in the Expedia app on Android and iPhone by destination, dates and travelers, then sorts, filters and reads listing prices and ratings without booking unless asked.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "6e52c2fe6dcbba5697beca23619155e56ef7e4569fa5ca3042c0c59b355856f2",
-    "generatedAt": "2026-12-22T10:22:11.730Z"
+    "sourceHash": "301d5c2cf514abf16080b38e52fc254f6d88e87d1424bb791c0edd42fb45e6f2",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "e0004b77f13e3f0d447a6c227f5f175417706b31",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24",
   "instructionHash": "1cc3108986ea070c8261738b8657ab4002f67a4e33c839340d5cd0ee6afd170a",
   "kind": "skill",
   "frontmatterFields": [
@@ -242,32 +242,32 @@
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/expedia",
-    "commit": "e0004b77f13e3f0d447a6c227f5f175417706b31"
+    "commit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-22T10:22:11.730Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states plainly when to use it, namely for finding stays by destination, dates and travelers, or sorting, filtering and reading listing prices."
+        "reason": "Its description names the task triggers, such as finding a stay by destination, dates and travelers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps for searching stays, plus ordered instructions for sorting, filtering and reading a listing."
+        "reason": "It gives numbered steps for searching stays and a separate procedure for sorting and filtering results."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives concrete labels and a sample results header, but it has no full worked example of a search from start to finish."
+        "reason": "It shows one app launch call and names filter chips and result counts, but has no full worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names clear limits, including no booking unless asked, and how to handle sign-in, notification and location prompts."
+        "reason": "It states it never books unless asked and gives handling for sign-in, notification and location prompts."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks only to open the app and tap or swipe within it, which matches the search task."
+        "reason": "It uses only app launch and on-screen taps for searching, and asks for location only when the task needs it."
       }
     }
   }

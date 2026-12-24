@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-11-27T18:05:32Z",
+    "pushedAt": "2026-12-23T10:02:08Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v5.6",
-      "date": "2026-11-15"
+      "tag": "v5.7",
+      "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "d89286fb2d7db49b307d2ab3b015f4f1054370d4"
+    "headSha": "f7e56e5138e1e28fb2d7ddbe6fd279f59b27ef43"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/206356039?u=d838f24872159a52f2864bf840a2f24f33f36f5d&v=4",
-  "itemLastCommit": "2026-11-27",
+  "itemLastCommit": "2026-12-23",
   "popularity": [
     {
       "signal": "stars",
@@ -39,27 +39,27 @@
   ],
   "signals": {
     "stars": 170,
-    "starTrend": 0.14,
+    "starTrend": 0.17,
     "starsGained30d": 0,
     "adoption": 27,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
     "descriptionLength": 704,
-    "bodyLines": 280,
+    "bodyLines": 303,
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 179,
-    "bodyTokens": 7493,
+    "bodyTokens": 8940,
     "whenToUse": false,
     "exampleBlocks": 6,
-    "stepCount": 25,
+    "stepCount": 30,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 4100,
+    "installs": 4300,
     "testsShipped": false,
-    "readMinutes": 184,
-    "toolClasses": 3
+    "readMinutes": 215,
+    "toolClasses": 4
   },
   "flags": [
     "scripts-present",
@@ -79,18 +79,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares no capability with the listed plugin features and adds video summary and report publishing beside them."
+    "reason": "It adds video transcript summarising and report sharing, which the repository, branch, issue and watcher workflow capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 63.65,
+    "total": 63.18,
     "parts": [
       {
         "signal": "installs",
-        "points": 4.88,
+        "points": 4.94,
         "max": 10
       },
       {
@@ -145,7 +145,7 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 1.67,
+        "points": 1.47,
         "max": 2
       },
       {
@@ -155,7 +155,7 @@
       },
       {
         "signal": "toolClasses",
-        "points": 0.33,
+        "points": 0,
         "max": 1
       },
       {
@@ -188,47 +188,93 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 50,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Summarises a YouTube video from its transcript into an HTML report with an executive summary, key points and a timestamped topic list, with optional unlisted sharing links and local transcription when captions are missing.",
+    "text": "Fetches a YouTube transcript and writes an executive summary, key points and a timestamped topic outline as an HTML report, with a local Whisper fallback for videos without captions. It can also create an unlisted link to a saved report.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "6044578d2041b5b4469007b1986cb3ff72bc22a661d3488d288d28b9d563ee94",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "9336ff8de35d1a95eb12c3188785a285d9d5462022aa8b7f97063f4927572a5c",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "d89286fb2d7db49b307d2ab3b015f4f1054370d4",
-  "instructionHash": "a7a4b1f46d4737002586fff48f906ee62f26fca3e6e87f5915c3728cbc2af459",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "f7e56e5138e1e28fb2d7ddbe6fd279f59b27ef43",
+  "sinceLastRating": {
+    "commit": "d89286fb2d7db49b307d2ab3b015f4f1054370d4",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 56,
+        "removed": 33,
+        "flagged": [
+          {
+            "line": 313,
+            "flags": [
+              "remote-instruction"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "scripts/fetch_metadata.py",
+        "added": 110,
+        "removed": 5,
+        "flagged": []
+      },
+      {
+        "path": "scripts/fetch_transcript.py",
+        "added": 103,
+        "removed": 15,
+        "flagged": []
+      },
+      {
+        "path": "scripts/library.py",
+        "added": 2,
+        "removed": 0,
+        "flagged": []
+      },
+      {
+        "path": "scripts/preflight.py",
+        "added": 53,
+        "removed": 9,
+        "flagged": []
+      },
+      {
+        "path": "scripts/render_report.py",
+        "added": 72,
+        "removed": 12,
+        "flagged": []
+      },
+      {
+        "path": "scripts/serve_report.sh",
+        "added": 43,
+        "removed": 17,
+        "flagged": []
+      },
+      {
+        "path": "scripts/setup.py",
+        "added": 38,
+        "removed": 2,
+        "flagged": []
+      },
+      {
+        "path": "scripts/share_payload.py",
+        "added": 2,
+        "removed": 0,
+        "flagged": []
+      },
+      {
+        "path": "scripts/share_report.py",
+        "added": 211,
+        "removed": 31,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "fe39e029264f6c9712fbe19539cd9ae02572d761894005e63b77aba089cfbcff",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -238,14 +284,14 @@
     "allowed-tools",
     "metadata"
   ],
-  "bodyLines": 280,
-  "words": 4797,
-  "scriptLines": 3200,
+  "bodyLines": 303,
+  "words": 5834,
+  "scriptLines": 3705,
   "instructions": {
     "counts": {
       "command": 6,
-      "url": 15,
-      "file-write": 28,
+      "url": 16,
+      "file-write": 29,
       "tool-request": 2
     },
     "lines": [
@@ -267,37 +313,27 @@
       {
         "type": "command",
         "path": "SKILL.md",
-        "line": 65
+        "line": 66
       },
       {
         "type": "command",
         "path": "SKILL.md",
-        "line": 79
+        "line": 81
       },
       {
         "type": "tool-request",
         "path": "SKILL.md",
-        "line": 175
+        "line": 183
       },
       {
         "type": "command",
         "path": "SKILL.md",
-        "line": 179
+        "line": 187
       },
       {
         "type": "command",
         "path": "SKILL.md",
-        "line": 218
-      },
-      {
-        "type": "url",
-        "path": "SKILL.md",
-        "line": 221
-      },
-      {
-        "type": "command",
-        "path": "SKILL.md",
-        "line": 226
+        "line": 236
       },
       {
         "type": "url",
@@ -305,184 +341,204 @@
         "line": 239
       },
       {
-        "type": "file-write",
-        "path": "scripts/fetch_metadata.py",
-        "line": 126
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 246
       },
       {
-        "type": "file-write",
-        "path": "scripts/fetch_metadata.py",
-        "line": 127
+        "type": "url",
+        "path": "SKILL.md",
+        "line": 259
       },
       {
         "type": "url",
         "path": "scripts/fetch_metadata.py",
-        "line": 145
-      },
-      {
-        "type": "url",
-        "path": "scripts/fetch_transcript.py",
-        "line": 39
-      },
-      {
-        "type": "file-write",
-        "path": "scripts/fetch_transcript.py",
-        "line": 160
-      },
-      {
-        "type": "file-write",
-        "path": "scripts/fetch_transcript.py",
-        "line": 173
-      },
-      {
-        "type": "file-write",
-        "path": "scripts/fetch_transcript.py",
-        "line": 174
-      },
-      {
-        "type": "url",
-        "path": "scripts/preflight.py",
-        "line": 11
-      },
-      {
-        "type": "url",
-        "path": "scripts/preflight.py",
-        "line": 135
-      },
-      {
-        "type": "url",
-        "path": "scripts/preflight.py",
-        "line": 136
-      },
-      {
-        "type": "file-write",
-        "path": "scripts/preflight.py",
-        "line": 278
-      },
-      {
-        "type": "file-write",
-        "path": "scripts/preflight.py",
-        "line": 296
-      },
-      {
-        "type": "file-write",
-        "path": "scripts/preflight.py",
-        "line": 385
-      },
-      {
-        "type": "file-write",
-        "path": "scripts/preflight.py",
-        "line": 393
-      },
-      {
-        "type": "url",
-        "path": "scripts/render_report.py",
-        "line": 190
-      },
-      {
-        "type": "url",
-        "path": "scripts/render_report.py",
-        "line": 628
-      },
-      {
-        "type": "file-write",
-        "path": "scripts/render_report.py",
-        "line": 1029
-      },
-      {
-        "type": "file-write",
-        "path": "scripts/render_report.py",
-        "line": 1030
-      },
-      {
-        "type": "file-write",
-        "path": "scripts/render_report.py",
-        "line": 1216
-      },
-      {
-        "type": "url",
-        "path": "scripts/serve_report.sh",
         "line": 85
       },
       {
         "type": "file-write",
-        "path": "scripts/serve_report.sh",
-        "line": 107
+        "path": "scripts/fetch_metadata.py",
+        "line": 230
       },
       {
         "type": "file-write",
-        "path": "scripts/serve_report.sh",
-        "line": 137
+        "path": "scripts/fetch_metadata.py",
+        "line": 231
+      },
+      {
+        "type": "url",
+        "path": "scripts/fetch_metadata.py",
+        "line": 249
+      },
+      {
+        "type": "url",
+        "path": "scripts/fetch_transcript.py",
+        "line": 48
       },
       {
         "type": "file-write",
-        "path": "scripts/serve_report.sh",
-        "line": 148
+        "path": "scripts/fetch_transcript.py",
+        "line": 241
       },
       {
         "type": "file-write",
-        "path": "scripts/serve_report.sh",
-        "line": 196
+        "path": "scripts/fetch_transcript.py",
+        "line": 254
       },
       {
         "type": "file-write",
-        "path": "scripts/serve_report.sh",
-        "line": 198
+        "path": "scripts/fetch_transcript.py",
+        "line": 255
+      },
+      {
+        "type": "url",
+        "path": "scripts/preflight.py",
+        "line": 12
+      },
+      {
+        "type": "url",
+        "path": "scripts/preflight.py",
+        "line": 146
+      },
+      {
+        "type": "url",
+        "path": "scripts/preflight.py",
+        "line": 147
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/preflight.py",
+        "line": 314
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/preflight.py",
+        "line": 332
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/preflight.py",
+        "line": 427
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/preflight.py",
+        "line": 435
+      },
+      {
+        "type": "url",
+        "path": "scripts/render_report.py",
+        "line": 207
+      },
+      {
+        "type": "url",
+        "path": "scripts/render_report.py",
+        "line": 645
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/render_report.py",
+        "line": 1079
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/render_report.py",
+        "line": 1080
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/render_report.py",
+        "line": 1274
       },
       {
         "type": "url",
         "path": "scripts/serve_report.sh",
-        "line": 215
+        "line": 87
       },
       {
         "type": "file-write",
         "path": "scripts/serve_report.sh",
-        "line": 223
+        "line": 121
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/serve_report.sh",
+        "line": 160
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/serve_report.sh",
+        "line": 171
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/serve_report.sh",
+        "line": 222
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/serve_report.sh",
+        "line": 224
       },
       {
         "type": "url",
         "path": "scripts/serve_report.sh",
-        "line": 229
+        "line": 241
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/serve_report.sh",
+        "line": 249
+      },
+      {
+        "type": "url",
+        "path": "scripts/serve_report.sh",
+        "line": 255
       },
       {
         "type": "file-write",
         "path": "scripts/setup.py",
-        "line": 68
+        "line": 75
       },
       {
         "type": "file-write",
         "path": "scripts/setup.py",
-        "line": 69
+        "line": 76
       },
       {
         "type": "file-write",
         "path": "scripts/setup.py",
-        "line": 73
+        "line": 80
       },
       {
         "type": "url",
         "path": "scripts/share_report.py",
-        "line": 43
+        "line": 59
       },
       {
         "type": "file-write",
         "path": "scripts/share_report.py",
-        "line": 102
+        "line": 122
       },
       {
         "type": "file-write",
         "path": "scripts/share_report.py",
-        "line": 109
+        "line": 129
       },
       {
         "type": "file-write",
         "path": "scripts/share_report.py",
-        "line": 112
+        "line": 132
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/share_report.py",
+        "line": 185
       },
       {
         "type": "file-write",
         "path": "scripts/transcribe_local.py",
-        "line": 223
+        "line": 225
       },
       {
         "type": "url",
@@ -507,13 +563,14 @@
     ]
   },
   "tokens": {
-    "metadata": 335,
-    "body": 7493
+    "metadata": 336,
+    "body": 8940
   },
   "allowedTools": [
     "read",
     "write",
-    "bash"
+    "bash",
+    "web"
   ],
   "agents": [
     "claude-code",
@@ -522,68 +579,45 @@
     "opencode"
   ],
   "files": {
-    "scripts": 12,
+    "scripts": 13,
     "references": 2,
     "assets": 0
   },
   "copyFrom": {
     "repository": "kar2phi/video-lens",
     "path": "skills/video-lens",
-    "commit": "d89286fb2d7db49b307d2ab3b015f4f1054370d4"
+    "commit": "f7e56e5138e1e28fb2d7ddbe6fd279f59b27ef43"
   },
   "flagLines": [
     {
       "flag": "remote-instruction",
       "file": "SKILL.md",
-      "line": 290
+      "line": 313
     }
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists trigger phrases and YouTube URL cases that make clear when the skill applies."
+        "reason": "The description lists trigger phrases and the kinds of YouTube links and requests that start it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The body gives a numbered pipeline covering preflight, transcript fetch, writing, rendering and serving the report."
+        "reason": "The text gives a numbered pipeline covering preflight, fetch, write, render, serve and index."
       },
       "examples": {
         "answer": "partly",
-        "reason": "Sample user requests and an input format are shown, but no sample output or worked run appears in the visible text."
+        "reason": "It shows example request phrases and input forms but no sample report output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its requirements, Apple Silicon only for local transcription, limited Windows support and possible partial coverage of very long transcripts."
+        "reason": "It names required packages, Apple Silicon only for local transcription, limited Windows support and partial coverage of very long transcripts."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It requests Bash, Read and Write, which its scripts and report files need, and nothing beyond that."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.573Z",
-    "answers": {
-      "currentPractice": {
         "answer": "partly",
-        "reason": "Mostly written for current models but leans on capitalised emphasis such as CRITICAL and repeated Do NOT and Never warnings. It also carries long forceful rule lists that a capable model would not need."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Largely coherent across the steps and the payload rules. Minor tension exists between the two-sentence length table and the wider sentence ranges, and between the final message rules and the exceptions list."
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "Far too long for a context window, with a full sharing protocol, error table, bundled script list and detailed style rules. Much of this reference material could sit in separate files read only when needed."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names many concrete trigger phrases a user would type. The skill adds a specific renderer pipeline and payload contract that an agent would not follow as well unaided."
+        "reason": "Bash is broad for running scripts, and WebSearch seems unneeded for a transcript and report task."
       }
     }
   }

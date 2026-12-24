@@ -12,13 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-22T02:16:08Z",
+    "pushedAt": "2026-12-23T19:10:29Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "a5ce32a26dfa46cc41835fb33dbbf0b1d7443618"
+    "headSha": "e6d591ccdc74f8a303709bbec7484fb43a3b4d7d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/856813?v=4",
-  "itemLastCommit": "2026-12-21",
+  "itemLastCommit": "2026-12-23",
   "popularity": [
     {
       "signal": "stars",
@@ -73,7 +73,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Provisions outside services and credentials, which the Directory capabilities do not cover, and shares only general agent setup with them."
+    "reason": "Provisions outside services, credentials and domains through Stripe, which none of the repository setup, review or watcher capabilities cover."
   },
   "score": {
     "rubric": {
@@ -185,29 +185,30 @@
     ]
   },
   "provenance": [
-    "github"
+    "github",
+    "skills-sh"
   ],
   "summary": {
-    "text": "Guides an agent to provision third-party services such as databases, hosting, email and API credentials through Stripe MCP or the Stripe Projects CLI, checking the provider catalog before asking users to sign up manually. It also covers billing cards, spend limits and domain setup.",
+    "text": "Provisions third-party services, API keys and domains through Stripe MCP or the Stripe CLI, checking the provider catalog first and covering billing, spending limits and project status.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "cb37e8a6b64686de8e4e4a3b8a739a9366dafcaef49d793386614de653baab08",
-    "generatedAt": "2026-12-22T10:22:11.730Z"
+    "sourceHash": "3e360b2d8f1eabb9be081b9aa016f985610aed93ef80677b1ec1e8e075506a31",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "a5ce32a26dfa46cc41835fb33dbbf0b1d7443618",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "e6d591ccdc74f8a303709bbec7484fb43a3b4d7d",
   "sinceLastRating": {
-    "commit": "8d96446740143586ef7f4d88e65873669764ab8b",
+    "commit": "a5ce32a26dfa46cc41835fb33dbbf0b1d7443618",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 3,
-        "removed": 3,
+        "added": 0,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "5b08b969d8a9ad9033e50739cd637f020b13a94f4f51613da28e6690d4ab21cd",
+  "instructionHash": "fb01f26797a1c73eb6d224edc6e25fcf91840ec461dd747d4933304d93bc9cbb",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -215,14 +216,14 @@
     "allowed-tools"
   ],
   "bodyLines": 50,
-  "words": 863,
+  "words": 861,
   "scriptLines": 0,
   "instructions": {
     "counts": {
       "command": 0,
       "url": 6,
       "file-write": 0,
-      "tool-request": 11
+      "tool-request": 10
     },
     "lines": [
       {
@@ -276,14 +277,14 @@
         "line": 27
       },
       {
-        "type": "tool-request",
+        "type": "url",
         "path": "SKILL.md",
-        "line": 28
+        "line": 44
       },
       {
         "type": "url",
         "path": "SKILL.md",
-        "line": 45
+        "line": 56
       },
       {
         "type": "url",
@@ -298,22 +299,17 @@
       {
         "type": "url",
         "path": "SKILL.md",
-        "line": 59
+        "line": 68
       },
       {
         "type": "url",
         "path": "SKILL.md",
-        "line": 69
-      },
-      {
-        "type": "url",
-        "path": "SKILL.md",
-        "line": 76
+        "line": 75
       }
     ]
   },
   "tokens": {
-    "metadata": 326,
+    "metadata": 317,
     "body": 1218
   },
   "allowedTools": [
@@ -337,32 +333,32 @@
   "copyFrom": {
     "repository": "stripe/ai",
     "path": "skills/stripe-projects",
-    "commit": "a5ce32a26dfa46cc41835fb33dbbf0b1d7443618"
+    "commit": "e6d591ccdc74f8a303709bbec7484fb43a3b4d7d"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-22T10:22:11.730Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists many trigger phrases and states when the skill applies."
+        "reason": "The description lists many trigger phrases and states plainly when the skill applies."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "It gives a workflow choice and bullet procedures, but full steps for the CLI path are deferred to a reference file."
+        "answer": "yes",
+        "reason": "It gives ordered steps for onboarding, catalog lookup, operation discovery and billing changes, with links to fuller guides."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes sample queries such as finding the API operation to list provisioning resources."
+        "answer": "partly",
+        "reason": "It shows sample search queries and trigger phrases, but no complete worked provisioning run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that hosted agents never see secret values, that only one billing card is supported and that only catalog providers can be provisioned."
+        "reason": "It states workflow exclusions, hosted versus local rules, provider catalog limits and eligibility fallbacks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Shell access is scoped to stripe commands, but WebFetch and the general Skill tool go beyond what the listed tasks strictly need."
+        "reason": "Shell use is limited to stripe commands, but WebFetch and Skill reach beyond what the local CLI task needs."
       }
     }
   }

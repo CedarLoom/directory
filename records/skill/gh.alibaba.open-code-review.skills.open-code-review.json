@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-22T09:57:12Z",
+    "pushedAt": "2026-12-24T07:14:04Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.14.17",
-      "date": "2026-12-21"
+      "tag": "v1.15.1",
+      "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "f1cdcb963e3a9d5c01b08a099059b748234b316c"
+    "headSha": "49033af08d487c45ebbfeebf0566df84146e4b99"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/1961952?v=4",
-  "itemLastCommit": "2026-12-21",
+  "itemLastCommit": "2026-12-23",
   "popularity": [
     {
       "signal": "stars",
@@ -38,10 +38,10 @@
     }
   ],
   "signals": {
-    "stars": 60000,
-    "starTrend": 0.05,
-    "starsGained30d": 0,
-    "adoption": 4600,
+    "stars": 61000,
+    "starTrend": 0.06,
+    "starsGained30d": 3600,
+    "adoption": 4700,
     "sentiment": 0.9,
     "release": true,
     "nameValid": true,
@@ -50,15 +50,15 @@
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 120,
-    "bodyTokens": 3974,
+    "bodyTokens": 4043,
     "whenToUse": true,
     "exampleBlocks": 5,
     "stepCount": 13,
     "limits": true,
     "progressiveDisclosure": false,
-    "installs": 11000,
+    "installs": 12000,
     "testsShipped": false,
-    "readMinutes": 25,
+    "readMinutes": 26,
     "toolClasses": 0
   },
   "flags": [
@@ -87,7 +87,7 @@
     "parts": [
       {
         "signal": "installs",
-        "points": 6.18,
+        "points": 6.29,
         "max": 10
       },
       {
@@ -97,7 +97,7 @@
       },
       {
         "signal": "starsGained30d",
-        "points": 0,
+        "points": 4,
         "max": 4
       },
       {
@@ -147,7 +147,7 @@
       },
       {
         "signal": "readMinutes",
-        "points": 0.2,
+        "points": 0.16,
         "max": 1
       },
       {
@@ -191,26 +191,32 @@
     "github"
   ],
   "summary": {
-    "text": "Reviews workspace changes, commits, branches or GitHub pull requests with the OCR command line tool, using its own configured model provider. It produces line-level findings and a behavior and impact analysis, and changes code only when asked.",
+    "text": "Runs the OCR command line tool to review workspace changes, commits, branches or GitHub pull requests, giving line-level findings and a behavior and impact analysis through its own configured model provider. Fixes code only when asked.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "b5c93d1b3877432f7c4722437944b610a585828dd2eee590f5bac08e3ca44244",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "fa91fbd734ff6318f861509c6a1ea734d6aa09e1d887513b046788fdecf136a7",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "f1cdcb963e3a9d5c01b08a099059b748234b316c",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "49033af08d487c45ebbfeebf0566df84146e4b99",
   "sinceLastRating": {
-    "commit": "0ec4f613d66e1d291b7d424f154235bebafc58bb",
+    "commit": "f1cdcb963e3a9d5c01b08a099059b748234b316c",
     "files": [
       {
         "path": "SKILL.md",
         "added": 1,
         "removed": 1,
         "flagged": []
+      },
+      {
+        "path": "scripts/review_pr.py",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
       }
     ]
   },
-  "instructionHash": "74ef04f0252b73e93aaf6c197b7887fc160eb7d679baf3eb8a5ddd25ab8b492d",
+  "instructionHash": "86cde601cfce6f7bb19b44c62d31f9531484350493b8470801380fcf97f569f3",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -220,7 +226,7 @@
     "metadata"
   ],
   "bodyLines": 214,
-  "words": 2487,
+  "words": 2530,
   "scriptLines": 248,
   "instructions": {
     "counts": {
@@ -334,7 +340,7 @@
   },
   "tokens": {
     "metadata": 230,
-    "body": 3974
+    "body": 4043
   },
   "allowedTools": [],
   "agents": [
@@ -351,32 +357,32 @@
   "copyFrom": {
     "repository": "alibaba/open-code-review",
     "path": "skills/open-code-review",
-    "commit": "f1cdcb963e3a9d5c01b08a099059b748234b316c"
+    "commit": "49033af08d487c45ebbfeebf0566df84146e4b99"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states when to use it and points to the delegate skill when no separate provider is wanted."
+        "reason": "The description says to use it when the user wants native mode or has an OCR provider configured, and names the alternative skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow covering context gathering, running the review, verifying findings and reporting results."
+        "reason": "It gives a three step procedure covering context gathering, running the review and verifying and reporting the findings."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a table that maps user phrases to the exact commands to run."
+        "reason": "A table maps user requests to the exact commands to run for each review target."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names the provider requirement, snapshot capture limits, policy stops, excluded files and the rule to keep the snapshot until the owner decides."
+        "reason": "It lists the required CLI, provider setup, PR mode stops for MCP servers and policy stops, and timeout rules."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It asks for shell, Python 3 and authenticated GitHub CLI access, more than a plain review needs, though these serve the pull request mode."
+        "reason": "It runs shell commands, an authenticated GitHub CLI and can delete snapshots after consent, which is more than a read-only review needs."
       }
     }
   }

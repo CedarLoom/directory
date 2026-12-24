@@ -12,13 +12,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-22T10:25:36Z",
+    "pushedAt": "2026-12-24T10:32:38Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "c609a9f0a713031a491266bd5fccd4adf754a210"
+    "headSha": "100431cca2fc374e2af700c73086a4dd9dffb1de"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/252887899?v=4",
-  "itemLastCommit": "2026-12-15",
+  "itemLastCommit": "2026-12-22",
   "popularity": [
     {
       "signal": "stars",
@@ -35,9 +35,9 @@
   ],
   "signals": {
     "stars": 15000,
-    "starTrend": 0.01,
+    "starTrend": 0.03,
     "starsGained30d": 0,
-    "adoption": 890,
+    "adoption": 900,
     "sentiment": 0.7,
     "release": false,
     "nameValid": true,
@@ -46,13 +46,13 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 0,
-    "bodyTokens": 1248,
+    "bodyTokens": 1252,
     "whenToUse": true,
     "exampleBlocks": 1,
     "stepCount": 9,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1000,
+    "installs": 1100,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -79,18 +79,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Like the setup capability, it writes agent instructions and checks for a repository, and it adds e2e feature mapping and bug bash runs beside them."
+    "reason": "It shares the setup of agent instructions and checks for a repository with the setup capability, but it focuses on proving app behavior."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 80.02,
+    "total": 80.15,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.02,
+        "points": 3.15,
         "max": 10
       },
       {
@@ -194,15 +194,26 @@
     "github"
   ],
   "summary": {
-    "text": "Generates a project-local verify skill and feature map built on the e2e testing framework, so an agent can launch the app, run a smoke check, drive features, keep evidence and explore bugs.",
+    "text": "Generates a project-local verification skill for a repository on top of the e2e testing framework, covering app launch, a smoke health check, feature tests, evidence capture and exploratory bug bash.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "f10a7ca7d231278a120407f75422ca825d8103e87749e8a3c3c693eb9f2d5c3e",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "eefb25b5ff662b430364e48dab1a11596b6b5be107b184679db9ada19ed63c62",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "c609a9f0a713031a491266bd5fccd4adf754a210",
-  "instructionHash": "ba1af3f1ea3b8f258ca3e12510fc99d26f4c4e7308dee6c78821836b9156d58f",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "100431cca2fc374e2af700c73086a4dd9dffb1de",
+  "sinceLastRating": {
+    "commit": "c609a9f0a713031a491266bd5fccd4adf754a210",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 2,
+        "removed": 2,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "d14b7ef6b63be260571ad2c9268c5c3959b2f648493541c054389dee39a08357",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -211,7 +222,7 @@
     "metadata"
   ],
   "bodyLines": 57,
-  "words": 743,
+  "words": 749,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -240,7 +251,7 @@
   },
   "tokens": {
     "metadata": 122,
-    "body": 1248
+    "body": 1252
   },
   "allowedTools": [],
   "agents": [
@@ -257,7 +268,33 @@
   "copyFrom": {
     "repository": "e2e-inc/e2e",
     "path": "skills/create-verification-skill",
-    "commit": "c609a9f0a713031a491266bd5fccd4adf754a210"
+    "commit": "100431cca2fc374e2af700c73086a4dd9dffb1de"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill names its trigger, a verification command or a request for a verification skill for this repo, and says to read the e2e skill first."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a clear sequence of inspection, writing, feature seeding, proof runs, cleanup and handover."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It shows a feature file layout and charter and command formats, but no complete worked example."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It stops when the repo has no drivable surface, reports checkouts that do not build, and marks exploration unproven without a model."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs shell commands, writes files and creates a symlink, which is broader than read-only but matches generating and proving the skill."
+      }
+    }
+  }
 }

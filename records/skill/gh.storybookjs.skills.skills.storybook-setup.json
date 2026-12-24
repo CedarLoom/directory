@@ -10,13 +10,13 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-22T09:02:46Z",
-    "recentCommits": "1-4",
+    "pushedAt": "2026-12-22T22:03:25Z",
+    "recentCommits": "5+",
     "archived": false,
-    "headSha": "2984d7950bfdb09e25b3a1389092d76b696d2511"
+    "headSha": "c762419363d8e9ae275a147aeffb5528756d4a27"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/22632046?v=4",
-  "itemLastCommit": "2026-12-07",
+  "itemLastCommit": "2026-12-22",
   "popularity": [
     {
       "signal": "stars",
@@ -44,15 +44,15 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 64,
-    "bodyTokens": 260,
+    "bodyTokens": 160,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 2,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5000,
+    "installs": 5200,
     "testsShipped": false,
-    "readMinutes": 2,
+    "readMinutes": 1,
     "toolClasses": 0
   },
   "flags": [],
@@ -60,18 +60,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a Storybook specific setup flow beside the repository setup capability, which covers agent instructions and checks but not Storybook stories."
+    "reason": "It shares the repository setup capability, but it only configures Storybook through its own CLI guide rather than applying chosen agent instructions, checks and labels."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 60.97,
+    "total": 62.52,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.14,
+        "points": 5.19,
         "max": 10
       },
       {
@@ -91,7 +91,7 @@
       },
       {
         "signal": "recentCommits",
-        "points": 1.5,
+        "points": 3,
         "max": 3
       },
       {
@@ -169,54 +169,39 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 100,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Sets up Storybook in a project that already has it installed by running its setup command and completing each required step until the setup checks pass, including story tests. Routes to other skills for installing, upgrading or writing stories.",
+    "text": "Sets up an already installed Storybook for a project by running its CLI setup guide, with a working preview file and stories for real components. Redirects to other steps when Storybook is missing or outdated.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "2d8d7332cfdcee02c8fa2e9b7095d7bccd05e096fc2d06b2a3e899d8c14d21df",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "004b702c42f0c79fd499f91583ea093b5154c418c6e9504690e68a65d071b070",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "2984d7950bfdb09e25b3a1389092d76b696d2511",
-  "instructionHash": "09e3a748976d690586008268954f469e43bca049fba18ff0d2574fb2c7af5f57",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "c762419363d8e9ae275a147aeffb5528756d4a27",
+  "sinceLastRating": {
+    "commit": "2984d7950bfdb09e25b3a1389092d76b696d2511",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 3,
+        "removed": 3,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "27d513d2c2c1300767f1636748f2b66564e116792f63275170ff2e43a76f953d",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 7,
-  "words": 212,
+  "words": 145,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -229,7 +214,7 @@
   },
   "tokens": {
     "metadata": 69,
-    "body": 260
+    "body": 160
   },
   "allowedTools": [],
   "agents": [
@@ -246,55 +231,32 @@
   "copyFrom": {
     "repository": "storybookjs/skills",
     "path": "skills/storybook-setup",
-    "commit": "2984d7950bfdb09e25b3a1389092d76b696d2511"
+    "commit": "c762419363d8e9ae275a147aeffb5528756d4a27"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and prerequisites state when Storybook is already installed and when to switch to other skills."
+        "reason": "It clearly says to use it when Storybook is already installed and points to another skill for writing stories."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It runs the setup command from the project root and requires each listed step and the Done when list to hold."
+        "reason": "It gives ordered prerequisites and a single command, and it states the conditions under which setup counts as done."
       },
       "examples": {
         "answer": "no",
-        "reason": "The skill gives no example commands, inputs or outputs beyond the single setup command."
+        "reason": "It includes no worked example, only the command to run."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names prerequisites, the version floor and redirects to other skills, but does not spell out risks of running the setup steps."
+        "reason": "It names its prerequisites and says it edits no project files, but it does not discuss failure cases or risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It runs one setup command and reads its output, which fits the task without asking for broader access."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.580Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "The text is plain prose with no capitals, threats, role-play or step-by-step crutches. Its version gate is a project rule rather than a workaround for past model weaknesses."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "The installed check, the upgrade branches and the approval rule fit together without conflicting. The description matches the first branch that sends missing installs to the init skill."
-      },
-      "earnsContext": {
-        "answer": "yes",
-        "reason": "The skill is short and every line sets a decision or points to a command. It carries no filler, repetition or long reference material."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers such as setting up Storybook and writing stories, which a task would match. The version gate and routing to other skills add guidance an agent would not infer alone."
+        "reason": "It asks only to run one Storybook CLI command from the project root, which matches its task."
       }
     }
   }

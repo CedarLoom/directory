@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-22T09:36:01Z",
+    "pushedAt": "2026-12-23T11:16:06Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.0.2",
-      "date": "2026-11-17"
+      "tag": "v2.0.3",
+      "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "855bb9dae7b23c11fc2ccbfe616ec0ca78c06efa"
+    "headSha": "c012a1adc62fe545d1d78119e75df0a96c12dd84"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/127714341?u=69d5e04d1e8f4c645ba9ed48f4f6da156919390e&v=4",
-  "itemLastCommit": "2026-12-22",
+  "itemLastCommit": "2026-12-23",
   "popularity": [
     {
       "signal": "stars",
@@ -42,7 +42,7 @@
     "starTrend": 0.04,
     "starsGained30d": 0,
     "adoption": 5100,
-    "sentiment": 0.85,
+    "sentiment": 0.9,
     "release": true,
     "nameValid": true,
     "descriptionLength": 344,
@@ -90,7 +90,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It builds new persona skills from research, which none of the listed capabilities do, though it writes agent instruction files into a skill directory much as the repository setup capability does."
+    "reason": "It creates standalone persona skills for individuals through web research and staged testing, which none of the CedarLoom capabilities cover."
   },
   "score": {
     "rubric": {
@@ -199,47 +199,32 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 62.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Distills a real person or topic into a runnable persona skill by researching their works and talks, extracting thinking models and decision heuristics, then checking the result against material the model has not seen.",
+    "text": "Distills a real person or topic into a runnable thinking skill by researching their works, extracting mental models and decision heuristics, and testing the result against held-out material.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "b31abfd9b925c0254f1f38fca4d0cca0c040fdbeee8b1b100ef09021207cd9a0",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "5bd0972bc7732eeeafc2073a82bf147791b42a543e1d97461236163062617f62",
+    "generatedAt": "2026-12-24T10:30:58.218Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "855bb9dae7b23c11fc2ccbfe616ec0ca78c06efa",
-  "instructionHash": "aeaac1ef988119555817944e1d4fa5b7c90a948b0ebb15f5d5632d2ceebb49b7",
+  "changedAt": "2026-12-24",
+  "ratedCommit": "c012a1adc62fe545d1d78119e75df0a96c12dd84",
+  "sinceLastRating": {
+    "commit": "855bb9dae7b23c11fc2ccbfe616ec0ca78c06efa",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "c6daed01beda3df28fb2c97f709a8ff1cd2561f1e4d96cff371023519a387395",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -318,12 +303,12 @@
   "files": {
     "scripts": 4,
     "references": 8,
-    "assets": 4
+    "assets": 2
   },
   "copyFrom": {
     "repository": "alchaincyf/nuwa-skill",
     "path": "",
-    "commit": "855bb9dae7b23c11fc2ccbfe616ec0ca78c06efa"
+    "commit": "c012a1adc62fe545d1d78119e75df0a96c12dd84"
   },
   "flagLines": [
     {
@@ -334,50 +319,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-24T10:30:58.218Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists clear entry points for a named person, a vague need and skill updates, each with trigger phrases."
+        "reason": "The description lists trigger phrases and a routing table that separates named people, vague needs and updates to existing skills."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the text sets out a six-step distillation procedure with goals, pass conditions and outputs for each step, plus playbook files."
+        "reason": "It sets out a six-step distillation flow with named playbooks for research, extraction, drafting and validation."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it gives trigger phrases and sample requests such as distilling a named thinker, but no complete worked example appears in the shown part."
+        "reason": "It gives sample trigger phrases and routing examples, but the visible text shows no finished output skill."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it sets cost tiers for the research budget and describes fallbacks for restricted environments without subagents or internet access."
+        "reason": "It offers cost tiers, fallback paths when subagents or web access are missing, and a rule that the output must stand alone."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs web research, shell scripts and subtitle downloads, which reach beyond text analysis and go further than a pure research task would need."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.525Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly written for current models but still leans on emphatic absolute rules and a context window note aimed at older models. Some workarounds for weaker models remain."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "The steps, triggers, tiers and rules table line up with each other and with the description. Only a minor tension appears in how the interaction stop rule is worded."
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "The file is far too long to load on every run. The version check, author section and long tables could live in separate files read only when needed."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete trigger phrases in Chinese and English. The procedure adds evidence gathering and holdout tests that an agent would not apply on its own."
+        "reason": "It uses shell commands, Python scripts, web research and subagents, which suit research but reach fairly widely."
       }
     }
   }
