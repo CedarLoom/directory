@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.0](https://github.com/CedarLoom/directory/compare/v0.19.0...v0.20.0) (2026-12-24)
+
+
+### Features
+
+* **site:** the Products menu shows the main products only ([#444](https://github.com/CedarLoom/directory/issues/444)) ([ad867f6](https://github.com/CedarLoom/directory/commit/ad867f6628891db9974fc5f0510e3bd26f6ce0d1))
+
 ## [0.19.0](https://github.com/CedarLoom/directory/compare/v0.18.1...v0.19.0) (2026-12-23)
 
 
