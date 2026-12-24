@@ -6,7 +6,7 @@ The Python-packaged gate tools (typos, reuse, actionlint, zizmor) run through `u
 
 ## Security gates
 
-CodeQL runs as GitHub's code scanning default setup. Dependency review runs on each pull request in the gates workflow, with the license lists of [.github/dependency-review-config.json](../../.github/dependency-review-config.json) passed as inputs in [ci.yml](../../.github/workflows/ci.yml): change both places together. `pnpm run check` runs these local counterparts before a push:
+CodeQL runs in the job `codeql` of [ci.yml](../../.github/workflows/ci.yml), which calls the shared workflow of LandinHaus/workflows; GitHub's default setup is off. Dependency review runs on each pull request in the gates workflow, with the license lists of [.github/dependency-review-config.json](../../.github/dependency-review-config.json) passed as inputs in [ci.yml](../../.github/workflows/ci.yml): change both places together. `pnpm run check` runs these local counterparts before a push:
 
 | Gate                               | Local counterpart                                                                                                                                                                                                                                                                                             |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
