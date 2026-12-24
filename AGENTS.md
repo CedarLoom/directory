@@ -1,49 +1,45 @@
 # AGENTS.md
 
-The product is the CedarLoom Directory (`directory`): call it "Directory", never extension index, database, catalog or registry.
+The product is the CedarLoom Directory: call it "Directory", never extension index, database, catalog or registry.
 
 ## Commands
 
-Node.js 26, pnpm 12 and uv. Install with `pnpm install --frozen-lockfile --ignore-scripts`.
+Node.js 26, pnpm 12 and uv.
 
-- `pnpm run check`: every gate ([scripts/check.sh](scripts/check.sh)).
-- Single gates (`pnpm run <name>`): `typecheck`, `lint`, `format:check` (`format` writes), `test`, `knip`, `jscpd`, `licenses`, `rubric-lock`. One test file: `pnpm exec vitest run <file>`. Keep `run`: `pnpm licenses` is built in.
+- `pnpm install --frozen-lockfile --ignore-scripts`: install.
+- `pnpm run check`: every gate. Run it after your last edit, before every push. Never use `--no-verify`.
+- `pnpm run <name>`: one gate that is a script of `package.json`, such as `typecheck`, `lint` or `knip`. [scripts/check.sh](scripts/check.sh) has the commands of the others. `format` writes. Keep `run`: `pnpm licenses` is built in.
+- `pnpm exec vitest run <file>`: one test file.
+- `gh pr checks --watch --interval 30`: wait for CI with this, don't poll. For a run without a pull request: `gh run watch <run-id> --interval 30 --compact --exit-status`.
 
 Read an area's guide before changing it:
 
 - [Collector](docs/agents/collector.md): `collect`.
 - [Refresh and publish](docs/agents/refresh.md): `validate` and `publish`.
 - [Curation](docs/agents/curation.md): what the Directory lists, `curation/`.
-- [Site](docs/agents/site.md): `apps/site`, and `visual:update` before the first push of a UI change.
+- [Site](docs/agents/site.md): `apps/site`. A UI change needs `visual:update` before its first push.
 - [Contracts and rubrics](docs/agents/contracts.md): versioning, rubrics, JSON Schemas.
-- [Layers](docs/agents/layers.md): packages and allowed imports.
-- [Gates and licenses](docs/agents/gates.md): failing gates, dependencies, third-party files, CI and license config.
-
-## Before you push
-
-- Run `pnpm run check` after your last edit, before every push; never use `--no-verify`.
-- Wait for CI with `gh run watch <run-id> --interval 30 --compact --exit-status` or `gh pr checks --watch --interval 30`; do not poll.
-- `main` stays releasable; fix a red `main` before merging anything else.
+- [Layers](docs/agents/layers.md): a new package or an import across packages.
+- [Gates and licenses](docs/agents/gates.md): a failing gate, a new dependency, third-party files, CI.
 
 ## Code
 
-- Make the smallest change that finishes the task, including callers, tests, fixtures, config and docs it breaks. Add no speculative option, flag, layer, shim or future code; name omissions in one report line.
-- Reuse before writing: repository code first, a new dependency last ([Gates and licenses](docs/agents/gates.md#dependencies)).
-- Validate where data enters and where wrong values lose data or break security. Inside, trust types, the framework and own code: no guard or fallback for impossible cases. Propagate unhandled errors; never swallow or hide them behind defaults.
-- One job per function, module and file, named after it; never `utils`, `helpers`, `common`, `misc` or `shared`. Split units with two jobs.
-- Keep imports pointing down the layers ([Layers](docs/agents/layers.md)). Tested code takes time, randomness and I/O as parameters.
-- Remove code your change made unused. Leave unrelated code, comments and formatting untouched; report unrelated dead code.
-- Comment only where code cannot say it: one line, why, not how.
+- Validate where data enters and where a wrong value loses data or breaks security. Inside, trust the types: no guard for impossible cases.
+- Never swallow an error or hide it behind a default.
+- One job per function, module and file. Never name one `utils`, `helpers`, `common`, `misc` or `shared`.
+- Tested code takes time, randomness and I/O as parameters.
+- Comment only why, in one line.
+- Fix a red `main` before anything else merges.
 
 ## Tests
 
-- Do not add tests by default. Add one only when it fails if your change is reverted, hardcodes expected values (never computed by production code, locale files or mocks) and runs at the single owning layer.
-- Never test copy, translations, CSS classes, constants, third-party libraries, private state, timing or call counts; delete such tests when you touch them.
+- Do not add tests by default. Add one only when a silent failure would be costly, nothing else catches it, it fails with the change reverted, its expected values are hardcoded (never computed by production code, locale files or mocks), and it runs at the layer that owns the behavior ([Testing](https://github.com/LandinHaus/handbook/blob/main/docs/testing.md#when-to-add-a-test)).
+- Never test copy, translations, CSS classes, constants, third-party libraries, private state, timing or call counts. Delete such a test when you touch it.
 
 ## Public content
 
-Everything written here is public: commits, branches, pull requests, `REUSE.toml`, docs, comments, the method page and issue forms.
+Commits, branches, pull requests, docs, comments, `REUSE.toml`, the method page and issue forms are public.
 
-- No reference to private planning or tracking: no repository slug, URL, issue number, decision id, board name or private doc reference.
+- Name no private repository, and nothing of private planning: no URL, issue number, decision id, board name or document.
 - No decision or approval wording ("owner decision", "approved", decision dates) and no local paths.
-- License, method and policy text states what holds in a neutral tone. `eikelandin/BenchKeeper` is public and may be named; private repositories may not.
+- License, method and policy text states what holds, in a neutral tone.
