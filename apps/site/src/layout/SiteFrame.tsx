@@ -59,7 +59,8 @@ export function SiteFrame({ children }: { children: ReactNode }) {
       header={{ height: 60 }}
       navbar={{ width: 240, breakpoint: 'sm', collapsed: { mobile: true } }}
     >
-      <AppShell.Header className="site-header">
+      {/* Above the sidebar, layer 101, which would cover the open product menu. */}
+      <AppShell.Header className="site-header" zIndex={102}>
         <SiteHeader navOpened={navOpened} onToggleNav={toggleNav} />
       </AppShell.Header>
       <AppShell.Navbar ref={sidebar} aria-label={navLabel} className="site-nav" p="sm" visibleFrom="sm">
