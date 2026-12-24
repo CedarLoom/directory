@@ -91,6 +91,8 @@ test('the pointer on an item name reaches an element that titles it with the who
 test('typing in the search field keeps every character and the caret', async ({ page }) => {
   await openList(page);
   const search = page.getByLabel('Search names, repositories, tags and summaries');
+  // The field is disabled until the rows load, and typing does not wait for it.
+  await expect(search).toBeEnabled();
   await search.pressSequentially('rw');
   await search.press('ArrowLeft');
   await search.pressSequentially('evie');
