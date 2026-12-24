@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.19.0](https://github.com/CedarLoom/directory/compare/v0.18.1...v0.19.0) (2026-12-23)
+
+
+### Features
+
+* **site:** the shared product switcher from @cedarloom/brand ([#426](https://github.com/CedarLoom/directory/issues/426)) ([b185d05](https://github.com/CedarLoom/directory/commit/b185d0595a56db9f10e9f45f1190989937aea7c4))
+
+
+### Bug fixes
+
+* **collector:** read the cedarloom marketplace from stable, and run visual in the site job ([#429](https://github.com/CedarLoom/directory/issues/429)) ([38fcbb9](https://github.com/CedarLoom/directory/commit/38fcbb9bb098ec5c854ccf11d06bc554c09472f7))
+
 ## [0.18.1](https://github.com/CedarLoom/directory/compare/v0.18.0...v0.18.1) (2026-12-18)
 
 
