@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-23T23:18:38Z",
+    "pushedAt": "2026-12-24T14:41:30Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.0.0",
-      "date": "2026-12-14"
+      "tag": "v3.0.1",
+      "date": "2026-12-24"
     },
     "archived": false,
-    "headSha": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "headSha": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -75,7 +75,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It analyses websites for search visibility, which none of the listed capabilities cover, though its subagent-based audit delegation resembles the branch review and audit capabilities."
+    "reason": "Adds SEO audits and reporting, a domain that none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
@@ -184,58 +184,32 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 62.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Universal SEO skill that runs full website audits and single-page analysis across technical SEO, schema, content quality, sitemaps, images and AI search visibility. It routes narrower requests to specific seo sub-skills through a bundled Python runtime.",
+    "text": "Runs SEO analysis for websites, covering technical checks, content quality, schema markup, sitemaps, images, local and e-commerce sites, and AI search visibility, through sub-skills and subagents for audits and reports.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "b87ae357f7eb2db8a8eff949ddedbd4f51462ad043d03b76852e6e0371dae264",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "b99e3384a36aeac59904d87426c7f98c2defa510c7a10548eb5929e9db360931",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "63e1a5905c709e2149f0143d6c29b67892baa140",
   "sinceLastRating": {
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 6,
-        "removed": 7,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "eb02b5ac93b7a779cbc6b23f36df35311fa49d8d49b10564081557d79bfad3a9",
+  "instructionHash": "80e9b01ade8dbb70d764fc9a7adaf15b9ce8986b799160bdbb8589b10b356295",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -297,56 +271,7 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo",
-    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "commit": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
-  "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "the description says to use the hub only when the SEO domain is clear and the workflow is not, and otherwise to use a specific skill."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "it gives a command table and staged orchestration steps for audits."
-      },
-      "examples": {
-        "answer": "yes",
-        "reason": "the command table lists an example invocation for each workflow."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "it runs setup only on explicit request, forbids global package installs and never repeats a header value."
-      },
-      "toolAccess": {
-        "answer": "partly",
-        "reason": "it runs bundled scripts, spawns many subagents and can use paid data tools and credentials beyond what a plain page analysis needs."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.527Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly written for current models with clear workflow steps. Emphatic capitals such as HARD STOP and repeated Never rules remain in places."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "The scoring weights total one hundred and the sub-skill counts agree with the list. No rule clearly conflicts with another or with the description."
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "The file is very long, with a large command table and repeated sub-skill and subagent lists. Reference material and footer text could live in separate files read on demand."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names many concrete triggers such as audit, schema and Core Web Vitals and says when to use the hub. It adds specific routing and a ledger procedure beyond general SEO practice."
-      }
-    }
-  }
+  "flagLines": []
 }

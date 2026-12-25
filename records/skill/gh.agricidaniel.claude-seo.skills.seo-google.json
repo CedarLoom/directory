@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-23T23:18:38Z",
+    "pushedAt": "2026-12-24T14:41:30Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.0.0",
-      "date": "2026-12-14"
+      "tag": "v3.0.1",
+      "date": "2026-12-24"
     },
     "archived": false,
-    "headSha": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "headSha": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -77,7 +77,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds live Google search, speed and traffic data that none of the listed capabilities provide, while the owner's repository work stays separate."
+    "reason": "It adds live Google search, indexing and field data that none of the plugin's capabilities provide, sitting beside its repository audit and release work."
   },
   "score": {
     "rubric": {
@@ -186,48 +186,22 @@
         "points": 3,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 62.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Gives access to Google's own SEO data, including Search Console clicks and indexation status, PageSpeed and CrUX Core Web Vitals field data, Indexing API submissions and GA4 organic traffic. Google API credentials must be set up first.",
+    "text": "Pulls Google's own SEO data through Search Console, PageSpeed Insights, CrUX field data, the Indexing API and GA4 organic traffic, covering Core Web Vitals, indexation, search performance and traffic trends. Needs a Google Cloud project with credentials.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "59b63585972d1e3eaba6536acbed6248722fdf77b6c56b10363bb8ccc1d30ee0",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "1131241c28c8102b11ea58f9f944d734a96ac5f297c1d9a47786f85645a53a8d",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "63e1a5905c709e2149f0143d6c29b67892baa140",
   "sinceLastRating": {
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
     "files": [
       {
         "path": "SKILL.md",
@@ -237,7 +211,7 @@
       }
     ]
   },
-  "instructionHash": "1bded6c16d7877b058fa9ae732cd7576a2f11aace69156ee22149a595bd825ec",
+  "instructionHash": "2b5100701365cc06a85ee3b3cbbc408636ebe2cc8a6de229911c6a1c439e47b6",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -284,55 +258,32 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-google",
-    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "commit": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists trigger phrases such as search console, GSC, PageSpeed, CrUX and URL inspection."
+        "reason": "The description lists the trigger phrases, such as Search Console, GSC, PageSpeed and CrUX, that tell the agent when to apply it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Each command has a listed script and a clear procedure, and the prerequisites section gives credential checks and setup steps."
+        "reason": "It gives a credential check, a setup path and a command table with a script call for each command."
       },
       "examples": {
         "answer": "partly",
-        "reason": "The quick reference shows command forms with placeholders, but no worked example with real input and output appears in the visible text."
+        "reason": "It shows a config JSON and command lines, but no sample output or worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names tier requirements, a GSC logging error that made impression and position data unreliable for a period, and caveats on totals and EU consent rules."
+        "reason": "It sets credential tiers, notes that some commands need OAuth or service accounts, and warns that a past logging error makes impression and position trends unreliable."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs bundled scripts and reads a credentials file, which its API task needs, but the rest of the text is cut off so the full access scope cannot be checked."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.528Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "Written for current models with plain instructions and no capitals, role-play preambles or step-by-step crutches. A few Always and Never rules remain but they state real API constraints."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Tiers and commands mostly agree across sections. The quick reference omits the report command and several entries contain malformed placeholders."
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "Far too long for a context window, with dated AI surface notes, a full report section and rate and quota tables. Much of this reference material belongs in separate files read on demand."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description lists concrete trigger phrases and the body gives specific quirks such as the lag in search data and string encoded CLS values. These add knowledge an agent would not apply by default."
+        "reason": "It runs local scripts and reads a personal credentials file, which the data tasks need, but that reaches beyond the repository."
       }
     }
   }

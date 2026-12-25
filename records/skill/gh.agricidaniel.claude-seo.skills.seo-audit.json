@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-23T23:18:38Z",
+    "pushedAt": "2026-12-24T14:41:30Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.0.0",
-      "date": "2026-12-14"
+      "tag": "v3.0.1",
+      "date": "2026-12-24"
     },
     "archived": false,
-    "headSha": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "headSha": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -75,7 +75,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares the audit idea with the repository audit capability but covers website SEO rather than instructions, docs and code, and adds its own crawl and report flow."
+    "reason": "It adds SEO site audits and fix kits that the plugin's repository, review and watcher capabilities do not cover, though its findings and maintenance style resemble the audit capability."
   },
   "score": {
     "rubric": {
@@ -184,58 +184,32 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 62.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Runs a full-site SEO audit of a website and returns a scored, prioritized report with a fix kit, delegating checks to specialist subagents covering technical, content, schema, performance, AI search and more.",
+    "text": "Runs a full site SEO audit across many checks and writes a scored, prioritized report with a ready to paste fix kit. It is meant for site wide reviews rather than single page or technical only checks.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "faa4ef7d9423cffc0cd4d2d3c95209e071fa9907076438102970b5c19fefe64e",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "56fa6694fbfba7cdcb5a653782792532fba39e587ac5e4be5942cbc93b7a72cd",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "63e1a5905c709e2149f0143d6c29b67892baa140",
   "sinceLastRating": {
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 3,
-        "removed": 3,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "ae5ba00005ecb3ad4e0bd225958ac1f2280976cbdc5e477456727ded4f5ceeb7",
+  "instructionHash": "3442a969dbec08478b9ab1ce2d9e14523182d1208ed50b4bfc1d71493abb54ad",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -312,55 +286,32 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-audit",
-    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "commit": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says to use it only for site-wide checks and names seo-page and seo-technical for single URLs or technical-only reviews."
+        "reason": "The description says to use it only for site wide checks and names seo-page and seo-technical for narrower reviews."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The file gives a numbered process from fetching and crawling through delegation to subagents and building the fix kit."
+        "reason": "The skill gives a numbered process covering fetching, crawling, delegation to subagents and building the fix kit."
       },
       "examples": {
         "answer": "no",
-        "reason": "The visible part of the file shows commands and options but no worked example of an audit run or its output."
+        "reason": "The visible text names output templates but gives no worked examples of inputs or results."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names partial crawls, blocked crawls, capped text fields, and the rule that access header values are never written to output."
+        "reason": "It names crawl caps, blocked robots txt handling, partial crawl reporting, and user consent before keywords go to third parties."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs local scripts and crawls sites, and can call optional third-party keyword services and many API credentials, which goes beyond a plain audit."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.527Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly free of dated habits, with no role-play or shouted capitals. It still leans on repeated Always and Never rules and heavy emphasis, plus workarounds for subagent turn limits."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "The scoring weights sum to 100 and the crawl limits agree across steps. The description matches the scope rules in the body."
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "The file runs very long, with a large JSON template and repeated integration blurbs. Much of this detail already sits in the references file or could move to separate files."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names full-site audit tasks and says when to use other skills instead. The body adds a tool-specific pipeline, gating rules and output files an agent would not guess."
+        "reason": "It runs scripts, fetches pages and can use Google, Matomo or PostHog credentials, which is broad for an audit, though some steps need user agreement first."
       }
     }
   }

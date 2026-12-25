@@ -11,13 +11,13 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-20T09:04:13Z",
+    "pushedAt": "2026-12-25T10:22:52Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "40fd0e249ec5f8da9ef5852dd514b80045c4b951"
+    "headSha": "fd057089da93f946527c26229aba0b0ba8c31f18"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/10226442?u=537e050b81a6efd31efdaf3a0a05cf16f1c8f634&v=4",
-  "itemLastCommit": "2026-12-20",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -40,20 +40,20 @@
     "sentiment": 0.5,
     "release": false,
     "nameValid": true,
-    "descriptionLength": 375,
-    "bodyLines": 62,
+    "descriptionLength": 348,
+    "bodyLines": 36,
     "licenseField": false,
     "noDatedModels": true,
-    "listingTokens": 96,
-    "bodyTokens": 1348,
+    "listingTokens": 89,
+    "bodyTokens": 586,
     "whenToUse": true,
     "exampleBlocks": 1,
-    "stepCount": 4,
+    "stepCount": 2,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 52,
+    "installs": 53,
     "testsShipped": false,
-    "readMinutes": 5,
+    "readMinutes": 3,
     "toolClasses": 0
   },
   "flags": [],
@@ -65,14 +65,14 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the PR opening, CI watching, feedback handling and independent review that CedarLoom's build, review and watcher capabilities perform, so it covers much the same end-to-end flow."
+    "reason": "It shares opening pull requests, independent diff review and tracking PR feedback with the watcher and branch review capabilities."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 62,
+    "total": 60.33,
     "parts": [
       {
         "signal": "installs",
@@ -161,7 +161,7 @@
       },
       {
         "signal": "stepCount",
-        "points": 5,
+        "points": 3.33,
         "max": 5
       },
       {
@@ -180,22 +180,33 @@
     "github"
   ],
   "summary": {
-    "text": "ship-pr is a skill that implements a change, reviews it in a fresh independent pass before opening a pull request, then follows CI and feedback through completion, with an optional published-review mode.",
+    "text": "Implements a GitHub issue or agreed work as a pull request, then has independent review agents check it, settle each review comment and check fixes before pushing, without force-pushing or merging.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "da51c5fc4e4237db9aaee358b9e3ed8817d25c17afa6d4dd0ff5114559fce7a9",
-    "generatedAt": "2026-12-20T09:28:30.032Z"
+    "sourceHash": "b4a3c23596f0f83196d7ba09f7086cc9e1f02fc83edc6da34dbcc18e373d359f",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "40fd0e249ec5f8da9ef5852dd514b80045c4b951",
-  "instructionHash": "5628678ad334e349f76a3d155f1588c67580238cfac02f20c6c0eeae162e364a",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "fd057089da93f946527c26229aba0b0ba8c31f18",
+  "sinceLastRating": {
+    "commit": "40fd0e249ec5f8da9ef5852dd514b80045c4b951",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 10,
+        "removed": 36,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "84f7a2af87a9896143950d0c83a9d2bc4be01ab7336a2186c9d88d4fa6ec933a",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
-  "bodyLines": 62,
-  "words": 914,
+  "bodyLines": 36,
+  "words": 435,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -207,8 +218,8 @@
     "lines": []
   },
   "tokens": {
-    "metadata": 101,
-    "body": 1348
+    "metadata": 94,
+    "body": 586
   },
   "allowedTools": [],
   "agents": [
@@ -225,7 +236,33 @@
   "copyFrom": {
     "repository": "marcellocurto/skills",
     "path": "skills/ship-pr",
-    "commit": "40fd0e249ec5f8da9ef5852dd514b80045c4b951"
+    "commit": "fd057089da93f946527c26229aba0b0ba8c31f18"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it says to use the skill when the user asks to ship an issue or change end to end, or to build it and babysit the PR."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives numbered sections for building and opening the PR, babysitting it, and a fixed order for the final report."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "it includes no sample inputs, outputs or filled-in reports beyond the report template."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "it forbids force-pushing and merging and says not to claim all checks pass when some did not run, but it names no other risks."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "its forbidden actions keep write access narrow, and its work of opening PRs and running review agents needs no broader access."
+      }
+    }
+  }
 }

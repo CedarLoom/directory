@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-23T23:18:38Z",
+    "pushedAt": "2026-12-24T14:41:30Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.0.0",
-      "date": "2026-12-14"
+      "tag": "v3.0.1",
+      "date": "2026-12-24"
     },
     "archived": false,
-    "headSha": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "headSha": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -75,7 +75,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares only the idea of auditing a target against a standard, and adds web search results analysis beside the plugin's repository and code focus."
+    "reason": "It adds search-experience and intent analysis for web pages, which none of the plugin's session, review, or repository-maintenance capabilities cover."
   },
   "score": {
     "rubric": {
@@ -184,48 +184,22 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Diagnoses whether a page's type and content match what search results for a keyword reward, scoring the gaps, deriving user stories and personas, and optionally drafting wireframe outlines.",
+    "text": "Diagnoses whether a page matches the page types and search intent that rank for a keyword, then scores content gaps and persona fit with prioritized improvement steps.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "cc1b32cde0923c6c793381537566fe55d93e1073588b5a1073a3ed23c979e58a",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "9d01ef8733f5c0fbde4c39a6cd9c91650220bc8c4c207557e4f3ad6b670d50c0",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "63e1a5905c709e2149f0143d6c29b67892baa140",
   "sinceLastRating": {
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
     "files": [
       {
         "path": "SKILL.md",
@@ -235,7 +209,7 @@
       }
     ]
   },
-  "instructionHash": "4695028aa4bd390ffbf1e540cbd6a4be416d3e6c02f51862605cba8e04fa4e2c",
+  "instructionHash": "454c5563fb0f2700febc4a6c842a38048cd4728da9716088ca2b0021caacfd56",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -276,55 +250,32 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-sxo",
-    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "commit": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states it applies when ranking problems appear intent- or layout-driven."
+        "reason": "The skill states it applies when ranking problems look intent-driven or layout-driven."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Seven numbered pipeline steps run from target fetching through SERP analysis, gap scoring, personas and optional wireframes."
+        "reason": "It gives a numbered seven-step pipeline from target acquisition through scoring and optional wireframes."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It lists command forms for each mode, but gives no sample input and output."
+        "reason": "It lists command forms and a user story template, but it shows no worked example of the output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It notes reduced precision when falling back to web search and asks for cost confirmation before paid calls, but does not set out its limits clearly."
+        "reason": "It notes reduced precision when falling back to web search, but it does not state other limits of its scoring."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs URL fetching, web search and its bundled scripts for the task, and paid data calls are gated behind a cost check."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.528Z",
-    "answers": {
-      "currentPractice": {
         "answer": "partly",
-        "reason": "Uses capitalised NOT and YES markers and several Never style rules that older prompting habits relied on. Otherwise it targets current models without role-play preambles or step-by-step crutches."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "The scoring weights add up cleanly to the stated totals and the steps agree with the output format. The description matches the body's scope."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "The core insight, output template, error table and checklist add useful but partly repeated material. Taxonomy and wireframe detail is offloaded to reference files, yet the main body stays long."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names a concrete trigger about ranking problems tied to intent or layout. The SERP page type mismatch procedure adds a specific method an agent would not apply on its own."
+        "reason": "It uses page fetching, web search and an optional paid data API, which goes beyond reading files, though each is tied to the analysis."
       }
     }
   }

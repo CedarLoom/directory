@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-23T23:18:38Z",
+    "pushedAt": "2026-12-24T14:41:30Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.0.0",
-      "date": "2026-12-14"
+      "tag": "v3.0.1",
+      "date": "2026-12-24"
     },
     "archived": false,
-    "headSha": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "headSha": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -77,7 +77,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It replaces only the crawl step of the SEO audit flow, so it adds a signed, uncapped crawl beside the plugin's own audit and maintenance work rather than repeating it."
+    "reason": "It replaces only the crawl step of the SEO audit pipeline, a stage none of the listed session, repository or watcher capabilities cover, so it adds a site-crawl stage beside them."
   },
   "score": {
     "rubric": {
@@ -186,48 +186,22 @@
         "points": 3,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 87.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Crawls a Shopify store the user administers without a page cap, using a Crawler Access signature from a local env file, then feeds the results into the standard SEO audit. Otherwise it falls back to a plain capped audit.",
+    "text": "Adds an uncapped, sitemap-complete crawl of a Shopify store the user administers, using a Crawler Access signature from a local env file. Falls back to the standard capped SEO audit crawl when no valid signature is present.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "940e78d2214ef97612beaae75e7a0321ac029599c8a8bff7aca29f562ec6f017",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "6bf11169959487d0a838a951b247fb06092b930d21f4480fa0a12749d78196a9",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "63e1a5905c709e2149f0143d6c29b67892baa140",
   "sinceLastRating": {
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
     "files": [
       {
         "path": "SKILL.md",
@@ -237,7 +211,7 @@
       }
     ]
   },
-  "instructionHash": "fc05401839ca92837570c6097889b7bc47df49122fdd771ce9bc8443819f569f",
+  "instructionHash": "33021b7cb65ec9358441b482324351af1a3b81d9d36ba572023c2ff152f27408",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -307,54 +281,32 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-shopify",
-    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "commit": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it names the trigger phrases and the condition of a host listed in the env file."
+        "reason": "The description and body list the exact trigger phrases and the condition of a host listed in the env file."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives a precheck, a crawl, exit code handling and an audit hand-off in order."
+        "reason": "It gives numbered steps covering the mode precheck, the signed crawl, exit code handling and the audit on the artifacts."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it lists command forms and flags, but it has no worked example of a full run."
+        "reason": "It shows command lines and a routing table, but no worked example of a complete run or its output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "a section lists hard limits such as the single-host signature, the roughly 90 day expiry and the robots txt rules."
+        "reason": "A dedicated hard limits section covers store ownership, host binding, signature expiry, checkout exclusion and robots txt handling."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "it runs its own scripts and crawls public storefront pages, which matches the task."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.528Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "Written in plain imperative prose without shouting capitals or role-play preambles. Its rules state concrete limits and reasons rather than repeated MUST or NEVER threats."
-      },
-      "consistent": {
-        "answer": "yes"
-      },
-      "earnsContext": {
         "answer": "partly",
-        "reason": "The core procedure is lean, but the defaults list and flag catalogue could move to a separate reference file. Robots and signature warnings repeat across steps and the security section, adding length."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description lists concrete phrases a Shopify audit request would contain. The body adds a signed crawl procedure with fallbacks that an agent would not know without it."
+        "reason": "It runs local scripts and reads a file holding the signature, which goes beyond a read-only audit but matches a crawl that needs shell access."
       }
     }
   }

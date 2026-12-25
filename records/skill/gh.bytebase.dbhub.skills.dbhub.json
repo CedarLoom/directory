@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T09:11:26Z",
+    "pushedAt": "2026-12-25T10:38:16Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.4.1",
-      "date": "2026-12-24"
+      "tag": "v2.7.0",
+      "date": "2026-12-25"
     },
     "archived": false,
-    "headSha": "43214bc9b03b5e2897af6715cf66e7001112451f"
+    "headSha": "2c7f40ea37f8f2999f2c84bf0256b72fef503958"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/74386897?v=4",
   "itemLastCommit": "2026-11-18",
@@ -66,22 +66,22 @@
   ],
   "tags": [
     "agents",
-    "ai",
     "claude",
-    "claude-ai",
     "claude-code",
     "clickhouse",
     "codex",
     "cursor",
     "database",
+    "duckdb",
     "mariadb",
     "mcp",
     "mcp-server",
+    "mongodb",
     "mssql",
     "mysql",
     "oracle",
     "postgres",
-    "postgresql",
+    "redis",
     "sql",
     "sqlite",
     "sqlserver"
@@ -89,7 +89,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds database query guidance beside the CedarLoom capabilities, which do not cover querying databases through an MCP server."
+    "reason": "It adds database exploration and SQL querying guidance, which none of the plugin's session, review, watcher or repository setup capabilities cover."
   },
   "score": {
     "rubric": {
@@ -230,14 +230,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent to query databases through the DBHub MCP server by exploring schemas and tables first, then running SQL with the right detail level and per-source tool names.",
+    "text": "Guide for querying databases through the DBHub MCP server, following an explore-first workflow that lists schemas, tables and columns before running SQL.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "6db382b2546c515b2df35a2dae162b1452882d589b41a292d8d349ae6d43c62f",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "0141e4bf9c14f09f592643572039a554c12b23e86936758240ec94b70912f59b",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "43214bc9b03b5e2897af6715cf66e7001112451f",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "2c7f40ea37f8f2999f2c84bf0256b72fef503958",
   "instructionHash": "1fc4dc5df3dccf5695d913266d8b7cef19fa8f63961b6b4fbc444d1460066678",
   "kind": "skill",
   "frontmatterFields": [
@@ -275,32 +275,32 @@
   "copyFrom": {
     "repository": "bytebase/dbhub",
     "path": "skills/dbhub",
-    "commit": "43214bc9b03b5e2897af6715cf66e7001112451f"
+    "commit": "2c7f40ea37f8f2999f2c84bf0256b72fef503958"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names clear triggers such as schema exploration, data retrieval and SQL execution through MCP tools."
+        "reason": "The description names the triggers, such as schema exploration, data retrieval and SQL execution through MCP tools."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a four-step explore-then-query procedure, with a progression from schemas to tables to columns to the final query."
+        "reason": "It gives a numbered explore-then-query procedure with the tool calls for each step."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete tool calls for listing schemas, finding tables, inspecting columns and running SELECT statements."
+        "reason": "It includes concrete search-objects and execute-sql calls for tables, columns, indexes and multi-database setups."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It covers opt-in tools and read-only errors, but it does not name the risks of running write statements through execute SQL."
+        "reason": "It covers opt-in tools and read-only errors but gives no clear warning about SQL statements that change data."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It relies only on the database tools that the task needs, though the execute SQL tool can still change data."
+        "reason": "It relies only on the DBHub search and SQL tools that the querying task needs, with no other access requested."
       }
     }
   },

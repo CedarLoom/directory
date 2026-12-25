@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T09:43:26Z",
+    "pushedAt": "2026-12-25T07:59:14Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.7.6",
-      "date": "2026-12-23"
+      "tag": "v0.7.9",
+      "date": "2026-12-25"
     },
     "archived": false,
-    "headSha": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "headSha": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -38,11 +38,11 @@
     }
   ],
   "signals": {
-    "stars": 680,
+    "stars": 910,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 140,
-    "sentiment": 0.5,
+    "adoption": 160,
+    "sentiment": 0.45,
     "release": true,
     "nameValid": true,
     "descriptionLength": 279,
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 18000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -67,6 +67,7 @@
   "tags": [
     "android",
     "android-automation",
+    "blood",
     "herdr-layout",
     "herdr-mod",
     "ios-automation",
@@ -78,23 +79,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds phone app browsing for food delivery, which the plugin's repository and issue workflows do not cover, so it sits beside the plugin's rules and watcher rather than repeating them."
+    "reason": "It adds phone app browsing, while the repository's agent setup, watcher and session rules do not cover mobile apps."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 77.89,
+    "total": 78.51,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.83,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.06,
+        "points": 6.48,
         "max": 10
       },
       {
@@ -193,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Lets an agent open the DoorDash food delivery app on Android or iPhone to read restaurants, menus, prices and delivery times, and it sets rules for the sign-in screen and for ordering only when asked.",
+    "text": "Opens the DoorDash food delivery app on Android or iPhone to browse stores, menus, prices, fees and delivery times or check an order. It never places an order unless asked and stops at the sign-in screen.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "1dc0b8f09c3d8c0d10dee56340454b585c9304f841a5a58bbc6a1eb960ed4d9f",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "b32f72a04727b2dc4dec4c671c201b80c34a2175e89d74b9c66d052798557918",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "1633e1a4e60a871829b64999d42f2f2bc72c445c",
   "instructionHash": "4911525653745bfb454c4a8ace3f89d189bddacbe1ff65de422c6e263588225d",
   "kind": "skill",
   "frontmatterFields": [
@@ -236,38 +237,38 @@
   ],
   "files": {
     "scripts": 0,
-    "references": 1,
+    "references": 2,
     "assets": 0
   },
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/doordash",
-    "commit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "commit": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names the tasks it covers, such as finding restaurants, reading menus, checking fees and checking an order."
+        "reason": "It states the tasks that call for it, such as finding restaurants, reading menus or checking an order."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives the open call and the order of checks on the home screen, but no full step sequence for a complete browsing task."
+        "reason": "It gives opening and browsing steps and a procedure for the sign-in screen, but no full numbered flow."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows the open call with the Android and iPhone identifiers, but has no worked example of a finished task."
+        "reason": "It shows the app open calls with app identifiers, but no worked example of a complete task."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It blocks ordering, subscriptions and typing sign-in details unless asked, and it stops when the guest path fails."
+        "reason": "It sets clear limits on ordering, sign-in, failed Search Nearby loads and location and notification prompts."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only device open and tap actions for the app, and it asks before using location."
+        "reason": "It needs only the device app open call and screen actions for browsing, with no broader access requested."
       }
     }
   }

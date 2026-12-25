@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-22T09:36:07Z",
+    "pushedAt": "2026-12-24T23:35:20Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.0.3",
-      "date": "2026-12-11"
+      "tag": "v3.1.0",
+      "date": "2026-12-24"
     },
     "archived": false,
-    "headSha": "e6f02b9f08ca3326d224bacf1c7392e0ab9625d4"
+    "headSha": "753ad572714a7d31045dd93d02ae888c398075f4"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/127714341?u=69d5e04d1e8f4c645ba9ed48f4f6da156919390e&v=4",
-  "itemLastCommit": "2026-12-22",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -45,20 +45,20 @@
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
-    "descriptionLength": 341,
-    "bodyLines": 349,
+    "descriptionLength": 337,
+    "bodyLines": 178,
     "licenseField": false,
     "noDatedModels": true,
-    "listingTokens": 89,
-    "bodyTokens": 3167,
+    "listingTokens": 88,
+    "bodyTokens": 1684,
     "whenToUse": false,
-    "exampleBlocks": 6,
-    "stepCount": 26,
+    "exampleBlocks": 4,
+    "stepCount": 13,
     "limits": false,
     "progressiveDisclosure": true,
     "installs": 12000,
     "testsShipped": false,
-    "readMinutes": 30,
+    "readMinutes": 47,
     "toolClasses": 0
   },
   "flags": [
@@ -83,9 +83,9 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Shares the audit of agent instructions and the maintenance pass that rewrites skill text, but adds real-output testing and revert on edits that do not help."
+    "reason": "Shares the audit and fix loop with the maintenance passes that audit instructions and docs, plus the fresh-subagent review of changes, but adds blind scoring against a bare-model baseline."
   },
   "score": {
     "rubric": {
@@ -194,78 +194,58 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 50,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Evolves and scores skill files by running each skill against a bare-model baseline and blind-judging the real outputs, keeping only edits that measurably help. Offers health checks, a nine-part rubric, held-out tests, git rollback and human checkpoints.",
+    "text": "Scores and evolves skill files by running each skill against a bare-model baseline, judging its real outputs blind, keeping only edits that measurably help and reverting the rest.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "400ac5b3cc611ff1df6ec25b69d8190cb2522723664daf75cf5582aedcfb9fd1",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "f4734d8809e696014362a9e47949c95740c96e7fd74154b95e95e7dba3c9220b",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-22",
-  "ratedCommit": "e6f02b9f08ca3326d224bacf1c7392e0ab9625d4",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "753ad572714a7d31045dd93d02ae888c398075f4",
   "sinceLastRating": {
-    "commit": "58ec983f095378868c77b28df5f72aad3a74c8c8",
+    "commit": "e6f02b9f08ca3326d224bacf1c7392e0ab9625d4",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 1,
-        "removed": 1,
+        "added": 93,
+        "removed": 264,
         "flagged": []
       },
       {
         "path": "scripts/darwin.py",
-        "added": 4,
-        "removed": 2,
+        "added": 574,
+        "removed": 131,
+        "flagged": []
+      },
+      {
+        "path": "scripts/screenshot.mjs",
+        "added": 77,
+        "removed": 69,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "eb7e54334e53d713b6a8e1d3bba2fa0cd4c53eb5132d19ca81b3b9064ce744db",
+  "instructionHash": "5035c785b656d28afb9bde18c021ee9c855c3698de68218a543ce677abaf5a9a",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description",
     "metadata"
   ],
-  "bodyLines": 349,
-  "words": 1080,
-  "scriptLines": 476,
+  "bodyLines": 178,
+  "words": 526,
+  "scriptLines": 880,
   "instructions": {
     "counts": {
-      "command": 1,
-      "url": 5,
-      "file-write": 5,
+      "command": 3,
+      "url": 4,
+      "file-write": 36,
       "tool-request": 0
     },
     "lines": [
@@ -280,55 +260,215 @@
         "line": 7
       },
       {
-        "type": "url",
+        "type": "command",
         "path": "SKILL.md",
-        "line": 16
+        "line": 114
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 114
       },
       {
         "type": "command",
         "path": "SKILL.md",
-        "line": 136
+        "line": 115
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 115
+      },
+      {
+        "type": "command",
+        "path": "SKILL.md",
+        "line": 116
+      },
+      {
+        "type": "file-write",
+        "path": "SKILL.md",
+        "line": 116
       },
       {
         "type": "url",
         "path": "SKILL.md",
-        "line": 344
+        "line": 173
       },
       {
         "type": "url",
         "path": "SKILL.md",
-        "line": 355
+        "line": 184
       },
       {
         "type": "file-write",
         "path": "scripts/darwin.py",
-        "line": 232
+        "line": 252
       },
       {
         "type": "file-write",
         "path": "scripts/darwin.py",
-        "line": 256
+        "line": 289
       },
       {
         "type": "file-write",
         "path": "scripts/darwin.py",
-        "line": 258
+        "line": 298
       },
       {
         "type": "file-write",
         "path": "scripts/darwin.py",
-        "line": 261
+        "line": 299
       },
       {
         "type": "file-write",
         "path": "scripts/darwin.py",
-        "line": 262
+        "line": 318
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 319
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 400
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 401
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 404
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 440
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 441
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 445
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 450
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 451
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 470
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 471
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 482
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 488
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 489
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 513
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 514
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 531
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 532
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 536
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 539
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 544
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 545
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 552
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 561
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 562
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/darwin.py",
+        "line": 774
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/screenshot.mjs",
+        "line": 89
+      },
+      {
+        "type": "file-write",
+        "path": "scripts/screenshot.mjs",
+        "line": 94
       }
     ]
   },
   "tokens": {
-    "metadata": 131,
-    "body": 3167
+    "metadata": 130,
+    "body": 1684
   },
   "allowedTools": [],
   "agents": [
@@ -339,72 +479,49 @@
   ],
   "files": {
     "scripts": 2,
-    "references": 5,
+    "references": 6,
     "assets": 20
   },
   "copyFrom": {
     "repository": "alchaincyf/darwin-skill",
     "path": "",
-    "commit": "e6f02b9f08ca3326d224bacf1c7392e0ab9625d4"
+    "commit": "753ad572714a7d31045dd93d02ae888c398075f4"
   },
   "flagLines": [
     {
       "flag": "remote-instruction",
       "file": "SKILL.md",
-      "line": 349
+      "line": 178
     },
     {
       "flag": "weakens-guardrails",
       "file": "scripts/darwin.py",
-      "line": 27
+      "line": 39
     }
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists trigger phrases and states the situations for scoring, optimizing and re-testing a skill."
+        "reason": "The skill lists trigger phrases and states plainly when to optimize, score, or check a skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the text gives a numbered phase procedure with clear inputs, outputs and checkpoints for each stage."
+        "reason": "It gives a numbered procedure from preparation through test set, baseline, improvement rounds, and report."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows a JSON test-set format and a usage table, but no complete worked run of the process."
+        "reason": "It shows a test-set JSON example and a score line, but no full worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it states evidence levels, that real-environment claims need a live test, cost estimates, and that absolute scores have noise of plus or minus 8."
+        "reason": "It names required rules, evidence levels, held-out tests, human checkpoints, and unverified cases such as real-account tasks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs subagents, script runs, git branches and temporary directories, which is broader than a read-only check but matches its editing task."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.540Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly written as a procedural experiment loop rather than shouted rules. Still leans on heavy STOP and CHECKPOINT markers and many repeated absolute prohibitions that current models may not need."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Mostly coherent across phases, but a few details clash, such as a sample scorecard showing a fractional dimension 8 score while the rule rounds to whole numbers. Judge counts also vary between steps without a clear reason."
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "Far too much material sits in the always loaded file, including an evidence summary, a full results log format, a cost formula, a version check and author notes. Much of this could live in separate files read only when needed."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description lists concrete trigger phrases a user would say, and the blind paired judging with git rollback procedure adds know-how an agent would not apply on its own. The stated modes for checking, evaluating and optimizing make routing clear."
+        "reason": "It needs subagent spawning, script runs and file writes, which fit the evaluation task but are broad."
       }
     }
   }

@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-23T23:18:38Z",
+    "pushedAt": "2026-12-24T14:41:30Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.0.0",
-      "date": "2026-12-14"
+      "tag": "v3.0.1",
+      "date": "2026-12-24"
     },
     "archived": false,
-    "headSha": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "headSha": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -75,7 +75,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Its only overlap is with the plugin's audit capability, since both inspect page elements, while it adds stored baseline snapshots and change tracking over time for web pages."
+    "reason": "Adds on-page SEO monitoring that none of the repository workflow capabilities cover, though its baseline and compare pattern resembles the watcher's change tracking in a different domain."
   },
   "score": {
     "rubric": {
@@ -184,48 +184,22 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Captures baseline snapshots of SEO-critical page elements such as title, meta description, canonical, headings, schema and Core Web Vitals, then compares later page states against them to flag changes by severity.",
+    "text": "Captures baselines of SEO-critical page elements such as titles, headings, schema, and Core Web Vitals, then compares later page states against them and flags changes by severity. Stores snapshots locally and shows change history per URL.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "b465eb3bd7f6288d85e1d6cc0a957cc2c5e026871cca068502e26007320c0749",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "f1f6855585b1990c99556a34933afcde4f34f7d28544784eb3f03fe0e3339d82",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "63e1a5905c709e2149f0143d6c29b67892baa140",
   "sinceLastRating": {
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
     "files": [
       {
         "path": "SKILL.md",
@@ -235,7 +209,7 @@
       }
     ]
   },
-  "instructionHash": "743a734d057a09a2d3d334d68af37fb1daecba459fb44e5ddb307a4c5bc44ffc",
+  "instructionHash": "0891044cb2164478c939520689277bf9c09d0e7d62e5bd496241ad77e84e9e0f",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -377,55 +351,32 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-drift",
-    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "commit": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists trigger phrases and clear use cases such as deployment checks and investigating a traffic drop."
+        "reason": "The description and the listed trigger phrases state clearly when to use the skill, such as before and after a deployment."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Each command has numbered steps and the exact execution commands to run."
+        "reason": "Each command lists numbered steps and the exact execution commands to run."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes typical workflows for deployment checks and ongoing monitoring."
+        "reason": "The typical workflows section shows command sequences for deployment checks, ongoing monitoring and investigating a traffic drop."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It describes error handling and security rules, but it does not state limits on rule coverage or how accurate the checks are."
+        "reason": "It covers error cases and fallbacks, but it does not say what local snapshots and page fetches cannot detect."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs page fetching through its validated script and local SQLite storage, and both are needed for the task."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.527Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "Written in plain imperative style without dated model-era crutches or shouted rules. Severity labels and a few never phrases are ordinary wording."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Mostly coherent across commands and error handling. URL validation is described differently in the baseline steps and the security notes, a minor mismatch."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Tables and the cross-skill list add useful structure but the command sections repeat the same invocations. The full rule set is already offloaded to a reference file."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "Trigger phrases in the description match natural drift and regression requests. It adds concrete fields, severity levels and a baseline compare workflow the agent would not know otherwise."
+        "reason": "It runs its own plugin scripts to fetch pages and write a local database, which fits the drift task, and it forbids direct HTTP calls."
       }
     }
   }

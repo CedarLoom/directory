@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-23T23:18:38Z",
+    "pushedAt": "2026-12-24T14:41:30Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.0.0",
-      "date": "2026-12-14"
+      "tag": "v3.0.1",
+      "date": "2026-12-24"
     },
     "archived": false,
-    "headSha": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "headSha": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -75,7 +75,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Schema org markup checks for web pages, which CedarLoom does not cover, beside its general audit passes on code and docs."
+    "reason": "It adds SEO structured data checks beside the plugin's code and docs audits, which do not cover schema markup or search rich results."
   },
   "score": {
     "rubric": {
@@ -184,48 +184,22 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 50,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Detects, validates and generates Schema org JSON-LD structured data for a supplied page or entity, used only when rich-result markup is requested, and flags deprecated types and rating markup that some markets restrict.",
+    "text": "Detects, validates and generates Schema JSON-LD structured data for a supplied page or entity, checking required properties, deprecated types and jurisdiction limits on review ratings.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "3165536ebf0ec59215a599ef4d0c2f3ce4b2621ada0c08501f5fcc9476815784",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "69a9a514c13cf555f2e2bed0f7ce22890a29e66e0312079c8384a3fb481144b3",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "63e1a5905c709e2149f0143d6c29b67892baa140",
   "sinceLastRating": {
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
     "files": [
       {
         "path": "SKILL.md",
@@ -235,7 +209,7 @@
       }
     ]
   },
-  "instructionHash": "30c02f3db8d229db7049fb33fe87d6a82b727e3c3502875fdcc619b218201b0e",
+  "instructionHash": "447cac901a5ed540822f47912a087ace6d0453c4444b2bb9337bdad9be9bc605",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -307,12 +281,12 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-schema",
-    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "commit": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
@@ -320,42 +294,19 @@
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered detection steps, then validation checks and a procedure for crawler-gated markup."
+        "reason": "It gives a numbered detection flow, then validation checks and a fixed order of format and status rules."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives one inline JSON-LD example and points to a templates file for the other types."
+        "reason": "It includes one worked JSON template for a rating on a series, but otherwise relies on rule text rather than examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names jurisdiction restrictions on rating markup, says it is not legal advice, and sets caveats for crawler gating."
+        "reason": "It names crawler gating caveats, jurisdiction restrictions on ratings and states that its regulatory reading is not legal advice."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs a plugin script and can query Search Console, which goes beyond reading the supplied page."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.528Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly written for present day models, but it leans on capitalised labels such as ACTIVE and DEPRECATED and on dated status snapshots that will age. The checked-October-2026 framing and heavy emphasis add habits current models do not need."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "The templates use bracketed placeholders while the generation step forbids placeholder brackets in live JSON-LD. The ACTIVE list also marks Review and AggregateRating as freely usable before a later jurisdiction exception narrows them."
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "Far too long, mixing a detailed Singapore regulatory digest, a long deprecation list and changelog-style dates that belong in separate reference files. Much of the body repeats caveats about crawler gating and rich results that the agent rarely needs at once."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names a clear trigger, requested structured data or rich-result markup, that a task would match. The body adds specific procedures such as crawler-gating checks and deprecation handling that an agent would not apply as well unaided."
+        "reason": "It runs bundled scripts and may query Search Console, which goes beyond reading a page, though both serve the audit."
       }
     }
   }

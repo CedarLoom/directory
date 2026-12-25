@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-23T23:18:38Z",
+    "pushedAt": "2026-12-24T14:41:30Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.0.0",
-      "date": "2026-12-14"
+      "tag": "v3.0.1",
+      "date": "2026-12-24"
     },
     "archived": false,
-    "headSha": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "headSha": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -75,7 +75,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds web page content analysis and draft cleanup, which CedarLoom's audits of instructions, docs and code do not cover."
+    "reason": "It adds page content quality scoring and draft cleanup beside CedarLoom's audits of docs and code, sharing only the audit approach."
   },
   "score": {
     "rubric": {
@@ -184,48 +184,22 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 37.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 12.5,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Evaluates page content for usefulness, E-E-A-T signals, readability, thin text and AI citation readiness, and cleans draft text by removing AI-typical phrasing and invisible Unicode characters.",
+    "text": "Evaluates web page content for usefulness, E-E-A-T, readability, thinness and AI citation readiness, and cleans drafts of AI-typical phrasing and hidden Unicode watermark characters. It covers content-only analysis, not full technical SEO checks.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "85e92b1ffd333b9d19751893da8bbbf085fa5684a9e777d9493c6cfe56c193c4",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "bde0693e0fcb1c48a0a1a1fb4f4f5ede469f430009898700fc2fd39d5676c2d9",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "63e1a5905c709e2149f0143d6c29b67892baa140",
   "sinceLastRating": {
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
     "files": [
       {
         "path": "SKILL.md",
@@ -235,7 +209,7 @@
       }
     ]
   },
-  "instructionHash": "0454246f6bb3193e195e9e05f79208a6ccb50f7bae52062c96a0d2754f154d0e",
+  "instructionHash": "ae02346534ca423747086af6b68eb83f0991d95810c73c9df1cccf95895cb7c3",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -302,55 +276,32 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-content",
-    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "commit": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly that it is for content-only analysis and draft cleanup, not full-page technical checks."
+        "reason": "The text states it is for content-only analysis and draft cleanup, and that full-page technical checks are out of scope."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a Who How Why test, scoring criteria and script commands for cleanup and hidden text checks."
+        "reason": "It gives a Who How Why test, metric targets, and a cleanup script run with two named passes."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows script command lines and output keys, but gives few worked examples of findings."
+        "reason": "It includes command lines for cleanup and hidden text checks, but no worked audit example with sample output."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that scores are heuristics, that no tool reliably detects statistical watermarks, and that it declines to strip provenance from others' content."
+        "reason": "It notes scores are heuristics, word count is not a ranking factor, no tool reliably removes statistical watermarks, and provenance stripping is declined."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It runs only the bundled cleanup and HTML parsing scripts on content the user supplies or a given URL, which fits its task."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.527Z",
-    "answers": {
-      "currentPractice": {
         "answer": "partly",
-        "reason": "The text avoids prompt crutches and shouting in capitals but names specific model versions and dated product timelines that go stale. Those details add upkeep without helping current models."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Advice to skip AI-specific rewrites sits beside a list of AI citation tactics such as answer-first formats and schema. Word count minimums are called floors yet are presented in a Minimum table."
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "Much of the file is history and changelog trivia, such as merged update dates and tool scoring notes. Long tables and guides could move to separate files that the agent reads only when needed."
-      },
-      "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names content-only analysis and draft cleanup, which are findable task phrases. Much of the body restates general SEO practice, such as internal link counts and readability targets, that a capable agent already applies."
+        "reason": "It runs bundled scripts and fetches a web address, which fits page analysis but goes beyond reading text alone."
       }
     }
   }

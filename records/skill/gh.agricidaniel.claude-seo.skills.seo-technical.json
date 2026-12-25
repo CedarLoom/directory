@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-23T23:18:38Z",
+    "pushedAt": "2026-12-24T14:41:30Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.0.0",
-      "date": "2026-12-14"
+      "tag": "v3.0.1",
+      "date": "2026-12-24"
     },
     "archived": false,
-    "headSha": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "headSha": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-14",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -75,7 +75,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a web page SEO audit, while the plugin's audit capability covers repository instructions, docs and code rather than live sites."
+    "reason": "It adds SEO auditing of crawling, indexing and site speed, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
@@ -184,48 +184,22 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 62.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Audits a website's technical SEO across crawlability, indexability, security headers, URLs, mobile use, Core Web Vitals, rendering, structured data and IndexNow, using bundled checks on a given URL.",
+    "text": "Audits a website's technical SEO across crawlability, indexability, security headers, URLs, mobile, Core Web Vitals, rendering, structured data and IndexNow, using bundled scripts for sitemap and transport checks.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "9459fc00d31304b60375c16a305008a0becc4baa6c389f65c40c16703d9d9dce",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "b24963b052e21963bdd037025c654b20ef592d526e8528442111d03f78a48800",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "63e1a5905c709e2149f0143d6c29b67892baa140",
   "sinceLastRating": {
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
     "files": [
       {
         "path": "SKILL.md",
@@ -235,7 +209,7 @@
       }
     ]
   },
-  "instructionHash": "64e81629e1c6aeee48cd498b6be6cbab1cda748dec1d6c6a2ad7f952ff975e20",
+  "instructionHash": "fc14543f76f28fbf24af40b78b12572d45dffbb803325748c0350c77f85c620d",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -312,55 +286,32 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-technical",
-    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "commit": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says to use it when the user asks for a technical SEO audit or about crawling, indexing, rendering or site speed."
+        "reason": "It states it applies to technical SEO audits and questions about crawling, indexing, rendering or site speed, and excludes content strategy and backlinks."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Each category lists concrete checks, and several name the script to run and what to report from it."
+        "reason": "It gives ordered category checks with specific script commands to run and the findings to report for each."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes one selective AI crawler robots txt example, but no worked audit output."
+        "reason": "It includes one robots file example for selective AI crawler blocking, but most categories have no worked examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says to stop parallel requests on blocks, never bypass site protection, discard metrics from non-200 responses and note that Google user-triggered fetchers ignore robots txt."
+        "reason": "It names limits such as anti-bot blocks, the two megabyte fetch cap, and a rule never to bypass site protection."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs bundled scripts and fetches the target URL, which fits an audit, but the scripts run with local command access."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.529Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "The text leans on capitalised emphasis such as NOT and Never and carries many dated changelog notes that current models do not need. Workarounds for older rendering and legacy items add bulk without helping today's models."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "No instruction clearly conflicts with another instruction or with the description. The scoring rules and the page experience notes agree with each other."
-      },
-      "earnsContext": {
-        "answer": "no",
-        "reason": "Much of the text is long reference material such as the crawler table, the CVE details and the proxy tables, which belong in separate files. Core steps are buried among filler changelog notes."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names audit triggers such as crawling, indexing and site speed that a task would match. The body adds specific procedures and tool calls that an agent would not know on its own."
+        "reason": "It runs bundled scripts against a URL, which fits the audit, but it needs shell and network access beyond reading files."
       }
     }
   }

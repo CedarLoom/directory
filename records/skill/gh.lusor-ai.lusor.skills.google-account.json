@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T09:43:26Z",
+    "pushedAt": "2026-12-25T07:59:14Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.7.6",
-      "date": "2026-12-23"
+      "tag": "v0.7.9",
+      "date": "2026-12-25"
     },
     "archived": false,
-    "headSha": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "headSha": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -38,11 +38,11 @@
     }
   ],
   "signals": {
-    "stars": 680,
+    "stars": 910,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 140,
-    "sentiment": 0.5,
+    "adoption": 160,
+    "sentiment": 0.45,
     "release": true,
     "nameValid": true,
     "descriptionLength": 256,
@@ -56,7 +56,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 18000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -68,6 +68,7 @@
   "tags": [
     "android",
     "android-automation",
+    "blood",
     "herdr-layout",
     "herdr-mod",
     "ios-automation",
@@ -79,7 +80,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It covers phone sign-in, which none of the repository, session or watcher capabilities handle, though it shares their rule of keeping credentials out of typed input."
+    "reason": "Adds phone sign-in steps that none of the listed capabilities cover, while following the same vault rules for secrets that the owner's sessions already use."
   },
   "score": {
     "rubric": {
@@ -90,12 +91,12 @@
     "parts": [
       {
         "signal": "installs",
-        "points": 6.83,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.06,
+        "points": 6.48,
         "max": 10
       },
       {
@@ -194,14 +195,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through adding or signing in to the user's own Google account on an Android phone, using the credential vault and stopping for human help when verification fails.",
+    "text": "Guides an agent through adding or signing in to a Google account on an Android phone, filling the email and password from the credential vault and handing off to the owner when verification or a vault entry is missing.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "48fe156f656309696749930a00eb3fe117a846b91269464470dcc0a466215074",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "48bb86788447739e3eead9eb831429538688eda9981fbfa85387a8a1a0d57335",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "1633e1a4e60a871829b64999d42f2f2bc72c445c",
   "instructionHash": "8192a166c155a361a54e821bd0188b032a4294ebd7ec39ad8ff83fedecab4e90",
   "kind": "skill",
   "frontmatterFields": [
@@ -242,32 +243,32 @@
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/google-account",
-    "commit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "commit": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it states that it applies when a task needs the user's own Google account signed in on the device or inside an app."
+        "reason": "it states that it applies when a task needs the owner's own Google account signed in on the device or inside an app."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives numbered steps for the settings route, the in-app route, email entry, password entry and confirming success."
+        "reason": "it gives numbered steps from opening the add account screen through the email, password and confirmation screens."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows the exact tool calls and field names for email and password entry but has no complete worked run."
+        "reason": "it shows exact tool calls and screen names but no complete worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names the carrier lookup trap, the 2-step verification stop, the lockout risk of repeated attempts and the rule against inventing accounts."
+        "reason": "it forbids typing or pasting credentials, stops when the vault entry or verification is missing, and warns that repeated failures can lock the account."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it needs only screen taps, key presses, secret typing and the human request call, which fits the sign-in task."
+        "reason": "it uses only screen taps, back presses, the secret entry tool and the owner handoff, which fits a sign-in task."
       }
     }
   }

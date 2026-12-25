@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T09:43:26Z",
+    "pushedAt": "2026-12-25T07:59:14Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.7.6",
-      "date": "2026-12-23"
+      "tag": "v0.7.9",
+      "date": "2026-12-25"
     },
     "archived": false,
-    "headSha": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "headSha": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -38,11 +38,11 @@
     }
   ],
   "signals": {
-    "stars": 680,
+    "stars": 910,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 140,
-    "sentiment": 0.5,
+    "adoption": 160,
+    "sentiment": 0.45,
     "release": true,
     "nameValid": true,
     "descriptionLength": 257,
@@ -56,7 +56,7 @@
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 18000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -67,6 +67,7 @@
   "tags": [
     "android",
     "android-automation",
+    "blood",
     "herdr-layout",
     "herdr-mod",
     "ios-automation",
@@ -78,23 +79,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds phone app searching for stays, which none of the repository, session, subagent or watcher capabilities cover."
+    "reason": "It adds mobile app stay search and comparison, which the repository workflow, review, release and watcher capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 79.89,
+    "total": 80.51,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.83,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.06,
+        "points": 6.48,
         "max": 10
       },
       {
@@ -193,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Searches and compares stays in the Expedia app on Android and iPhone by destination, dates and travelers, then sorts, filters and reads listing prices and ratings without booking unless asked.",
+    "text": "Searches and compares stays in the Expedia app on Android and iPhone by destination, dates, travelers, sorting and filters, and reads listing prices and ratings, booking only when the task asks for it.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "301d5c2cf514abf16080b38e52fc254f6d88e87d1424bb791c0edd42fb45e6f2",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "98627f72025cc4cc4988c3056880993822ffb64ce70fad6533f5dc1e20b93525",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "1633e1a4e60a871829b64999d42f2f2bc72c445c",
   "instructionHash": "1cc3108986ea070c8261738b8657ab4002f67a4e33c839340d5cd0ee6afd170a",
   "kind": "skill",
   "frontmatterFields": [
@@ -242,32 +243,32 @@
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/expedia",
-    "commit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "commit": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "Its description names the task triggers, such as finding a stay by destination, dates and travelers."
+        "reason": "It names the tasks it fits, such as finding a stay by destination, dates and travelers, or sorting results by price or rating."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps for searching stays and a separate procedure for sorting and filtering results."
+        "reason": "It gives numbered steps for opening the app, searching stays, applying sort and filters and reading a listing."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows one app launch call and names filter chips and result counts, but has no full worked run."
+        "reason": "It gives app labels and a results header example but no complete worked run from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states it never books unless asked and gives handling for sign-in, notification and location prompts."
+        "reason": "It sets a clear rule against booking unless asked and says to stop and ask the person on sign-in or booking prompts."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It uses only app launch and on-screen taps for searching, and asks for location only when the task needs it."
+        "reason": "It needs only the app open and on-screen taps, and it asks for the phone's location only when the task requires it."
       }
     }
   }

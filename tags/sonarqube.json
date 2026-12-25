@@ -12,7 +12,7 @@
       "licenseClass": "none",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T10:20:03Z",
+      "pushedAt": "2026-12-24T13:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -35,12 +35,12 @@
       "name": "sonar-coverage",
       "owner": "sonarsource",
       "repo": "sonarqube-agent-plugins",
-      "score": 72.75,
+      "score": 72.45,
       "stars": 121,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T10:20:03Z",
+      "pushedAt": "2026-12-24T13:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -48,14 +48,14 @@
         "ai",
         "sonarqube"
       ],
-      "summary": "Finds files with low test coverage in a SonarQube project and lists the uncovered and partly covered lines of a chosen file, using the SonarQube MCP tools with the sonar command line as fallback.",
+      "summary": "Finds the files with the lowest test coverage in a SonarQube project and lists the uncovered and partly covered lines of a chosen file, using the SonarQube tools or the sonar CLI. It asks before querying when the target is ambiguous.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds SonarQube coverage lookups that the listed capabilities do not cover, sitting beside the change checks and watcher flows."
+      "fitReason": "It adds SonarQube coverage lookups that none of the listed capabilities provide, while sharing the review and quality focus of the working rules."
     },
     {
       "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-duplication",
@@ -63,12 +63,12 @@
       "name": "sonar-duplication",
       "owner": "sonarsource",
       "repo": "sonarqube-agent-plugins",
-      "score": 71.22,
+      "score": 72.45,
       "stars": 121,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T10:20:03Z",
+      "pushedAt": "2026-12-24T13:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -76,14 +76,14 @@
         "ai",
         "sonarqube"
       ],
-      "summary": "Finds files with duplicated code in a SonarQube project and lists the duplication blocks for a chosen file, using the SonarQube MCP tools or a sonar command line fallback.",
+      "summary": "Lists files with duplicated code in a SonarQube project and inspects the duplication blocks for a chosen file.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It inspects code duplication through SonarQube, which none of the capabilities cover, and only shares the code audit idea with the audit capability."
+      "fitReason": "Adds SonarQube duplication queries beside the code audit capability, which reviews code but not SonarQube metrics."
     },
     {
       "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-fix-issue",
@@ -91,12 +91,12 @@
       "name": "sonar-fix-issue",
       "owner": "sonarsource",
       "repo": "sonarqube-agent-plugins",
-      "score": 65.99,
+      "score": 67.16,
       "stars": 121,
       "licenseClass": "none",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T10:20:03Z",
+      "pushedAt": "2026-12-24T13:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -104,14 +104,14 @@
         "ai",
         "sonarqube"
       ],
-      "summary": "Fixes one SonarQube issue in code, identified by rule key or file location, with a minimal edit that keeps behaviour unchanged. It looks up the rule first, then explains the change and points to follow-up analysis skills.",
+      "summary": "Fixes one SonarQube issue in code, identified by rule key, file path or plain description, by looking up the rule, making a minimal edit, explaining the change and suggesting follow-up checks.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds a SonarQube-specific fix step for one reported issue, which the general fix flow and audit passes do not cover on their own."
+      "fitReason": "Like the audit capability, it applies fixes to code findings, but here only one SonarQube issue that the owner names."
     },
     {
       "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-list-issues",
@@ -119,12 +119,12 @@
       "name": "sonar-list-issues",
       "owner": "sonarsource",
       "repo": "sonarqube-agent-plugins",
-      "score": 72.79,
+      "score": 72.45,
       "stars": 121,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T10:20:03Z",
+      "pushedAt": "2026-12-24T13:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -132,14 +132,14 @@
         "ai",
         "sonarqube"
       ],
-      "summary": "Searches and filters SonarQube issues for a project, branch, pull request or file through the sonarqube-cli, resolving the project key first and validating each argument.",
+      "summary": "Searches and filters SonarQube issues for a project, branch, pull request or file through MCP or the CLI, and lists them in a table sorted by severity.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds SonarQube issue lookup, which none of the Directory capabilities cover, beside the audit and maintenance passes."
+      "fitReason": "Adds SonarQube issue search that none of the plugin's own capabilities provide, so it works beside the review and watcher flows."
     },
     {
       "id": "gh.sonarsource.sonarqube-agent-plugins.skills.sonar-quality-gate",
@@ -147,12 +147,12 @@
       "name": "sonar-quality-gate",
       "owner": "sonarsource",
       "repo": "sonarqube-agent-plugins",
-      "score": 69.55,
+      "score": 69.37,
       "stars": 121,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T10:20:03Z",
+      "pushedAt": "2026-12-24T13:39:06Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -160,14 +160,14 @@
         "ai",
         "sonarqube"
       ],
-      "summary": "Reports the SonarQube quality gate result for a project, listing pass or fail, each condition with its threshold and actual value, and worst-offender breakdowns for failing conditions.",
+      "summary": "Shows the SonarQube quality gate status for a project, branch or pull request, listing pass or fail and each condition with its metric, threshold and actual value, plus optional worst offender breakdowns.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It adds SonarQube quality gate reporting beside the CedarLoom capabilities, which do not read static analysis gates, though it shares the idea of checking changes against set bounds."
+      "fitReason": "Adds a read-only SonarQube gate report that the watcher and review flow lack, sitting beside the pull request and security alert handling."
     }
   ]
 }

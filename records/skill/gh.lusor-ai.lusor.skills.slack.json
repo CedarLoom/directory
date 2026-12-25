@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T09:43:26Z",
+    "pushedAt": "2026-12-25T07:59:14Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.7.6",
-      "date": "2026-12-23"
+      "tag": "v0.7.9",
+      "date": "2026-12-25"
     },
     "archived": false,
-    "headSha": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "headSha": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -38,11 +38,11 @@
     }
   ],
   "signals": {
-    "stars": 680,
+    "stars": 910,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 140,
-    "sentiment": 0.5,
+    "adoption": 160,
+    "sentiment": 0.45,
     "release": true,
     "nameValid": true,
     "descriptionLength": 244,
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 18000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -67,6 +67,7 @@
   "tags": [
     "android",
     "android-automation",
+    "blood",
     "herdr-layout",
     "herdr-mod",
     "ios-automation",
@@ -78,23 +79,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "it drives the phone's Slack app, which none of the listed capabilities cover, and leaves sign-in and any message actions to the person."
+    "reason": "It adds phone app control for Slack messages, which none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 74.89,
+    "total": 75.51,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.83,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.06,
+        "points": 6.48,
         "max": 10
       },
       {
@@ -193,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through opening the Slack app on Android or iPhone, stopping at the sign-in screen so the person signs in, then reading channels and threads only when the task asks for them.",
+    "text": "Opens the Slack app on Android or iPhone, handles its intro and sign-in screens, and reads channels and messages only once the person is signed in and the task asks for it.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "b5413974ef57e0e7bf030d57c487c6800c62156f9d4559920405a9b1560a51e3",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "e3674b74ce4f1f60ce2769ec11001c1f0b84bfcd687bf4aaf0b6bf1ad64453ad",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "1633e1a4e60a871829b64999d42f2f2bc72c445c",
   "instructionHash": "43984930ebc1eacc3554ff70c41def233e54bbb397d0610fb225479e44897b50",
   "kind": "skill",
   "frontmatterFields": [
@@ -242,32 +243,32 @@
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/slack",
-    "commit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "commit": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill names reading Slack channels, messages, threads or direct messages as the trigger."
+        "reason": "the description names reading Slack channels, messages, threads or direct messages as the trigger."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives ordered steps for opening the app, handling the intro, the sign-in screen and a signed-in workspace."
+        "reason": "it lists opening the app, handling the sign-in screen and then reading the workspace in order."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows the app-opening calls for Android and iPhone but no complete worked example of a task."
+        "reason": "it gives exact open calls and screen labels but no full worked task."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names firm limits, such as never typing credentials, stopping at sign-in and not acting in the person's name without a request."
+        "reason": "it bars typing credentials and acting for the person without a request, and it stops at magic links."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "it needs screen reading, tapping and typing on the device, which goes beyond reading alone, though its rules restrict those uses."
+        "answer": "yes",
+        "reason": "it uses only the device open and tap actions that reading Slack on the phone requires."
       }
     }
   }

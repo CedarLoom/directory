@@ -12,17 +12,17 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T10:20:03Z",
+    "pushedAt": "2026-12-24T13:39:06Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "2.9.0",
       "date": "2026-12-22"
     },
     "archived": false,
-    "headSha": "8fe19603c7b42224b149bfd16f776e4aeac4f1bc"
+    "headSha": "8fca609c9501c4349d722de0281db569979cbaec"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/545988?v=4",
-  "itemLastCommit": "2026-07-13",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -41,16 +41,16 @@
     "stars": 120,
     "starTrend": 0.03,
     "starsGained30d": 0,
-    "adoption": 8,
+    "adoption": 9,
     "sentiment": 0.5,
     "release": true,
     "nameValid": true,
     "descriptionLength": 63,
-    "bodyLines": 53,
+    "bodyLines": 75,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 20,
-    "bodyTokens": 503,
+    "bodyTokens": 777,
     "whenToUse": false,
     "exampleBlocks": 1,
     "stepCount": 6,
@@ -58,8 +58,8 @@
     "progressiveDisclosure": true,
     "installs": 5000,
     "testsShipped": false,
-    "readMinutes": 2,
-    "toolClasses": 3
+    "readMinutes": 3,
+    "toolClasses": 4
   },
   "flags": [],
   "tags": [
@@ -68,16 +68,16 @@
     "sonarqube"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a SonarQube-specific fix step for one reported issue, which the general fix flow and audit passes do not cover on their own."
+    "reason": "Like the audit capability, it applies fixes to code findings, but here only one SonarQube issue that the owner names."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 65.99,
+    "total": 67.16,
     "parts": [
       {
         "signal": "installs",
@@ -96,7 +96,7 @@
       },
       {
         "signal": "itemAge",
-        "points": 4.5,
+        "points": 6,
         "max": 6
       },
       {
@@ -146,7 +146,7 @@
       },
       {
         "signal": "toolClasses",
-        "points": 0.33,
+        "points": 0,
         "max": 1
       },
       {
@@ -179,47 +179,32 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 12.5,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Fixes one SonarQube issue in code, identified by rule key or file location, with a minimal edit that keeps behaviour unchanged. It looks up the rule first, then explains the change and points to follow-up analysis skills.",
+    "text": "Fixes one SonarQube issue in code, identified by rule key, file path or plain description, by looking up the rule, making a minimal edit, explaining the change and suggesting follow-up checks.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "91df38781b7166f7c36402503cb06738f69b53e2a0d0948c3f34ed806f717ad8",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "81126f12445016b88696132dd87a8866d07561f1158a224896aa1b167223901e",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "8fe19603c7b42224b149bfd16f776e4aeac4f1bc",
-  "instructionHash": "b3861bfedd2f20c4dae486cd8e0d05e596215009c3d1282d077d3736054dab7f",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "8fca609c9501c4349d722de0281db569979cbaec",
+  "sinceLastRating": {
+    "commit": "8fe19603c7b42224b149bfd16f776e4aeac4f1bc",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 27,
+        "removed": 5,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "41694ee61e0e9953c3dcd2a332fcaf2e0348cc55573d4cfab5c2b5c5b9307636",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -227,8 +212,8 @@
     "argument-hint",
     "allowed-tools"
   ],
-  "bodyLines": 53,
-  "words": 340,
+  "bodyLines": 75,
+  "words": 503,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -246,18 +231,19 @@
       {
         "type": "tool-request",
         "path": "SKILL.md",
-        "line": 33
+        "line": 55
       }
     ]
   },
   "tokens": {
-    "metadata": 47,
-    "body": 503
+    "metadata": 62,
+    "body": 777
   },
   "allowedTools": [
     "read",
     "write",
-    "bash"
+    "bash",
+    "mcp"
   ],
   "agents": [
     "claude-code",
@@ -273,55 +259,32 @@
   "copyFrom": {
     "repository": "sonarsource/sonarqube-agent-plugins",
     "path": "skills/sonar-fix-issue",
-    "commit": "8fe19603c7b42224b149bfd16f776e4aeac4f1bc"
+    "commit": "8fca609c9501c4349d722de0281db569979cbaec"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The usage section and the argument hint show clearly when to run it, with a rule key, a file path or a plain description."
+        "reason": "The skill states it fixes a specific issue given by rule key, file path with line, or plain-language description."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Six numbered steps cover identifying the issue, looking up the rule, reading the file, applying the fix, explaining it and suggesting next steps."
+        "reason": "The skill sets out six numbered steps, from identifying the issue to suggesting next checks."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The usage block gives three concrete invocations with a rule key, a file and line, and a plain-language description."
+        "reason": "Three usage examples show a rule key with a path, a rule key with a file, and a plain-language description."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It sets a minimal-change rule and a fallback path, but it names no limits for ambiguous issues or languages beyond asking the owner."
+        "reason": "It asks when the target is unclear, stops on lookup failure and keeps changes minimal, but it names no wider risks or limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks for Read, Edit and sonar-scoped Bash access, which matches the lookup, read and edit steps it describes."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.574Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "The text uses plain direct steps without shouting capitals, repeated rules or role play. It shows no dated model-era habits."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Step six has a broken command fragment. Its project flag advice also clashes with step two, which forbids adding extra parameters."
-      },
-      "earnsContext": {
-        "answer": "yes",
-        "reason": "The text is short and lean with no large tables or reference material. A few steps restate general practice, but little is wasted."
-      },
-      "distinctUse": {
-        "answer": "partly",
-        "reason": "The description names the task in words a user would say. Most steps are general fix practice, though the lookup tool and CLI fallback add some specific value."
+        "reason": "Read and Edit are needed for the fix, and the Bash and MCP tools are narrowed to the SonarQube lookups the task requires."
       }
     }
   }

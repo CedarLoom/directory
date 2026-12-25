@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T09:43:26Z",
+    "pushedAt": "2026-12-25T07:59:14Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.7.6",
-      "date": "2026-12-23"
+      "tag": "v0.7.9",
+      "date": "2026-12-25"
     },
     "archived": false,
-    "headSha": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "headSha": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
-  "itemLastCommit": "2026-12-17",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -38,11 +38,11 @@
     }
   ],
   "signals": {
-    "stars": 680,
+    "stars": 910,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 140,
-    "sentiment": 0.5,
+    "adoption": 160,
+    "sentiment": 0.45,
     "release": true,
     "nameValid": true,
     "descriptionLength": 294,
@@ -56,7 +56,7 @@
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 18000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 4,
     "toolClasses": 0
@@ -67,6 +67,7 @@
   "tags": [
     "android",
     "android-automation",
+    "blood",
     "herdr-layout",
     "herdr-mod",
     "ios-automation",
@@ -78,23 +79,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds phone browser steps for opening sites, which none of the listed capabilities cover."
+    "reason": "It adds phone web browsing that none of the listed capabilities cover, while sharing the same device-control approach used for phone work."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 79.89,
+    "total": 80.51,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.83,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.06,
+        "points": 6.48,
         "max": 10
       },
       {
@@ -193,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Opens websites in phone browsers such as Safari and Chrome on Android or iPhone, with steps for new tabs, typing addresses and scrolling without reloading the page.",
+    "text": "Opens websites in a phone browser on Android or iPhone, such as Chrome, Safari or Firefox, by opening a new tab, typing the address and reading the page. It also keeps the agent away from a tab showing Lusor and avoids scroll loops that trigger pull-to-refresh.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "492f621a5eab2a968a1cc5f6e66ff10ad1457edc63af4e89d6f17bfe7aeccaec",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "677d7c393db760ee4b4d85a119dc90a73dbced51cac4e548473831952f269b80",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "1633e1a4e60a871829b64999d42f2f2bc72c445c",
   "instructionHash": "f5e77b753834e1e95b8d84ab80cd431b2e869b2eea6ad50f0fe3163d25fa55ce",
   "kind": "skill",
   "frontmatterFields": [
@@ -242,32 +243,32 @@
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/web-browser",
-    "commit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "commit": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill states it applies when the task names a website, web address or asks to browse the web."
+        "reason": "It names clear triggers, such as a web address, a site to open, or a request to browse the web in any phone browser."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives numbered steps for opening a new tab, typing an address and loading it on Android and iPhone."
+        "reason": "It gives numbered steps for opening a new tab, typing the address and submitting it on Android and iPhone."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "it shows sample calls for opening Safari and Chrome but includes no worked example of a full task."
+        "answer": "yes",
+        "reason": "It includes concrete calls, such as opening Safari or Chrome by bundle identifier and pressing Enter to load the address."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "it warns about pull-to-refresh, a Lusor tab that must be left alone and banners, but has no explicit limits section."
+        "answer": "yes",
+        "reason": "It names limits such as never typing into a Lusor tab and not running blind upward scroll loops that can reload the page."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "the tools it names are the ones a phone browsing task needs, such as opening an app, pressing a key and taking snapshots."
+        "answer": "partly",
+        "reason": "It uses open app, press, snapshot and scroll calls, which fit browsing, but the device calls are broader than opening a single page."
       }
     }
   }

@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T01:06:36Z",
+    "pushedAt": "2026-12-25T02:06:40Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v1.11.0",
       "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "01214622e1d9b5e327207e8e7ed2a8ccadd40175"
+    "headSha": "c19ea983957b82ab37f0f09cd53895b253690aaf"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/9769290?u=28ab3d7bdb042234eee2a7f3d280a824092bdc10&v=4",
-  "itemLastCommit": "2026-12-13",
+  "itemLastCommit": "2026-12-23",
   "popularity": [
     {
       "signal": "stars",
@@ -41,7 +41,7 @@
     "stars": 360,
     "starTrend": 0,
     "starsGained30d": 0,
-    "adoption": 48,
+    "adoption": 47,
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
@@ -50,7 +50,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 46,
-    "bodyTokens": 3913,
+    "bodyTokens": 3914,
     "whenToUse": true,
     "exampleBlocks": 3,
     "stepCount": 12,
@@ -87,7 +87,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a design reference of decisions, invariants and known weak points that none of the listed capabilities provides, though it touches on auditing docs and instructions."
+    "reason": "It gives design context for changes that the change control skill gates, and it does not gate, review or edit anything itself."
   },
   "score": {
     "rubric": {
@@ -202,16 +202,16 @@
     "github"
   ],
   "summary": {
-    "text": "Records the load-bearing design decisions, enforced invariants and accepted weak points of the claude-night-market repository, so a design change can be checked against them before it is proposed.",
+    "text": "Records the design decisions, invariants and accepted weak points of the night market repository, so a proposed design change can be judged against them. Each claim cites in-repo evidence such as decision records, commits or enforcement files.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "29837a7d3ba19bf718120b9c731a5900d57c0a493f45524a8749eafe7d8d8ec2",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "22e10b43a5039fe73a68c77394a66e0ba497b9fe21d8d10ed6675489416e13e9",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "01214622e1d9b5e327207e8e7ed2a8ccadd40175",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "c19ea983957b82ab37f0f09cd53895b253690aaf",
   "sinceLastRating": {
-    "commit": "4393b011612f216fffba90f53d5bac871d78ca63",
+    "commit": "01214622e1d9b5e327207e8e7ed2a8ccadd40175",
     "files": [
       {
         "path": "SKILL.md",
@@ -221,14 +221,14 @@
       }
     ]
   },
-  "instructionHash": "30023901053a6b168d960ef17e57b2717d2b2a43f9e73e862b877cde922557be",
+  "instructionHash": "1ce18791da083b047e409a0354daca0fb3d3c2a7d658156b2ed6ad237283d2b2",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 292,
-  "words": 2122,
+  "words": 2123,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -307,7 +307,7 @@
   },
   "tokens": {
     "metadata": 51,
-    "body": 3913
+    "body": 3914
   },
   "allowedTools": [],
   "agents": [
@@ -324,32 +324,32 @@
   "copyFrom": {
     "repository": "athola/night-market-flow",
     "path": ".claude/skills/night-market-architecture-contract",
-    "commit": "01214622e1d9b5e327207e8e7ed2a8ccadd40175"
+    "commit": "c19ea983957b82ab37f0f09cd53895b253690aaf"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it should be read before changes that cross plugin boundaries, touch hooks, add skills or bump versions, and it points gating to another skill."
+        "reason": "The description and opening text say to read it before proposing a change that crosses a plugin boundary, touches a hook, adds a skill or bumps a version."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives a verification procedure with two commands for checking citations, but it has no step-by-step method for judging a design change."
+        "reason": "It gives a reading procedure and two verification commands, but the bulk is reference material rather than ordered steps."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes two shell commands and rule tables with concrete evidence, but no worked example of a change being judged."
+        "reason": "It includes shell commands and tables of concrete cases, though no worked example of a full design judgment."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its own limits, such as accepted weak points, stale figures flagged for update and gaps in the CI coverage it records."
+        "reason": "It names known weak points and states that anyone who weakens an enforcement owns the failure mode it leaves open."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It only suggests read-only git log and rg checks, which fits a task of reviewing design evidence."
+        "reason": "It only needs read-only git log and search commands to check its citations, which fits its task."
       }
     }
   }

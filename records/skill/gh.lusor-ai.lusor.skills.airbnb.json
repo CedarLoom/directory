@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T09:43:26Z",
+    "pushedAt": "2026-12-25T07:59:14Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.7.6",
-      "date": "2026-12-23"
+      "tag": "v0.7.9",
+      "date": "2026-12-25"
     },
     "archived": false,
-    "headSha": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "headSha": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -38,11 +38,11 @@
     }
   ],
   "signals": {
-    "stars": 680,
+    "stars": 910,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 140,
-    "sentiment": 0.5,
+    "adoption": 160,
+    "sentiment": 0.45,
     "release": true,
     "nameValid": true,
     "descriptionLength": 272,
@@ -56,7 +56,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 18000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -67,6 +67,7 @@
   "tags": [
     "android",
     "android-automation",
+    "blood",
     "herdr-layout",
     "herdr-mod",
     "ios-automation",
@@ -78,23 +79,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds phone app automation for finding stays, which none of the repository workflow, watcher or session features cover."
+    "reason": "It adds phone app automation for Airbnb searches, a capability the repository workflow and maintenance features do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 79.85,
+    "total": 80.47,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.83,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.06,
+        "points": 6.48,
         "max": 10
       },
       {
@@ -193,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through searching Airbnb stays on Android and iPhone by destination, dates, guests, price and filters, and reading listings, while stopping before any booking the task did not ask for.",
+    "text": "Searches and compares stays in the Airbnb app on Android and iPhone by destination, dates, guests and price, and reads listing details. It books only when the task explicitly asks.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "d8cc6bfb8ab19f8d97f4578078547992a968741eaabbbde2a314aa041e3690d7",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "7fb300a9833312a136425a5cc294ca514352ed0edec5579d56440bb3f784c2a5",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "1633e1a4e60a871829b64999d42f2f2bc72c445c",
   "instructionHash": "e8061f1405a36fa2897504055004547aeaa0c0c5e6d9d60a0623b63f08536833",
   "kind": "skill",
   "frontmatterFields": [
@@ -236,38 +237,38 @@
   ],
   "files": {
     "scripts": 0,
-    "references": 1,
+    "references": 2,
     "assets": 0
   },
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/airbnb",
-    "commit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "commit": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly that it applies when a task involves finding a place to stay by destination, dates, guests, filters or listing details."
+        "reason": "The skill says it applies when a task involves finding a stay by destination, dates, guests, filters or listing details."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps for the search sheet, filters, price range and reading a listing, with checks at each stage."
+        "reason": "It gives numbered search steps covering where, when, who and the Search tap."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes sample open and fill calls for each platform, but no complete worked run from task to result."
+        "reason": "It shows exact tool calls for opening the app and setting prices, but no complete worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, such as never booking unless asked, stopping at sign-in or payment prompts, and asking the person when the task lacks details."
+        "reason": "It bars booking unless asked, stops on unexpected booking prompts and says how to handle cookie, login and notification prompts."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It uses only the phone tools needed for opening the app, tapping, filling fields and collecting cards, which matches the search task."
+        "reason": "It uses only the device tools needed to open the app, type, tap, read and collect listings."
       }
     }
   }

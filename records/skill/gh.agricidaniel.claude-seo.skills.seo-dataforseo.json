@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-23T23:18:38Z",
+    "pushedAt": "2026-12-24T14:41:30Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v3.0.0",
-      "date": "2026-12-14"
+      "tag": "v3.0.1",
+      "date": "2026-12-24"
     },
     "archived": false,
-    "headSha": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "headSha": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/223140489?u=4fbbeca530fc85f1e64339bf9445ba858879ccfd&v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -75,7 +75,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds live search data for SEO work, which none of the plugin's workflow, review, watcher or setup capabilities provide."
+    "reason": "Adds paid live search data lookups and per-call cost limits that none of the plugin's workflow, review or repository watching capabilities provide."
   },
   "score": {
     "rubric": {
@@ -184,48 +184,22 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Pulls live search data from the DataForSEO MCP server for SERP results, keyword metrics, backlink profiles, on-page and competitor analysis, and AI visibility tracking. It needs the DataForSEO extension and checks estimated cost before each paid call.",
+    "text": "Adds live SEO data lookups through the DataForSEO MCP server, covering SERP results, keyword volume, backlinks, on-page checks, AI mention tracking and domain analytics, with per-call cost limits.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "12fbd5a3c616928a7da3b7ce125f7ef4540a8c7a9f3bf22dec4cd2fc84994416",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "a0d9420f65133d3a139582661e74e8ae51956d79c4ab1f272c4bb3d122024c0c",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "63e1a5905c709e2149f0143d6c29b67892baa140",
   "sinceLastRating": {
-    "commit": "ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6",
+    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
     "files": [
       {
         "path": "SKILL.md",
@@ -235,7 +209,7 @@
       }
     ]
   },
-  "instructionHash": "b142c206ad112b36364f196b7eda8cc9ee6193f1ea6d70383ae2cebe1539ac93",
+  "instructionHash": "75bca2b70ce9a0ff4624ccdc05a1b3658406b36c04820b0b380d5dfb18a73323",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -283,55 +257,32 @@
   "copyFrom": {
     "repository": "AgriciDaniel/claude-seo",
     "path": "skills/seo-dataforseo",
-    "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+    "commit": "63e1a5905c709e2149f0143d6c29b67892baa140"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names trigger phrases such as dataforseo, live SERP and keyword volume, and lists the commands it covers."
+        "reason": "Lists trigger phrases such as keyword volume and states that the DataForSEO extension must be installed first."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a command table and a cost check procedure to run before and after each API call."
+        "reason": "Gives a cost check before each call, the logging rules and the command sequence for each task."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It shows command syntax and a sample video ID, but gives few worked examples of results."
+        "answer": "yes",
+        "reason": "The quick reference table and the YouTube video ID example show concrete commands and parameters."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It sets cost warnings, a budget block and notes that image SERP data is unavailable through the MCP server."
+        "reason": "Names the install prerequisite, the cost confirmation rules, the 5x cost of filtered queries and the missing Google Images tool."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It calls DataForSEO tools for its task but also runs a local cost script and logs spend through a hook."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.527Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly written for current models with plain steps. Capitalised NOT emphasis and do-not warnings in the cost section are dated habits."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "The steps, tool names and defaults agree with each other and with the description. The cost flow and the hook note do not conflict."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Much of the file is a long command catalog with repeated default and output lines. Those parts could move to a separate reference file read only when needed."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description lists concrete trigger phrases and the skill adds specific MCP tool names and workflows. An agent would not apply these as well without it."
+        "reason": "Needs many DataForSEO endpoints plus a local cost script and logging hook, more than a single lookup would need."
       }
     }
   }

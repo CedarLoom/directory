@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T09:43:26Z",
+    "pushedAt": "2026-12-25T07:59:14Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.7.6",
-      "date": "2026-12-23"
+      "tag": "v0.7.9",
+      "date": "2026-12-25"
     },
     "archived": false,
-    "headSha": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "headSha": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -38,11 +38,11 @@
     }
   ],
   "signals": {
-    "stars": 680,
+    "stars": 910,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 140,
-    "sentiment": 0.5,
+    "adoption": 160,
+    "sentiment": 0.45,
     "release": true,
     "nameValid": true,
     "descriptionLength": 213,
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 18000,
+    "installs": 21000,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -67,6 +67,7 @@
   "tags": [
     "android",
     "android-automation",
+    "blood",
     "herdr-layout",
     "herdr-mod",
     "ios-automation",
@@ -78,23 +79,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds phone app control for a ride service, which CedarLoom does not cover, and shares its caution against actions the owner did not ask for."
+    "reason": "It operates one ride app on a phone, which none of the listed plugin capabilities cover, so it adds a separate mobile app skill beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 77.89,
+    "total": 78.51,
     "parts": [
       {
         "signal": "installs",
-        "points": 6.83,
+        "points": 7.03,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.06,
+        "points": 6.48,
         "max": 10
       },
       {
@@ -193,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through opening the Lyft app on Android or iPhone and handling its sign-in wall, reading ride prices and pickup times only when signed in, and never booking a ride unless the task asks for it.",
+    "text": "Opens the Lyft app on Android or iPhone and reads ride options, prices and pickup times once the person is signed in. It stops at the sign-in wall and never books a ride unless the task asks for one.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "7b04276391ac8ce6c9a4ce81fbbe58bc3acab20d1b766f2c8a75b5ed44f1dc71",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "da4567166db75c2fd81a535d490fde4b1c388e3015843fbac25239e79b2cf6cb",
+    "generatedAt": "2026-12-25T10:42:06.744Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24",
+  "changedAt": "2026-12-25",
+  "ratedCommit": "1633e1a4e60a871829b64999d42f2f2bc72c445c",
   "instructionHash": "68d310fbb7d819b8e03596105a3f1ce4ff78229025d9af9218726c223c608c45",
   "kind": "skill",
   "frontmatterFields": [
@@ -242,32 +243,32 @@
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/lyft",
-    "commit": "907b9a2dfbce91dbe5f10f83322361ff79f98d24"
+    "commit": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "generatedAt": "2026-12-25T10:42:06.744Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it applies when a task involves Lyft rides, ride prices or pickup times."
+        "reason": "The description names Lyft rides, ride prices and pickup times as the cases where the skill applies."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered steps for opening the app, handling sign-in, checking pickup and destination, and dealing with prompts."
+        "reason": "It gives ordered steps for opening the app, handling sign-in, checking pickup and destination and reading prices."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows the exact open calls for both platforms and names screen texts, but it has no full worked run."
+        "reason": "It shows the open call for each platform but gives no full worked example of a ride check."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names stop rules, forbids unasked ride requests and payment changes, and says the person must enter sign-in codes."
+        "reason": "It names the sign-in wall, the rule against booking unless asked, and how to handle location, notification and membership prompts."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs only device app opening and screen taps for the Lyft flow, with no broader access requested."
+        "reason": "It needs app opening and screen taps for reading Lyft screens, and booking taps appear only when a ride is explicitly requested."
       }
     }
   }
