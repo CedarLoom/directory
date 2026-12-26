@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T22:22:09Z",
+    "pushedAt": "2026-12-26T05:23:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.2.0",
       "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "48e37690f28e5705def3f4b787430ba2af3c42c3"
+    "headSha": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
-  "itemLastCommit": "2026-12-22",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 9800,
-    "starTrend": 0.74,
+    "stars": 10000,
+    "starTrend": 0.75,
     "starsGained30d": 0,
     "adoption": 630,
     "sentiment": 0.7,
@@ -69,33 +69,33 @@
     "agentic-engineering",
     "ai-agent-skills",
     "ai-code-review",
-    "ai-coding-agent",
     "ai-skills",
     "claude-code-plugins",
-    "claude-code-skill",
-    "codex-cli",
     "codex-skill",
     "cursor-ai",
+    "devin",
+    "dsh-plugin",
     "formal-methods",
     "formal-verification",
     "model-checking",
-    "openai-codex",
+    "mutation-testing",
     "property-based-testing",
+    "qwen-code",
     "skill-library",
-    "verification",
-    "windsurf"
+    "software-testing",
+    "verification"
   ],
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the build, review and fix flow of the plugin's run capability, but replaces separate judges with self-challenge files in one chat."
+    "reason": "it shares the build, review and fix flow and the judging rounds with the core plugin, but replaces the separate reviewer with a self-challenge written to files."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 80,
+    "total": 80.03,
     "parts": [
       {
         "signal": "installs",
@@ -104,7 +104,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.97,
+        "points": 10,
         "max": 10
       },
       {
@@ -203,16 +203,16 @@
     "github"
   ],
   "summary": {
-    "text": "The 100x-solo skill runs the full 100x pipeline with one model in one chat and no subagents or other models. The model writes its challenge files to check its own work, and the final message states that no other model looked at the run.",
+    "text": "This skill runs the full 100x pipeline inside one model and one chat, with no subagents or second model. The model challenges its own work in written files at each step and reports that no other model looked.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "15681f5f29e6673642775c625d96531bd702fe5919a7a98bad2de1717b2f6a6e",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "248d255d82b2ec7076b6e0656f2f166aed3b91d26c5dcc3fc4386da48c5d9348",
+    "generatedAt": "2026-12-26T10:09:34.689Z"
   },
-  "changedAt": "2026-12-25",
-  "ratedCommit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
+  "changedAt": "2026-12-26",
+  "ratedCommit": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea",
   "sinceLastRating": {
-    "commit": "9e4dcf8039379b0f74e510dbb9f6c91eb8c3eeae",
+    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
     "files": [
       {
         "path": "SKILL.md",
@@ -222,7 +222,7 @@
       }
     ]
   },
-  "instructionHash": "eb424cfc2d799b54b2599cafec7270c23ff9150b82c289bb8549612a67dc93ae",
+  "instructionHash": "7e4ee282727c2bee48ceb4e70c6c687b56f7a3cea3efbad5cb147889d8c182db",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -283,32 +283,32 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-solo",
-    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3"
+    "commit": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "generatedAt": "2026-12-26T10:09:34.689Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it names the trigger phrase and the owner's wish for a single-model run with no helpers."
+        "reason": "It names the slash command and the owner's request for a single-model run, and says when to apply it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives numbered stages with the exact commands to run at each point."
+        "reason": "It gives numbered steps tied to each stage of the run, with the commands to call at each point."
       },
       "examples": {
         "answer": "no",
-        "reason": "it gives no worked example of a run, only the question the model asks itself."
+        "reason": "It gives no worked examples of inputs or outputs, only fixed phrases and a closing line format."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it states that a single model is weaker than a second model and forbids starting any other model."
+        "reason": "It states that self-review is weaker than a second model and lists what it refuses and what the finish command checks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs the 100x command line tool and many of its commands, though it bars starting other agents or models."
+        "reason": "It needs the command line tool and file writes, which the task requires, but it also covers browser checks and names several delegation tools it must avoid."
       }
     }
   }

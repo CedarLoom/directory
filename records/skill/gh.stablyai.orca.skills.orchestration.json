@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-25T10:45:37Z",
+    "pushedAt": "2026-12-26T10:13:23Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.4.322",
-      "date": "2026-12-24"
+      "tag": "v1.4.323",
+      "date": "2026-12-25"
     },
     "archived": false,
-    "headSha": "9164f9fd0e77f257a9f3beb4b439876e40a8dc55"
+    "headSha": "30ef09d6e5c78a27d2225c41f22c3ff1e92207dc"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/127256420?v=4",
-  "itemLastCommit": "2026-11-27",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -50,7 +50,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 251,
-    "bodyTokens": 821,
+    "bodyTokens": 831,
     "whenToUse": true,
     "exampleBlocks": 1,
     "stepCount": 0,
@@ -87,7 +87,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares worker dispatch, per-worktree isolation and tracking of agent results with CedarLoom's worker and watcher capabilities, and adds terminal control and worktree management."
+    "reason": "Starts separate worker agents in their own worktrees and tracks their results, which matches the plugin's worker and worktree capabilities."
   },
   "score": {
     "rubric": {
@@ -196,55 +196,41 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "Runs work in separate Orca worker agents, including other agents such as Codex, and returns their results. It also covers handing work to another worktree, supervising workers and reading or waiting on terminals.",
+    "text": "Runs work in separate Orca worker agents, each in its own workspace, and returns their results to the session. It also picks the Orca command line tool for the session and loads the version-matched guide before running commands.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "e01b3d682dd9970adaaea12fc899295c6f21f8acd4a776cc2f87bf5d32862e6f",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "01bbd21f1d4e34e239770f718a8b194c4c52bfa7ceda49ba5567ce092112035f",
+    "generatedAt": "2026-12-26T10:09:34.689Z"
   },
-  "changedAt": "2026-12-25",
-  "ratedCommit": "9164f9fd0e77f257a9f3beb4b439876e40a8dc55",
-  "instructionHash": "8aa64ccbe24ffc03460d7651e8b0ba3d425e23be6dae1d0e41f61baef48c3e65",
+  "changedAt": "2026-12-26",
+  "ratedCommit": "30ef09d6e5c78a27d2225c41f22c3ff1e92207dc",
+  "sinceLastRating": {
+    "commit": "9164f9fd0e77f257a9f3beb4b439876e40a8dc55",
+    "newAuthors": 1,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 5,
+        "removed": 5,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "62a5834ea7f2ef995d8520ce2305e573a8fdb9b1af9fa9ee52b3fda8528542ab",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 57,
-  "words": 665,
+  "words": 672,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -257,7 +243,7 @@
   },
   "tokens": {
     "metadata": 264,
-    "body": 821
+    "body": 831
   },
   "allowedTools": [],
   "agents": [
@@ -274,29 +260,32 @@
   "copyFrom": {
     "repository": "stablyai/orca",
     "path": "skills/orchestration",
-    "commit": "9164f9fd0e77f257a9f3beb4b439876e40a8dc55"
+    "commit": "30ef09d6e5c78a27d2225c41f22c3ff1e92207dc"
   },
   "flagLines": [],
-  "audit": {
+  "review": {
     "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.509Z",
-    "answers": {
-      "currentPractice": {
+    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "checks": {
+      "whenToUse": {
         "answer": "yes",
-        "reason": "The guide avoids capitals, repeated MUST rules, role-play openers and step-by-step crutches. Its many prohibitions are plain guards around real tooling rather than model-era habits."
+        "reason": "It states clearly when to use it, including explicit invocation and phrases about splitting work across agents."
       },
-      "consistent": {
+      "steps": {
         "answer": "partly",
-        "reason": "The description says to use orca-cli, but the body picks among orca-dev, orca-ide and orca at run time. The rule against bare orca also sits awkwardly with the plain orca fallback."
+        "reason": "It gives a procedure for choosing the CLI and loading the guide, but no full steps for running the work itself."
       },
-      "earnsContext": {
+      "examples": {
+        "answer": "no",
+        "reason": "It includes no worked examples of commands or outputs."
+      },
+      "limits": {
         "answer": "partly",
-        "reason": "The Windows sandbox handling and detailed retry rules could move to a reference file. The executable resolution steps add length beyond what most tasks need."
+        "reason": "It names some limits, such as not falling back to other executables and not opening the window, but few wider risks."
       },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description lists concrete trigger phrases such as ask and reply, monitor and hand off. The body adds a procedure for choosing the Orca executable and recovering from errors that an agent would not know."
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs shell and terminal control and may request escalated permissions, which is broad even though it fits orchestration."
       }
     }
   }

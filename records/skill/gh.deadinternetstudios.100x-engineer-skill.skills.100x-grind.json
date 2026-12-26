@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T22:22:09Z",
+    "pushedAt": "2026-12-26T05:23:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.2.0",
       "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "48e37690f28e5705def3f4b787430ba2af3c42c3"
+    "headSha": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
-  "itemLastCommit": "2026-12-22",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 9800,
-    "starTrend": 0.74,
+    "stars": 10000,
+    "starTrend": 0.75,
     "starsGained30d": 0,
     "adoption": 630,
     "sentiment": 0.7,
@@ -69,33 +69,33 @@
     "agentic-engineering",
     "ai-agent-skills",
     "ai-code-review",
-    "ai-coding-agent",
     "ai-skills",
     "claude-code-plugins",
-    "claude-code-skill",
-    "codex-cli",
     "codex-skill",
     "cursor-ai",
+    "devin",
+    "dsh-plugin",
     "formal-methods",
     "formal-verification",
     "model-checking",
-    "openai-codex",
+    "mutation-testing",
     "property-based-testing",
+    "qwen-code",
     "skill-library",
-    "verification",
-    "windsurf"
+    "software-testing",
+    "verification"
   ],
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the build, review and fix flow and the fresh reviewer idea with the CedarLoom review flow, and adds rounds that continue until a fresh judge gives a green light."
+    "reason": "it repeats the fresh-judge review loop and the finish step of the 100x run flow, and adds a grind that keeps rounds going past the usual count."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 79.91,
+    "total": 79.94,
     "parts": [
       {
         "signal": "installs",
@@ -104,7 +104,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.97,
+        "points": 10,
         "max": 10
       },
       {
@@ -203,26 +203,26 @@
     "github"
   ],
   "summary": {
-    "text": "Keeps judging and fixing a 100x project in rounds until a fresh judge says it is ready to ship, past the usual round count. It stops early when three ship tests in a row bring nothing better, at 15 rounds, or when time runs out.",
+    "text": "Keeps judging and fixing a 100x project in rounds until a fresh judge says it is ready to ship, then finishes the run. It stops early on a stall, at 15 rounds, or when time runs out.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "0dc2ebb5104c1b807ba0a1193902694d3dbe49c27642a25af1310f4e68bb1f95",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "b2f70a9c7eacaf77c0916c05ed7a20227b0678d23b3298dcfe2b43e8eb491db3",
+    "generatedAt": "2026-12-26T10:09:34.689Z"
   },
-  "changedAt": "2026-12-25",
-  "ratedCommit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
+  "changedAt": "2026-12-26",
+  "ratedCommit": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea",
   "sinceLastRating": {
-    "commit": "9e4dcf8039379b0f74e510dbb9f6c91eb8c3eeae",
+    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 3,
-        "removed": 3,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "4e8aa0da3b15d456b542ee9db8cce585eff236ef14f185a97283274b96001236",
+  "instructionHash": "3cf3d08db48b396258572b4a3067cf27e386258962018213cfff0477cd74906c",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -268,7 +268,33 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-grind",
-    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3"
+    "commit": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names the grind command and sample requests, and says it is only for 100x projects with judge rounds."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps from reading status through fixing rounds to finishing the run."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "It lists sample trigger phrases but gives no worked example of a full grind."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its stop conditions, refuses solo runs and forbids editing findings or writing its own readiness opinion."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It needs the 100x tool, git and a browser installer and edits config and state files, which fits the task but is broad."
+      }
+    }
+  }
 }

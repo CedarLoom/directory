@@ -92,13 +92,13 @@
       "name": "terminal-browser",
       "owner": "zenbu-labs",
       "repo": "terminal-browser",
-      "score": 80.01,
-      "stars": 5495,
-      "starsGained30d": 471,
+      "score": 80.03,
+      "stars": 5503,
+      "starsGained30d": 479,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-25T09:06:31Z",
+      "pushedAt": "2026-12-26T09:37:15Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -126,13 +126,13 @@
       "name": "hcom-agent-messaging",
       "owner": "aannoo",
       "repo": "hcom",
-      "score": 79.57,
-      "stars": 739,
-      "starsGained30d": 61,
+      "score": 79.59,
+      "stars": 741,
+      "starsGained30d": 63,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-11-28T22:30:50Z",
+      "pushedAt": "2026-12-26T05:24:58Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -157,14 +157,14 @@
         "pi-coding-agent",
         "terminal"
       ],
-      "summary": "Lets AI coding agents in separate terminals message, watch, and spawn each other in real time through hooks and a shared database, with setup and troubleshooting steps.",
+      "summary": "Lets AI coding agents in separate terminals message, watch and spawn each other in real time through hooks and a shared database, and explains how to set up hcom and troubleshoot it.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Shares the agent messaging and spawning idea with the watcher and worker capabilities, but adds live terminal observation and links many different agent CLIs."
+      "fitReason": "adds cross-terminal agent messaging, spawning and observing that CedarLoom lacks, beside its per-issue workers and watcher."
     },
     {
       "id": "gh.herdrdev.herdr.skills.herdr",
@@ -173,7 +173,7 @@
       "owner": "herdrdev",
       "repo": "herdr",
       "score": 86.81,
-      "stars": 56429,
+      "stars": 56523,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -201,7 +201,7 @@
         "workspace-manager"
       ],
       "summary": "Controls the Herdr terminal multiplexer from inside a Herdr pane, inspecting and creating workspaces, tabs and panes, and starting, prompting or reading coding agents and commands. Used only when the user asks.",
-      "installs": 100668,
+      "installs": 100864,
       "agents": [
         "claude-code",
         "codex",
@@ -221,7 +221,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T08:02:56Z",
+      "pushedAt": "2026-12-26T08:03:27Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -238,14 +238,14 @@
         "tmux",
         "tui"
       ],
-      "summary": "Coordinates a queue of independent parts for a pmtui-managed session by dispatching them to child jobs, collecting results each wake, and reporting blockers that need a human.",
+      "summary": "Runs a coordinator session that keeps a queue of work, sends independent parts to child jobs under pmtui, collects their results on each wake, and reports the blockers that need a human decision.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares dispatching parallel workers, tracking their results and surfacing only decisions that need a human with CedarLoom's per-issue workers and watcher."
+      "fitReason": "it shares the queue, dispatch and wake-up flow with the watcher, but it coordinates child sessions rather than repository issues and pull requests."
     },
     {
       "id": "gh.hung-phan.pmtui.skills.pmtui-message",
@@ -258,7 +258,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T08:02:56Z",
+      "pushedAt": "2026-12-26T08:03:27Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -290,12 +290,12 @@
       "name": "pmtui-spawn",
       "owner": "hung-phan",
       "repo": "pmtui",
-      "score": 72.83,
+      "score": 72.79,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T08:02:56Z",
+      "pushedAt": "2026-12-26T08:03:27Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -312,14 +312,14 @@
         "tmux",
         "tui"
       ],
-      "summary": "Dispatches one independent part of a task to a headless child job run by pmtui, then polls it by request id, acts on each result state and error code, and checks the files the child touched.",
+      "summary": "Dispatches one independent part of a task to a headless child job run by the pmtui supervisor, then polls its result by request id and compares the files it touched. Works only inside a pmtui managed session.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the per-issue worker idea of starting a separate run and tracking it to its outcome, but adds a headless one-shot child job model with request ids and polling."
+      "fitReason": "It starts headless agent runs and tracks each to a result, as the supervisor's workers do for issues, but it runs inside a single session rather than watching repositories."
     },
     {
       "id": "gh.hung-phan.pmtui.skills.pmtui-worker",
@@ -332,7 +332,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T08:02:56Z",
+      "pushedAt": "2026-12-26T08:03:27Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -365,7 +365,7 @@
       "owner": "modem-dev",
       "repo": "hunk",
       "score": 74.85,
-      "stars": 10089,
+      "stars": 10090,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
@@ -400,11 +400,11 @@
       "owner": "stablyai",
       "repo": "orca",
       "score": 84.6,
-      "stars": 212456,
+      "stars": 214240,
       "licenseClass": "permissive",
-      "fit": "complements",
+      "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-25T10:45:37Z",
+      "pushedAt": "2026-12-26T10:13:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -429,15 +429,15 @@
         "worktrees",
         "yc-backed"
       ],
-      "summary": "This skill drives Orca through its command line tool to manage worktrees, terminals, repos, automations, comments and the embedded browser, and it loads a version-matched guide before acting.",
-      "installs": 372359,
+      "summary": "Drives the Orca app from the command line to manage worktrees, folder contexts, terminals, repos, automations and the embedded browser, and to hand work between agents. It also picks the right Orca executable for the session and loads a version-matched guide.",
+      "installs": 372416,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares worktree and terminal control with the CedarLoom session and worker capabilities, and adds the embedded browser and agent handoff messaging beside them."
+      "fitReason": "It shares worktree creation and per-worktree agent sessions with the plugin's workers, but adds Orca terminal, browser and handoff control."
     },
     {
       "id": "gh.stablyai.orca.skills.orca-computer-use",
@@ -446,11 +446,11 @@
       "owner": "stablyai",
       "repo": "orca",
       "score": 79.28,
-      "stars": 212456,
+      "stars": 214240,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-25T10:45:37Z",
+      "pushedAt": "2026-12-26T10:13:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -475,14 +475,14 @@
         "worktrees",
         "yc-backed"
       ],
-      "summary": "Drives a local app window's GUI in the background through the Orca command line, using accessibility tree reads, clicks, typing, menus and screenshots. Meant only for windows that programmatic tools cannot reach, and it loads a version-matched guide first.",
+      "summary": "Drives GUI windows of local apps in the background through the Orca command line, using accessibility trees, clicks, typing and screenshots where no programmatic path can do the task.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Adds GUI window control that none of the listed capabilities provides, beside the session, worker and watcher tools."
+      "fitReason": "It shares Orca CLI access and a version-matched guide with the owner tooling, but adds GUI control of app windows that none of the listed capabilities cover."
     },
     {
       "id": "gh.stablyai.orca.skills.orchestration",
@@ -491,11 +491,11 @@
       "owner": "stablyai",
       "repo": "orca",
       "score": 84.5,
-      "stars": 212456,
+      "stars": 214240,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-25T10:45:37Z",
+      "pushedAt": "2026-12-26T10:13:23Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -520,15 +520,15 @@
         "worktrees",
         "yc-backed"
       ],
-      "summary": "Runs work in separate Orca worker agents, including other agents such as Codex, and returns their results. It also covers handing work to another worktree, supervising workers and reading or waiting on terminals.",
-      "installs": 365196,
+      "summary": "Runs work in separate Orca worker agents, each in its own workspace, and returns their results to the session. It also picks the Orca command line tool for the session and loads the version-matched guide before running commands.",
+      "installs": 365242,
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares worker dispatch, per-worktree isolation and tracking of agent results with CedarLoom's worker and watcher capabilities, and adds terminal control and worktree management."
+      "fitReason": "Starts separate worker agents in their own worktrees and tracks their results, which matches the plugin's worker and worktree capabilities."
     },
     {
       "id": "gh.zenbu-labs.terminal-browser._2eclaude.skills.verify",
@@ -536,13 +536,13 @@
       "name": "verify",
       "owner": "zenbu-labs",
       "repo": "terminal-browser",
-      "score": 76.18,
-      "stars": 5495,
-      "starsGained30d": 471,
+      "score": 76.2,
+      "stars": 5503,
+      "starsGained30d": 479,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-25T09:06:31Z",
+      "pushedAt": "2026-12-26T09:37:15Z",
       "archived": false,
       "flagCount": 0,
       "tags": [

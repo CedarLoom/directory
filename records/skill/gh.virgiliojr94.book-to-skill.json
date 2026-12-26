@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-23T22:00:02Z",
+    "pushedAt": "2026-12-26T00:53:24Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.0",
       "date": "2026-12-20"
     },
     "archived": false,
-    "headSha": "f1ff43e4f0f940a45731b7736efd36a087c4a713"
+    "headSha": "c5eb6e85934d9abd1fdc33fafb266a2c78ef13c8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/23645449?u=166e1f40a5f894c33cbf5341f6623fd83df4e69b&v=4",
-  "itemLastCommit": "2026-12-23",
+  "itemLastCommit": "2026-12-26",
   "popularity": [
     {
       "signal": "stars",
@@ -45,7 +45,7 @@
     "sentiment": 0.85,
     "release": true,
     "nameValid": true,
-    "descriptionLength": 405,
+    "descriptionLength": 407,
     "bodyLines": 465,
     "licenseField": false,
     "noDatedModels": true,
@@ -84,7 +84,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It creates new skill files from documents, which none of the plugin's capabilities do, though it shares the skill file setup with the repository setup capability."
+    "reason": "Adds a book-to-skill converter that creates new skill files from written sources, a task the plugin's workflow and repository tools do not cover."
   },
   "score": {
     "rubric": {
@@ -199,34 +199,33 @@
     "github"
   ],
   "summary": {
-    "text": "Converts books and documents such as PDF, EPUB or Markdown files into structured agent skills with frameworks, principles, techniques and anti-patterns, or searches a remote book provider through MCP.",
+    "text": "Converts books and documents such as PDF, EPUB or Markdown files into structured agent skills that hold frameworks, principles, techniques and anti-patterns. It can also search a remote book provider through MCP and build the same skill layout from the results.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "5989c1578533e883b355f55f20d2fcbebd34d7da67fb5c3bc45177124969ff8d",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "2d83281d80fc4e4d36e96243cfd9ee54abd76d6fdaf2b5e9bbd03eb321c54993",
+    "generatedAt": "2026-12-26T10:09:34.689Z"
   },
-  "changedAt": "2026-12-25",
-  "ratedCommit": "f1ff43e4f0f940a45731b7736efd36a087c4a713",
+  "changedAt": "2026-12-26",
+  "ratedCommit": "c5eb6e85934d9abd1fdc33fafb266a2c78ef13c8",
   "sinceLastRating": {
-    "commit": "9baabdea8d47218fd7041d11df57949bd5da656e",
-    "newAuthors": 1,
+    "commit": "f1ff43e4f0f940a45731b7736efd36a087c4a713",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 5,
-        "removed": 5,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "ae9111d11d1c0014b7a223d42f96f8b0c9da69e7649aefd5551b15c649fd325b",
+  "instructionHash": "9f3db9647b54037c00c9566e01c1b9bcd9786e37a1a8366fb4ad703e50513939",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 465,
-  "words": 4180,
+  "words": 4181,
   "scriptLines": 29,
   "instructions": {
     "counts": {
@@ -732,7 +731,7 @@
   "copyFrom": {
     "repository": "virgiliojr94/book-to-skill",
     "path": "",
-    "commit": "f1ff43e4f0f940a45731b7736efd36a087c4a713"
+    "commit": "c5eb6e85934d9abd1fdc33fafb266a2c78ef13c8"
   },
   "flagLines": [
     {
@@ -743,27 +742,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-26T10:09:34.689Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states its triggers clearly, covering full conversion, analysis only, updates and remote search."
+        "reason": "Names clear triggers for full conversion, analysis only, updating an existing skill and remote search with a slash command."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps from Step 0 to Step 9 and a defined workflow for each mode."
+        "reason": "Gives numbered steps from Step 0 through Step 9, with routing rules and a defined output layout for each mode."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "The help text shows a sample file path and a sample search query, but there are no full worked examples."
+        "answer": "yes",
+        "reason": "Shows sample invocations such as converting a PDF file and searching for a book by its title."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It stops without a dry error when the MCP provider is missing and asks for explicit confirmation before setup."
+        "answer": "partly",
+        "reason": "Includes stop conditions and asks for confirmation before MCP setup, but states no limits on source accuracy or copyright."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It omits allowed-tools on purpose and needs only shell and file read and write access for its task."
+        "answer": "partly",
+        "reason": "Omits an explicit tool list, yet needs shell to run the extraction script, file writes and MCP setup that edits host configuration."
       }
     }
   }

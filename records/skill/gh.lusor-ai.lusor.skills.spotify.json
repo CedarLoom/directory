@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-25T07:59:14Z",
+    "pushedAt": "2026-12-26T03:18:30Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.7.9",
       "date": "2026-12-25"
     },
     "archived": false,
-    "headSha": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
+    "headSha": "e15d15f595390a07ac09832fb9346f65e2269636"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
   "itemLastCommit": "2026-12-25",
@@ -38,10 +38,10 @@
     }
   ],
   "signals": {
-    "stars": 910,
+    "stars": 1200,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 160,
+    "adoption": 190,
     "sentiment": 0.45,
     "release": true,
     "nameValid": true,
@@ -56,7 +56,7 @@
     "stepCount": 0,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 21000,
+    "installs": 24000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -79,23 +79,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It drives a phone app for music playback, a use the listed capabilities do not cover."
+    "reason": "It adds phone music playback control, which no CedarLoom capability covers, though it shares the rule of asking the owner before acting for them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 78.51,
+    "total": 79.1,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.03,
+        "points": 7.21,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.48,
+        "points": 6.89,
         "max": 10
       },
       {
@@ -194,14 +194,14 @@
     "github"
   ],
   "summary": {
-    "text": "Opens the Spotify music app on Android or iPhone to search for songs, artists, albums, playlists and podcasts, play or pause them and read the library. It asks the person to sign in when Spotify shows its start screen.",
+    "text": "Lets an agent open Spotify on Android or iPhone to search music and podcasts, play or pause them and read the library. It stops at the signed-out screen and never signs in or buys anything for the person.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "32139ca923b758b09810e5c7df73dd8e4c510c5a964d433a8ba4ecc13d4506bc",
-    "generatedAt": "2026-12-25T10:42:06.744Z"
+    "sourceHash": "5c74985a4bb314902b36fc9b1911c35e49f5a2e0ad7de329060a54e95c31b02d",
+    "generatedAt": "2026-12-26T10:09:34.689Z"
   },
-  "changedAt": "2026-12-25",
-  "ratedCommit": "1633e1a4e60a871829b64999d42f2f2bc72c445c",
+  "changedAt": "2026-12-26",
+  "ratedCommit": "e15d15f595390a07ac09832fb9346f65e2269636",
   "instructionHash": "83bed3f25459bbb6ba04a9bd6ff1ce89e6a85657498b3f2cdee5ba694027b37a",
   "kind": "skill",
   "frontmatterFields": [
@@ -243,32 +243,32 @@
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/spotify",
-    "commit": "1633e1a4e60a871829b64999d42f2f2bc72c445c"
+    "commit": "e15d15f595390a07ac09832fb9346f65e2269636"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-25T10:42:06.744Z",
+    "generatedAt": "2026-12-26T10:09:34.689Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it names the tasks such as searching, playing, reading the library and handling the signed-out start screen."
+        "reason": "the skill names the tasks that call for it, such as searching, playing, pausing and reading the library."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives an opening call and ordered steps for searching, playing and reading the player."
+        "reason": "it gives the opening call, the search flow, playback taps and the handling of interruptions."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows one opening call but no worked examples of complete tasks."
+        "reason": "it gives the exact opening calls and screen descriptions but no worked end-to-end example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names rules such as stopping at the sign-in screen, not following artists, and not starting trials or switching devices."
+        "reason": "it forbids following, liking, creating playlists, starting trials and switching devices unless asked, and it stops at the sign-in screen."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "it needs device control to open, tap and read the screen, and the do-not-act rules narrow its use without stating a tool limit."
+        "answer": "yes",
+        "reason": "the device actions it names are the ones needed to open, search and play in one app."
       }
     }
   }

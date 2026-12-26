@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T08:02:56Z",
+    "pushedAt": "2026-12-26T08:03:27Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.4.11",
-      "date": "2026-12-23"
+      "tag": "v0.4.12",
+      "date": "2026-12-26"
     },
     "archived": false,
-    "headSha": "7b1cc39817c9a7dace5a7947ad2219e2bdae0415"
+    "headSha": "0f803f3e640ba8f8f5856d2cb896111dfac62e17"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/3093244?u=2c06ed193ef149fa3dfe3e3c8f68ccb2348aecee&v=4",
-  "itemLastCommit": "2026-12-19",
+  "itemLastCommit": "2026-12-26",
   "popularity": [
     {
       "signal": "stars",
@@ -46,17 +46,17 @@
     "release": true,
     "nameValid": true,
     "descriptionLength": 419,
-    "bodyLines": 113,
+    "bodyLines": 126,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 109,
-    "bodyTokens": 1389,
+    "bodyTokens": 1595,
     "whenToUse": true,
     "exampleBlocks": 1,
     "stepCount": 6,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 10,
+    "installs": 12,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -79,7 +79,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares dispatching parallel workers, tracking their results and surfacing only decisions that need a human with CedarLoom's per-issue workers and watcher."
+    "reason": "it shares the queue, dispatch and wake-up flow with the watcher, but it coordinates child sessions rather than repository issues and pull requests."
   },
   "score": {
     "rubric": {
@@ -194,22 +194,33 @@
     "github"
   ],
   "summary": {
-    "text": "Coordinates a queue of independent parts for a pmtui-managed session by dispatching them to child jobs, collecting results each wake, and reporting blockers that need a human.",
+    "text": "Runs a coordinator session that keeps a queue of work, sends independent parts to child jobs under pmtui, collects their results on each wake, and reports the blockers that need a human decision.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "4b61944e07fbebcecb1ea6e625b4659395e1bb7981a4fa9a9e2203d4979b7f96",
-    "generatedAt": "2026-12-20T09:28:30.032Z"
+    "sourceHash": "78dd2869c68b282eae2bf25c1ef7ec401b364d64251323a37c97a56114a80bea",
+    "generatedAt": "2026-12-26T10:09:34.689Z"
   },
-  "changedAt": "2026-12-24",
-  "ratedCommit": "7b1cc39817c9a7dace5a7947ad2219e2bdae0415",
-  "instructionHash": "773568c6c20941c9b6fa165d66ee464824141bb717547229b85910c1cf44ff43",
+  "changedAt": "2026-12-26",
+  "ratedCommit": "0f803f3e640ba8f8f5856d2cb896111dfac62e17",
+  "sinceLastRating": {
+    "commit": "7b1cc39817c9a7dace5a7947ad2219e2bdae0415",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 15,
+        "removed": 2,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "5fc77d47f0f98385ad9b32415b0510deb8e4be197b40ac01a65cdece5110b1e3",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
-  "bodyLines": 113,
-  "words": 1056,
+  "bodyLines": 126,
+  "words": 1196,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -227,13 +238,13 @@
       {
         "type": "file-write",
         "path": "SKILL.md",
-        "line": 48
+        "line": 54
       }
     ]
   },
   "tokens": {
     "metadata": 115,
-    "body": 1389
+    "body": 1595
   },
   "allowedTools": [],
   "agents": [
@@ -250,32 +261,32 @@
   "copyFrom": {
     "repository": "hung-phan/pmtui",
     "path": "skills/pmtui-coordinator",
-    "commit": "7b1cc39817c9a7dace5a7947ad2219e2bdae0415"
+    "commit": "0f803f3e640ba8f8f5856d2cb896111dfac62e17"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-20T09:28:30.032Z",
+    "generatedAt": "2026-12-26T10:09:34.689Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies when a goal is larger than one session and its parts can proceed without the owner."
+        "reason": "The skill says when to invoke it, for a goal larger than one session whose parts can proceed without the owner."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered wake loop covering collect, classify, trim, dispatch, report and block."
+        "reason": "It gives an ordered wake procedure covering collect, classify, trim, dispatch, report and block, with the commands to run."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a status string and a dispatch command, but no complete worked example of a coordination cycle."
+        "reason": "It shows one sample status line and one blocker stop, but no complete worked run from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as no child conversation, no cancelling of child sessions and no dispatch to other machines."
+        "reason": "It names what it is not for, the one-decision-per-stop rule, the lack of child results for chat sessions, and the no-merge and no-push rules."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It uses only the pmtui command line tools that its coordination task requires."
+        "reason": "It only calls the pmtui spawn and message commands its coordination task needs, and it never merges, pushes or cancels without a stated reason."
       }
     }
   }

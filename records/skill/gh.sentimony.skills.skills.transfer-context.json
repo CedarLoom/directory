@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-19T05:11:46Z",
+    "pushedAt": "2026-12-25T20:18:14Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.0.125",
       "date": "2026-12-19"
     },
     "archived": false,
-    "headSha": "4d684a323b451265051eee93c96d119e7c2a07e3"
+    "headSha": "797c55f08f6dfddd8a7669b65d71a1351cc7faf7"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/12779415?v=4",
-  "itemLastCommit": "2026-12-12",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -46,18 +46,18 @@
     "sentiment": 0.5,
     "release": true,
     "nameValid": true,
-    "descriptionLength": 168,
-    "bodyLines": 84,
+    "descriptionLength": 283,
+    "bodyLines": 94,
     "licenseField": true,
     "noDatedModels": true,
-    "listingTokens": 46,
-    "bodyTokens": 1505,
+    "listingTokens": 75,
+    "bodyTokens": 1567,
     "whenToUse": true,
     "exampleBlocks": 0,
-    "stepCount": 11,
+    "stepCount": 20,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 920,
+    "installs": 950,
     "testsShipped": false,
     "readMinutes": 122,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds session checkpoints, resume drift checks and context usage reports, which the listed capabilities do not cover, while sharing the session-start context loading."
+    "reason": "It adds checkpoint saving and resuming across sessions, a handoff step the session start rules do not cover, and shares only the idea of carrying context forward."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 53.91,
+    "total": 53.95,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.91,
+        "points": 2.95,
         "max": 10
       },
       {
@@ -192,15 +192,32 @@
     "github"
   ],
   "summary": {
-    "text": "Saves an agent session's work into a checkable checkpoint file, then resumes it later by comparing the saved Git state with the current worktree, and reports context usage. Its checks and steps are local, read-only Git and script runs.",
+    "text": "Saves the state of an agent's current work as a checkpoint, with evidence for each claim, then resumes it in a new session or reports whether the context is full enough to move.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "46ff569993fe85cea5db40d7a4136eff4be57c20287cd14d197e9729172e1b29",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "3881e0a7e065791e322ac34c6d3faa412a2a30161d8ad91e39c6929b47e8d957",
+    "generatedAt": "2026-12-26T10:09:34.689Z"
   },
-  "changedAt": "2026-12-25",
-  "ratedCommit": "4d684a323b451265051eee93c96d119e7c2a07e3",
-  "instructionHash": "4a4d9e9862b74bdc4f2873bb93595618670ce60fd82bb63e4418c8bbe3efe1dc",
+  "changedAt": "2026-12-26",
+  "ratedCommit": "797c55f08f6dfddd8a7669b65d71a1351cc7faf7",
+  "sinceLastRating": {
+    "commit": "4d684a323b451265051eee93c96d119e7c2a07e3",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 36,
+        "removed": 26,
+        "flagged": []
+      },
+      {
+        "path": "scripts/test_transfer_context_write.py",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "b21f1035a8b2f0b8495e8111c11c84035aeaf90b0aa248a66a6f73b1cb9aa8ff",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -210,8 +227,8 @@
     "license",
     "compatibility"
   ],
-  "bodyLines": 84,
-  "words": 920,
+  "bodyLines": 94,
+  "words": 972,
   "scriptLines": 2332,
   "instructions": {
     "counts": {
@@ -664,8 +681,8 @@
     ]
   },
   "tokens": {
-    "metadata": 82,
-    "body": 1505
+    "metadata": 113,
+    "body": 1567
   },
   "allowedTools": [],
   "agents": [
@@ -682,7 +699,7 @@
   "copyFrom": {
     "repository": "sentimony/skills",
     "path": "skills/transfer-context",
-    "commit": "4d684a323b451265051eee93c96d119e7c2a07e3"
+    "commit": "797c55f08f6dfddd8a7669b65d71a1351cc7faf7"
   },
   "flagLines": [
     {
@@ -693,27 +710,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-26T10:09:34.689Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the Save, Resume and Check sections each state when to run them."
+        "reason": "the description and body state when to save, resume or check, and when not to use it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Save, Resume and Check are each given as numbered steps with exact script commands."
+        "reason": "the save, resume and check sections each give numbered steps with exact script calls."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows command forms such as resume with an id and terminal resume commands, but no worked sample input and output."
+        "reason": "it shows command forms and a resume command but gives no full worked example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The Security Model section lists refusals, the scope of the drift verdict, and what is not covered by it."
+        "reason": "it states that save changes no project files, that unknown secrets must be excluded by the model, and that claims outside the worktree are not covered."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It runs one local script with read-only Git commands and makes no network calls, which fits saving and resuming checkpoints."
+        "answer": "partly",
+        "reason": "it runs one local script with read-only Git commands, but resume also has the agent query delegated sessions with the tool that launched them."
       }
     }
   }

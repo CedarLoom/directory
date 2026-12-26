@@ -12,7 +12,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T08:02:56Z",
+      "pushedAt": "2026-12-26T08:03:27Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -29,14 +29,14 @@
         "tmux",
         "tui"
       ],
-      "summary": "Coordinates a queue of independent parts for a pmtui-managed session by dispatching them to child jobs, collecting results each wake, and reporting blockers that need a human.",
+      "summary": "Runs a coordinator session that keeps a queue of work, sends independent parts to child jobs under pmtui, collects their results on each wake, and reports the blockers that need a human decision.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares dispatching parallel workers, tracking their results and surfacing only decisions that need a human with CedarLoom's per-issue workers and watcher."
+      "fitReason": "it shares the queue, dispatch and wake-up flow with the watcher, but it coordinates child sessions rather than repository issues and pull requests."
     },
     {
       "id": "gh.hung-phan.pmtui.skills.pmtui-message",
@@ -49,7 +49,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T08:02:56Z",
+      "pushedAt": "2026-12-26T08:03:27Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -81,12 +81,12 @@
       "name": "pmtui-spawn",
       "owner": "hung-phan",
       "repo": "pmtui",
-      "score": 72.83,
+      "score": 72.79,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T08:02:56Z",
+      "pushedAt": "2026-12-26T08:03:27Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -103,14 +103,14 @@
         "tmux",
         "tui"
       ],
-      "summary": "Dispatches one independent part of a task to a headless child job run by pmtui, then polls it by request id, acts on each result state and error code, and checks the files the child touched.",
+      "summary": "Dispatches one independent part of a task to a headless child job run by the pmtui supervisor, then polls its result by request id and compares the files it touched. Works only inside a pmtui managed session.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the per-issue worker idea of starting a separate run and tracking it to its outcome, but adds a headless one-shot child job model with request ids and polling."
+      "fitReason": "It starts headless agent runs and tracks each to a result, as the supervisor's workers do for issues, but it runs inside a single session rather than watching repositories."
     },
     {
       "id": "gh.hung-phan.pmtui.skills.pmtui-worker",
@@ -123,7 +123,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2026-12-24T08:02:56Z",
+      "pushedAt": "2026-12-26T08:03:27Z",
       "archived": false,
       "flagCount": 0,
       "tags": [

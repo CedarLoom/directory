@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-25T08:05:19Z",
+    "pushedAt": "2026-12-26T00:12:34Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "1.0.12",
       "date": "2026-12-08"
     },
     "archived": false,
-    "headSha": "68dd14f0b5203a086dac0f50acee6b3322e4bd7f"
+    "headSha": "9eee74e3a830a59669f2e5a0cb1212a02389196d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/192012301?v=4",
   "itemLastCommit": "2026-12-09",
@@ -87,7 +87,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds browser interaction through CDP, which none of the Directory's capabilities cover, while sharing only the tool-level setup and daemon handling."
+    "reason": "It adds web browser control, which none of the plugin's capabilities cover, though its tab ownership rules echo the plugin's per-worker isolation."
   },
   "score": {
     "rubric": {
@@ -203,14 +203,14 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Gives an agent direct control of a browser over CDP for clicking, typing, screenshots, scraping and testing, including hosted cloud browsers and helper functions. Tabs are kept apart by owner, and logins and passwords are left to the person.",
+    "text": "Gives an agent direct control of a Chrome browser over CDP for clicking, typing, scraping, screenshots and logged-in sessions, with helpers for cloud browsers and per-agent tab ownership.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "36c6503576de13388e1b724bebabe992a64171fce324cd0d63aa6a17dab1e36b",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "4205176224f5b0e759089be1786b4c10023b61a7612ad8b29f4ca934e80a8325",
+    "generatedAt": "2026-12-26T10:09:34.689Z"
   },
-  "changedAt": "2026-12-25",
-  "ratedCommit": "68dd14f0b5203a086dac0f50acee6b3322e4bd7f",
+  "changedAt": "2026-12-26",
+  "ratedCommit": "9eee74e3a830a59669f2e5a0cb1212a02389196d",
   "instructionHash": "f9720aefbdda79c660294be89c3dbf1b78155d79c627323c77bfedc7961b455a",
   "kind": "skill",
   "frontmatterFields": [
@@ -331,32 +331,32 @@
   "copyFrom": {
     "repository": "browser-use/browser-use",
     "path": "skills/browser-use",
-    "commit": "68dd14f0b5203a086dac0f50acee6b3322e4bd7f"
+    "commit": "9eee74e3a830a59669f2e5a0cb1212a02389196d"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-26T10:09:34.689Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill says when to use the browser and when a plain fetch is enough."
+        "reason": "It states when to use the skill and when a plain fetch is enough instead."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a usage flow, a page workflow and setup steps for connecting the browser."
+        "reason": "It gives a usage flow, a page workflow for finding and clicking elements, and a setup and connection path."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a heredoc command example and CDP call snippets for finding elements and clicking."
+        "reason": "It includes a heredoc command example and code snippets for reading the accessibility tree and coordinates."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names stop points for login walls, captchas, tab ownership and daemon idle timeouts."
+        "reason": "It names login walls, captcha handling, daemon idle timeouts and the rule to stop for passwords or MFA."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs shell commands and attaches to the person's Chrome session, which is broad but needed for browser work."
+        "reason": "It needs the browser-use binary and can drive a user's logged-in Chrome session, which is broader than most page tasks require."
       }
     }
   }

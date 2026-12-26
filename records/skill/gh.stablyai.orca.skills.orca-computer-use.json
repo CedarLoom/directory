@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-25T10:45:37Z",
+    "pushedAt": "2026-12-26T10:13:23Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.4.322",
-      "date": "2026-12-24"
+      "tag": "v1.4.323",
+      "date": "2026-12-25"
     },
     "archived": false,
-    "headSha": "9164f9fd0e77f257a9f3beb4b439876e40a8dc55"
+    "headSha": "30ef09d6e5c78a27d2225c41f22c3ff1e92207dc"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/127256420?v=4",
-  "itemLastCommit": "2026-11-27",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -50,7 +50,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 142,
-    "bodyTokens": 720,
+    "bodyTokens": 730,
     "whenToUse": true,
     "exampleBlocks": 1,
     "stepCount": 0,
@@ -87,7 +87,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds GUI window control that none of the listed capabilities provides, beside the session, worker and watcher tools."
+    "reason": "It shares Orca CLI access and a version-matched guide with the owner tooling, but adds GUI control of app windows that none of the listed capabilities cover."
   },
   "score": {
     "rubric": {
@@ -202,22 +202,34 @@
     "github"
   ],
   "summary": {
-    "text": "Drives a local app window's GUI in the background through the Orca command line, using accessibility tree reads, clicks, typing, menus and screenshots. Meant only for windows that programmatic tools cannot reach, and it loads a version-matched guide first.",
+    "text": "Drives GUI windows of local apps in the background through the Orca command line, using accessibility trees, clicks, typing and screenshots where no programmatic path can do the task.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "133e0a79524a4f3d5c7b9994abdcd67675a54efb8cb1002cd6bdc77ac4341f0e",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "c5d9fd4f598966f505c092c03a5908aaa8439cfdfb4ed423d20e69b4a53d7f31",
+    "generatedAt": "2026-12-26T10:09:34.689Z"
   },
-  "changedAt": "2026-12-25",
-  "ratedCommit": "9164f9fd0e77f257a9f3beb4b439876e40a8dc55",
-  "instructionHash": "d8850d7e1f30e189871ef61b95099573b2fe474ced72a7d9cafac2d7b58888d2",
+  "changedAt": "2026-12-26",
+  "ratedCommit": "30ef09d6e5c78a27d2225c41f22c3ff1e92207dc",
+  "sinceLastRating": {
+    "commit": "9164f9fd0e77f257a9f3beb4b439876e40a8dc55",
+    "newAuthors": 1,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 5,
+        "removed": 5,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "65c5e8e6fbd03b7505301ec8a2636458741e723441c59172ffee1edebe9aceb2",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 50,
-  "words": 540,
+  "words": 547,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -230,7 +242,7 @@
   },
   "tokens": {
     "metadata": 152,
-    "body": 720
+    "body": 730
   },
   "allowedTools": [],
   "agents": [
@@ -247,32 +259,32 @@
   "copyFrom": {
     "repository": "stablyai/orca",
     "path": "skills/orca-computer-use",
-    "commit": "9164f9fd0e77f257a9f3beb4b439876e40a8dc55"
+    "commit": "30ef09d6e5c78a27d2225c41f22c3ff1e92207dc"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-26T10:09:34.689Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and stub state when GUI control is needed and when not, including that Orca's embedded browser is excluded."
+        "reason": "It states that it applies only when an app window needs GUI control that other paths cannot reach."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered steps for resolving the CLI, loading the guide and handling errors and retries."
+        "reason": "It gives a numbered resolution order for the executable, then loading the guide, then running commands."
       },
       "examples": {
         "answer": "no",
-        "reason": "It shows command syntax only, with no worked examples of a task from start to finish."
+        "reason": "It contains no usage examples beyond the single guide command shown."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as not bringing windows forward, not running open to retry and not falling back to another executable."
+        "reason": "It names limits such as not handling the embedded browser, not retrying with the open command, and using escalated permissions only when blocked."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs shell commands and may re-run them with escalated permissions, which goes beyond read-only discovery for some tasks."
+        "reason": "It asks for shell use, escalated permissions and background GUI control of the user's input, which is broader than a guide loader strictly needs."
       }
     }
   }

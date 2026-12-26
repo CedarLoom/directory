@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T22:22:09Z",
+    "pushedAt": "2026-12-26T05:23:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.2.0",
       "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "48e37690f28e5705def3f4b787430ba2af3c42c3"
+    "headSha": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
-  "itemLastCommit": "2026-12-22",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 9800,
-    "starTrend": 0.74,
+    "stars": 10000,
+    "starTrend": 0.75,
     "starsGained30d": 0,
     "adoption": 630,
     "sentiment": 0.7,
@@ -69,33 +69,33 @@
     "agentic-engineering",
     "ai-agent-skills",
     "ai-code-review",
-    "ai-coding-agent",
     "ai-skills",
     "claude-code-plugins",
-    "claude-code-skill",
-    "codex-cli",
     "codex-skill",
     "cursor-ai",
+    "devin",
+    "dsh-plugin",
     "formal-methods",
     "formal-verification",
     "model-checking",
-    "openai-codex",
+    "mutation-testing",
     "property-based-testing",
+    "qwen-code",
     "skill-library",
-    "verification",
-    "windsurf"
+    "software-testing",
+    "verification"
   ],
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Shares the fresh-subagent review of a branch's changes and the audit of code, adding multi-round judging with triage and fixes."
+    "reason": "It shares the fresh-subagent review of a change and the repeated judge loops with the plugin's review and watcher capabilities, and adds round-based triage and fixes."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 79.88,
+    "total": 79.91,
     "parts": [
       {
         "signal": "installs",
@@ -104,7 +104,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.97,
+        "points": 10,
         "max": 10
       },
       {
@@ -203,26 +203,26 @@
     "github"
   ],
   "summary": {
-    "text": "Runs a second model as a judge over work already built, in rounds of review, triage and fixes, without building anything new. It is stage 6 of a normal build, and a grind mode repeats the rounds until a judge agrees.",
+    "text": "Runs up to a set number of rounds in which a second model reads what 100x already built with fresh eyes, then triages and fixes the findings. It builds nothing new, and the same judge also runs inside longer build loops.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "29791747483d00860479fe5eca9c1afde62ef1471acd1267854a43450e80d877",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "356a57e4d2882a5d8b6e0cd46b1c9e8cec9339e4b07132684a432cbe4061df98",
+    "generatedAt": "2026-12-26T10:09:34.689Z"
   },
-  "changedAt": "2026-12-25",
-  "ratedCommit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
+  "changedAt": "2026-12-26",
+  "ratedCommit": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea",
   "sinceLastRating": {
-    "commit": "9e4dcf8039379b0f74e510dbb9f6c91eb8c3eeae",
+    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 4,
-        "removed": 4,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "905c51406dcb12a3d52dba52fd264d354d288966909903c5747976d1321d58db",
+  "instructionHash": "469a4a3b41cb4430b5a081c1937544093e2194fa417e4a67221f81e40396a92c",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -283,7 +283,33 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-judge",
-    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3"
+    "commit": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description states when to use it, such as the 100x-judge command or when the owner wants a second model to judge a finished build."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "The text gives numbered steps for each round, from starting the reviewer through waiting, triage and finishing."
+      },
+      "examples": {
+        "answer": "no",
+        "reason": "The visible text contains no worked examples of rounds, commands or findings."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as solo mode, round deadlines, owner helper limits, model mismatch handling and the refusal to skip a review."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It starts subagents, shell commands and config edits, which goes beyond reading and judging, though these serve the review task."
+      }
+    }
+  }
 }

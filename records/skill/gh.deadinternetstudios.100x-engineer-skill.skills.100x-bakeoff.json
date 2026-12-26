@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-24T22:22:09Z",
+    "pushedAt": "2026-12-26T05:23:19Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.2.0",
       "date": "2026-12-23"
     },
     "archived": false,
-    "headSha": "48e37690f28e5705def3f4b787430ba2af3c42c3"
+    "headSha": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
-  "itemLastCommit": "2026-12-22",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 9800,
-    "starTrend": 0.74,
+    "stars": 10000,
+    "starTrend": 0.75,
     "starsGained30d": 0,
     "adoption": 630,
     "sentiment": 0.7,
@@ -69,33 +69,33 @@
     "agentic-engineering",
     "ai-agent-skills",
     "ai-code-review",
-    "ai-coding-agent",
     "ai-skills",
     "claude-code-plugins",
-    "claude-code-skill",
-    "codex-cli",
     "codex-skill",
     "cursor-ai",
+    "devin",
+    "dsh-plugin",
     "formal-methods",
     "formal-verification",
     "model-checking",
-    "openai-codex",
+    "mutation-testing",
     "property-based-testing",
+    "qwen-code",
     "skill-library",
-    "verification",
-    "windsurf"
+    "software-testing",
+    "verification"
   ],
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a blind comparison that measures whether a skill improves prototypes, which none of the listed capabilities does, though it reuses the helper runs that the watcher and reviews also depend on."
+    "reason": "It tests the 100x skill itself with helper runs, a sealed answer key and a sign test, which none of the listed capabilities do, so it adds beside the review and eval tools rather than repeating them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 79.83,
+    "total": 79.86,
     "parts": [
       {
         "signal": "installs",
@@ -104,7 +104,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.97,
+        "points": 10,
         "max": 10
       },
       {
@@ -203,16 +203,16 @@
     "github"
   ],
   "summary": {
-    "text": "Runs a blind test that compares the same agent building prototypes with and without the 100x mockup skill, then has a blind judge score each pair. It writes a report with counts and a verdict, which may be not shown, and builds no prototype itself.",
+    "text": "Runs a blind comparison of the same agent making prototypes with and without the 100x mockup skill, then reports the counts and a verdict of ahead or not shown.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "0f47eed9217c72aa35499461f40f01f0013536adf5de7b566bc73e59011ef57e",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "c95e8d9a9767dcc576c6c6b5c338a0bad7844c1485df3057810f1e43ac947fce",
+    "generatedAt": "2026-12-26T10:09:34.689Z"
   },
-  "changedAt": "2026-12-25",
-  "ratedCommit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
+  "changedAt": "2026-12-26",
+  "ratedCommit": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea",
   "sinceLastRating": {
-    "commit": "9e4dcf8039379b0f74e510dbb9f6c91eb8c3eeae",
+    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
     "files": [
       {
         "path": "SKILL.md",
@@ -222,7 +222,7 @@
       }
     ]
   },
-  "instructionHash": "04315352a09c19d37b7683a11afe9c99f4fa7eda0ae243326932f30a78940518",
+  "instructionHash": "8db050d9976845d6fb2d4672f334b00611afdd10bd39beb90f018862dd9cf56e",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -273,33 +273,7 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-bakeoff",
-    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3"
+    "commit": "37ee2d690fa77baa732ebc6daa8e8fe3b3090eea"
   },
-  "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-24T10:30:58.218Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The text names the bake-off command and gives plain phrases the owner might say, so the trigger is clear."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It gives numbered steps covering setup, the model, the folder, the arm runs, the pair scan and the scoring."
-      },
-      "examples": {
-        "answer": "partly",
-        "reason": "It gives trigger phrases and a sample model id with its flags, but no complete worked run from start to report."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It states the thresholds for the verdict, the Cursor SDK only restriction, the scan limits, the edit logging and the cost warning before the first arm starts."
-      },
-      "toolAccess": {
-        "answer": "partly",
-        "reason": "It runs the 100x tool, starts timed model helpers in a chosen folder and may install the browser, which is more than a read-only comparison needs but is tied to its task."
-      }
-    }
-  }
+  "flagLines": []
 }

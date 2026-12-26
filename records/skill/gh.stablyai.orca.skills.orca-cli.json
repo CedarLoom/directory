@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-25T10:45:37Z",
+    "pushedAt": "2026-12-26T10:13:23Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.4.322",
-      "date": "2026-12-24"
+      "tag": "v1.4.323",
+      "date": "2026-12-25"
     },
     "archived": false,
-    "headSha": "9164f9fd0e77f257a9f3beb4b439876e40a8dc55"
+    "headSha": "30ef09d6e5c78a27d2225c41f22c3ff1e92207dc"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/127256420?v=4",
-  "itemLastCommit": "2026-11-27",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -50,7 +50,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 220,
-    "bodyTokens": 717,
+    "bodyTokens": 727,
     "whenToUse": true,
     "exampleBlocks": 1,
     "stepCount": 0,
@@ -85,9 +85,9 @@
     "yc-backed"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It shares worktree and terminal control with the CedarLoom session and worker capabilities, and adds the embedded browser and agent handoff messaging beside them."
+    "reason": "It shares worktree creation and per-worktree agent sessions with the plugin's workers, but adds Orca terminal, browser and handoff control."
   },
   "score": {
     "rubric": {
@@ -196,55 +196,41 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "This skill drives Orca through its command line tool to manage worktrees, terminals, repos, automations, comments and the embedded browser, and it loads a version-matched guide before acting.",
+    "text": "Drives the Orca app from the command line to manage worktrees, folder contexts, terminals, repos, automations and the embedded browser, and to hand work between agents. It also picks the right Orca executable for the session and loads a version-matched guide.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "92ebf6f5636f5a5f9cd2e21b825bbc8854d01fa474634917bd64077387f20848",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "c0f68d9d816834063a90fb15349af50b2cede36f6d63d4c0c59a2e85b8ddd39a",
+    "generatedAt": "2026-12-26T10:09:34.689Z"
   },
-  "changedAt": "2026-12-25",
-  "ratedCommit": "9164f9fd0e77f257a9f3beb4b439876e40a8dc55",
-  "instructionHash": "6585ebea45afe591161928a54a9bf44c8123f069ff89b250e746b0cb5227ace3",
+  "changedAt": "2026-12-26",
+  "ratedCommit": "30ef09d6e5c78a27d2225c41f22c3ff1e92207dc",
+  "sinceLastRating": {
+    "commit": "9164f9fd0e77f257a9f3beb4b439876e40a8dc55",
+    "newAuthors": 1,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 5,
+        "removed": 5,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "15a6fd80cb59400d177adf8daddfd19f8edf1ec10274e3e2947d6dfd338b4d9c",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 50,
-  "words": 589,
+  "words": 596,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -257,7 +243,7 @@
   },
   "tokens": {
     "metadata": 231,
-    "body": 717
+    "body": 727
   },
   "allowedTools": [],
   "agents": [
@@ -274,55 +260,32 @@
   "copyFrom": {
     "repository": "stablyai/orca",
     "path": "skills/orca-cli",
-    "commit": "9164f9fd0e77f257a9f3beb4b439876e40a8dc55"
+    "commit": "30ef09d6e5c78a27d2225c41f22c3ff1e92207dc"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-26T10:09:34.689Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists the exact trigger phrases and the situations where the Orca browser should or should not be used."
+        "reason": "the description lists trigger phrases and says when to prefer it over raw git or ad hoc terminals."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a clear sequence for choosing the executable, loading the guide and retrying or stopping on errors."
+        "reason": "it gives an ordered procedure for choosing the executable, loading the guide and retrying failed commands."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It shows one command for loading the guide and quotes trigger phrases, but it has no worked examples of full tasks."
+        "answer": "no",
+        "reason": "it shows only a placeholder command and no concrete worked examples of Orca operations."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as never running bare orca on Linux, never using open to retry, and stopping rather than falling back to another executable."
+        "reason": "it names limits such as never running bare orca on Linux, never retrying with open, and never falling through to another executable."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell access to run the CLI, but it may escalate permissions and open Orca's window, which goes beyond read-only use."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.509Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly plain operational instructions without role play or step by step crutches. Heavy repeated Never and Do not prohibitions and emphatic placeholder rules add weight that current models do not need."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "The executable fallback order and the retry rules agree with each other and with the description. Nothing in the stub conflicts with the stated triggers."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Much of the stub is detailed retry and sandbox handling that could sit in a separate file. The executable resolution list and the placeholder explanation are useful but long."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete trigger phrases and tools an agent would match. The stub supplies a specific executable resolution procedure that an agent would not know otherwise."
+        "reason": "it may request escalated permissions and launch the Orca app, which goes beyond reading state, though both fit its task."
       }
     }
   }
