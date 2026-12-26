@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.1](https://github.com/CedarLoom/directory/compare/v0.20.0...v0.20.1) (2026-12-26)
+
+
+### Bug fixes
+
+* **collector:** read marketplace entries that name their root as . or one skills path ([#448](https://github.com/CedarLoom/directory/issues/448)) ([548c6ff](https://github.com/CedarLoom/directory/commit/548c6ffb27dcc15014e6a53f39769618302f1d09))
+
 ## [0.20.0](https://github.com/CedarLoom/directory/compare/v0.19.0...v0.20.0) (2026-12-24)
 
 
