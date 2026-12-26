@@ -1,4 +1,4 @@
-import { gitSourceLocation, httpsUrl, itemId, relativePath, type SourceKind } from '@directory/contracts';
+import { entryPath, gitSourceLocation, httpsUrl, itemId, type SourceKind } from '@directory/contracts';
 import type { Repository } from './github-contents.ts';
 
 /** A directory of a GitHub repository at a commit, a ref or `HEAD`; `path` is '' for the root. */
@@ -40,7 +40,7 @@ export function locateSource(
   kind: SourceKind,
   marketplace: GitHubLocation,
 ): GitHubLocation | undefined {
-  if (kind === 'path') return { ...marketplace, path: joinPath(marketplace.path, relativePath.parse(source)) };
+  if (kind === 'path') return { ...marketplace, path: joinPath(marketplace.path, entryPath.parse(source)) };
   return gitKinds.has(kind) ? gitLocation(source) : undefined;
 }
 

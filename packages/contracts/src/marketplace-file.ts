@@ -11,6 +11,9 @@ export const relativePath = z
   .max(256)
   .regex(new RegExp(`^(?:\\./)?(?:${segment}(?:/${segment})*/?)?$`));
 
+/** A path an entry gives: `.` alone names the folder itself, as `./` does. */
+export const entryPath = z.preprocess((value) => (value === '.' ? './' : value), relativePath);
+
 /** `.claude-plugin/marketplace.json`; each entry is parsed on its own, so one malformed entry does not refuse the file. */
 export const marketplaceFile = z.object({ name: itemName, plugins: z.array(z.unknown()) });
 
@@ -38,7 +41,8 @@ export const marketplaceEntry = z.object({
   homepage: z.string().optional(),
   // Read like a plugin manifest's license field, so a value of another type refuses nothing.
   license: z.unknown().optional(),
-  skills: z.array(relativePath).optional(),
+  // One path or a list of paths.
+  skills: z.preprocess((value) => (typeof value === 'string' ? [value] : value), z.array(entryPath)).optional(),
   agents: listedFiles.optional(),
   outputStyles: listedFiles.optional(),
 });
