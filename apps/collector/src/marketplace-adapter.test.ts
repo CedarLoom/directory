@@ -92,6 +92,21 @@ it('reads an entry of every source kind, an unknown kind included', async () => 
   });
 });
 
+it('reads a source that is the marketplace root, one skills path and a skill at the plugin folder', async () => {
+  const result = await read([
+    { name: 'root', source: '.' },
+    { name: 'one-path', source: './kit', skills: './extra/lint' },
+    { name: 'root-skill', source: './', skills: ['./'] },
+  ]);
+  expect(result.lines).toEqual([]);
+  expect(result.candidates.slice(1).map(({ kind, id, location }) => [kind, id, location?.path])).toEqual([
+    ['plugin', 'gh.example-org.market._.root', ''],
+    ['plugin', 'gh.example-org.market.kit', 'kit'],
+    ['skill', 'gh.example-org.market.kit.extra.lint', 'kit/extra/lint'],
+    ['plugin', 'gh.example-org.market._.root-skill', ''],
+  ]);
+});
+
 it('gives different ids to entries at different places', async () => {
   const result = await read([
     { name: 'plugins/lint', source: { source: 'npm', package: 'lint' } },

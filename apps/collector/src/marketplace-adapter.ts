@@ -124,9 +124,11 @@ export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
   const skills =
     location === undefined
       ? []
-      : (entry.skills ?? []).map((path) =>
-          skillCandidate({ ...location, path: joinPath(location.path, path) }, id, listing),
-        );
+      : (entry.skills ?? [])
+          .map((path) => joinPath(location.path, path))
+          // A skill at the repository root has no folder to name it.
+          .filter((path) => path !== '')
+          .map((path) => skillCandidate({ ...location, path }, id, listing));
   return [plugin, ...skills];
 }
 

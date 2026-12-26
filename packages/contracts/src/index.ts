@@ -42,7 +42,7 @@ export {
 export { type AuditFile, auditFile, type ItemAudit } from './audit.ts';
 export { type AuditRunFile, auditRunFile } from './audit-run.ts';
 export { indexFile } from './listing.ts';
-export { gitSourceLocation, marketplaceEntry, marketplaceFile, relativePath } from './marketplace-file.ts';
+export { entryPath, gitSourceLocation, marketplaceEntry, marketplaceFile, relativePath } from './marketplace-file.ts';
 export { metaFile } from './meta.ts';
 export { listedOfficially } from './official-marketplace.ts';
 export { retiredModels } from './retired-models.ts';
