@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-26T09:28:02Z",
+    "pushedAt": "2026-12-27T10:09:25Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "skills-v0.64.0",
       "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "208936255772598e9e64f83a5f6873ea882c474f"
+    "headSha": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/71755875?v=4",
-  "itemLastCommit": "2026-11-22",
+  "itemLastCommit": "2026-12-27",
   "popularity": [
     {
       "signal": "stars",
@@ -39,18 +39,18 @@
   ],
   "signals": {
     "stars": 6100,
-    "starTrend": 0.33,
+    "starTrend": 0.32,
     "starsGained30d": 0,
     "adoption": 560,
-    "sentiment": 0.55,
+    "sentiment": 0.65,
     "release": true,
     "nameValid": true,
     "descriptionLength": 497,
-    "bodyLines": 133,
+    "bodyLines": 134,
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 130,
-    "bodyTokens": 2436,
+    "bodyTokens": 2457,
     "whenToUse": true,
     "exampleBlocks": 1,
     "stepCount": 5,
@@ -86,7 +86,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds image editing on existing files, which none of the plugin's session, review, release and watcher capabilities cover."
+    "reason": "It adds image editing through the Scenario MCP, which none of the CedarLoom capabilities cover, alongside its coding workflow and repository tools."
   },
   "score": {
     "rubric": {
@@ -201,23 +201,34 @@
     "github"
   ],
   "summary": {
-    "text": "Edits an existing image through Scenario MCP tool models, covering upscaling, color grades, film effects, reframing, resizing and cutouts. Prices runs with a dry run first.",
+    "text": "Guides editing an existing image through Scenario MCP tool models, covering upscaling, color grading, effects, canvas reframing, background and watermark removal and tiling, without generating new images.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "db0f8aa5b81a315c7a1934e4edad88b0a9fb12f605b0ab6721fd3eb81303770a",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "52982808b6ff009dd2364fc75cd1e401dc808d9122339c7e53d8013dd3e14dee",
+    "generatedAt": "2026-12-27T10:24:37.164Z"
   },
-  "changedAt": "2026-12-26",
-  "ratedCommit": "208936255772598e9e64f83a5f6873ea882c474f",
-  "instructionHash": "f7ad6d5b10185a809a8daec44e74bbf26e09e804265888d3ca9a5b058b5fcb29",
+  "changedAt": "2026-12-27",
+  "ratedCommit": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f",
+  "sinceLastRating": {
+    "commit": "208936255772598e9e64f83a5f6873ea882c474f",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 15,
+        "removed": 14,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "a830dd93c308035defdc6bafde93147d548a7984e4402414092e8f54778a30a8",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description",
     "license"
   ],
-  "bodyLines": 133,
-  "words": 1413,
+  "bodyLines": 134,
+  "words": 1439,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -236,7 +247,7 @@
   },
   "tokens": {
     "metadata": 139,
-    "body": 2436
+    "body": 2457
   },
   "allowedTools": [],
   "agents": [
@@ -253,32 +264,32 @@
   "copyFrom": {
     "repository": "scenario-labs/skills",
     "path": "skills/scenario-image-editing",
-    "commit": "208936255772598e9e64f83a5f6873ea882c474f"
+    "commit": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-27T10:24:37.164Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly that it applies to editing an existing image rather than generating a new one, and lists the effects and tasks that trigger it."
+        "reason": "It states clearly that it applies to editing an existing image rather than a new generation, and names the sibling skills for the other cases."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives discovery lanes, a chaining order across effects, and a dry run step before batches, which form a procedure."
+        "reason": "It gives a routing procedure, discovery searches, a chaining order for effects and a sequence for upscaling and reframing."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It names concrete tool ids, lookup queries and setting values, but it has no full worked run from start to finish."
+        "reason": "It cites concrete parameter values, tool ids and ratio results, but it gives no full worked example from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names ranges that differ per tool, uncertain grain behavior, cost that moves with output size, wait budgets and missing sibling skills."
+        "reason": "It names per-tool ranges that must be read from the schema, costs that follow output size, a grain setting that shifts color and wait limits on large upscales."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It uses Scenario MCP searches, schema reads and runs, which fit the task, but it also loads other skills and points to an install page."
+        "answer": "yes",
+        "reason": "Every tool it names serves the image editing task, and the fallback to loading a missing sibling skill is flagged as a gap."
       }
     }
   }

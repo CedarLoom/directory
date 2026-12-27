@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-26T03:18:30Z",
+    "pushedAt": "2026-12-27T08:16:50Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.7.9",
-      "date": "2026-12-25"
+      "tag": "v0.7.10",
+      "date": "2026-12-26"
     },
     "archived": false,
-    "headSha": "e15d15f595390a07ac09832fb9346f65e2269636"
+    "headSha": "549e799a1f91be4302e4360c2d16079f8cdd720f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
-  "itemLastCommit": "2026-12-25",
+  "itemLastCommit": "2026-12-26",
   "popularity": [
     {
       "signal": "stars",
@@ -38,10 +38,10 @@
     }
   ],
   "signals": {
-    "stars": 1200,
+    "stars": 1300,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 190,
+    "adoption": 210,
     "sentiment": 0.45,
     "release": true,
     "nameValid": true,
@@ -50,13 +50,13 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 62,
-    "bodyTokens": 501,
+    "bodyTokens": 499,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 24000,
+    "installs": 27000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -78,8 +78,9 @@
     "phone-use"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "It drives a phone app to read social posts, which none of the CedarLoom capabilities cover."
   },
   "score": {
     "rubric": {
@@ -90,12 +91,12 @@
     "parts": [
       {
         "signal": "installs",
-        "points": 7.21,
+        "points": 7.36,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.89,
+        "points": 7.01,
         "max": 10
       },
       {
@@ -194,15 +195,26 @@
     "github"
   ],
   "summary": {
-    "text": "Opens and reads the Threads app on Android and iPhone, including feeds, search and profiles, and stops to ask the person to sign in when no one is logged in. It never posts, likes or follows without being asked.",
+    "text": "Opens the Threads app by Instagram on Android or iPhone to read threads, replies, profiles and search results, and stops to ask the owner when a sign-in screen appears.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "318d655e95f6005d4e506eebe53cdd960f99c484ad288e2375f46c464ca5b04a",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "5fbe111e0101700f502925b1a2a0d0a685751f37a485dd6cfd5c97f12246c018",
+    "generatedAt": "2026-12-27T10:24:37.164Z"
   },
-  "changedAt": "2026-12-26",
-  "ratedCommit": "e15d15f595390a07ac09832fb9346f65e2269636",
-  "instructionHash": "96a55834e46f9b3382d2b6766f6f64f67929dbabaa961d7d044b8b5ce7a5fbc5",
+  "changedAt": "2026-12-27",
+  "ratedCommit": "549e799a1f91be4302e4360c2d16079f8cdd720f",
+  "sinceLastRating": {
+    "commit": "e15d15f595390a07ac09832fb9346f65e2269636",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "c8f8f39b703d5a75d0637171502d9e3f6fc3d3f32fb131162db627883a5e4f19",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -226,7 +238,7 @@
   },
   "tokens": {
     "metadata": 120,
-    "body": 501
+    "body": 499
   },
   "allowedTools": [],
   "agents": [
@@ -243,32 +255,32 @@
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/threads",
-    "commit": "e15d15f595390a07ac09832fb9346f65e2269636"
+    "commit": "549e799a1f91be4302e4360c2d16079f8cdd720f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "generatedAt": "2026-12-27T10:24:37.164Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states when to use it; reading threads, replies, profiles or search in the Threads app."
+        "reason": "the text says it applies when a task involves reading threads, profiles or search in the app."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives opening commands, how to search, how to read a thread and a profile, and how to handle prompts."
+        "reason": "it gives ordered steps for opening the app, searching and reading a thread or profile."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "It includes concrete calls such as device-openApp with the Android and iPhone package names."
+        "answer": "partly",
+        "reason": "it shows the open call for both platforms but no worked task from start to finish."
       },
       "limits": {
-        "answer": "partly",
-        "reason": "It names limits such as never signing in and never acting for the person, but it does not describe wider risks of automating a social account."
+        "answer": "yes",
+        "reason": "it covers the signed-out login screen, the ban on posting and account actions, and common interruptions."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It uses only device app-opening and screen actions, though it does not state which device tools are needed and it has no further restriction on them."
+        "answer": "yes",
+        "reason": "it needs only opening and reading the app, and it forbids posting, following and sign-in taps."
       }
     }
   }

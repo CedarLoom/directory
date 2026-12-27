@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-25T20:18:14Z",
+    "pushedAt": "2026-12-27T08:31:43Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.0.125",
       "date": "2026-12-19"
     },
     "archived": false,
-    "headSha": "797c55f08f6dfddd8a7669b65d71a1351cc7faf7"
+    "headSha": "9f96264366445680805b472d4c05b7c13b5c94f3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/12779415?v=4",
-  "itemLastCommit": "2026-12-25",
+  "itemLastCommit": "2026-12-27",
   "popularity": [
     {
       "signal": "stars",
@@ -51,13 +51,13 @@
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 75,
-    "bodyTokens": 1567,
+    "bodyTokens": 1566,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 20,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 950,
+    "installs": 1000,
     "testsShipped": false,
     "readMinutes": 122,
     "toolClasses": 0
@@ -77,18 +77,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds checkpoint saving and resuming across sessions, a handoff step the session start rules do not cover, and shares only the idea of carrying context forward."
+    "reason": "It handles saving and resuming session checkpoints, which the plugin does not do, though it shares the plugin's aim of continuing work across sessions."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 53.95,
+    "total": 54.02,
     "parts": [
       {
         "signal": "installs",
-        "points": 2.95,
+        "points": 3.02,
         "max": 10
       },
       {
@@ -192,21 +192,21 @@
     "github"
   ],
   "summary": {
-    "text": "Saves the state of an agent's current work as a checkpoint, with evidence for each claim, then resumes it in a new session or reports whether the context is full enough to move.",
+    "text": "Saves the current work of an agent session as a checkpoint file, then resumes it in a later session after checking the git state and delegated sessions. It also reports how full the context is.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "3881e0a7e065791e322ac34c6d3faa412a2a30161d8ad91e39c6929b47e8d957",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "da7bc78b96458684d5120057deb0bd6771165ee19373f40da5dcf361694c8112",
+    "generatedAt": "2026-12-27T10:24:37.164Z"
   },
-  "changedAt": "2026-12-26",
-  "ratedCommit": "797c55f08f6dfddd8a7669b65d71a1351cc7faf7",
+  "changedAt": "2026-12-27",
+  "ratedCommit": "9f96264366445680805b472d4c05b7c13b5c94f3",
   "sinceLastRating": {
-    "commit": "4d684a323b451265051eee93c96d119e7c2a07e3",
+    "commit": "797c55f08f6dfddd8a7669b65d71a1351cc7faf7",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 36,
-        "removed": 26,
+        "added": 3,
+        "removed": 3,
         "flagged": []
       },
       {
@@ -217,7 +217,7 @@
       }
     ]
   },
-  "instructionHash": "b21f1035a8b2f0b8495e8111c11c84035aeaf90b0aa248a66a6f73b1cb9aa8ff",
+  "instructionHash": "7b514ba8d7c2cf91950043073910fc639cbbffd001e8f376d1cb786c801035e3",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -682,7 +682,7 @@
   },
   "tokens": {
     "metadata": 113,
-    "body": 1567
+    "body": 1566
   },
   "allowedTools": [],
   "agents": [
@@ -699,7 +699,7 @@
   "copyFrom": {
     "repository": "sentimony/skills",
     "path": "skills/transfer-context",
-    "commit": "797c55f08f6dfddd8a7669b65d71a1351cc7faf7"
+    "commit": "9f96264366445680805b472d4c05b7c13b5c94f3"
   },
   "flagLines": [
     {
@@ -710,27 +710,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "generatedAt": "2026-12-27T10:24:37.164Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description and body state when to save, resume or check, and when not to use it."
+        "reason": "It states clearly when to save, resume, check or hand work to a new session, and when not to use it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the save, resume and check sections each give numbered steps with exact script calls."
+        "reason": "It gives numbered steps for save, resume and check, with the script commands to run at each step."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows command forms and a resume command but gives no full worked example."
+        "reason": "It shows command forms and placeholders but no complete worked example of a session."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it states that save changes no project files, that unknown secrets must be excluded by the model, and that claims outside the worktree are not covered."
+        "reason": "It names what save does not do, such as committing or changing files, and lists the exclusions and the security model."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "it runs one local script with read-only Git commands, but resume also has the agent query delegated sessions with the tool that launched them."
+        "answer": "yes",
+        "reason": "It runs a local script with read-only Git commands and reads one status file, with no network calls."
       }
     }
   }

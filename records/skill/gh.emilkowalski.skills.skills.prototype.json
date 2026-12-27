@@ -13,13 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-25T22:36:34Z",
+    "pushedAt": "2026-12-26T23:32:31Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+    "headSha": "3ee2f065beba5b627beba0217d79d17b9c2a8423"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/36730035?u=69c312e149b729bfdc20064326e7670730e599e4&v=4",
-  "itemLastCommit": "2026-12-13",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -35,8 +35,8 @@
     }
   ],
   "signals": {
-    "stars": 68000,
-    "starTrend": 0.09,
+    "stars": 69000,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 4200,
     "sentiment": 0.7,
@@ -47,7 +47,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 0,
-    "bodyTokens": 1963,
+    "bodyTokens": 1959,
     "whenToUse": false,
     "exampleBlocks": 0,
     "stepCount": 5,
@@ -70,7 +70,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds a UI design exploration step that CedarLoom does not cover, though its promotion step follows the same project conventions and checks."
+    "reason": "Adds a design exploration flow for UI pieces that none of the listed capabilities covers, beside the review and build rules."
   },
   "score": {
     "rubric": {
@@ -179,59 +179,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "Builds several genuinely different versions of a described UI piece and shows them behind a live visual picker, so the user can flip through them and promote the chosen one into the project. It leaves review of existing UI and dependency choice to other skills.",
+    "text": "Builds several genuinely different versions of a described UI piece, shows them behind a live visual picker for side-by-side flipping, and promotes the chosen one into the codebase.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "3c84e5995e61a2150dc9004910a56809b01564df2c5d42db1498bfc124f1139d",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "3cfd5207f294cf9e6109095987d46fbc0f3550c64ca16f7bf0efd2a8b81f0ab0",
+    "generatedAt": "2026-12-27T10:24:37.164Z"
   },
-  "changedAt": "2026-12-26",
-  "ratedCommit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+  "changedAt": "2026-12-27",
+  "ratedCommit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
   "sinceLastRating": {
-    "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+    "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 4,
-        "removed": 0,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "4a612280a4511df2cadb99b3ba4da88e5ee90badfe70236594fa5bd5f4d26ae4",
+  "instructionHash": "b06af26299c0fb6291c4c54c49bb8ce15ea51a951f41b9814af420bb8ac6922e",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -258,7 +232,7 @@
   },
   "tokens": {
     "metadata": 59,
-    "body": 1963
+    "body": 1959
   },
   "allowedTools": [],
   "agents": [
@@ -275,55 +249,32 @@
   "copyFrom": {
     "repository": "emilkowalski/skills",
     "path": "skills/prototype",
-    "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+    "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-27T10:24:37.164Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the trigger, a described piece of UI, and states which neighboring tasks it does not handle."
+        "reason": "The description and the phase list say it runs for a described UI piece and when the user asks for variants."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives six ordered phases from scoping through recon, variant choice, harness build, verification and promotion."
+        "reason": "It gives six phases from scope through promotion, each with a completion criterion."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a variant table and an invocation table showing the exact commands and their behavior."
+        "reason": "It includes a sample variant table, an example reply line and a table of invocation variants."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It sets hard rules against touching production code during exploration and names the scope it will not cover."
+        "reason": "Hard rules forbid touching production code during exploration and cap the number of variants at five."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs file writes and a dev server, and optionally browser tooling for screenshots, which is broader than a pure writing task requires."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.523Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly written for current models with no capitals or threats. The opening role line about being a senior design engineer is a dated preamble habit."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "No instruction clearly conflicts with another or with the description. The variant cap, harness branches and promotion steps agree across the phases."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Much of the text earns its place but the invocation table, the tone section and the closing link add length. The example table could move to a separate file the agent reads only when needed."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names the task in words a user would type and the picker workflow adds a procedure an agent would not apply on its own. The divergence rules give it knowledge beyond general practice."
+        "reason": "It writes prototype files and a route, and uses browser tools only when they are available, which fits the design task."
       }
     }
   }

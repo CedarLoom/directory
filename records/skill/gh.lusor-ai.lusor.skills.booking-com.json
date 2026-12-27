@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-26T03:18:30Z",
+    "pushedAt": "2026-12-27T08:16:50Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.7.9",
-      "date": "2026-12-25"
+      "tag": "v0.7.10",
+      "date": "2026-12-26"
     },
     "archived": false,
-    "headSha": "e15d15f595390a07ac09832fb9346f65e2269636"
+    "headSha": "549e799a1f91be4302e4360c2d16079f8cdd720f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/280057085?v=4",
-  "itemLastCommit": "2026-12-25",
+  "itemLastCommit": "2026-12-26",
   "popularity": [
     {
       "signal": "stars",
@@ -38,10 +38,10 @@
     }
   ],
   "signals": {
-    "stars": 1200,
+    "stars": 1300,
     "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 190,
+    "adoption": 210,
     "sentiment": 0.45,
     "release": true,
     "nameValid": true,
@@ -50,13 +50,13 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 72,
-    "bodyTokens": 661,
+    "bodyTokens": 659,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 24000,
+    "installs": 27000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -79,23 +79,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It drives a phone app on a device, which none of the plugin's repository, issue, watcher or session capabilities cover."
+    "reason": "It drives a phone app for travel search, which none of the repository and agent workflow capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 81.1,
+    "total": 81.37,
     "parts": [
       {
         "signal": "installs",
-        "points": 7.21,
+        "points": 7.36,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 6.89,
+        "points": 7.01,
         "max": 10
       },
       {
@@ -194,15 +194,26 @@
     "github"
   ],
   "summary": {
-    "text": "Searches and compares stays in the Booking app on Android and iPhone by destination, dates, guests, sorting and filters, reading scores, prices and taxes. It books only when the task explicitly asks for it.",
+    "text": "Guides an agent through searching and comparing hotel or apartment stays in the Booking app on Android and iPhone, including sorting, filtering and reading scores and prices. It books only when the task explicitly asks for it.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "c44b08b985a12876a2a7c013fb9ce27d57a6fd0b83c061ad4f6d4d650d705e6b",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "449cba567e06e71f13938088c95bdf87c076b0cd30919b9803ebe55748c3ea1f",
+    "generatedAt": "2026-12-27T10:24:37.164Z"
   },
-  "changedAt": "2026-12-26",
-  "ratedCommit": "e15d15f595390a07ac09832fb9346f65e2269636",
-  "instructionHash": "92208f88276aa9528925142bbb3ef676971408e100fb79c8df4cf0b5ec3efb56",
+  "changedAt": "2026-12-27",
+  "ratedCommit": "549e799a1f91be4302e4360c2d16079f8cdd720f",
+  "sinceLastRating": {
+    "commit": "e15d15f595390a07ac09832fb9346f65e2269636",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "e01568538052b32685456618fa4d94e52ddda201f46ce2cd9210eded33dae616",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -226,7 +237,7 @@
   },
   "tokens": {
     "metadata": 130,
-    "body": 661
+    "body": 659
   },
   "allowedTools": [],
   "agents": [
@@ -243,7 +254,33 @@
   "copyFrom": {
     "repository": "lusor-ai/lusor",
     "path": "skills/booking-com",
-    "commit": "e15d15f595390a07ac09832fb9346f65e2269636"
+    "commit": "549e799a1f91be4302e4360c2d16079f8cdd720f"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-27T10:24:37.164Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "it names the cases of finding a stay by destination, dates and guests, or sorting and reading scores."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives numbered search steps and a clear tap order for sorting, filtering and reading a property."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "it quotes sample score, tax and count strings but gives no full worked run."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it forbids booking unless asked and stops the run when an unrequested booking prompt appears."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "it needs only app opening and tapping on the phone for the search task."
+      }
+    }
+  }
 }

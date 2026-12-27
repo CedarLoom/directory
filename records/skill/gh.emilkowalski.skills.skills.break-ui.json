@@ -13,13 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-25T22:36:34Z",
+    "pushedAt": "2026-12-26T23:32:31Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+    "headSha": "3ee2f065beba5b627beba0217d79d17b9c2a8423"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/36730035?u=69c312e149b729bfdc20064326e7670730e599e4&v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-25",
   "popularity": [
     {
       "signal": "stars",
@@ -35,14 +35,14 @@
     }
   ],
   "signals": {
-    "stars": 68000,
-    "starTrend": 0.09,
+    "stars": 69000,
+    "starTrend": 0.1,
     "starsGained30d": 0,
     "adoption": 4200,
     "sentiment": 0.7,
     "release": false,
     "nameValid": true,
-    "descriptionLength": 517,
+    "descriptionLength": 518,
     "bodyLines": 177,
     "licenseField": false,
     "noDatedModels": true,
@@ -72,7 +72,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds UI edge-case testing beside the plugin's review and build flows, sharing only the review habit and none of its repository, issue or session handling."
+    "reason": "Adds a data edge-case stress-test flow for UI components, which sits beside the Directory's review and fix flows without repeating them."
   },
   "score": {
     "rubric": {
@@ -181,59 +181,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "Stress-tests a UI component with realistic worst-case data, such as long names, unusual emails, zero items and huge counts, adds a dev-only toggle to view it, and reports each break with a proposed fix.",
+    "text": "Stress-tests a UI component with realistic worst-case data, such as long names, missing fields and huge counts, then reports each break with a proposed fix behind a dev-only toggle.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "db9b9f11bb0c6b1096283f7c788bd440963bebd5f507086b3e887112cf3da384",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "e0c68fa065f301b997ac4fac03f64adf4490366a251e1f1a8143acb91692dc26",
+    "generatedAt": "2026-12-27T10:24:37.164Z"
   },
-  "changedAt": "2026-12-26",
-  "ratedCommit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+  "changedAt": "2026-12-27",
+  "ratedCommit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
   "sinceLastRating": {
-    "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+    "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 4,
-        "removed": 0,
+        "added": 2,
+        "removed": 2,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "ff5260d66cfb210bdd4bde464ecc057078227ff24a9705766fb483d7dbd9b59d",
+  "instructionHash": "d87afd4ab1dce1a84dae7aa05839d371199e491de7dec8fbaa5ebf2be9f4713e",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -276,7 +250,7 @@
   "copyFrom": {
     "repository": "emilkowalski/skills",
     "path": "skills/break-ui",
-    "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+    "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423"
   },
   "flagLines": [
     {
@@ -287,50 +261,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-27T10:24:37.164Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names clear triggers, such as stress-testing a screen, trying the worst case or finding edge cases."
+        "reason": "it states it applies when the user asks to stress-test, break or find edge cases in a component or screen."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Four phases with completion criteria map the surface, build the fixture, wire the toggle and break the UI."
+        "reason": "it sets out four phases from mapping rendered values to breaking the worst case, each with a completion criterion."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It gives concrete worst-case names, emails and a sample field table that show what plausible data looks like."
+        "reason": "it gives sample worst-case values, a sample field table and failure signatures with causes and fixes."
       },
       "limits": {
         "answer": "yes",
-        "reason": "Hard rules forbid editing markup, require reporting before fixing and keep the toggle out of production."
+        "reason": "it sets hard rules, asks for a report before any fix and points design and motion work to other skills."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It reads code and may use browser tooling and write fixtures, which fits the task but reaches past pure reading."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.523Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Most instructions are plain, but it opens with a persona role-play preamble about an annoying user. It also leans on repeated Never and must-style emphasis that current models do not need."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "The rules agree on when fixes are applied and how the toggle and fixtures are built. No instruction clearly conflicts with another or with the description."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "The failure signature table, truncation guidance and output template take much space and could move to a separate reference file. The persona and tone notes add little to the working procedure."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers such as stress-test, break and try the worst case that a task would match. The skill adds a specific catalog of breaks with causes and fixes that an agent would not apply as well alone."
+        "reason": "it reads code and optionally uses browser tooling, yet it also writes fixtures and a dev toggle without stating a scope."
       }
     }
   }

@@ -10,13 +10,13 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-26T09:36:19Z",
+    "pushedAt": "2026-12-26T10:41:01Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "f01b68f40ef3f5765b7b87f5f9afcf22bfa27250"
+    "headSha": "c6c314d1c3bb018ae7ecaa366cf79e11a1d39f20"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/917899?u=5d043e138224f7b31e1dc2d341474a871f478bba&v=4",
-  "itemLastCommit": "2026-12-21",
+  "itemLastCommit": "2026-12-26",
   "popularity": [
     {
       "signal": "stars",
@@ -40,17 +40,17 @@
     "release": false,
     "nameValid": true,
     "descriptionLength": 99,
-    "bodyLines": 57,
+    "bodyLines": 58,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 26,
-    "bodyTokens": 531,
+    "bodyTokens": 552,
     "whenToUse": false,
     "exampleBlocks": 1,
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 98,
+    "installs": 120,
     "testsShipped": false,
     "readMinutes": 2,
     "toolClasses": 0
@@ -60,18 +60,18 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the pull request, merge and label handling that the worker and gatekeeper loops already perform, and adds a reusable command interface beside them."
+    "reason": "It shares the pull request opening and merge steps with the watcher and the branch flow, though it only wraps host calls and adds no policy of its own."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 51,
+    "total": 51.24,
     "parts": [
       {
         "signal": "installs",
-        "points": 0,
+        "points": 0.24,
         "max": 10
       },
       {
@@ -175,33 +175,33 @@
     "github"
   ],
   "summary": {
-    "text": "Shared adapter that gives the devloop skills one set of 12 JSON subcommands for reading and changing pull requests, labels, comments, CI status and merges on GitHub through gh and jq, with a Forgejo stub.",
+    "text": "Shared adapter that gives the loop skills one set of JSON subcommands for listing issues and pull requests, managing labels and comments, merging, and checking CI on GitHub through gh, with a Forgejo stub.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "c9c6858116d46828a80a3ce21f10847a7d9b0c1365a9bf13c8444713965bce30",
-    "generatedAt": "2026-12-22T10:22:11.730Z"
+    "sourceHash": "c18e6ab98f4bff1c8a9224b7bf256e9082103969002dbe00b8eaaeb6eb359e4c",
+    "generatedAt": "2026-12-27T10:24:37.164Z"
   },
-  "changedAt": "2026-12-26",
-  "ratedCommit": "f01b68f40ef3f5765b7b87f5f9afcf22bfa27250",
+  "changedAt": "2026-12-27",
+  "ratedCommit": "c6c314d1c3bb018ae7ecaa366cf79e11a1d39f20",
   "sinceLastRating": {
-    "commit": "54ec8c8891ff48cd29e13fa5fbd0ecb510057bde",
+    "commit": "f01b68f40ef3f5765b7b87f5f9afcf22bfa27250",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 1,
-        "removed": 1,
+        "added": 3,
+        "removed": 2,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "2254b2c8dd76c627362fe1acffc873b64bacc5a105fbc506f446ca0fe282a860",
+  "instructionHash": "5b98e6cf496bcbd4a13880f14071afbe97ee82adb973562cbbb64ebacd213a87",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
-  "bodyLines": 57,
-  "words": 315,
+  "bodyLines": 58,
+  "words": 327,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -224,18 +224,18 @@
       {
         "type": "url",
         "path": "SKILL.md",
-        "line": 49
+        "line": 50
       },
       {
         "type": "url",
         "path": "SKILL.md",
-        "line": 56
+        "line": 57
       }
     ]
   },
   "tokens": {
     "metadata": 32,
-    "body": 531
+    "body": 552
   },
   "allowedTools": [],
   "agents": [
@@ -252,32 +252,32 @@
   "copyFrom": {
     "repository": "fritzprix/devloops",
     "path": "skills/forge",
-    "commit": "f01b68f40ef3f5765b7b87f5f9afcf22bfa27250"
+    "commit": "c6c314d1c3bb018ae7ecaa366cf79e11a1d39f20"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-22T10:22:11.730Z",
+    "generatedAt": "2026-12-27T10:24:37.164Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "it names the loop skills that call it but gives no clear trigger for direct use."
+        "reason": "it names the loop skills that call it but does not say when a person or agent should invoke it directly."
       },
       "steps": {
         "answer": "partly",
-        "reason": "it covers script selection and invocation, but the operations are only listed without a step by step procedure."
+        "reason": "it covers script selection and invocation but gives no ordered procedure for a full task."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows the invocation pattern, but gives no concrete example calls with output."
+        "reason": "it shows one command template without concrete example calls or outputs."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "it names its prerequisites, the Forgejo phase 1 stub status, the Windows bash requirement and the workflow scope needed for pushes."
+        "answer": "partly",
+        "reason": "it names the bash, jq and login needs and the Forgejo stub but does not state what the operations can change on the host."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "the gh and jq access and shell scripts match its adapter task, including the merge and label operations it exposes."
+        "answer": "partly",
+        "reason": "it needs the gh workflow scope, which is broader than listing, labeling and merging require."
       }
     }
   }

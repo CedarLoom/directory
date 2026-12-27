@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-26T09:28:02Z",
+    "pushedAt": "2026-12-27T10:09:25Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "skills-v0.64.0",
       "date": "2026-12-14"
     },
     "archived": false,
-    "headSha": "208936255772598e9e64f83a5f6873ea882c474f"
+    "headSha": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/71755875?v=4",
-  "itemLastCommit": "2026-11-22",
+  "itemLastCommit": "2026-12-26",
   "popularity": [
     {
       "signal": "stars",
@@ -39,10 +39,10 @@
   ],
   "signals": {
     "stars": 6100,
-    "starTrend": 0.33,
+    "starTrend": 0.32,
     "starsGained30d": 0,
     "adoption": 560,
-    "sentiment": 0.55,
+    "sentiment": 0.65,
     "release": true,
     "nameValid": true,
     "descriptionLength": 477,
@@ -86,7 +86,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "adds image generation through Scenario, which CedarLoom does not cover, and shares only the general habit of reading tool schemas before each run."
+    "reason": "It adds image generation and editing through the Scenario MCP, which none of the listed working rules, review, watcher or repository setup capabilities cover."
   },
   "score": {
     "rubric": {
@@ -195,47 +195,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 87.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Guides an agent through generating or editing images with the Scenario MCP, covering text-to-image, image-to-image, masks, sizing, reference images and choosing among Scenario image models.",
+    "text": "Guides an agent through generating and editing images with the Scenario MCP, covering model choice, per-model size and prompt limits, reference images, exact pixel sizes and prompt wording.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "60a78afcd560b5289d8013ec2792c358d79d811ded247e3935d8c05b2ba72a1e",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "46d6cc54b969b195919ae983f82dcf2e7e4cb9fc9edc1d71b5fca24116119020",
+    "generatedAt": "2026-12-27T10:24:37.164Z"
   },
-  "changedAt": "2026-12-26",
-  "ratedCommit": "208936255772598e9e64f83a5f6873ea882c474f",
-  "instructionHash": "7b0e70951997ad15b040ef3fc9eab5ea9e6672a591493b77c0905b2efdd3c804",
+  "changedAt": "2026-12-27",
+  "ratedCommit": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f",
+  "sinceLastRating": {
+    "commit": "208936255772598e9e64f83a5f6873ea882c474f",
+    "newAuthors": 1,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "3c98bf5fb1bb15a5a95f92ada50f53b8f44cf1ee3db5f29c284f0cf5bcf5a097",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -243,7 +229,7 @@
     "license"
   ],
   "bodyLines": 134,
-  "words": 1535,
+  "words": 1540,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -279,55 +265,32 @@
   "copyFrom": {
     "repository": "scenario-labs/skills",
     "path": "skills/scenario-image",
-    "commit": "208936255772598e9e64f83a5f6873ea882c474f"
+    "commit": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-27T10:24:37.164Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names clear triggers, including image generation and editing, masks, sizing and failed runs on prompt length or ignored references."
+        "reason": "It names clear triggers, including text-to-image, image editing, inpainting, reference images, and failed runs on prompt length or a plan-restricted model."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a quick reference table and a numbered worked example with a clear order of calls."
+        "reason": "It gives a quick-reference table of calls and a numbered worked example from model pick through upload, schema check and run."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a worked example of replacing a label on a product shot, with the calls and inputs spelled out."
+        "reason": "It includes a worked example replacing a label on a product shot, plus sample prompt wording for instruction edits and in-image text."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names per-model size, prompt length and reference limits, and notes that upscaling a small result cannot recover lost detail."
+        "reason": "It names per-model limits such as sizing grids, prompt length caps, reference cardinality, and references silently ignored when passed as a bare string."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It uses the image tools of one service and only lightly refers to sibling skills, which fits the image task."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.545Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "The skill reads as written for current models with no capital shouting or role-play preamble. It relies on fresh schema reads rather than memorised model limits."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "Instructions agree across sections and with the description. The sibling skill handoffs and the resize guidance point the same way."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Much of the text is long reference material such as the sizing rules and the landing size procedure. The per family contracts and the worked example could move into separate files read on demand."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names many task phrases such as inpaint, mask and aspect ratio. It adds model-specific contract rules and failure fixes that an agent would not apply by default."
+        "reason": "It calls only Scenario image tools, asset upload and download, and sibling skill loading, which match the image generation and editing task."
       }
     }
   }
