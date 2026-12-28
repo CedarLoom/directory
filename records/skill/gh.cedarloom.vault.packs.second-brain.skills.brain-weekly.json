@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-26T13:26:36Z",
+    "pushedAt": "2026-12-28T11:11:39Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.1",
       "date": "2026-12-26"
     },
     "archived": false,
-    "headSha": "bd2e475baad097f54f5af95a9bc4c63adf8a03ee"
+    "headSha": "2ef748b8e9f745c982a9c17c7b277ffd8a85970e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
   "itemLastCommit": "2026-12-17",
@@ -190,14 +190,14 @@
     "github"
   ],
   "summary": {
-    "text": "Runs a read-only weekly check of a personal Markdown vault for stale notes, orphans, broken links, near-duplicate titles and possible contradictions, then reports the findings without changing any file.",
+    "text": "Runs a read-only weekly health sweep of a personal Markdown vault, reporting stale notes, orphans, broken links, near-duplicate titles and possible contradictions. It never edits, moves or deletes files, and it also gathers the findings from the cvault check command.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "0e7b39f4b4705b4af17d1bfc29c2cdf6cdebd4028ebf3e486c0917c9aff55cd1",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "b7588dd225c86126d90a96e31e152f52d458d237a6b69d0098b6d250a960d33d",
+    "generatedAt": "2026-12-28T11:41:32.810Z"
   },
-  "changedAt": "2026-12-27",
-  "ratedCommit": "bd2e475baad097f54f5af95a9bc4c63adf8a03ee",
+  "changedAt": "2026-12-28",
+  "ratedCommit": "2ef748b8e9f745c982a9c17c7b277ffd8a85970e",
   "instructionHash": "18392a1d02d9de42796ae975d1e63ea8832390b261deb55cb2bfefc115eb2141",
   "kind": "skill",
   "frontmatterFields": [
@@ -235,32 +235,32 @@
   "copyFrom": {
     "repository": "CedarLoom/vault",
     "path": "packs/second-brain/skills/brain-weekly",
-    "commit": "bd2e475baad097f54f5af95a9bc4c63adf8a03ee"
+    "commit": "2ef748b8e9f745c982a9c17c7b277ffd8a85970e"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-28T11:41:32.810Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it is for a weekly sweep of the personal vault, so the trigger is clear."
+        "reason": "The skill states it runs a weekly read-only health sweep of the personal vault, which makes its use clear."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives four numbered steps from reading the config to producing a grouped report."
+        "reason": "It gives numbered steps covering the config read, the cvault check run, the manual inspection and the grouped report."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no sample findings or example report output."
+        "reason": "The skill text includes no example inputs, outputs or sample reports."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It states it is read-only and never edits, but gives no limits on scope or on how far the date rules hold."
+        "reason": "It states it is read-only and never edits files, but it does not name limits of its heuristics such as the 90-day staleness guess."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It uses search, find, file reads and the check command, which fits a read-only sweep."
+        "reason": "It uses search, find, file reading and the cvault check, which are all read-only and fit a sweep that never edits files."
       }
     }
   },

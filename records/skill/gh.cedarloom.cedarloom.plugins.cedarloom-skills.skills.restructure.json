@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-27T10:23:37Z",
+    "pushedAt": "2026-12-28T11:40:19Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.68.0",
-      "date": "2026-12-26"
+      "tag": "v0.70.0",
+      "date": "2026-12-28"
     },
     "archived": false,
-    "headSha": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91"
+    "headSha": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
-  "itemLastCommit": "2026-12-25",
+  "itemLastCommit": "2026-12-28",
   "popularity": [
     {
       "signal": "stars",
@@ -41,7 +41,7 @@
   ],
   "signals": {
     "stars": 8,
-    "starTrend": 0.06,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.75,
@@ -67,8 +67,17 @@
   "tags": [
     "agent-skills",
     "ai-agents",
+    "antigravity",
     "claude-code",
-    "claude-code-plugin"
+    "claude-code-plugin",
+    "cli",
+    "code-review",
+    "codex",
+    "coding-agents",
+    "copilot-cli",
+    "developer-tools",
+    "opencode",
+    "pull-requests"
   ],
   "cedarloomFit": {
     "label": "not-assessed",
@@ -187,14 +196,14 @@
     "github"
   ],
   "summary": {
-    "text": "Restructures a codebase into layers that import only downward by mapping it, planning the target, filing issues and building each as a pull request guarded by a CI layer check.",
+    "text": "Restructures a codebase into layers that import only downward. It maps the code, plans the target layers, files one issue per change, and builds each as a separate rename or behavior pull request.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "b86b96f2b27586c0933d420822c79b9fb9aa4b12f558bff42361b032215fdeb6",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "2d4dd0e70a6f61e5f40405a9c0f64808f972d322d3a3cecb71d6599713637d21",
+    "generatedAt": "2026-12-28T11:41:32.810Z"
   },
-  "changedAt": "2026-12-27",
-  "ratedCommit": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91",
+  "changedAt": "2026-12-28",
+  "ratedCommit": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328",
   "instructionHash": "ebdd2322e57a686608360203e7b9170a16909bec65057228fff7dce010cb691a",
   "kind": "skill",
   "frontmatterFields": [
@@ -235,32 +244,32 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom-skills/skills/restructure",
-    "commit": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91"
+    "commit": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "generatedAt": "2026-12-28T11:41:32.810Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "It states what it restructures and how its phases run, but gives no guidance on when a restructure is the right choice."
+        "reason": "It states its purpose and phases but gives no explicit trigger for when a restructure is the right choice."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It sets out ordered phases (map, plan, file, build and report) with numbered steps inside each one."
+        "reason": "It gives ordered phases for map, plan, file and build, each with concrete actions and a stop for owner approval."
       },
       "examples": {
         "answer": "no",
-        "reason": "It gives argument forms and a plan file name pattern but no worked example of a run."
+        "reason": "It lists argument forms but includes no worked example of a run, a plan or an issue."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It stops for approval after planning, requires a clean tree, separates moves from behavior changes and uses a baseline for known violations."
+        "reason": "It sets rules such as moves without behavior changes, a baseline for the layer check and a stop for approval before filing."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It writes the plan file, files issues, creates branches and pull requests and installs analysis tools, which fits the task but is a broad set of write actions."
+        "reason": "It installs a dependency tool, runs git, files issues and opens pull requests, which the build task needs but spans several write actions."
       }
     }
   },

@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-27T10:23:37Z",
+    "pushedAt": "2026-12-28T11:40:19Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.68.0",
-      "date": "2026-12-26"
+      "tag": "v0.70.0",
+      "date": "2026-12-28"
     },
     "archived": false,
-    "headSha": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91"
+    "headSha": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
-  "itemLastCommit": "2026-12-25",
+  "itemLastCommit": "2026-12-28",
   "popularity": [
     {
       "signal": "stars",
@@ -41,7 +41,7 @@
   ],
   "signals": {
     "stars": 8,
-    "starTrend": 0.06,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.75,
@@ -67,8 +67,17 @@
   "tags": [
     "agent-skills",
     "ai-agents",
+    "antigravity",
     "claude-code",
-    "claude-code-plugin"
+    "claude-code-plugin",
+    "cli",
+    "code-review",
+    "codex",
+    "coding-agents",
+    "copilot-cli",
+    "developer-tools",
+    "opencode",
+    "pull-requests"
   ],
   "cedarloomFit": {
     "label": "not-assessed",
@@ -187,14 +196,14 @@
     "github"
   ],
   "summary": {
-    "text": "Settles a task with the user through rounds of questions, explores the code read-only, and writes one spec file outside the repository with goal, scope, risk class, steps and acceptance checks.",
+    "text": "Settles a task with the user and writes one spec file outside the repository covering goal, scope, risk, steps and acceptance, without editing the repository.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "e8eaff50ab12cfd1002f8778bafbf012cecebcb3cf4a1f008528124be2b929fb",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "874ed44d6181244dd0a8b01109a199ad54132216955d8e1d31271da9d3700516",
+    "generatedAt": "2026-12-28T11:41:32.810Z"
   },
-  "changedAt": "2026-12-27",
-  "ratedCommit": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91",
+  "changedAt": "2026-12-28",
+  "ratedCommit": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328",
   "instructionHash": "99aaabc907182413c5281f3a972e235aa1cc170524af1107642f79cb1bb62c16",
   "kind": "skill",
   "frontmatterFields": [
@@ -235,32 +244,32 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom-skills/skills/spec",
-    "commit": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91"
+    "commit": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "generatedAt": "2026-12-28T11:41:32.810Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "It says what the skill does and what to do without a task, but gives no explicit trigger for when to invoke it."
+        "reason": "It stops for a missing task and skips low or medium changes that fit in one sentence, but it does not give a clear trigger for using it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps from questions through exploring, settling, writing the spec and ending with the open questions."
+        "reason": "It gives numbered steps from questions through exploring, settling, writing and ending with the spec path."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no examples of a task, a spec file or an acceptance table."
+        "reason": "The text includes no example spec, question round or acceptance table."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It edits nothing in the repository, writes one file outside it, and stops when no task is given in a non-interactive session."
+        "reason": "It names clear limits, including no repository edits, one file outside the repository, and default answers when nobody can respond."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It asks only for read-only exploration, commands that modify nothing, and writing one file outside the repository, which fits its task."
+        "reason": "It is read-only during exploration, runs only commands that modify nothing and writes one file outside the repository."
       }
     }
   },

@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-27T10:23:37Z",
+    "pushedAt": "2026-12-28T11:40:19Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.68.0",
-      "date": "2026-12-26"
+      "tag": "v0.70.0",
+      "date": "2026-12-28"
     },
     "archived": false,
-    "headSha": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91"
+    "headSha": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
   "itemLastCommit": "2026-12-25",
@@ -41,7 +41,7 @@
   ],
   "signals": {
     "stars": 8,
-    "starTrend": 0.06,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.75,
@@ -67,8 +67,17 @@
   "tags": [
     "agent-skills",
     "ai-agents",
+    "antigravity",
     "claude-code",
-    "claude-code-plugin"
+    "claude-code-plugin",
+    "cli",
+    "code-review",
+    "codex",
+    "coding-agents",
+    "copilot-cli",
+    "developer-tools",
+    "opencode",
+    "pull-requests"
   ],
   "cedarloomFit": {
     "label": "not-assessed",
@@ -187,14 +196,14 @@
     "github"
   ],
   "summary": {
-    "text": "Checks whether an old pull request or branch still belongs and gives one verdict with evidence; update, rework or close. An update merges the default branch into the work in a separate worktree and pushes only to that one branch.",
+    "text": "Decides whether an old pull request or branch still belongs, then gives one verdict of update, rework or close with evidence. An update merges the default branch into the work in a separate worktree and pushes to one branch only.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "c9dc8483c24559064245f6b3ee584a143bf5056b7d8e8531d801d35682021f33",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "dbc03a157c2d2ba20545589f53c3b40911f26b28729dea587c59b3dd73d59904",
+    "generatedAt": "2026-12-28T11:41:32.810Z"
   },
-  "changedAt": "2026-12-27",
-  "ratedCommit": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91",
+  "changedAt": "2026-12-28",
+  "ratedCommit": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328",
   "instructionHash": "33bc5578702226041b3d06e40cafab0a9b1cc7e47ed0be99431d1bbc65fda891",
   "kind": "skill",
   "frontmatterFields": [
@@ -256,32 +265,32 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom-skills/skills/revive",
-    "commit": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91"
+    "commit": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "generatedAt": "2026-12-28T11:41:32.810Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states plainly that it applies when old or someone else's work should be finished or dropped."
+        "reason": "The description and the argument hint state clearly that it applies when old or someone else's work should be finished or dropped."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered procedure covering reading the goal, judging the evidence, choosing a verdict, updating and pushing."
+        "reason": "The skill gives a numbered read, judge and update procedure, followed by a fixed answer format."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "It gives an answer template with placeholders but no worked example of a real verdict."
+        "answer": "no",
+        "reason": "The skill text includes no worked examples or sample verdicts, only a template for the answer."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names clear limits, including no merges or edits to the pull request, pushes only over the head it read, and stopping on unresolvable conflicts."
+        "reason": "It names firm limits, such as never merging, closing or commenting on the pull request, pushing only over the head it read, and stopping on unresolvable conflicts."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs git, forge commands and a push, but limits writes to a temporary worktree and one branch, which matches the update task."
+        "answer": "partly",
+        "reason": "It needs git push rights and runs the author's project checks, which execute untrusted code, though its writes are narrowed to one branch and a temporary worktree."
       }
     }
   },

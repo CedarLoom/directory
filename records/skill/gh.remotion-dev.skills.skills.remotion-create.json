@@ -10,13 +10,13 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-21T15:11:16Z",
+    "pushedAt": "2026-12-28T09:48:53Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "2d814248b8204fd4ee081ec67a8d334f020a3b88"
+    "headSha": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/85344006?v=4",
-  "itemLastCommit": "2026-12-21",
+  "itemLastCommit": "2026-12-28",
   "popularity": [
     {
       "signal": "stars",
@@ -33,7 +33,7 @@
   ],
   "signals": {
     "stars": 10000,
-    "starTrend": 0.18,
+    "starTrend": 0.19,
     "starsGained30d": 0,
     "adoption": 1200,
     "sentiment": 0.35,
@@ -50,7 +50,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 670000,
+    "installs": 680000,
     "testsShipped": false,
     "readMinutes": 3,
     "toolClasses": 0
@@ -63,7 +63,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Remotion video authoring guidance that none of the listed capabilities cover, beside the plugin's own working rules and repository setup."
+    "reason": "It sets up a new Remotion video project, which differs from the repository setup and worker flows, though both scaffold new project files and install tooling."
   },
   "score": {
     "rubric": {
@@ -179,26 +179,26 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Guides an agent through creating a new Remotion video project, scaffolding it into an empty or new subfolder with create-video, opening the Studio preview, and laying out compositions, timelines and multi-scene videos.",
+    "text": "Guides an agent through starting a new Remotion video project and composition, from scaffolding into an empty or non-empty folder to opening Studio for preview and following layout and interactivity guidance.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "983c857f967b0c11cf6d39a4191c2928ddcb37841f8f6612c8753f97d1bfe586",
-    "generatedAt": "2026-12-22T10:22:11.730Z"
+    "sourceHash": "0ab3def0bc97b3771b070ce3999020007f7f06378e5c513f3d256a0a08e93faa",
+    "generatedAt": "2026-12-28T11:41:32.810Z"
   },
-  "changedAt": "2026-12-27",
-  "ratedCommit": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
+  "changedAt": "2026-12-28",
+  "ratedCommit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
   "sinceLastRating": {
-    "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+    "commit": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 4,
-        "removed": 8,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "48961e183a271c8278b1e0c2ab0e8372db431ccd49e90261b27e69e8ba453350",
+  "instructionHash": "5585731a1c56814e8b9ecfc8a61f753655922e804fd5f2acc9b5a46d2c4c4d46",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -252,7 +252,7 @@
   "copyFrom": {
     "repository": "remotion-dev/skills",
     "path": "skills/remotion-create",
-    "commit": "2d814248b8204fd4ee081ec67a8d334f020a3b88"
+    "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3"
   },
   "flagLines": [
     {
@@ -263,27 +263,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-22T10:22:11.730Z",
+    "generatedAt": "2026-12-28T11:41:32.810Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill says it applies to creating a new project and scaffolds only when the user asks, pointing to another skill for follow-ups."
+        "reason": "it applies when the user asks to create a project or video and sends follow-up prompts to another skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered procedure covering scaffolding, opening the preview, designing the video and handing off follow-ups."
+        "reason": "it gives an ordered flow of checking the folder, scaffolding, opening Studio, designing the video and following linked guidance."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It shows the scaffolding commands for empty and non-empty folders but gives no worked example of a finished video."
+        "reason": "it shows exact create-video commands for empty and non-empty folders but no sample composition or expected output."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It says to skip scaffolding for existing projects, ask before creating one and install dependencies only after confirming the folder."
+        "answer": "partly",
+        "reason": "it asks before creating a project and keeps existing files in place, but it names no failure cases beyond one install fallback."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It runs project creation, dependency install and the local preview, which match the task of creating a video project."
+        "reason": "its shell commands, dependency installs and browser preview match the task of creating a project and it asks for nothing more."
       }
     }
   }

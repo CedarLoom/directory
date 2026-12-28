@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-26T13:26:36Z",
+    "pushedAt": "2026-12-28T11:11:39Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.1",
       "date": "2026-12-26"
     },
     "archived": false,
-    "headSha": "bd2e475baad097f54f5af95a9bc4c63adf8a03ee"
+    "headSha": "2ef748b8e9f745c982a9c17c7b277ffd8a85970e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
   "itemLastCommit": "2026-12-17",
@@ -190,14 +190,14 @@
     "github"
   ],
   "summary": {
-    "text": "Runs a weekly semantic sweep of a team wiki on a review branch to flag contradictions, link gaps, duplicates and stale pages, compacts the log and opens a pull request.",
+    "text": "Runs a weekly semantic sweep of a team wiki on a review branch, flagging contradictions, missing link targets, duplicate topics and stale pages, then archives older log entries and opens a pull request.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "73a592a5bf28c76375ec35324bc7a010b2fd0e6748a2f41a045e4fe4d0768235",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "be47e9c075feec02a6a4b6da18fd871ece06f0ec2e7d03f359e1895f576104ac",
+    "generatedAt": "2026-12-28T11:41:32.810Z"
   },
-  "changedAt": "2026-12-27",
-  "ratedCommit": "bd2e475baad097f54f5af95a9bc4c63adf8a03ee",
+  "changedAt": "2026-12-28",
+  "ratedCommit": "2ef748b8e9f745c982a9c17c7b277ffd8a85970e",
   "instructionHash": "9a537f7878f93d97b8f080b06b68130cae380bd44b310f6fd5edce1b87c77370",
   "kind": "skill",
   "frontmatterFields": [
@@ -286,32 +286,32 @@
   "copyFrom": {
     "repository": "CedarLoom/vault",
     "path": "packs/wiki/skills/wiki-lint",
-    "commit": "bd2e475baad097f54f5af95a9bc4c63adf8a03ee"
+    "commit": "2ef748b8e9f745c982a9c17c7b277ffd8a85970e"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-28T11:41:32.810Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it states it runs weekly in team mode only and skips full-vault scans."
+        "reason": "the skill states it runs a weekly sweep in team mode only on the review branch and not a full-vault scan."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives numbered steps from automated checks through log compaction to the pull request."
+        "reason": "it gives four numbered steps with the commands and order to run them."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it includes a JSON plan and command lines, but no worked example of the sweep output."
+        "reason": "it shows a log edit plan and command lines, but gives no worked example of a sweep result."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it forbids deleting pages, relies on the pull request and CI as the human gate, and avoids pipes and other risky shell forms."
+        "reason": "it names team mode only, no full-vault scan, no page deletion and the guardrails on git flags and shell syntax."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs git push, pull request creation and vault writes, which fit the task but are broad."
+        "reason": "it needs git push, the pull request tool and the vault command, which goes beyond a read-only sweep though it stays on the review branch."
       }
     }
   },

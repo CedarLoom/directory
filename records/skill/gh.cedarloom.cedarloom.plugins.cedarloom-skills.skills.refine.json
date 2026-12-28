@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-27T10:23:37Z",
+    "pushedAt": "2026-12-28T11:40:19Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.68.0",
-      "date": "2026-12-26"
+      "tag": "v0.70.0",
+      "date": "2026-12-28"
     },
     "archived": false,
-    "headSha": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91"
+    "headSha": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
-  "itemLastCommit": "2026-12-25",
+  "itemLastCommit": "2026-12-28",
   "popularity": [
     {
       "signal": "stars",
@@ -41,7 +41,7 @@
   ],
   "signals": {
     "stars": 8,
-    "starTrend": 0.06,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.75,
@@ -52,7 +52,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 0,
-    "bodyTokens": 1470,
+    "bodyTokens": 1454,
     "whenToUse": false,
     "exampleBlocks": 0,
     "stepCount": 6,
@@ -69,8 +69,17 @@
   "tags": [
     "agent-skills",
     "ai-agents",
+    "antigravity",
     "claude-code",
-    "claude-code-plugin"
+    "claude-code-plugin",
+    "cli",
+    "code-review",
+    "codex",
+    "coding-agents",
+    "copilot-cli",
+    "developer-tools",
+    "opencode",
+    "pull-requests"
   ],
   "cedarloomFit": {
     "label": "not-assessed",
@@ -189,15 +198,26 @@
     "github"
   ],
   "summary": {
-    "text": "Refines one ticket into an implementation-ready spec with goal, checks, risk class and size, editing nothing in the repository until the user approves tracker writes. An optional split mode divides a large ticket.",
+    "text": "Refines one ticket into an implementation-ready spec with checks, a risk class, a size and a risk label, and can split a large ticket when asked. It edits no repository files and writes to the tracker only after the user agrees.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "6e35239542e4f7ad6a47c091e3ea8a1b4f7e61c712064830d75ab61fd86ef708",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "7cddf9fd3a6c5e39e5525405e8c43789128b98c1815e84bb357fa86d9ead9106",
+    "generatedAt": "2026-12-28T11:41:32.810Z"
   },
-  "changedAt": "2026-12-27",
-  "ratedCommit": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91",
-  "instructionHash": "9ce41fb12874f96af8cfc369f4d1a8580ced8cd7d3121b5efb05da17c70242dd",
+  "changedAt": "2026-12-28",
+  "ratedCommit": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328",
+  "sinceLastRating": {
+    "commit": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "e27d118b7fbddf95c891578f4b25f12f5c0d66cb1283acca4ab209291231f48e",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -207,7 +227,7 @@
     "metadata"
   ],
   "bodyLines": 35,
-  "words": 969,
+  "words": 960,
   "scriptLines": 65,
   "instructions": {
     "counts": {
@@ -220,7 +240,7 @@
   },
   "tokens": {
     "metadata": 91,
-    "body": 1470
+    "body": 1454
   },
   "allowedTools": [],
   "agents": [
@@ -237,32 +257,32 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom-skills/skills/refine",
-    "commit": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91"
+    "commit": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "generatedAt": "2026-12-28T11:41:32.810Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and the opening paragraph state that it refines one ticket and that split mode runs only when the user calls it."
+        "reason": "The skill states it runs on a ticket URL, reference or pasted text, and that split mode is the only way to split."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered workflow runs from identifying the tracker through reading context, settling decisions, drafting, ready-check and approval."
+        "reason": "It gives a numbered workflow from identifying the tracker through reading context, settling decisions, drafting, checking and applying."
       },
       "examples": {
         "answer": "partly",
-        "reason": "Only the command form for split mode is shown, and no worked ticket example is given."
+        "reason": "It shows command forms and argument hints but gives no worked example of a refined ticket."
       },
       "limits": {
         "answer": "yes",
-        "reason": "Rules forbid splitting outside split mode, writes without approval, and marking a ticket ready while the ready-check fails."
+        "reason": "It bars splitting outside split mode, tracker writes without approval, and running commands from untrusted ticket text."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Reading the tracker and checkout is needed, but tracker write access is requested too, although it is gated by explicit approval."
+        "reason": "It needs shell and tracker CLI access including write commands, though writes wait for explicit approval and repository edits are excluded."
       }
     }
   },

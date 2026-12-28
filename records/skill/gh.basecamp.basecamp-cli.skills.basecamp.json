@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-27T07:15:54Z",
+    "pushedAt": "2026-12-28T07:51:04Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.35.0",
-      "date": "2026-12-23"
+      "tag": "v0.36.0",
+      "date": "2026-12-27"
     },
     "archived": false,
-    "headSha": "bd040a36c00b99bfca8c49542cef5cbb0946ac35"
+    "headSha": "41e4af23af4e0fdbbbccdd58fbc4391277fd91a1"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/13131?v=4",
-  "itemLastCommit": "2026-12-24",
+  "itemLastCommit": "2026-12-28",
   "popularity": [
     {
       "signal": "stars",
@@ -42,7 +42,7 @@
     "stars": 310,
     "starTrend": 0.01,
     "starsGained30d": 0,
-    "adoption": 25,
+    "adoption": 26,
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
@@ -51,7 +51,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 59,
-    "bodyTokens": 3882,
+    "bodyTokens": 3883,
     "whenToUse": true,
     "exampleBlocks": 12,
     "stepCount": 9,
@@ -72,7 +72,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Basecamp project management access, which the working rules and review flow here do not cover, so it runs beside CedarLoom rather than repeating it."
+    "reason": "It adds Basecamp project management access, which none of the plugin's repository, review and watcher capabilities cover."
   },
   "score": {
     "rubric": {
@@ -187,26 +187,27 @@
     "github"
   ],
   "summary": {
-    "text": "Lets an agent read and change Basecamp projects, todos, cards, messages, files, schedules, check-ins and people through the Basecamp CLI, following a discovery first workflow and output rules.",
+    "text": "Guides an agent through the Basecamp command line tool for projects, todos, cards, messages, files, schedules, check-ins, people, notifications, search and account settings. It sets rules for command discovery, output modes, project scope, pagination and replies.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "e0acba2f3b4c8973f844d2293cd94cd5129871f13eab2dfbf477c07dafb25788",
-    "generatedAt": "2026-12-25T10:42:06.744Z"
+    "sourceHash": "ec818d48dc628b4d029f758e23ad120fd46e5af4ce20285cc58d2ffa8ccef80c",
+    "generatedAt": "2026-12-28T11:41:32.810Z"
   },
-  "changedAt": "2026-12-27",
-  "ratedCommit": "bd040a36c00b99bfca8c49542cef5cbb0946ac35",
+  "changedAt": "2026-12-28",
+  "ratedCommit": "41e4af23af4e0fdbbbccdd58fbc4391277fd91a1",
   "sinceLastRating": {
-    "commit": "f0b4f6577228e4e058f3a4e443134b75a96fc146",
+    "commit": "bd040a36c00b99bfca8c49542cef5cbb0946ac35",
+    "newAuthors": 1,
     "files": [
       {
         "path": "SKILL.md",
-        "added": 9,
-        "removed": 8,
+        "added": 16,
+        "removed": 16,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "3ee1b7d01b0a1fc17dc2e1f8a5c7fdcaabcfcee73a60e7e0c46450fd16c2a8a7",
+  "instructionHash": "75477bbcbbfeece801937e6cff7387c94767277ea2ac87f4c8517dc5bf2e11d9",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -216,7 +217,7 @@
     "argument-hint"
   ],
   "bodyLines": 351,
-  "words": 2682,
+  "words": 2683,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -495,7 +496,7 @@
   },
   "tokens": {
     "metadata": 467,
-    "body": 3882
+    "body": 3883
   },
   "allowedTools": [],
   "agents": [
@@ -512,32 +513,32 @@
   "copyFrom": {
     "repository": "basecamp/basecamp-cli",
     "path": "skills/basecamp",
-    "commit": "bd040a36c00b99bfca8c49542cef5cbb0946ac35"
+    "commit": "41e4af23af4e0fdbbbccdd58fbc4391277fd91a1"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-25T10:42:06.744Z",
+    "generatedAt": "2026-12-28T11:41:32.810Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and a long trigger list state when to invoke it for any Basecamp question or action."
+        "reason": "The description and a long trigger list name the Basecamp requests this skill handles."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A discovery first workflow gives numbered steps for finding the right command and reading its help before running it."
+        "reason": "A numbered discovery-first workflow tells the agent how to find and run the right leaf command."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes command examples for parsing URLs, reading comment threads and opening pings."
+        "reason": "Bash snippets show URL parsing, comment threads and help lookups."
       },
       "limits": {
         "answer": "yes",
-        "reason": "Non-negotiable rules forbid reading credential files, piping JSON to an external tool and repeating copies, and they require checking project config first."
+        "reason": "Explicit non-negotiable rules forbid reading credential files, piping JSON to an external tool and posting to comment IDs."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It drives a broad CLI with read and write actions across many command groups, more than a single lookup would need."
+        "answer": "yes",
+        "reason": "It only needs to run the Basecamp CLI and its help, and it bars reading credential files."
       }
     }
   }

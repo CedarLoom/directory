@@ -14,17 +14,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-27T10:23:37Z",
+    "pushedAt": "2026-12-28T11:40:19Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.68.0",
-      "date": "2026-12-26"
+      "tag": "v0.70.0",
+      "date": "2026-12-28"
     },
     "archived": false,
-    "headSha": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91"
+    "headSha": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
-  "itemLastCommit": "2026-12-27",
+  "itemLastCommit": "2026-12-28",
   "popularity": [
     {
       "signal": "stars",
@@ -41,7 +41,7 @@
   ],
   "signals": {
     "stars": 8,
-    "starTrend": 0.06,
+    "starTrend": 0.05,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.75,
@@ -69,8 +69,17 @@
   "tags": [
     "agent-skills",
     "ai-agents",
+    "antigravity",
     "claude-code",
-    "claude-code-plugin"
+    "claude-code-plugin",
+    "cli",
+    "code-review",
+    "codex",
+    "coding-agents",
+    "copilot-cli",
+    "developer-tools",
+    "opencode",
+    "pull-requests"
   ],
   "cedarloomFit": {
     "label": "not-assessed",
@@ -189,14 +198,14 @@
     "github"
   ],
   "summary": {
-    "text": "Runs an optimization and hardening pass over a repository or a read-only review of every file and feature, changing only what the owner approves. It can also audit code, docs, instructions, dependencies and tests.",
+    "text": "Runs an optimization and hardening pass over a repository, or reviews every file and feature, changing only what you confirm. It keeps a local knowledge base and a coverage ledger across runs.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "f5c7e4959aae13f59e5d21b7966eee8b0252c429fe1a984c23acfcc243248f65",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "f7e8eeaec786fef2228532236917585cd0721f6a376184b268bedd04754f8c4a",
+    "generatedAt": "2026-12-28T11:41:32.810Z"
   },
-  "changedAt": "2026-12-27",
-  "ratedCommit": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91",
+  "changedAt": "2026-12-28",
+  "ratedCommit": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328",
   "instructionHash": "5cbbe1a4d8c041f2dae1c75eae8e41074c3ab77668513708ef8de7905f85d664",
   "kind": "skill",
   "frontmatterFields": [
@@ -258,32 +267,32 @@
   "copyFrom": {
     "repository": "CedarLoom/cedarloom",
     "path": "plugins/cedarloom-skills/skills/maintain",
-    "commit": "706728e88ea742c0e22d2af12e61e5a9cc7d0d91"
+    "commit": "ada5ddb409a0574cc20c5ab3c3970821fd5ac328"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "generatedAt": "2026-12-28T11:41:32.810Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and argument hint list the modes and scopes, and the settings section says when each applies."
+        "reason": "The Mode settings say when to use each mode, from full runs to a targeted problem or a read-only review."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Discovery, baseline, passes and a report are given as numbered or ordered procedure sections."
+        "reason": "Discovery, baseline, category passes, ledger writes and a ranked report form a clear procedure."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "The argument hint shows command shapes, but no worked example of a full run is included in the visible text."
+        "answer": "no",
+        "reason": "The text gives argument hints and mode names but no worked examples of a run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It lists what must never change without approval, and it stops on a dirty tree and when it cannot ask."
+        "reason": "It lists what it must never change without your yes, requires a clean tree, and sets budgets and stop conditions."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It requests subagents, git and a local knowledge base write, which exceed a read-only review, though approval gates the changes."
+        "reason": "It needs shell, git, builds and optional subagents, but most of the work is read-only until you confirm the findings."
       }
     }
   },

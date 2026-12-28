@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-27T08:31:43Z",
+    "pushedAt": "2026-12-28T00:20:37Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.0.125",
-      "date": "2026-12-19"
+      "tag": "v0.0.126",
+      "date": "2026-12-27"
     },
     "archived": false,
-    "headSha": "9f96264366445680805b472d4c05b7c13b5c94f3"
+    "headSha": "6b7c31ce7071033430e1c72b9c21fe59abe84371"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/12779415?v=4",
-  "itemLastCommit": "2026-12-08",
+  "itemLastCommit": "2026-12-27",
   "popularity": [
     {
       "signal": "stars",
@@ -39,8 +39,8 @@
     }
   ],
   "signals": {
-    "stars": 8,
-    "starTrend": 0,
+    "stars": 9,
+    "starTrend": 0.11,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.5,
@@ -51,13 +51,13 @@
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 58,
-    "bodyTokens": 5903,
+    "bodyTokens": 5876,
     "whenToUse": true,
     "exampleBlocks": 5,
     "stepCount": 31,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 1400,
+    "installs": 1500,
     "testsShipped": false,
     "readMinutes": 18,
     "toolClasses": 0
@@ -81,11 +81,11 @@
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 78.82,
+    "total": 78.92,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.46,
+        "points": 3.56,
         "max": 10
       },
       {
@@ -189,15 +189,26 @@
     "github"
   ],
   "summary": {
-    "text": "Checks review feedback from reviewers, CI output or static analysis for technical validity before any fix is made. It assigns each finding a disposition, fixes only the accepted ones, verifies each resolution and summarizes the outcome.",
+    "text": "Checks review feedback from reviewers, CI or static analysis against the current code before any fix is made. It gives each finding a verdict and disposition such as accept, reject, partial, defer or escalate, then verifies each resolution.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "df3e471da5487c8e95e09f8aa2e03b45b6190b277658b6ba2058aded09d3edb4",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "2e3d3ef3c01353d5b45d51f09addf49177d0e64f023ff6c52cb05c1ae9c177fc",
+    "generatedAt": "2026-12-28T11:41:32.810Z"
   },
-  "changedAt": "2026-12-27",
-  "ratedCommit": "9f96264366445680805b472d4c05b7c13b5c94f3",
-  "instructionHash": "23e73899049a608273c23fa11c8ff12fbf5d5ace3bf3705ce1a53a7fa2607f7a",
+  "changedAt": "2026-12-28",
+  "ratedCommit": "6b7c31ce7071033430e1c72b9c21fe59abe84371",
+  "sinceLastRating": {
+    "commit": "9f96264366445680805b472d4c05b7c13b5c94f3",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 8,
+        "removed": 8,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "82cb575c150c9f79ee0aadfb5f614c364138f6c644b51ab04a5478fafca097a6",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -206,7 +217,7 @@
     "license"
   ],
   "bodyLines": 416,
-  "words": 3556,
+  "words": 3533,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -260,7 +271,7 @@
   },
   "tokens": {
     "metadata": 74,
-    "body": 5903
+    "body": 5876
   },
   "allowedTools": [],
   "agents": [
@@ -277,32 +288,32 @@
   "copyFrom": {
     "repository": "sentimony/skills",
     "path": "skills/received-review",
-    "commit": "9f96264366445680805b472d4c05b7c13b5c94f3"
+    "commit": "6b7c31ce7071033430e1c72b9c21fe59abe84371"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-28T11:41:32.810Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description states it applies when code-review findings, PR comments, CI output or reviewer suggestions need a verdict or disposition."
+        "reason": "It lists the trigger contexts, such as review findings, PR comments, CI output and reviewer suggestions."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered sections with an ordered flow, from establishing the current tree to classifying and dispositioning each finding."
+        "reason": "It sets out numbered sections and a stated sequence from intake through validation, disposition, fix and summary."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The text shown has no worked example of a finding being validated or resolved, only command listings and tables."
+        "answer": "partly",
+        "reason": "It shows read-only Git commands and a disposition table, but no worked example of a finding being resolved in the visible text."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states what the skill does not own, keeps standalone use stateless and forbids writes to GitHub and other network calls."
+        "reason": "It names what it does not cover, such as final verification or merging, and keeps standalone use stateless."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It relies on read-only Git and GitHub reads, but the GitHub reads may cover PR and comment text under the project account beyond the single finding."
+        "answer": "yes",
+        "reason": "It asks only for read-only Git and GitHub reads, and forbids writes to GitHub and other network calls."
       }
     }
   }

@@ -14,14 +14,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-26T13:26:36Z",
+    "pushedAt": "2026-12-28T11:11:39Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.2.1",
       "date": "2026-12-26"
     },
     "archived": false,
-    "headSha": "bd2e475baad097f54f5af95a9bc4c63adf8a03ee"
+    "headSha": "2ef748b8e9f745c982a9c17c7b277ffd8a85970e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/352180109?v=4",
   "itemLastCommit": "2026-12-17",
@@ -190,14 +190,14 @@
     "github"
   ],
   "summary": {
-    "text": "Compiles unprocessed text notes from a wiki inbox into a team wiki vault on a git review branch using the cvault CLI, then pushes and opens or updates a pull request for human review.",
+    "text": "Compiles unprocessed notes from the inbox folder of a team wiki vault into pages via cvault on a review branch, then pushes and opens or updates a pull request.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "7a4304770c8d625ba72d7d897e1009a4862cd10f3ec5325c396fbeac76a2d446",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "10e78d52debe2c9c9abfa1f48ef340f573220a2b72920e700ede12cd69069198",
+    "generatedAt": "2026-12-28T11:41:32.810Z"
   },
-  "changedAt": "2026-12-27",
-  "ratedCommit": "bd2e475baad097f54f5af95a9bc4c63adf8a03ee",
+  "changedAt": "2026-12-28",
+  "ratedCommit": "2ef748b8e9f745c982a9c17c7b277ffd8a85970e",
   "instructionHash": "b6b0b64bdaa9c4128b42dfb7437ca6382060fd1e8c1f3bd1f60066d41511dd9b",
   "kind": "skill",
   "frontmatterFields": [
@@ -331,32 +331,32 @@
   "copyFrom": {
     "repository": "CedarLoom/vault",
     "path": "packs/wiki/skills/wiki-ingest",
-    "commit": "bd2e475baad097f54f5af95a9bc4c63adf8a03ee"
+    "commit": "2ef748b8e9f745c982a9c17c7b277ffd8a85970e"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-28T11:41:32.810Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it runs in team mode only and is triggered by files waiting in the inbox folder."
+        "reason": "It states it applies only in team mode and when the inbox has files to compile."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives six numbered steps from branch check through inbox scan, archiving, compiling, cleanup, and pull request."
+        "reason": "It gives six numbered steps from branch check through inbox listing, archiving, compiling, cleanup and pull request."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes sample shell commands and JSON edit plans for new pages, appended sections, and rewritten properties."
+        "reason": "It includes JSON plan examples and the exact cvault and git commands to run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names a 256 KB UTF-8 Markdown size cap, refusal handling, no personal data rule, and forbids chained shell operators under the guard."
+        "reason": "It names size and format limits, refusal cases, shell restrictions and the rule to leave files untouched on failed checks."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs shell, git, the cvault CLI, the GitHub CLI and file deletion, which is broader than a wiki ingest strictly requires."
+        "reason": "It needs git, gh and cvault plus file removal and a broad shell, which goes beyond what a single ingest needs."
       }
     }
   },
