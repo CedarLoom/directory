@@ -18,7 +18,7 @@ jobs:
   gates:
     if: ${{ github.event_name != 'push' }}
     permissions: { contents: read, pull-requests: read }
-    uses: LandinHaus/workflows/.github/workflows/gates.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
+    uses: LandinHaus/workflows/.github/workflows/gates.yml@6604d42abf66d8107e44ad61c8f578a2cfae1720 # v0.20.0
     # Dependency review takes the two lists of .github/dependency-review-config.json, which `pnpm run licenses` reads: change both places together.
     with:
       license-allow-list: 0BSD, Apache-2.0, BlueOak-1.0.0, BSD-2-Clause, BSD-3-Clause, CC0-1.0, ISC, MIT, MIT-0, MPL-2.0, LGPL-2.1-or-later, LGPL-3.0-or-later, OFL-1.1, Unlicense
@@ -29,7 +29,7 @@ jobs:
   release-pr:
     if: ${{ github.event_name != 'push' }}
     permissions: { contents: read }
-    uses: LandinHaus/workflows/.github/workflows/release-pr.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
+    uses: LandinHaus/workflows/.github/workflows/release-pr.yml@6604d42abf66d8107e44ad61c8f578a2cfae1720 # v0.20.0
   repository:
     needs: release-pr
     if: ${{ github.event_name != 'push' && !cancelled() && needs.release-pr.outputs.light != 'true' }}
@@ -134,6 +134,6 @@ jobs:
     needs: [check, codeql]
     if: ${{ !cancelled() && github.event_name == 'schedule' }}
     permissions: { issues: write }
-    uses: LandinHaus/workflows/.github/workflows/failure-issue.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
+    uses: LandinHaus/workflows/.github/workflows/failure-issue.yml@6604d42abf66d8107e44ad61c8f578a2cfae1720 # v0.20.0
     with:
       failed: ${{ contains(needs.*.result, 'failure') }}
