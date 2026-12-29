@@ -10,13 +10,13 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-27T14:01:58Z",
+    "pushedAt": "2026-12-28T15:07:18Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "576bd5b29bc114c516e08c684e833b81e8535a9b"
+    "headSha": "1be41822769a6bdc66d694368ccd24f1e6b08e2f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/917899?u=5d043e138224f7b31e1dc2d341474a871f478bba&v=4",
-  "itemLastCommit": "2026-12-27",
+  "itemLastCommit": "2026-12-28",
   "popularity": [
     {
       "signal": "stars",
@@ -44,7 +44,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 26,
-    "bodyTokens": 552,
+    "bodyTokens": 554,
     "whenToUse": false,
     "exampleBlocks": 1,
     "stepCount": 0,
@@ -60,7 +60,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the pull request opening and merge steps with the watcher and the branch flow, though it only wraps host calls and adds no policy of its own."
+    "reason": "Shares the pull request, issue, label and merge handling of the worker and gatekeeper capabilities, and adds a reusable JSON interface that those loops build on."
   },
   "score": {
     "rubric": {
@@ -175,26 +175,26 @@
     "github"
   ],
   "summary": {
-    "text": "Shared adapter that gives the loop skills one set of JSON subcommands for listing issues and pull requests, managing labels and comments, merging, and checking CI on GitHub through gh, with a Forgejo stub.",
+    "text": "Shared adapter that wraps GitHub through the gh and jq tools behind 13 JSON subcommands for pull requests, issues, labels, comments and merges, with Forgejo as a stub.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "c18e6ab98f4bff1c8a9224b7bf256e9082103969002dbe00b8eaaeb6eb359e4c",
-    "generatedAt": "2026-12-27T10:24:37.164Z"
+    "sourceHash": "49942f9b66ab39c270e4493840ec624a30897e70e1332608ea98942e2903d1fc",
+    "generatedAt": "2026-12-29T11:10:28.832Z"
   },
-  "changedAt": "2026-12-28",
-  "ratedCommit": "576bd5b29bc114c516e08c684e833b81e8535a9b",
+  "changedAt": "2026-12-29",
+  "ratedCommit": "1be41822769a6bdc66d694368ccd24f1e6b08e2f",
   "sinceLastRating": {
-    "commit": "f01b68f40ef3f5765b7b87f5f9afcf22bfa27250",
+    "commit": "576bd5b29bc114c516e08c684e833b81e8535a9b",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 3,
-        "removed": 2,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "5b98e6cf496bcbd4a13880f14071afbe97ee82adb973562cbbb64ebacd213a87",
+  "instructionHash": "3b73e84f271ecd5ad3748ea4a07d7549757b509e14abe0bbb48320b444a7901f",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -235,7 +235,7 @@
   },
   "tokens": {
     "metadata": 32,
-    "body": 552
+    "body": 554
   },
   "allowedTools": [],
   "agents": [
@@ -252,32 +252,32 @@
   "copyFrom": {
     "repository": "fritzprix/devloops",
     "path": "skills/forge",
-    "commit": "576bd5b29bc114c516e08c684e833b81e8535a9b"
+    "commit": "1be41822769a6bdc66d694368ccd24f1e6b08e2f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-27T10:24:37.164Z",
+    "generatedAt": "2026-12-29T11:10:28.832Z",
     "checks": {
       "whenToUse": {
         "answer": "partly",
-        "reason": "it names the loop skills that call it but does not say when a person or agent should invoke it directly."
+        "reason": "It names the loop skills that call it but does not say when an agent should invoke it directly."
       },
       "steps": {
         "answer": "partly",
-        "reason": "it covers script selection and invocation but gives no ordered procedure for a full task."
+        "reason": "It gives script selection and an invocation pattern, but no step-by-step procedure for completing a task."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows one command template without concrete example calls or outputs."
+        "reason": "It shows a placeholder invocation and lists the operations, but gives no concrete example command or output."
       },
       "limits": {
         "answer": "partly",
-        "reason": "it names the bash, jq and login needs and the Forgejo stub but does not state what the operations can change on the host."
+        "reason": "It notes the Forgejo stub, the Windows bash requirement and the workflow scope, but does not describe the risks of merging or label changes."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs the gh workflow scope, which is broader than listing, labeling and merging require."
+        "reason": "It needs gh with write scopes for merges, labels and comments, which matches its listed operations but is broader than read-only use."
       }
     }
   }

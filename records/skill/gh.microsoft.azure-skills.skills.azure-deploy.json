@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-28T11:04:00Z",
+    "pushedAt": "2026-12-28T20:01:34Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.154",
-      "date": "2026-12-18"
+      "tag": "v1.2.157",
+      "date": "2026-12-28"
     },
     "archived": false,
-    "headSha": "0d4ddd407ee765b60b432b58b725ee0a7094e19e"
+    "headSha": "e64f40c83efc03501dd1d264bc6d8a5df3eff10f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
-  "itemLastCommit": "2026-10-02",
+  "itemLastCommit": "2026-12-28",
   "popularity": [
     {
       "signal": "stars",
@@ -71,7 +71,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Azure deployment execution, which none of the listed capabilities cover, though it expects the azure-prepare and azure-validate steps to run first."
+    "reason": "It adds Azure deployment execution, which none of the listed capabilities cover, beside the rules, build flow and repository watcher."
   },
   "score": {
     "rubric": {
@@ -180,48 +180,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 50,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 0,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "Runs Azure deployments for already prepared applications using azd up, azd deploy, terraform apply and az deployment commands, with error recovery and checks that the plan is validated first. It does not create new applications.",
+    "text": "Runs Azure deployments for an already-prepared app using azd up, azd deploy, terraform apply or az deployment, after confirming a validated deployment plan exists. It also recovers from errors and checks the live endpoints and role assignments.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "47827ed4c902eff702be7e362010cc7ed28ce9c0047d099eab66a86b3f472fb1",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "7f5af7d1a031ca991cc139051dd958154d664eeeb5c7cbd2e30b2db320a0006b",
+    "generatedAt": "2026-12-29T11:10:28.832Z"
   },
-  "changedAt": "2026-12-28",
-  "ratedCommit": "0d4ddd407ee765b60b432b58b725ee0a7094e19e",
-  "instructionHash": "5f2aa29b180805553bc8fbd50e00590e8b8ee575d588530404465fdef70784e5",
+  "changedAt": "2026-12-29",
+  "ratedCommit": "e64f40c83efc03501dd1d264bc6d8a5df3eff10f",
+  "sinceLastRating": {
+    "commit": "0d4ddd407ee765b60b432b58b725ee0a7094e19e",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "affd016dcecf0f66524ac39b3cca8f95d456c263ec5e6a7bc6e78180ea88f0cb",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -276,55 +261,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-deploy",
-    "commit": "0d4ddd407ee765b60b432b58b725ee0a7094e19e"
+    "commit": "e64f40c83efc03501dd1d264bc6d8a5df3eff10f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-29T11:10:28.832Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the skill names clear trigger phrases and says when to use azure-prepare instead."
+        "reason": "It gives clear trigger phrases and names azure-prepare for creating new applications."
       },
       "steps": {
         "answer": "yes",
-        "reason": "a numbered table lists the checks, the deploy step, error handling and verification in order."
+        "reason": "It gives a numbered table of steps from plan check through reporting results."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it gives trigger phrases and command names but no worked example of a full deployment."
+        "reason": "It lists commands and trigger phrases but includes no worked example of a deployment run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names its prerequisites, forbids setting the plan status by hand and excludes creating applications."
+        "reason": "It states its prerequisites, forbids editing the plan status and requires asking the user before destructive actions."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs shell deployment commands plus subscription and role listing, which fits the task but is broad."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:53:19.062Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "no",
-        "reason": "Relies on capitalised MUST, NEVER, FORBIDDEN and STOP warnings that current models do not need. It also repeats emphatic DO NOT phrasing throughout."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Mostly aligned with the description and prerequisites. However, step 4 runs azd provision while the scope rule limits the skill to execution only."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "The prerequisite checks are repeated in several places, and long tables and lists of tools and references fill the file. Some of this could move into separate files."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description lists concrete trigger phrases and names the prerequisite artifacts. It adds repo specific steps such as the validation proof check and the RBAC propagation wait."
+        "reason": "It needs shell deployment commands and several Azure MCP tools, including role listing, which is broader than one deployment task needs."
       }
     }
   }

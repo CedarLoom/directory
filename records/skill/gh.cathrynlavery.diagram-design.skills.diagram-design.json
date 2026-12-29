@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-26T19:29:46Z",
+    "pushedAt": "2026-12-28T19:39:37Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.6.286",
       "date": "2026-12-26"
     },
     "archived": false,
-    "headSha": "987b52658a9dd4f1677a9fdd44c26c41d259bda4"
+    "headSha": "917cb1c9ad547d7a30fa8be2cfbc2e94ec5c49cb"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/50469282?u=531c607e0da8ba47a4c9a9c6ff818f6642f27258&v=4",
-  "itemLastCommit": "2026-12-26",
+  "itemLastCommit": "2026-12-28",
   "popularity": [
     {
       "signal": "stars",
@@ -39,19 +39,19 @@
     }
   ],
   "signals": {
-    "stars": 84000,
+    "stars": 85000,
     "starTrend": 0.13,
-    "starsGained30d": 9700,
+    "starsGained30d": 10000,
     "adoption": 5700,
     "sentiment": 0.85,
     "release": true,
     "nameValid": true,
     "descriptionLength": 1002,
-    "bodyLines": 264,
+    "bodyLines": 265,
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 254,
-    "bodyTokens": 5886,
+    "bodyTokens": 5932,
     "whenToUse": false,
     "exampleBlocks": 0,
     "stepCount": 37,
@@ -59,7 +59,7 @@
     "progressiveDisclosure": true,
     "installs": 52000,
     "testsShipped": false,
-    "readMinutes": 708,
+    "readMinutes": 713,
     "toolClasses": 0
   },
   "flags": [
@@ -79,7 +79,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds diagram drawing that none of the listed capabilities cover, though the audit capability could review the docs it produces."
+    "reason": "It produces diagram artifacts for documentation and does not overlap with the plugin's workflow, review, watcher or audit capabilities, adding a visual output skill beside them."
   },
   "score": {
     "rubric": {
@@ -194,33 +194,69 @@
     "github"
   ],
   "summary": {
-    "text": "Creates branded editorial diagrams as self-contained HTML or SVG across 54 visual types, from flowcharts and Gantt charts to Sankey and Wardley maps. It picks a layout from a semantic pattern and can import drawio, Mermaid, Excalidraw and PlantUML files.",
+    "text": "Creates editorial diagrams as self-contained HTML and inline SVG across 54 visual types, with PNG, PDF and SVG export and import from drawio, Mermaid, Excalidraw and PlantUML files.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "1fa3f79a2854d111e777a32a6ccd30712f09b70b517491103026911c0d5bbb0b",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "1b205e722097b72c3636cfa7ed23266d1363b538e0f46d82d1c275ec0901c2d2",
+    "generatedAt": "2026-12-29T11:10:28.832Z"
   },
-  "changedAt": "2026-12-28",
-  "ratedCommit": "987b52658a9dd4f1677a9fdd44c26c41d259bda4",
+  "changedAt": "2026-12-29",
+  "ratedCommit": "917cb1c9ad547d7a30fa8be2cfbc2e94ec5c49cb",
   "sinceLastRating": {
-    "commit": "aadb0331b392a43329d6bae45f5976e22a519a24",
-    "newAuthors": 2,
+    "commit": "987b52658a9dd4f1677a9fdd44c26c41d259bda4",
+    "newAuthors": 3,
     "files": [
       {
-        "path": "scripts/drawio_extract.py",
-        "added": 18,
+        "path": "SKILL.md",
+        "added": 4,
         "removed": 3,
         "flagged": []
       },
       {
+        "path": "scripts/drawio_extract.py",
+        "added": 12,
+        "removed": 3,
+        "flagged": []
+      },
+      {
+        "path": "scripts/export_pdf.py",
+        "added": 18,
+        "removed": 2,
+        "flagged": []
+      },
+      {
+        "path": "scripts/export_png.py",
+        "added": 18,
+        "removed": 2,
+        "flagged": []
+      },
+      {
         "path": "scripts/export_svg.py",
-        "added": 14,
-        "removed": 0,
+        "added": 72,
+        "removed": 21,
+        "flagged": []
+      },
+      {
+        "path": "scripts/mermaid_extract.py",
+        "added": 22,
+        "removed": 7,
+        "flagged": []
+      },
+      {
+        "path": "scripts/plantuml_extract.py",
+        "added": 22,
+        "removed": 15,
+        "flagged": []
+      },
+      {
+        "path": "scripts/self_check.py",
+        "added": 17,
+        "removed": 3,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "e01382184c1941d2645e65fd72bd49dedc59e5e73764d5bfbc4ecc6f3e031ce7",
+  "instructionHash": "f0133cbd8da1a7c2b162632e3b129cbbe2d315e7c15c640d63a2c02b93cb3377",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -228,9 +264,9 @@
     "license",
     "metadata"
   ],
-  "bodyLines": 264,
-  "words": 3383,
-  "scriptLines": 13807,
+  "bodyLines": 265,
+  "words": 3411,
+  "scriptLines": 13913,
   "instructions": {
     "counts": {
       "command": 0,
@@ -247,12 +283,12 @@
       {
         "type": "file-write",
         "path": "SKILL.md",
-        "line": 111
+        "line": 112
       },
       {
         "type": "file-write",
         "path": "scripts/drawio_extract.py",
-        "line": 1002
+        "line": 1011
       },
       {
         "type": "file-write",
@@ -267,22 +303,22 @@
       {
         "type": "url",
         "path": "scripts/export_svg.py",
-        "line": 415
+        "line": 448
       },
       {
         "type": "url",
         "path": "scripts/export_svg.py",
-        "line": 417
+        "line": 450
       },
       {
         "type": "url",
         "path": "scripts/export_svg.py",
-        "line": 418
+        "line": 451
       },
       {
         "type": "file-write",
         "path": "scripts/export_svg.py",
-        "line": 1704
+        "line": 1755
       },
       {
         "type": "file-write",
@@ -292,12 +328,12 @@
       {
         "type": "file-write",
         "path": "scripts/mermaid_extract.py",
-        "line": 4874
+        "line": 4889
       },
       {
         "type": "file-write",
         "path": "scripts/plantuml_extract.py",
-        "line": 2148
+        "line": 2155
       },
       {
         "type": "url",
@@ -307,13 +343,13 @@
       {
         "type": "url",
         "path": "scripts/self_check.py",
-        "line": 581
+        "line": 582
       }
     ]
   },
   "tokens": {
     "metadata": 270,
-    "body": 5886
+    "body": 5932
   },
   "allowedTools": [],
   "agents": [
@@ -325,37 +361,37 @@
   "files": {
     "scripts": 12,
     "references": 76,
-    "assets": 257
+    "assets": 260
   },
   "copyFrom": {
     "repository": "cathrynlavery/diagram-design",
     "path": "skills/diagram-design",
-    "commit": "987b52658a9dd4f1677a9fdd44c26c41d259bda4"
+    "commit": "917cb1c9ad547d7a30fa8be2cfbc2e94ec5c49cb"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "generatedAt": "2026-12-29T11:10:28.832Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it names the visual types it covers and lists cases to avoid, such as lists, simple tables and one-shape sketches."
+        "reason": "It states when a reader learns more from a visual than from prose, a table or a list, and lists the cases where not to draw."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it sets a first-run style gate, picks a semantic pattern, loads the matching type reference and confirms the plan before drawing."
+        "reason": "It gives a selection procedure, a style guide gate and a load order to follow before drawing."
       },
       "examples": {
         "answer": "partly",
-        "reason": "the shown text lists many diagram types by name, but no worked examples appear in the portion provided."
+        "reason": "No worked examples appear in the shown first 8000 bytes, so examples may exist later in the text but cannot be confirmed here."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it states when not to draw, sets a complexity budget and describes how unattended runs fall back to the default skin."
+        "reason": "It names limits such as a density target, a complexity budget and cases where a table or prose works better."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "drawing needs file writes, but it also ships scripts for export, checks and an MCP server that go beyond plain drawing."
+        "reason": "It ships helper scripts for export and checking that run beyond drawing, which fits its diagram task but is more than writing a file alone."
       }
     }
   }

@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-28T11:42:36Z",
+    "pushedAt": "2026-12-29T10:14:50Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.29.0",
+      "tag": "v2.30.0",
       "date": "2026-12-28"
     },
     "archived": false,
-    "headSha": "fa50189e5e7c467e58931f8a96c32f2d78dd634a"
+    "headSha": "c6f1670ff5a989ab2518852823f495b11dfde70d"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/283556804?v=4",
   "itemLastCommit": "2026-12-28",
@@ -46,11 +46,11 @@
     "release": true,
     "nameValid": true,
     "descriptionLength": 286,
-    "bodyLines": 80,
+    "bodyLines": 82,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 75,
-    "bodyTokens": 2449,
+    "bodyTokens": 2471,
     "whenToUse": false,
     "exampleBlocks": 1,
     "stepCount": 0,
@@ -80,9 +80,9 @@
     "text-to-video"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a model service CLI router beside CedarLoom's workflow rules, sharing only its habit of confirming high-risk actions before they run."
+    "reason": "it shares the MCP, connector, Skill management and workflow app handling, while adding model calls such as chat, parsing, embeddings and translation."
   },
   "score": {
     "rubric": {
@@ -197,34 +197,34 @@
     "github"
   ],
   "summary": {
-    "text": "Task entry for the Bailian Model Studio CLI that routes text chat, PDF parsing, structured output, embeddings, batch jobs, apps, MCP and connectors to the matching command or domain skill.",
+    "text": "Routes Bailian tasks to the bl command line tool for text chat, PDF parsing, structured output, embeddings, reranking, translation, Batch jobs, apps and MCP tools, handing other areas to sibling skills.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "7618d91efb17aee01862751a31d09147135d12aae42f13d88d33b4b83889144a",
-    "generatedAt": "2026-12-28T11:41:32.810Z"
+    "sourceHash": "6ea9c8b7c62699587b05a94726e123dd9b62db45f0a01cb49b7c42f56c855b45",
+    "generatedAt": "2026-12-29T11:10:28.832Z"
   },
-  "changedAt": "2026-12-28",
-  "ratedCommit": "fa50189e5e7c467e58931f8a96c32f2d78dd634a",
+  "changedAt": "2026-12-29",
+  "ratedCommit": "c6f1670ff5a989ab2518852823f495b11dfde70d",
   "sinceLastRating": {
-    "commit": "69a899146aa3089bcf399953cc527ef7f6772957",
+    "commit": "fa50189e5e7c467e58931f8a96c32f2d78dd634a",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 62,
-        "removed": 185,
+        "added": 3,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "58e95b2b726b88fef1ff651be2ef370783450679e1e6da7651ffb9c69bde5358",
+  "instructionHash": "9a4d2b5bbeecc26a2876f03e9e5d2f8be1535ca036c55f1070fa0aeb6dd3054c",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "metadata",
     "description"
   ],
-  "bodyLines": 80,
-  "words": 587,
+  "bodyLines": 82,
+  "words": 588,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -237,18 +237,18 @@
       {
         "type": "command",
         "path": "SKILL.md",
-        "line": 89
+        "line": 91
       },
       {
         "type": "file-write",
         "path": "SKILL.md",
-        "line": 89
+        "line": 91
       }
     ]
   },
   "tokens": {
     "metadata": 97,
-    "body": 2449
+    "body": 2471
   },
   "allowedTools": [],
   "agents": [
@@ -265,32 +265,32 @@
   "copyFrom": {
     "repository": "modelstudioai/cli",
     "path": "skills/bailian-cli",
-    "commit": "fa50189e5e7c467e58931f8a96c32f2d78dd634a"
+    "commit": "c6f1670ff5a989ab2518852823f495b11dfde70d"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-28T11:41:32.810Z",
+    "generatedAt": "2026-12-29T11:10:28.832Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It lists the tasks it covers and leaves ordinary writing, coding and unrelated attachments to the host."
+        "reason": "the routing tables state which task types apply and which command manual or sibling skill to read for each."
       },
       "steps": {
-        "answer": "yes",
-        "reason": "It gives a routing procedure that reads the shared protocol first, checks command help and then follows the manual for each task."
+        "answer": "partly",
+        "reason": "it describes a routing procedure and points to guides, but the visible text gives no full step-by-step workflow."
       },
       "examples": {
-        "answer": "partly",
-        "reason": "The command tables map user intents to commands, but the shown text has few worked examples."
+        "answer": "no",
+        "reason": "the visible tables list commands without worked usage examples, and the rest of the file is cut off."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It stops when the shared protocol is missing, requires confirmation for high-risk operations and bars automatic confirmation flags."
+        "reason": "it requires confirmation for high-risk operations and forbids automatic confirmation flags, and it says to check the current help output rather than guess options."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs the bl binary and can install other skills or activate paid services, which reaches beyond what a routing task strictly requires."
+        "reason": "it needs the bl binary and a login, and spans many service areas, so its access is broad even though it defers high-risk steps to confirmation."
       }
     }
   }

@@ -11,13 +11,13 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-25T10:22:52Z",
+    "pushedAt": "2026-12-29T07:42:17Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "fd057089da93f946527c26229aba0b0ba8c31f18"
+    "headSha": "38e14cfa07264c985eedd0916fcf86a8306d67d0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/10226442?u=537e050b81a6efd31efdaf3a0a05cf16f1c8f634&v=4",
-  "itemLastCommit": "2026-12-20",
+  "itemLastCommit": "2026-12-28",
   "popularity": [
     {
       "signal": "stars",
@@ -41,19 +41,19 @@
     "release": false,
     "nameValid": true,
     "descriptionLength": 334,
-    "bodyLines": 169,
+    "bodyLines": 177,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 86,
-    "bodyTokens": 5561,
+    "bodyTokens": 5939,
     "whenToUse": true,
-    "exampleBlocks": 2,
-    "stepCount": 24,
+    "exampleBlocks": 1,
+    "stepCount": 26,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 72,
+    "installs": 76,
     "testsShipped": false,
-    "readMinutes": 47,
+    "readMinutes": 49,
     "toolClasses": 0
   },
   "flags": [
@@ -67,14 +67,14 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "shares PR watching, failing check fixes and review thread handling with CedarLoom's watcher and review flow, and adds a fix bar and round limits for each comment."
+    "reason": "Shares the PR watching, follow-up fixing and independent review passes with the watcher and the review and fix flow."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 63.93,
+    "total": 60.87,
     "parts": [
       {
         "signal": "installs",
@@ -133,7 +133,7 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 1.93,
+        "points": 1.87,
         "max": 2
       },
       {
@@ -158,7 +158,7 @@
       },
       {
         "signal": "exampleBlocks",
-        "points": 6,
+        "points": 3,
         "max": 6
       },
       {
@@ -182,23 +182,40 @@
     "github"
   ],
   "summary": {
-    "text": "Keeps an open GitHub pull request moving by running independent code reviews, fixing failing checks, checking fixes before pushing, and replying to and resolving review threads until feedback is settled.",
+    "text": "Keeps a pull request moving by running independent reviews, fixing failing checks and review feedback, replying to threads, and resolving them within a fixed review budget and round limits.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "2f0de5f834c470170952016432e83ce9f82fb3dbe371baa40971202ceaa47f39",
-    "generatedAt": "2026-12-20T09:28:30.032Z"
+    "sourceHash": "8f717ae6688c3e99fc6d3aac38ba5b47a141795a2cf9d862edf5fed81ba3e5b9",
+    "generatedAt": "2026-12-29T11:10:28.832Z"
   },
-  "changedAt": "2026-12-28",
-  "ratedCommit": "fd057089da93f946527c26229aba0b0ba8c31f18",
-  "instructionHash": "205a599eb9e707e41407e137618abfd002bc039de7aea9572462daafda3a0b6f",
+  "changedAt": "2026-12-29",
+  "ratedCommit": "38e14cfa07264c985eedd0916fcf86a8306d67d0",
+  "sinceLastRating": {
+    "commit": "fd057089da93f946527c26229aba0b0ba8c31f18",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 83,
+        "removed": 75,
+        "flagged": []
+      },
+      {
+        "path": "scripts/watch_pr.py",
+        "added": 16,
+        "removed": 8,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "217e3baff41a8467f2b6831d63625d49155e9426434f8b2ea6e30ce62e87845c",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
-  "bodyLines": 169,
-  "words": 3775,
-  "scriptLines": 558,
+  "bodyLines": 177,
+  "words": 4065,
+  "scriptLines": 564,
   "instructions": {
     "counts": {
       "command": 0,
@@ -210,7 +227,7 @@
   },
   "tokens": {
     "metadata": 92,
-    "body": 5561
+    "body": 5939
   },
   "allowedTools": [],
   "agents": [
@@ -227,32 +244,32 @@
   "copyFrom": {
     "repository": "marcellocurto/skills",
     "path": "skills/babysit-pr",
-    "commit": "fd057089da93f946527c26229aba0b0ba8c31f18"
+    "commit": "38e14cfa07264c985eedd0916fcf86a8306d67d0"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-20T09:28:30.032Z",
+    "generatedAt": "2026-12-29T11:10:28.832Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening rules name the requests that trigger it, such as babysit a PR or fix its failing checks."
+        "reason": "The description and body name the triggers, such as babysitting a PR, handling its review comments, or fixing its failing checks."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered start steps, a wait procedure and a round procedure with the order of actions."
+        "reason": "Start, Wait for feedback and Run a round give numbered steps with scripts and clear decision rules."
       },
       "examples": {
         "answer": "no",
-        "reason": "The visible text includes no worked examples, and the cut-off part may hold none either."
+        "reason": "The text gives no worked examples of inputs, outputs or a sample PR run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names stop conditions, forbids force-pushes and merges, and sets round limits and a credential rule."
+        "reason": "It sets a review budget, round limits, a fix bar and a ban on force-pushes and merges, and says when to ask the user."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs git checkout and push rights, GitHub CLI calls and background watcher runs, which goes beyond read-only work but fits the task."
+        "reason": "It needs git checkout, push and PR access plus helper scripts, which the task requires, but pushes can reach a fork's branch."
       }
     }
   }

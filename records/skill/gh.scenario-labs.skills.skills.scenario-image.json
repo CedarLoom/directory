@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-28T11:44:43Z",
+    "pushedAt": "2026-12-29T10:59:38Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "skills-v0.66.0",
+      "tag": "skills-v0.67.0",
       "date": "2026-12-28"
     },
     "archived": false,
-    "headSha": "9f9e0f7c81e8428f4ebc02ffda6baa984cb9582f"
+    "headSha": "de87ae2398e719a18be7528d401d13d66b98dc32"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/71755875?v=4",
   "itemLastCommit": "2026-12-28",
@@ -39,18 +39,18 @@
   ],
   "signals": {
     "stars": 6200,
-    "starTrend": 0.31,
+    "starTrend": 0.3,
     "starsGained30d": 0,
-    "adoption": 560,
+    "adoption": 570,
     "sentiment": 0.6,
     "release": true,
     "nameValid": true,
     "descriptionLength": 477,
-    "bodyLines": 138,
+    "bodyLines": 142,
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 123,
-    "bodyTokens": 2570,
+    "bodyTokens": 2636,
     "whenToUse": true,
     "exampleBlocks": 1,
     "stepCount": 6,
@@ -86,7 +86,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds image generation rules for Scenario, a separate area from the session rules, watcher and repository setup that the plugin covers."
+    "reason": "Adds image generation through the Scenario service, which the plugin lacks, while its cost checks and asset review habits sit beside the plugin's own flows."
   },
   "score": {
     "rubric": {
@@ -201,34 +201,35 @@
     "github"
   ],
   "summary": {
-    "text": "Guides image generation and editing through the Scenario MCP, covering model choice, per-model size and prompt limits, reference images, masks and exact pixel sizes.",
+    "text": "Generates and edits images through the Scenario MCP, covering text to image, image to image, masked inpainting and outpainting, sizing, prompt limits, reference images and model choice. It also explains how to handle common run failures.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "c55e896616ea27d567cfde374bcd739059cb14268c09b1b1035918bb43847d83",
-    "generatedAt": "2026-12-28T11:41:32.810Z"
+    "sourceHash": "00619ca56732bc536e19e62aa109b44f41bbc9f4cd9f8fcb3e9a42ddd72252d9",
+    "generatedAt": "2026-12-29T11:10:28.832Z"
   },
-  "changedAt": "2026-12-28",
-  "ratedCommit": "9f9e0f7c81e8428f4ebc02ffda6baa984cb9582f",
+  "changedAt": "2026-12-29",
+  "ratedCommit": "de87ae2398e719a18be7528d401d13d66b98dc32",
   "sinceLastRating": {
-    "commit": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f",
+    "commit": "9f9e0f7c81e8428f4ebc02ffda6baa984cb9582f",
+    "newAuthors": 1,
     "files": [
       {
         "path": "SKILL.md",
-        "added": 18,
-        "removed": 14,
+        "added": 4,
+        "removed": 0,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "f3c71a18860243992c45a67004d9be1b3f9192e9266bd9d4e8eacb071467f7e9",
+  "instructionHash": "a93863c4998324335e8830e358b9a4bb04dfa1ecacadc43f3346add3b3ab3b36",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description",
     "license"
   ],
-  "bodyLines": 138,
-  "words": 1628,
+  "bodyLines": 142,
+  "words": 1673,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -247,7 +248,7 @@
   },
   "tokens": {
     "metadata": 132,
-    "body": 2570
+    "body": 2636
   },
   "allowedTools": [],
   "agents": [
@@ -264,32 +265,32 @@
   "copyFrom": {
     "repository": "scenario-labs/skills",
     "path": "skills/scenario-image",
-    "commit": "9f9e0f7c81e8428f4ebc02ffda6baa984cb9582f"
+    "commit": "de87ae2398e719a18be7528d401d13d66b98dc32"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-28T11:41:32.810Z",
+    "generatedAt": "2026-12-29T11:10:28.832Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists clear triggers such as text-to-image, inpainting, aspect ratio sizing and failed runs on prompt length or ignored references."
+        "reason": "The description lists concrete triggers, such as masks, aspect ratios and specific failure cases, so a session can tell when to load it."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered worked example and a call order for model choice, schema reading, upload, run and save."
+        "reason": "The quick reference table and the ordered sizing and landing procedure give a clear sequence of calls to follow."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes a worked product label replacement example and concrete size and prompt cases."
+        "reason": "A worked example walks through replacing a label on a product shot, and the prompt wording section gives sample phrasings."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names per-model limits, dry run cost checks, prompt caps and when to defer to sibling skills."
+        "reason": "It names per-model size, prompt length and reference caps, and it points to sibling skills for work outside its scope."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It calls only the Scenario MCP media tools and skill loading that its image task needs."
+        "answer": "partly",
+        "reason": "It mostly uses image generation and asset calls, but it may also load sibling skills or ask the user to install one, which goes a little beyond the task."
       }
     }
   }

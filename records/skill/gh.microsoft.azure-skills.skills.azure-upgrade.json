@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-28T11:04:00Z",
+    "pushedAt": "2026-12-28T20:01:34Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v1.2.154",
-      "date": "2026-12-18"
+      "tag": "v1.2.157",
+      "date": "2026-12-28"
     },
     "archived": false,
-    "headSha": "0d4ddd407ee765b60b432b58b725ee0a7094e19e"
+    "headSha": "e64f40c83efc03501dd1d264bc6d8a5df3eff10f"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
-  "itemLastCommit": "2026-10-20",
+  "itemLastCommit": "2026-12-28",
   "popularity": [
     {
       "signal": "stars",
@@ -57,7 +57,7 @@
     "stepCount": 18,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 840000,
+    "installs": 850000,
     "testsShipped": false,
     "readMinutes": 6,
     "toolClasses": 0
@@ -71,7 +71,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Covers Azure plan, SKU and Java SDK migrations that none of the listed capabilities handle, though it shares the idea of applying a staged upgrade path to code."
+    "reason": "It shares the plugin's migration focus but adds Azure-specific plan, SKU and SDK upgrade workflows beside its session rules and watcher."
   },
   "score": {
     "rubric": {
@@ -180,48 +180,33 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 62.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github",
     "skills-sh"
   ],
   "summary": {
-    "text": "Assesses and upgrades Azure workloads between hosting plans, tiers or SKUs, and modernizes legacy Azure Java SDK code, asking for approval before source changes.",
+    "text": "Assesses and upgrades Azure workloads between hosting plans, tiers or SKUs, and modernizes legacy Azure Java SDK code. Covers Functions Consumption to Flex, Redis to Managed Redis and App Service to Container Apps moves.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "d0b346d566803ff59a95be6173e0a600931bddec550eb8dd8bed89046ea5691c",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "93c48e702f54da5dff299e6517ca368de031d5aa7ae21cd414862a24ed5b6206",
+    "generatedAt": "2026-12-29T11:10:28.832Z"
   },
-  "changedAt": "2026-12-28",
-  "ratedCommit": "0d4ddd407ee765b60b432b58b725ee0a7094e19e",
-  "instructionHash": "fc28d71f4e8014a39043527dd857828cdd34d0751ced12966e1a0fd575e97434",
+  "changedAt": "2026-12-29",
+  "ratedCommit": "e64f40c83efc03501dd1d264bc6d8a5df3eff10f",
+  "sinceLastRating": {
+    "commit": "0d4ddd407ee765b60b432b58b725ee0a7094e19e",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "fd9a58ac435963cd053b4f4c3804f03f5c30bdb3148a0fa3c017216d69c68be3",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -267,55 +252,32 @@
   "copyFrom": {
     "repository": "microsoft/azure-skills",
     "path": "skills/azure-upgrade",
-    "commit": "0d4ddd407ee765b60b432b58b725ee0a7094e19e"
+    "commit": "e64f40c83efc03501dd1d264bc6d8a5df3eff10f"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-29T11:10:28.832Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill lists clear trigger intents and example prompts for Functions plan changes, Redis migrations and Java SDK modernization."
+        "reason": "The skill has a WHEN list and a triggers table that states the intents it handles."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered Steps section runs identify, assess, pre-migrate, upgrade, validate, ask user and hand off."
+        "reason": "A numbered Steps section runs from identify through assess, upgrade and validate to handoff."
       },
       "examples": {
         "answer": "yes",
-        "reason": "A triggers table gives concrete example prompts for each supported upgrade scenario."
+        "reason": "The triggers table gives example prompts for each upgrade scenario."
       },
       "limits": {
         "answer": "yes",
-        "reason": "Rules require confirmation of targets, approval before destructive actions and idempotent scripts, and the scope excludes cross-cloud migration."
+        "reason": "It excludes cross-cloud migration, requires approval for destructive actions and defers validation when access is restricted."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It relies on several Azure MCP tools and Azure command line calls, which is broad, though source changes are gated by approval."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.556Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "partly",
-        "reason": "Mostly plain procedural wording but it leans on capitalised emphasis such as NOT and heavy bold warnings typical of older models. Many rules repeatedly use never and must style phrasing that current models need less of."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Mostly coherent but the Java note says to skip the Steps while general rules still apply to that flow. Redis wording also varies between ACR OSS and ACR ACRE across sections, which blurs scope."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "The long triggers table with many sample prompts and the repeated reference lists add bulk that could sit in a separate file. Some rules and steps also restate each other across sections."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete tasks such as Consumption to Flex and Java package migration that an agent would match. The body adds scenario routing and gated approval steps the agent would not apply as well unaided."
+        "reason": "It uses several Azure MCP tools and commands that change live resources, though most changes need prior user approval."
       }
     }
   }
