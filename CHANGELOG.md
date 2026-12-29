@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.0](https://github.com/CedarLoom/directory/compare/v0.20.1...v0.21.0) (2026-12-28)
+
+
+### Features
+
+* **site:** publish a search index of the Directory's own pages ([#451](https://github.com/CedarLoom/directory/issues/451)) ([5c21029](https://github.com/CedarLoom/directory/commit/5c21029142d3ab4559eb647511147c69c443137a))
+
 ## [0.20.1](https://github.com/CedarLoom/directory/compare/v0.20.0...v0.20.1) (2026-12-26)
 
 
