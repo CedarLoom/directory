@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-29T10:59:38Z",
+    "pushedAt": "2026-12-30T10:32:33Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "skills-v0.67.0",
-      "date": "2026-12-28"
+      "tag": "skills-v0.68.0",
+      "date": "2026-12-29"
     },
     "archived": false,
-    "headSha": "de87ae2398e719a18be7528d401d13d66b98dc32"
+    "headSha": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/71755875?v=4",
   "itemLastCommit": "2026-12-26",
@@ -67,7 +67,6 @@
   "tags": [
     "agent-skills",
     "ai-agents",
-    "ai-art",
     "blender",
     "claude-code",
     "claude-skills",
@@ -75,11 +74,13 @@
     "game-assets",
     "game-development",
     "generative-ai",
+    "godot",
     "image-generation",
     "maya",
     "mcp",
-    "model-context-protocol",
-    "skills-sh",
+    "photoshop",
+    "roblox",
+    "text-to-speech",
     "unity",
     "unreal-engine",
     "video-generation",
@@ -88,7 +89,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds asset generation through an external image, video and 3D service, which none of the plugin's own capabilities provide."
+    "reason": "It adds domain guidance for one generation service, while the directory's own capabilities cover session rules, reviews, pull requests and repository upkeep rather than asset creation."
   },
   "score": {
     "rubric": {
@@ -203,14 +204,14 @@
     "github"
   ],
   "summary": {
-    "text": "Connects an agent to the Scenario MCP service to generate images, video, audio, 3D and game assets, choosing models, pricing jobs, and reusing LoRAs and reference images.",
+    "text": "Teaches an AI agent to connect to the Scenario generation service and make images, video, 3D, audio and game assets, covering model choice, cost checks, job waiting and team and project scope. It also explains setup and how to handle common errors.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "639cf390af10a7144c68dc1b9594ee9e865bc1527f0be382540acc969af1fd33",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "e178b339341e5b8391dca1314375d30dc614eb73d596a8943015404cb3b5bac6",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "de87ae2398e719a18be7528d401d13d66b98dc32",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8",
   "sinceLastRating": {
     "commit": "208936255772598e9e64f83a5f6873ea882c474f",
     "files": [
@@ -281,32 +282,32 @@
   "copyFrom": {
     "repository": "scenario-labs/skills",
     "path": "skills/scenario",
-    "commit": "de87ae2398e719a18be7528d401d13d66b98dc32"
+    "commit": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description and opening lines name the MCP connection and the generation tasks clearly."
+        "reason": "The description and trigger list state plainly when to load it, such as connecting the service, generating assets, or hitting auth and quota errors."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered worked example walks through model discovery, schema checks, pricing, running and waiting for jobs."
+        "reason": "It gives a numbered procedure from model discovery through schema checks, pricing, generation, waiting and saving assets."
       },
       "examples": {
         "answer": "yes",
-        "reason": "A worked example generates a stylized game prop image with concrete tool calls."
+        "reason": "It includes a worked example for a game prop image and a concrete tool call showing the parameter layout."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as scope rules, cost checks, retired models, rate limits and not re-running timed-out jobs."
+        "reason": "It names billing risks, dry run pricing, scope mistakes, retry rules and the rule against sending LoRA ids to the run tool."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It uses write, delete and billed run tools across the account, which goes beyond the read-only discovery a task might need."
+        "reason": "It covers many tools including billed write and delete lanes, which is wider than read-only generation work would need."
       }
     }
   }

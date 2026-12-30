@@ -10,13 +10,13 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-28T02:19:18Z",
+    "pushedAt": "2026-12-30T09:39:57Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "a88e9467e28c91531bb250d34763c6bd731a64b3"
+    "headSha": "649784c7d100c348cacb2d6d61b0406515bb478e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/49578425?v=4",
-  "itemLastCommit": "2026-12-27",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -50,7 +50,7 @@
     "stepCount": 27,
     "limits": true,
     "progressiveDisclosure": true,
-    "installs": 3,
+    "installs": 4,
     "testsShipped": false,
     "readMinutes": 10,
     "toolClasses": 0
@@ -62,7 +62,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds spec-driven E2E test writing and target-specific patterns, while CedarLoom covers session rules, risk classes and repository maintenance rather than test authoring."
+    "reason": "It writes E2E tests from specs and hands app defects back to a TDD flow, which overlaps with the plugin's build and fix flow but adds target-specific test guidance."
   },
   "score": {
     "rubric": {
@@ -177,26 +177,26 @@
     "github"
   ],
   "summary": {
-    "text": "Guides writing, updating and fixing end-to-end tests from frozen specs across browser, API, CLI, SDK and async targets, with guardrails against test tampering, shared data and unapproved installs.",
+    "text": "Guides writing and fixing end-to-end tests for browser UI, APIs, CLI and batch jobs, SDKs and async workflows from frozen specs, with guardrails on test isolation, bounded retries and honest failure diagnosis.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "e97523e7437bcb671492f25e599a61243ef19cc7771408f30b821bbd008f0b82",
-    "generatedAt": "2026-12-28T11:41:32.810Z"
+    "sourceHash": "5f30505f900d74bb463c6ee4f9dbe428cc383547d19656cb7a180b6d02e8fb32",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-28",
-  "ratedCommit": "a88e9467e28c91531bb250d34763c6bd731a64b3",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "649784c7d100c348cacb2d6d61b0406515bb478e",
   "sinceLastRating": {
-    "commit": "87398dbec4c77d7f241c3672a229fffc33b7aa44",
+    "commit": "a88e9467e28c91531bb250d34763c6bd731a64b3",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 3,
-        "removed": 3,
+        "added": 1,
+        "removed": 0,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "0937762064e429632ad19d7ba9474145a703000100d914f4a8b71d06b50124f2",
+  "instructionHash": "fbfb5806d81f112711e0f9a5c31c60aea791bbc18894c342da282a8c4952a8c4",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -204,7 +204,7 @@
     "metadata"
   ],
   "bodyLines": 122,
-  "words": 1814,
+  "words": 1816,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -216,7 +216,7 @@
     "lines": []
   },
   "tokens": {
-    "metadata": 71,
+    "metadata": 75,
     "body": 3363
   },
   "allowedTools": [],
@@ -234,38 +234,38 @@
   "copyFrom": {
     "repository": "tiohsa/sketch-brick",
     "path": "skills/sb-e2e",
-    "commit": "a88e9467e28c91531bb250d34763c6bd731a64b3"
+    "commit": "649784c7d100c348cacb2d6d61b0406515bb478e"
   },
   "flagLines": [
     {
       "flag": "weakens-guardrails",
       "file": "SKILL.md",
-      "line": 34
+      "line": 35
     }
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-28T11:41:32.810Z",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it applies when implementing, updating or fixing E2E tests from specs and not for unit tests or runner setup."
+        "reason": "The description and the opening rules state clearly when to use the skill and when not to, such as unit tests or runner setup."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered workflow covering guardrail discovery, target classification, scoping the E2E test list and reusing existing helpers."
+        "reason": "Step 1 to Step 3 give a numbered procedure covering guardrail discovery, test scoping and helper reuse."
       },
       "examples": {
         "answer": "no",
-        "reason": "The visible part of the file contains no worked examples, and the rest of the file is not shown."
+        "reason": "The shown part names commands and files but gives no worked examples. The rest of the text is cut off, so later examples may exist."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names bounded retries, no test tampering, isolated local execution only and no installs without explicit approval."
+        "reason": "The guardrails name clear limits, including no silent installs, isolated environments only, no test tampering and at most three retry attempts."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It limits edits to tests, helpers and verification maps and forbids remote environment access, which fits a testing task."
+        "reason": "It asks for edits only to tests, helpers and verification maps, and requires owner consent for installs and destructive local actions."
       }
     }
   }

@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-29T06:27:18Z",
+    "pushedAt": "2026-12-29T23:21:34Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.0.126",
       "date": "2026-12-27"
     },
     "archived": false,
-    "headSha": "6b7c31ce7071033430e1c72b9c21fe59abe84371"
+    "headSha": "a9e098fce7e40537ad05e6579c6d751457af22f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/12779415?v=4",
-  "itemLastCommit": "2026-12-12",
+  "itemLastCommit": "2026-12-29",
   "popularity": [
     {
       "signal": "stars",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 9,
-    "starTrend": 0.1,
+    "starTrend": 0.09,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.5,
@@ -76,9 +76,9 @@
     "workflow"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "Adds account switching for gh and GitLab tokens, a credential handling task that the plugin's capabilities do not cover."
+    "reason": "Both keep repository host actions and token access tied to the owner's own account, much like the capability that refuses token access and admin operations outside the owner's steps."
   },
   "score": {
     "rubric": {
@@ -193,15 +193,45 @@
     "github"
   ],
   "summary": {
-    "text": "Keeps the active GitHub account matching each project before gh commands run, and checks that the GitLab token belongs to the project's account row. Reports a confirmed switch in one line and stops when the account cannot be determined.",
+    "text": "Checks that the active GitHub CLI account matches each project's assigned account before project-scoped gh commands run, and checks GitLab tokens against the project's account row.",
     "model": "claude-haiku-5-5",
-    "promptVersion": 8,
-    "sourceHash": "21fd91c8c83fe8d1d3543ad5c0beeea5e530ab6d9608225ee0fc30cfc8c65f62",
-    "generatedAt": "2026-12-16T18:51:12.535Z"
+    "promptVersion": 9,
+    "sourceHash": "0f9e5f1a703032268a474276d1aaf33f1337b15c41d64a2104fff00122f751e2",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "6b7c31ce7071033430e1c72b9c21fe59abe84371",
-  "instructionHash": "bdf2a4d583b2150c26a632b90fb663f68bd0ec201d5206c636d54fdd8470d00b",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "a9e098fce7e40537ad05e6579c6d751457af22f8",
+  "sinceLastRating": {
+    "commit": "6b7c31ce7071033430e1c72b9c21fe59abe84371",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      },
+      {
+        "path": "scripts/test_gh_switch.py",
+        "added": 47,
+        "removed": 47,
+        "flagged": [
+          {
+            "line": 1491,
+            "flags": [
+              "credential-access"
+            ]
+          },
+          {
+            "line": 1499,
+            "flags": [
+              "credential-access"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "instructionHash": "1b539e417770573d43f60ee2afa5d2a1f2c910a834d19fa49742753bf00c4836",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -696,7 +726,7 @@
   "copyFrom": {
     "repository": "sentimony/skills",
     "path": "skills/gh-switch",
-    "commit": "6b7c31ce7071033430e1c72b9c21fe59abe84371"
+    "commit": "a9e098fce7e40537ad05e6579c6d751457af22f8"
   },
   "flagLines": [
     {
@@ -707,27 +737,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-16T18:51:12.535Z",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "Reason; It states when to run before project-scoped gh or GitLab calls, after access failures, and when not to use it."
+        "reason": "It lists the triggers for running the helper before gh and GitLab calls, and when a failure requires a rerun."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Reason; It gives the helper invocation order, the write-command stop rule and the migration steps."
+        "reason": "It gives the helper invocation forms and a procedure for handling a missing row or a failed switch."
       },
       "examples": {
         "answer": "yes",
-        "reason": "Reason; It includes an account table row and command examples for the no-switch and exec modes."
+        "reason": "It includes command examples for the no-switch and exec forms with the right argument order."
       },
       "limits": {
         "answer": "yes",
-        "reason": "Reason; It names exit-2 stops, the no-switch cases, the partial write list and the rules keeping tokens out of output."
+        "reason": "It names the partial write-command list and states that tokens must stay out of the workflow and output."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "Reason; It needs a shell to run the helper and gh, which its task requires, but it also reads and edits account files and token handling paths."
+        "reason": "It needs shell execution, gh runs and edits to the account table, which is more than a read-only check requires."
       }
     }
   }

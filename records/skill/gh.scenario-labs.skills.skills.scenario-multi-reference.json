@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-29T10:59:38Z",
+    "pushedAt": "2026-12-30T10:32:33Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "skills-v0.67.0",
-      "date": "2026-12-28"
+      "tag": "skills-v0.68.0",
+      "date": "2026-12-29"
     },
     "archived": false,
-    "headSha": "de87ae2398e719a18be7528d401d13d66b98dc32"
+    "headSha": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/71755875?v=4",
   "itemLastCommit": "2026-10-29",
@@ -65,7 +65,6 @@
   "tags": [
     "agent-skills",
     "ai-agents",
-    "ai-art",
     "blender",
     "claude-code",
     "claude-skills",
@@ -73,11 +72,13 @@
     "game-assets",
     "game-development",
     "generative-ai",
+    "godot",
     "image-generation",
     "maya",
     "mcp",
-    "model-context-protocol",
-    "skills-sh",
+    "photoshop",
+    "roblox",
+    "text-to-speech",
     "unity",
     "unreal-engine",
     "video-generation",
@@ -86,7 +87,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds image composition guidance through the Scenario MCP server, a domain the plugin's workflow, review and watcher capabilities do not cover."
+    "reason": "It covers image generation through Scenario MCP, while CedarLoom covers coding sessions, repository upkeep and watcher flows, so the two share no capability."
   },
   "score": {
     "rubric": {
@@ -227,14 +228,14 @@
     "github"
   ],
   "summary": {
-    "text": "Composes one image from several reference pictures through the Scenario MCP server, giving each picture one job such as subject, place, pose, style or palette and naming what each must not carry over.",
+    "text": "Teaches agents to compose one image from several reference pictures through the Scenario MCP server, giving each picture one job such as character, place, pose or style and naming what to leave out.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "ec0fed58c59d4bf7aad79a9c0c0827c64e97269f09bd0568248fa18bfdf3393d",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "5fd98fa874028e4c4f64932438fd15c6ace888854d7ce3ccaeeacb243f722060",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "de87ae2398e719a18be7528d401d13d66b98dc32",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8",
   "instructionHash": "96835b6fff9f0747bed1d3bcc2bc1e73d4d8a44acf306c2f302eaf4fd5065aa5",
   "kind": "skill",
   "frontmatterFields": [
@@ -279,32 +280,32 @@
   "copyFrom": {
     "repository": "scenario-labs/skills",
     "path": "skills/scenario-multi-reference",
-    "commit": "de87ae2398e719a18be7528d401d13d66b98dc32"
+    "commit": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists the composition jobs and the symptoms of leaked or ignored references that trigger it."
+        "reason": "States clearly when to use it, covering several references, leaked elements and ignored reference roles."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered procedure from uploading cards through model choice, schema reading, dry-run pricing and the final run."
+        "reason": "Gives a numbered procedure from uploading cards through schema checks, dry-run pricing and the paid run."
       },
       "examples": {
         "answer": "yes",
-        "reason": "A worked crayon-to-film-still example includes the full prompt with one line per reference picture."
+        "reason": "Includes a full worked example with a crayon drawing and a prompt template to follow."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It names reference caps, conflict handling and fallbacks for unattended runs, but has no dedicated list of limits or risks."
+        "reason": "Names conflicts between jobs, reference caps and an unattended fallback, but has no dedicated limits section."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "The tools serve image composition and paid runs wait for the owner's agreement, though the skill also allows launching runs within a stated budget unattended."
+        "answer": "yes",
+        "reason": "Uses only the image generation and asset tools the task needs, and gates paid runs on the owner's agreement."
       }
     }
   },

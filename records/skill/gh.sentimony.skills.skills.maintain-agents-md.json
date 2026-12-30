@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-29T06:27:18Z",
+    "pushedAt": "2026-12-29T23:21:34Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.0.126",
       "date": "2026-12-27"
     },
     "archived": false,
-    "headSha": "6b7c31ce7071033430e1c72b9c21fe59abe84371"
+    "headSha": "a9e098fce7e40537ad05e6579c6d751457af22f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/12779415?v=4",
-  "itemLastCommit": "2026-12-19",
+  "itemLastCommit": "2026-12-29",
   "popularity": [
     {
       "signal": "stars",
@@ -40,7 +40,7 @@
   ],
   "signals": {
     "stars": 9,
-    "starTrend": 0.1,
+    "starTrend": 0.09,
     "starsGained30d": 0,
     "adoption": 0,
     "sentiment": 0.5,
@@ -76,7 +76,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It overlaps with the instruction and doc audit and maintenance capability, adding a narrower focus on the context architecture and its always-loaded token cost."
+    "reason": "It shares the instruction audit and maintenance pass with the plugin's audit capability, adding a deeper focus on context cost, pointer wording and scoped single-fact updates."
   },
   "score": {
     "rubric": {
@@ -191,26 +191,38 @@
     "github"
   ],
   "summary": {
-    "text": "Audits and maintains a repository's whole set of agent instruction files, covering always-loaded context cost, stale or conflicting rules and linked docs. It stays read-only until the owner confirms each change.",
+    "text": "Audits and maintains a repository's agent instruction files and context layout, reporting duplicates, conflicts and always-loaded token cost. It stays read-only until the owner confirms each change.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "cb412bcbfa342f31e0fa6903d77f73be62b0a8eec2a7f616b7c834e3e6105cfb",
-    "generatedAt": "2026-12-19T09:19:35.245Z"
+    "sourceHash": "df952db11039400ca8c3ba553061684476e979cbd2953dacb979793f7f00b73a",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "6b7c31ce7071033430e1c72b9c21fe59abe84371",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "a9e098fce7e40537ad05e6579c6d751457af22f8",
   "sinceLastRating": {
-    "commit": "845fc3f6c6afb39f22cd393d8e7c0ce3db4f8f74",
+    "commit": "6b7c31ce7071033430e1c72b9c21fe59abe84371",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 3,
-        "removed": 2,
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      },
+      {
+        "path": "scripts/instruction_refs.py",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      },
+      {
+        "path": "scripts/test_instruction_refs.py",
+        "added": 5,
+        "removed": 5,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "41dac83f3b39599c7c1ded0cbaca4bc21a8220768e36f07ec774bd8365ac62a7",
+  "instructionHash": "d2b0d04bee64ac6ac8c3fab0663ebc9c6a709f3eddaf4b78c7d3a7d864e4867d",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -391,7 +403,33 @@
   "copyFrom": {
     "repository": "sentimony/skills",
     "path": "skills/maintain-agents-md",
-    "commit": "6b7c31ce7071033430e1c72b9c21fe59abe84371"
+    "commit": "a9e098fce7e40537ad05e6579c6d751457af22f8"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It names clear triggers such as agent instruction work, always-loaded context cost, stale or conflicting instructions, and it says what it excludes."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives phased discovery, analysis, a report, owner confirmation and then edits, plus a separate route for scoped updates."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "The shown text has an argument hint and a scoped update walkthrough but no worked example, and the rest of the text is cut off."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names its read-only boundary, forbids running project commands, and requires explicit confirmation before any write."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It limits shell use to read-only inspection and bundled read-only scripts, and bounds writes to the fragments the owner confirmed."
+      }
+    }
+  }
 }

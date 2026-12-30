@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-28T05:25:51Z",
+    "pushedAt": "2026-12-30T09:47:04Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.2.0",
-      "date": "2026-12-23"
+      "tag": "v0.2.1",
+      "date": "2026-12-30"
     },
     "archived": false,
-    "headSha": "34b7ad35d6720ff07f96c878fab83cf2f52150c2"
+    "headSha": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
-  "itemLastCommit": "2026-12-25",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 12000,
-    "starTrend": 0.98,
+    "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 720,
+    "adoption": 730,
     "sentiment": 0.7,
     "release": true,
     "nameValid": true,
@@ -88,7 +88,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "shares the wake time clock, the watchdog and the ranked report with the watcher and the build pipeline, while adding batch prototype runs from several briefs."
+    "reason": "It shares the build pipeline, per-brief child workers and clock-based monitoring with the directory's build flow and worker capabilities."
   },
   "score": {
     "rubric": {
@@ -203,16 +203,16 @@
     "github"
   ],
   "summary": {
-    "text": "Runs an overnight batch of briefs, either in one thread or as one child per brief, sets a wake time and watchdog, and ends with a ranked report of the finished prototypes for the owner.",
+    "text": "Runs several overnight briefs as separate prototypes, one child per brief, with a wake time clock and watchdog, then ends with a ranked report of the results.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "4aa755164d84b146aa254b122d6d20e573cc8957857f703945e827211521d5a8",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "ed3141ca4fe05106c266c9a87fcd4de1414a561900c3b2706af2e9e5b59c4574",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132",
   "sinceLastRating": {
-    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
+    "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
     "files": [
       {
         "path": "SKILL.md",
@@ -222,7 +222,7 @@
       }
     ]
   },
-  "instructionHash": "c00665096aecd0d0b8ff9f6462c666fa328d47aa494ab1f048908469933a257f",
+  "instructionHash": "539718ebc8030db8f2eb0c851d8c75b6a0fe3ccd9f57ed4e502bb61d6cb3f247",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -273,32 +273,32 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-overnight",
-    "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2"
+    "commit": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the trigger phrases and the case of an owner leaving for the night as the times to use it."
+        "reason": "It names the owner leaving and the trigger phrases clearly, such as while I sleep and build these tonight."
       },
       "steps": {
         "answer": "yes",
-        "reason": "Numbered steps cover splitting briefs, choosing the model, running one brief or several, the loop of waiting and retrying, and the closing report."
+        "reason": "It gives numbered steps from splitting briefs through the loop to the final ranking."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives command examples for setting a clock with a fixed length of work, but no full worked run from start to report."
+        "reason": "It shows some command forms, such as a clock set for 10 hours, but has no full worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its limits, including the one hour no start rule, the 20 percent wrap up point, the children arming no watchdog, and the unproven status of a real multi child night."
+        "reason": "It names limits such as the 20 percent wrap-up stop, the no-start last hour and the untested real night."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs a subagent tool, the shell and the 100x command line tool, which is broad but matches the task of running children overnight."
+        "answer": "yes",
+        "reason": "It needs shell and subagent tools for its loop, and its task does not ask for more than that."
       }
     }
   }

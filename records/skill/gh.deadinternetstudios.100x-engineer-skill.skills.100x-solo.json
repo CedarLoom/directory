@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-28T05:25:51Z",
+    "pushedAt": "2026-12-30T09:47:04Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.2.0",
-      "date": "2026-12-23"
+      "tag": "v0.2.1",
+      "date": "2026-12-30"
     },
     "archived": false,
-    "headSha": "34b7ad35d6720ff07f96c878fab83cf2f52150c2"
+    "headSha": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
-  "itemLastCommit": "2026-12-25",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 12000,
-    "starTrend": 0.98,
+    "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 720,
+    "adoption": 730,
     "sentiment": 0.7,
     "release": true,
     "nameValid": true,
@@ -88,7 +88,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "it shares the build, review and fix flow and the judging rounds with the core plugin, but replaces the separate reviewer with a self-challenge written to files."
+    "reason": "it shares the build, review and fix flow tied to change risk classes and the owner's mode switch, but adds a single-model run that starts no subagents and judges its own work in files."
   },
   "score": {
     "rubric": {
@@ -203,16 +203,16 @@
     "github"
   ],
   "summary": {
-    "text": "This skill runs the full 100x pipeline inside one model and one chat, with no subagents or second model. The model challenges its own work in written files at each step and reports that no other model looked.",
+    "text": "Solo runs the full 100x pipeline with one model in one chat and no helpers, where the model challenges its own work in writing at each step and says in the report that no other model looked.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "248d255d82b2ec7076b6e0656f2f166aed3b91d26c5dcc3fc4386da48c5d9348",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "18242a88cd69032a40aa18519a49a6e2d32262167baa900b595bd36afe0ab071",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132",
   "sinceLastRating": {
-    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
+    "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
     "files": [
       {
         "path": "SKILL.md",
@@ -222,7 +222,7 @@
       }
     ]
   },
-  "instructionHash": "7e4ee282727c2bee48ceb4e70c6c687b56f7a3cea3efbad5cb147889d8c182db",
+  "instructionHash": "673cda8f7692a5c438c39eb8aee5d29458170b02cfac9fd9cc2ec5983315cd0d",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -283,32 +283,32 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-solo",
-    "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2"
+    "commit": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the slash command and the owner's request for a single-model run, and says when to apply it."
+        "reason": "it states clearly when to use the skill, for the solo command or when the owner wants one model in one chat."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps tied to each stage of the run, with the commands to call at each point."
+        "reason": "it gives numbered stages with the exact commands to run at each point in the pipeline."
       },
       "examples": {
-        "answer": "no",
-        "reason": "It gives no worked examples of inputs or outputs, only fixed phrases and a closing line format."
+        "answer": "partly",
+        "reason": "it lists owner phrases such as 5 rounds of judging, but gives no worked example of a full run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states that self-review is weaker than a second model and lists what it refuses and what the finish command checks."
+        "reason": "it names its weakness that one model cannot see all its blind spots and states that the run refuses to finish when other models were started."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs the command line tool and file writes, which the task requires, but it also covers browser checks and names several delegation tools it must avoid."
+        "reason": "it needs the command line tool, git and browser checks through Playwright, which is broader than reading text but fits a full build run."
       }
     }
   }

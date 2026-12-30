@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-23T22:32:00Z",
+    "pushedAt": "2026-12-30T03:30:23Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "0.6.21",
-      "date": "2026-12-22"
+      "tag": "0.6.22",
+      "date": "2026-12-30"
     },
     "archived": false,
-    "headSha": "702dac3bb2282d8c88c003acb15070e21331cd08"
+    "headSha": "abeb209c43eb9fff62ab078d48c16d8d11d6257c"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/110953?u=c2d209162150834a5e95b533eded1c4fcad72c88&v=4",
-  "itemLastCommit": "2026-12-19",
+  "itemLastCommit": "2026-12-24",
   "popularity": [
     {
       "signal": "stars",
@@ -40,8 +40,8 @@
   ],
   "signals": {
     "stars": 130000,
-    "starTrend": 0.05,
-    "starsGained30d": 6400,
+    "starTrend": 0.04,
+    "starsGained30d": 4500,
     "adoption": 13000,
     "sentiment": 0.85,
     "release": true,
@@ -51,7 +51,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 156,
-    "bodyTokens": 4229,
+    "bodyTokens": 4240,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 8,
@@ -74,8 +74,9 @@
     "skills"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "overlaps",
+    "tags": [],
+    "reason": "Shares the code audit idea with CedarLoom's audits of code and docs, but this skill focuses only on security flaws and their controls."
   },
   "score": {
     "rubric": {
@@ -190,21 +191,35 @@
     "github",
     "skills-sh"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Guides hardening of code against vulnerabilities through threat modeling, input validation, authentication, sessions, headers, server-side fetches and dependency audits, with concrete patterns in a separate reference file.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "647b0101bac35b721ccf6ef4f07e74ce6f46026e05beed19bac790a97e3da284"
+    "sourceHash": "4f20d8164045c3786345d61770101c90368a23c073cf8fede3d97a698d36171d",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "702dac3bb2282d8c88c003acb15070e21331cd08",
-  "instructionHash": "23fe544832d8868c18b22fb98390ef0ac1b2d9ca425e5077b3335a758637b57c",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+  "sinceLastRating": {
+    "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+    "newAuthors": 1,
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "575c8429e3520fb413267a5da3a2388ad5f65b486b2ddc9eef7a717df82ad303",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 212,
-  "words": 2507,
+  "words": 2516,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -223,7 +238,7 @@
   },
   "tokens": {
     "metadata": 161,
-    "body": 4229
+    "body": 4240
   },
   "allowedTools": [],
   "agents": [
@@ -240,7 +255,33 @@
   "copyFrom": {
     "repository": "addyosmani/agent-skills",
     "path": "skills/security-and-hardening",
-    "commit": "702dac3bb2282d8c88c003acb15070e21331cd08"
+    "commit": "abeb209c43eb9fff62ab078d48c16d8d11d6257c"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "the description and body list many specific triggers for applying it."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "it gives an ordered threat model process with a STRIDE table and clear follow-on actions."
+      },
+      "examples": {
+        "answer": "partly",
+        "reason": "the concrete code examples sit in a separate reference file rather than in the skill text."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "it names the DNS rebinding gap in server-side fetches and sets an Ask First tier for risky changes."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "the skill asks for no tools and only gives guidance on writing code."
+      }
+    }
+  }
 }

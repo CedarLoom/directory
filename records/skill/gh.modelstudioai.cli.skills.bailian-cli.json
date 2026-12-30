@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-29T10:14:50Z",
+    "pushedAt": "2026-12-30T10:04:55Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.30.0",
-      "date": "2026-12-28"
+      "tag": "v2.32.0",
+      "date": "2026-12-30"
     },
     "archived": false,
-    "headSha": "c6f1670ff5a989ab2518852823f495b11dfde70d"
+    "headSha": "ca16198951a81c2c051abdc7eff302d04de09dc2"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/283556804?v=4",
-  "itemLastCommit": "2026-12-28",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -45,12 +45,12 @@
     "sentiment": 0.7,
     "release": true,
     "nameValid": true,
-    "descriptionLength": 286,
+    "descriptionLength": 332,
     "bodyLines": 82,
     "licenseField": false,
     "noDatedModels": true,
-    "listingTokens": 75,
-    "bodyTokens": 2471,
+    "listingTokens": 86,
+    "bodyTokens": 2486,
     "whenToUse": false,
     "exampleBlocks": 1,
     "stepCount": 0,
@@ -80,9 +80,9 @@
     "text-to-video"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "it shares the MCP, connector, Skill management and workflow app handling, while adding model calls such as chat, parsing, embeddings and translation."
+    "reason": "It adds a model platform CLI for chat, document parsing and workflow calls, which none of the directory's repository, session and watcher capabilities cover."
   },
   "score": {
     "rubric": {
@@ -197,26 +197,27 @@
     "github"
   ],
   "summary": {
-    "text": "Routes Bailian tasks to the bl command line tool for text chat, PDF parsing, structured output, embeddings, reranking, translation, Batch jobs, apps and MCP tools, handing other areas to sibling skills.",
+    "text": "Entry point for the Aliyun Bailian Model Studio CLI bl, routing text chat, PDF parsing, structured output, Batch, apps, MCP, connectors and Skill management, with hand-offs to domain skills for training, search and memory.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "6ea9c8b7c62699587b05a94726e123dd9b62db45f0a01cb49b7c42f56c855b45",
-    "generatedAt": "2026-12-29T11:10:28.832Z"
+    "sourceHash": "93992c9d91367360ed92fe8a2741f40884b3bd30027e2cefc1efeaa0cb716b04",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "c6f1670ff5a989ab2518852823f495b11dfde70d",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "ca16198951a81c2c051abdc7eff302d04de09dc2",
   "sinceLastRating": {
-    "commit": "fa50189e5e7c467e58931f8a96c32f2d78dd634a",
+    "commit": "c6f1670ff5a989ab2518852823f495b11dfde70d",
+    "newAuthors": 1,
     "files": [
       {
         "path": "SKILL.md",
-        "added": 3,
-        "removed": 1,
+        "added": 14,
+        "removed": 13,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "9a4d2b5bbeecc26a2876f03e9e5d2f8be1535ca036c55f1070fa0aeb6dd3054c",
+  "instructionHash": "91b37410dfdc66d3efce14a3238bb5af8171425b173eac23925dc7b9651b598c",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -224,7 +225,7 @@
     "description"
   ],
   "bodyLines": 82,
-  "words": 588,
+  "words": 592,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -237,18 +238,18 @@
       {
         "type": "command",
         "path": "SKILL.md",
-        "line": 91
+        "line": 92
       },
       {
         "type": "file-write",
         "path": "SKILL.md",
-        "line": 91
+        "line": 92
       }
     ]
   },
   "tokens": {
-    "metadata": 97,
-    "body": 2471
+    "metadata": 109,
+    "body": 2486
   },
   "allowedTools": [],
   "agents": [
@@ -265,32 +266,32 @@
   "copyFrom": {
     "repository": "modelstudioai/cli",
     "path": "skills/bailian-cli",
-    "commit": "c6f1670ff5a989ab2518852823f495b11dfde70d"
+    "commit": "ca16198951a81c2c051abdc7eff302d04de09dc2"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-29T11:10:28.832Z",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the routing tables state which task types apply and which command manual or sibling skill to read for each."
+        "reason": "The skill file lists which user intents map to which bl commands and domain skills, and says when to hand off."
       },
       "steps": {
-        "answer": "partly",
-        "reason": "it describes a routing procedure and points to guides, but the visible text gives no full step-by-step workflow."
+        "answer": "yes",
+        "reason": "It gives an ordered procedure, such as reading the shared protocol first, checking help before running commands and confirming high-risk operations."
       },
       "examples": {
-        "answer": "no",
-        "reason": "the visible tables list commands without worked usage examples, and the rest of the file is cut off."
+        "answer": "partly",
+        "reason": "It maps intents to commands in tables, but it shows no worked example of a full command run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it requires confirmation for high-risk operations and forbids automatic confirmation flags, and it says to check the current help output rather than guess options."
+        "reason": "It names limits, including mandatory confirmation for high-risk operations, no automatic confirmation flags and asking the owner before installing missing skills."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it needs the bl binary and a login, and spans many service areas, so its access is broad even though it defers high-risk steps to confirmation."
+        "reason": "It needs the bl binary and cloud access across many domains, though confirmation gates and a stated check that a command supports local files narrow what it may do."
       }
     }
   }

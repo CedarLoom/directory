@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-29T10:59:38Z",
+    "pushedAt": "2026-12-30T10:32:33Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "skills-v0.67.0",
-      "date": "2026-12-28"
+      "tag": "skills-v0.68.0",
+      "date": "2026-12-29"
     },
     "archived": false,
-    "headSha": "de87ae2398e719a18be7528d401d13d66b98dc32"
+    "headSha": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/71755875?v=4",
   "itemLastCommit": "2026-12-06",
@@ -67,7 +67,6 @@
   "tags": [
     "agent-skills",
     "ai-agents",
-    "ai-art",
     "blender",
     "claude-code",
     "claude-skills",
@@ -75,11 +74,13 @@
     "game-assets",
     "game-development",
     "generative-ai",
+    "godot",
     "image-generation",
     "maya",
     "mcp",
-    "model-context-protocol",
-    "skills-sh",
+    "photoshop",
+    "roblox",
+    "text-to-speech",
     "unity",
     "unreal-engine",
     "video-generation",
@@ -88,7 +89,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds deterministic text rendering for generated media, a job the plugin's repository and review tooling does not cover."
+    "reason": "Adds deterministic text rendering for generated media, which none of CedarLoom's session, review, release or watcher capabilities cover."
   },
   "score": {
     "rubric": {
@@ -229,14 +230,14 @@
     "github"
   ],
   "summary": {
-    "text": "Renders exact text such as taglines, CTAs and legal supers to a transparent PNG, then composites it over Scenario images or video on the platform.",
+    "text": "Renders exact text such as taglines, prices and legal supers into transparent PNG overlays for Scenario images and video, then composites them on the platform. Works from JSON payloads with strict variable substitution and a Pillow fallback for plain text.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "45db4182229ce3f891e732687b2393fa883744b4bcd8dcbf6c037ad571a5fd82",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "f8922939363de1e15ea8f0c6c207289aef7b505c0a82adeee3d80ba7e9c608a2",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "de87ae2398e719a18be7528d401d13d66b98dc32",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8",
   "instructionHash": "eec6ef2c31a9d45d3979b0a956fa87179e7fe7e3a98c5c1e38dca90ce0be602e",
   "kind": "skill",
   "frontmatterFields": [
@@ -316,32 +317,32 @@
   "copyFrom": {
     "repository": "scenario-labs/skills",
     "path": "skills/scenario-text-overlay",
-    "commit": "de87ae2398e719a18be7528d401d13d66b98dc32"
+    "commit": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names taglines, CTAs, legal supers, end cards and keywords for matching requests."
+        "reason": "The description lists the exact triggers, such as taglines, CTAs, legal supers, lower thirds and end cards, plus keywords for matching."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A quick reference table and a numbered worked example walk through writing, rendering, uploading and compositing the overlay."
+        "reason": "A quick-reference table gives six numbered steps from writing the payload through rendering, verifying, uploading and compositing."
       },
       "examples": {
         "answer": "yes",
-        "reason": "A full JSON payload and the sequence of commands and tool calls show the workflow from start to finish."
+        "reason": "A worked example walks through a localized legal super with a full payload and the upload and compositing steps."
       },
       "limits": {
         "answer": "yes",
-        "reason": "Common mistakes cover the Pillow fallback's plain-text-only output, Arabic setup needs and remote asset risks."
+        "reason": "Common mistakes name the fallback's plain-text limits, escaping rules, remote URL risks and the need for a visual check before upload."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It calls Scenario asset and model tools and runs a local script, but it also asks for package installs and a browser, which go beyond the core task."
+        "answer": "yes",
+        "reason": "It calls only Scenario platform tools and local render scripts that match the task of producing and compositing overlays."
       }
     }
   },

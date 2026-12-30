@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-28T05:25:51Z",
+    "pushedAt": "2026-12-30T09:47:04Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.2.0",
-      "date": "2026-12-23"
+      "tag": "v0.2.1",
+      "date": "2026-12-30"
     },
     "archived": false,
-    "headSha": "34b7ad35d6720ff07f96c878fab83cf2f52150c2"
+    "headSha": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
-  "itemLastCommit": "2026-12-25",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 12000,
-    "starTrend": 0.98,
+    "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 720,
+    "adoption": 730,
     "sentiment": 0.7,
     "release": true,
     "nameValid": true,
@@ -88,7 +88,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It reports on the state of a 100x run for the owner, which the watcher and worker flows do not summarize, and it only reads files and the log."
+    "reason": "It adds a read-only progress report for a 100x run, which none of the listed capabilities provides beside its own build and watch tooling."
   },
   "score": {
     "rubric": {
@@ -203,16 +203,16 @@
     "github"
   ],
   "summary": {
-    "text": "Gives a short status of a 100x project run in at most six lines covering stage, finished work, next step, risks and any one decision waiting on the owner, without building anything.",
+    "text": "Reports where a 100x project stands in at most six lines; stage, what is done, the next step, open risks and any decision waiting on the owner. It builds nothing and only reads the run's state, decision log and recent commits.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "3ea2399d292004a568138d461d9d3325d74b5364fc5ef91aa3f196473816cc4a",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "9b869b049d4150eada688d5dda5eadbc7c062f33b6ecfd7bc9c479df72476134",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132",
   "sinceLastRating": {
-    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
+    "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
     "files": [
       {
         "path": "SKILL.md",
@@ -222,7 +222,7 @@
       }
     ]
   },
-  "instructionHash": "6986f61f4ccc576e9d6b9a5dcc2d73073e711df12fd5fe6414b20bb60ff49853",
+  "instructionHash": "7b5a438df7d7ab4fae9e5b6ed53a33c64b868199331fa4d1a66065a3b32c6204",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -268,32 +268,32 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-status",
-    "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2"
+    "commit": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the trigger phrases and states that it is not for git status, build status or other tools."
+        "reason": "The description names the status command and the owner's questions about where a project is at."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps to read the run state, then a fixed six-line answer shape."
+        "reason": "The skill gives numbered steps for reading the run state, log and commits, then a fixed six-line answer shape."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It gives sample phrases and the answer layout, but no worked example of a finished status answer."
+        "reason": "It lists trigger phrases the owner might say, but it gives no sample answer."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It says nothing builds, asks back only for one owner decision, and names the case with no run in the folder."
+        "reason": "It states that nothing builds and that it does not cover git status, build status or other tools."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It runs one status command and reads the state file, decision log and recent commits, which fits a read-only summary."
+        "reason": "It needs only the status command, reads of the state and decision files, and the recent git log, with no writes."
       }
     }
   }

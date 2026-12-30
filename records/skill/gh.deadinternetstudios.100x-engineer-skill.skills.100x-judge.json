@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-28T05:25:51Z",
+    "pushedAt": "2026-12-30T09:47:04Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.2.0",
-      "date": "2026-12-23"
+      "tag": "v0.2.1",
+      "date": "2026-12-30"
     },
     "archived": false,
-    "headSha": "34b7ad35d6720ff07f96c878fab83cf2f52150c2"
+    "headSha": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
-  "itemLastCommit": "2026-12-25",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 12000,
-    "starTrend": 0.98,
+    "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 720,
+    "adoption": 730,
     "sentiment": 0.7,
     "release": true,
     "nameValid": true,
@@ -88,7 +88,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the fresh-subagent review of a change and the repeated judge loops with the plugin's review and watcher capabilities, and adds round-based triage and fixes."
+    "reason": "The judge rounds, where a fresh second model reviews finished work, overlap with the capability that reviews a branch's diff in a fresh subagent that never saw the reasoning behind the change."
   },
   "score": {
     "rubric": {
@@ -203,16 +203,16 @@
     "github"
   ],
   "summary": {
-    "text": "Runs up to a set number of rounds in which a second model reads what 100x already built with fresh eyes, then triages and fixes the findings. It builds nothing new, and the same judge also runs inside longer build loops.",
+    "text": "Runs a second model as a judge over code already built, in fresh rounds of review, triage and fixes, without building anything new.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "356a57e4d2882a5d8b6e0cd46b1c9e8cec9339e4b07132684a432cbe4061df98",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "0ff8f09586fec79ab56dacc40ad6a198c098d678875baf1ba2851979fa73878f",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132",
   "sinceLastRating": {
-    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
+    "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
     "files": [
       {
         "path": "SKILL.md",
@@ -222,7 +222,7 @@
       }
     ]
   },
-  "instructionHash": "469a4a3b41cb4430b5a081c1937544093e2194fa417e4a67221f81e40396a92c",
+  "instructionHash": "e00d8552dbc7faddf19ca441a372f775dc797cf0cd3df5c35eab4e9e3077ce98",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -283,33 +283,7 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-judge",
-    "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2"
+    "commit": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132"
   },
-  "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-26T10:09:34.689Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "The description states when to use it, such as the 100x-judge command or when the owner wants a second model to judge a finished build."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "The text gives numbered steps for each round, from starting the reviewer through waiting, triage and finishing."
-      },
-      "examples": {
-        "answer": "no",
-        "reason": "The visible text contains no worked examples of rounds, commands or findings."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It names limits such as solo mode, round deadlines, owner helper limits, model mismatch handling and the refusal to skip a review."
-      },
-      "toolAccess": {
-        "answer": "partly",
-        "reason": "It starts subagents, shell commands and config edits, which goes beyond reading and judging, though these serve the review task."
-      }
-    }
-  }
+  "flagLines": []
 }

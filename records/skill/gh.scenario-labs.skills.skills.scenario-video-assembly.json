@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-29T10:59:38Z",
+    "pushedAt": "2026-12-30T10:32:33Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "skills-v0.67.0",
-      "date": "2026-12-28"
+      "tag": "skills-v0.68.0",
+      "date": "2026-12-29"
     },
     "archived": false,
-    "headSha": "de87ae2398e719a18be7528d401d13d66b98dc32"
+    "headSha": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/71755875?v=4",
   "itemLastCommit": "2026-10-29",
@@ -56,7 +56,7 @@
     "stepCount": 5,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1800,
+    "installs": 1900,
     "testsShipped": false,
     "readMinutes": 8,
     "toolClasses": 0
@@ -65,7 +65,6 @@
   "tags": [
     "agent-skills",
     "ai-agents",
-    "ai-art",
     "blender",
     "claude-code",
     "claude-skills",
@@ -73,11 +72,13 @@
     "game-assets",
     "game-development",
     "generative-ai",
+    "godot",
     "image-generation",
     "maya",
     "mcp",
-    "model-context-protocol",
-    "skills-sh",
+    "photoshop",
+    "roblox",
+    "text-to-speech",
     "unity",
     "unreal-engine",
     "video-generation",
@@ -86,18 +87,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It shares only general agent skill use with the listed capabilities and adds media video assembly on the Scenario MCP beside the repository workflow ones."
+    "reason": "It works inside the Scenario MCP for video editing, a domain the plugin's session, review and repository workflow capabilities do not cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 82.9,
+    "total": 82.97,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.8,
+        "points": 3.87,
         "max": 10
       },
       {
@@ -227,14 +228,14 @@
     "github"
   ],
   "summary": {
-    "text": "Assembles generated clips on Scenario into one finished video by cutting a shot list, joining clips with transitions, layering a logo, music bed and titles, and adding captions and vertical or square variants.",
+    "text": "Assembles generated Scenario clips into a finished video, covering concatenation with transitions, timelines with overlays, music beds, logos, title cards, trimming, and captions in vertical or square variants.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "5f6eaf11bfcb5a3c4d4271081dd08a0810de2437de84621db1296350c3922323",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "eba990b7b4621d5a13c48a53849b43e681bca2a9d29cd163b2888db34480feda",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "de87ae2398e719a18be7528d401d13d66b98dc32",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8",
   "instructionHash": "c1864375fa78ff6f8aaf6b065814c77e495f38a6db65963d73adf0cb455c23c0",
   "kind": "skill",
   "frontmatterFields": [
@@ -279,9 +280,35 @@
   "copyFrom": {
     "repository": "scenario-labs/skills",
     "path": "skills/scenario-video-assembly",
-    "commit": "de87ae2398e719a18be7528d401d13d66b98dc32"
+    "commit": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8"
   },
   "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "It states clearly that it applies when generated clips must become a finished video on Scenario via MCP."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives a numbered procedure from reading asset properties through layered composition to captioning the finished cut."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes a worked example joining three clips with a music bed and captions, with concrete field settings."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names limits such as audio drift in concatenated cuts, the lack of a text layer and timing accurate only to a tenth of a second."
+      },
+      "toolAccess": {
+        "answer": "yes",
+        "reason": "It uses only the Scenario model, asset and job calls that the assembly task needs, with no broader access requested."
+      }
+    }
+  },
   "audit": {
     "model": "claude-haiku-5-5",
     "rubricVersion": "5.2.0",

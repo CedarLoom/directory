@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-28T05:25:51Z",
+    "pushedAt": "2026-12-30T09:47:04Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.2.0",
-      "date": "2026-12-23"
+      "tag": "v0.2.1",
+      "date": "2026-12-30"
     },
     "archived": false,
-    "headSha": "34b7ad35d6720ff07f96c878fab83cf2f52150c2"
+    "headSha": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/132347856?u=0d915d6408455eab4b82dac71b8a0ce19560a569&v=4",
-  "itemLastCommit": "2026-12-25",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -40,9 +40,9 @@
   ],
   "signals": {
     "stars": 12000,
-    "starTrend": 0.98,
+    "starTrend": 1,
     "starsGained30d": 0,
-    "adoption": 720,
+    "adoption": 730,
     "sentiment": 0.7,
     "release": true,
     "nameValid": true,
@@ -51,7 +51,7 @@
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 140,
-    "bodyTokens": 1493,
+    "bodyTokens": 1583,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 8,
@@ -88,7 +88,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "it repeats the fresh-judge review loop and the finish step of the 100x run flow, and adds a grind that keeps rounds going past the usual count."
+    "reason": "It shares the build, review and fix flow of the capability that sets review by risk class, and adds a repeated loop that judges again until a fresh judge says ready."
   },
   "score": {
     "rubric": {
@@ -203,26 +203,26 @@
     "github"
   ],
   "summary": {
-    "text": "Keeps judging and fixing a 100x project in rounds until a fresh judge says it is ready to ship, then finishes the run. It stops early on a stall, at 15 rounds, or when time runs out.",
+    "text": "Keeps a 100x project's judge rounds going past the usual count until a fresh judge says it is ready to ship, stopping early on a stall, the round limit or the clock. It applies only to 100x projects that already run judge rounds.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "b2f70a9c7eacaf77c0916c05ed7a20227b0678d23b3298dcfe2b43e8eb491db3",
-    "generatedAt": "2026-12-26T10:09:34.689Z"
+    "sourceHash": "2e042d6f64617c6cf4d8100223ef714ec21769cd4141abceb139e1629cf0c6f1",
+    "generatedAt": "2026-12-30T10:52:54.399Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+  "changedAt": "2026-12-30",
+  "ratedCommit": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132",
   "sinceLastRating": {
-    "commit": "48e37690f28e5705def3f4b787430ba2af3c42c3",
+    "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 1,
-        "removed": 1,
+        "added": 2,
+        "removed": 2,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "3cf3d08db48b396258572b4a3067cf27e386258962018213cfff0477cd74906c",
+  "instructionHash": "d62536520e72e06d6d17f42bf8d222f5b6b8abdb3aea55a1f14ea46953ca3c87",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -232,7 +232,7 @@
     "metadata"
   ],
   "bodyLines": 38,
-  "words": 1298,
+  "words": 1348,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -251,7 +251,7 @@
   },
   "tokens": {
     "metadata": 309,
-    "body": 1493
+    "body": 1583
   },
   "allowedTools": [],
   "agents": [
@@ -268,32 +268,32 @@
   "copyFrom": {
     "repository": "DeadInternetStudios/100x-engineer-skill",
     "path": "skills/100x-grind",
-    "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2"
+    "commit": "9b1c8be5fb27fde9682f1b7e830227a9a0d21132"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-26T10:09:34.689Z",
+    "generatedAt": "2026-12-30T10:52:54.399Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names the grind command and sample requests, and says it is only for 100x projects with judge rounds."
+        "reason": "It states clearly when to use it, with trigger phrases and the condition that a 100x project has judge rounds."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps from reading status through fixing rounds to finishing the run."
+        "reason": "It gives numbered steps from reading status through rounds, fixes, green light and the stop conditions."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It lists sample trigger phrases but gives no worked example of a full grind."
+        "reason": "It gives trigger phrases and reply lines, but no full worked run from start to finish."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names its stop conditions, refuses solo runs and forbids editing findings or writing its own readiness opinion."
+        "reason": "It names its limits; it needs the 100x tool, cannot run solo, and stops on a stall, the round limit or the clock."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs the 100x tool, git and a browser installer and edits config and state files, which fits the task but is broad."
+        "reason": "It needs shell commands for the 100x tool, git and config writes, which is broader than a judge review alone would need."
       }
     }
   }
