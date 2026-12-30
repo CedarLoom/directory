@@ -245,6 +245,12 @@ async function graphqlAnswer(world: World, body: string, slow: RunOptions['slow'
   return Response.json(graphql(world, body));
 }
 
+/** What GitHub's contents API answers for a path: a file's text, a folder's listing or nothing. */
+function contents(repository: FakeRepository | undefined, path: string): string | undefined {
+  const files = repository?.files ?? {};
+  return files[path] ?? (Object.keys(files).some((file) => file.startsWith(`${path}/`)) ? '[]' : undefined);
+}
+
 /** Answers GitHub's API from `world` and adds the body of each GraphQL request to `queries`. */
 function fakeFetch(
   world: World,
@@ -264,7 +270,7 @@ function fakeFetch(
         items: topicRepositories.map((name) => ({ name: name.split('/')[1], owner: { login: name.split('/')[0] } })),
       });
     const [, repository = '', path = ''] = /^\/repos\/([^/]+\/[^/]+)\/contents\/(.+)$/.exec(url.pathname) ?? [];
-    const text = world.get(repository)?.files[path];
+    const text = contents(world.get(repository), path);
     return text === undefined ? new Response(null, { status: 404 }) : new Response(text);
   };
 }
@@ -2422,6 +2428,22 @@ const orcaManifest = (id: string) => ({
   contributes: { panels: [{ id, title: id, entry: 'panel.js' }] },
 });
 
+const makersExtensions = {
+  'extensions/cswap/cedarloom-extension.json': JSON.stringify({
+    id: 'cswap',
+    version: '0.1.0',
+    commands: [{ name: 'accounts' }],
+    views: [{ name: 'accounts', kind: 'table', command: 'accounts' }],
+    actions: [{ name: 'use' }, { name: 'off' }],
+    settings: [],
+  }),
+  'extensions/ponytail/cedarloom-extension.json': JSON.stringify({
+    id: 'ponytail',
+    version: '1.2.0',
+    checks: [{ name: 'debt' }],
+  }),
+};
+
 /**
  * The world with the makers' marketplace, which lists one plugin of 12 skills and a plugin of another repository with
  * the most stars, and a skill at the root of the makers' repository.
@@ -2450,6 +2472,7 @@ function makersWorld(stars: number) {
       }),
       ...Object.fromEntries(files),
       'skills/root/SKILL.md': skill('root'),
+      ...makersExtensions,
     },
   });
   world.set('CedarLoom/vault', {
@@ -2490,16 +2513,18 @@ it("lists every item of the makers' repositories outside the places of each kind
   const { files } = await makersRun(makersWorld(1));
   const own = 'gh.cedarloom.cedarloom.plugins.own';
   expect(makersFiles(files).toSorted(byCodeUnits)).toEqual([
+    'records/extension/gh.cedarloom.cedarloom.extensions.cswap.json',
+    'records/extension/gh.cedarloom.cedarloom.extensions.ponytail.json',
     'records/plugin/gh.cedarloom.cedarloom.plugins.own.json',
     ...[0, 1, 10, 2, 3, 4, 5, 6, 7, 8, 9].map((index) => `records/skill/${own}.skills.own-${index}.json`),
     `records/skill/${own}.skills.skill-2.json`,
     'records/skill/gh.cedarloom.cedarloom.skills.root.json',
   ]);
   const marked = makersFiles(files).filter((path) => mark.safeParse(JSON.parse(files.get(path) ?? '')).success);
-  expect(marked).toHaveLength(14);
+  expect(marked).toHaveLength(16);
   const rows = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items;
   // With the plugin and skill of vault and the three Orca plugins.
-  expect(rows.filter((row) => row.fromMakers === true)).toHaveLength(19);
+  expect(rows.filter((row) => row.fromMakers === true)).toHaveLength(21);
 });
 
 it("lists the makers' Orca plugins by their repositories, unpinned, with Orca as their agent, scored and with a history", async () => {
@@ -2606,28 +2631,9 @@ it("gives each item the category of its id, else its container's, else its repos
   ]);
 });
 
-/** The makers' world with their two extensions and a third-party repository that holds an extension manifest too. */
+/** The makers' world with a third-party repository that holds an extension manifest too. */
 function extensionWorld() {
   const world = makersWorld(1);
-  world.set('CedarLoom/cedarloom-cswap', {
-    stars: 40,
-    files: {
-      'cedarloom-extension.json': JSON.stringify({
-        id: 'cswap',
-        version: '0.1.0',
-        commands: [{ name: 'accounts' }],
-        views: [{ name: 'accounts', kind: 'table', command: 'accounts' }],
-        actions: [{ name: 'use' }, { name: 'off' }],
-        settings: [],
-      }),
-    },
-  });
-  world.set('CedarLoom/cedarloom-ponytail', {
-    stars: 12,
-    files: {
-      'cedarloom-extension.json': JSON.stringify({ id: 'ponytail', version: '1.2.0', checks: [{ name: 'debt' }] }),
-    },
-  });
   world.set('example-org/outside-extension', {
     stars: 99_999,
     files: {
@@ -2641,12 +2647,12 @@ const extensionRun = () =>
   run(extensionWorld(), '2026-11-16', new Map(), {
     adapters: [makersAdapter],
     topicRepositories: ['example-org/outside-extension'],
-    categories: { 'gh.cedarloom.cedarloom-cswap': 'accounts-usage' },
+    categories: { 'gh.cedarloom.cedarloom.extensions.cswap': 'accounts-usage' },
   });
 
 it('reads a cedarloom-extension manifest into an unscored extension record on host cedarloom, with its row', async () => {
   const { files, report } = await extensionRun();
-  const id = 'gh.cedarloom.cedarloom-cswap';
+  const id = 'gh.cedarloom.cedarloom.extensions.cswap';
   const record = JSON.parse(files.get(`records/extension/${id}.json`) ?? '');
   const row = indexFile.parse(JSON.parse(files.get('index.json') ?? '')).items.find((one) => one.id === id);
   expect({
@@ -2667,7 +2673,7 @@ it('reads a cedarloom-extension manifest into an unscored extension record on ho
     record: {
       kind: 'extension',
       host: 'cedarloom',
-      name: 'cedarloom-cswap',
+      name: 'cswap',
       version: '0.1.0',
       contributions: { commands: 1, views: 1, actions: 2 },
       category: 'accounts-usage',
@@ -2680,29 +2686,29 @@ it('reads a cedarloom-extension manifest into an unscored extension record on ho
   });
 });
 
-it("lists as extensions only the makers' repositories: extensions come from the makers", async () => {
+it("lists as extensions only the makers' folders: extensions come from the makers", async () => {
   const { files } = await extensionRun();
   expect([...files.keys()].filter((path) => path.startsWith('records/extension/'))).toEqual([
-    'records/extension/gh.cedarloom.cedarloom-cswap.json',
-    'records/extension/gh.cedarloom.cedarloom-ponytail.json',
+    'records/extension/gh.cedarloom.cedarloom.extensions.cswap.json',
+    'records/extension/gh.cedarloom.cedarloom.extensions.ponytail.json',
   ]);
 });
 
 it('keeps a renamed configured extension repository eligible under its current name with fromMakers', async () => {
   const world = extensionWorld();
-  const cswap = repositoryOf(world, 'CedarLoom/cedarloom-cswap');
-  world.set('CedarLoom/new-cswap', { ...cswap });
-  world.set('CedarLoom/cedarloom-cswap', { ...cswap, renamedTo: 'CedarLoom/new-cswap' });
+  const cedarloom = repositoryOf(world, 'CedarLoom/cedarloom');
+  world.set('CedarLoom/new-loom', { ...cedarloom });
+  world.set('CedarLoom/cedarloom', { ...cedarloom, renamedTo: 'CedarLoom/new-loom' });
   const { files } = await run(world, '2026-11-16', new Map(), {
     adapters: [makersAdapter],
     topicRepositories: ['example-org/outside-extension'],
   });
   const extensionPaths = [...files.keys()].filter((path) => path.startsWith('records/extension/'));
-  const renamed = JSON.parse(files.get('records/extension/gh.cedarloom.new-cswap.json') ?? '');
+  const renamed = JSON.parse(files.get('records/extension/gh.cedarloom.new-loom.extensions.cswap.json') ?? '');
   expect({ extensionPaths, fromMakers: renamed.fromMakers }).toEqual({
     extensionPaths: [
-      'records/extension/gh.cedarloom.cedarloom-ponytail.json',
-      'records/extension/gh.cedarloom.new-cswap.json',
+      'records/extension/gh.cedarloom.new-loom.extensions.cswap.json',
+      'records/extension/gh.cedarloom.new-loom.extensions.ponytail.json',
     ],
     fromMakers: true,
   });
@@ -2710,19 +2716,18 @@ it('keeps a renamed configured extension repository eligible under its current n
 
 it('omits an invalid extension version and leaves signals.release false without a GitHub release', async () => {
   const world = extensionWorld();
-  world.set('CedarLoom/cedarloom-cswap', {
-    stars: 40,
+  const cedarloom = repositoryOf(world, 'CedarLoom/cedarloom');
+  world.set('CedarLoom/cedarloom', {
+    ...cedarloom,
     unreleased: true,
-    files: { 'cedarloom-extension.json': JSON.stringify({ id: 'cswap', version: 'not a version' }) },
-  });
-  world.set('CedarLoom/cedarloom-ponytail', {
-    stars: 12,
-    unreleased: true,
-    files: { 'cedarloom-extension.json': JSON.stringify({ id: 'ponytail', version: '1.2.0' }) },
+    files: {
+      ...cedarloom.files,
+      'extensions/cswap/cedarloom-extension.json': JSON.stringify({ id: 'cswap', version: 'not a version' }),
+    },
   });
   const { files } = await run(world, '2026-11-16', new Map(), { adapters: [makersAdapter] });
-  const invalid = JSON.parse(files.get('records/extension/gh.cedarloom.cedarloom-cswap.json') ?? '');
-  const valid = JSON.parse(files.get('records/extension/gh.cedarloom.cedarloom-ponytail.json') ?? '');
+  const invalid = JSON.parse(files.get('records/extension/gh.cedarloom.cedarloom.extensions.cswap.json') ?? '');
+  const valid = JSON.parse(files.get('records/extension/gh.cedarloom.cedarloom.extensions.ponytail.json') ?? '');
   expect({
     invalid: { hasVersion: 'version' in invalid, release: invalid.signals.release },
     valid: { version: valid.version, release: valid.signals.release },
@@ -2736,7 +2741,7 @@ it('takes no place from another item for an item of the makers', async () => {
   const without = await run(makersWorld(99_999), '2026-11-16');
   const { files } = await makersRun(makersWorld(99_999));
   expect(otherFiles(files)).toEqual(otherFiles(without.files));
-  expect(makersFiles(files)).toHaveLength(14);
+  expect(makersFiles(files)).toHaveLength(16);
 });
 
 /** An entry of another marketplace that pins a folder of the makers' repository, under the name given, at a commit. */

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { historyFile, indexFile, metaFile } from '@directory/contracts';
 import type { HistoryFile, IndexFile, Row } from '../src/data-types.ts';
 import { isListedRow, kindPaths } from '../src/vocabulary.ts';
+import { siteAddress } from './site-address.ts';
 
 interface FeedInput {
   rows: readonly Row[];
@@ -82,9 +83,7 @@ if (import.meta.main) {
     if (existsSync(join(data, path))) histories.set(`${kind}/${id}`, historyFile.parse(read(path)));
   }
   const { runAt, license } = metaFile.parse(read('meta.json'));
-  // GitHub Pages serves the site at this origin, under BASE_URL.
-  const site = new URL(process.env['BASE_URL'] ?? '/', 'https://cedarloom.github.io').href;
-  const feed = atomFeed({ rows, previous, histories, runAt, license, site });
+  const feed = atomFeed({ rows, previous, histories, runAt, license, site: siteAddress });
   writeFileSync(join(import.meta.dirname, '../dist/client/feed.xml'), feed);
   console.log(`Atom feed written with ${feed.split('<entry>').length - 1} entries`);
 }
