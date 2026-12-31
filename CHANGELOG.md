@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.22.0](https://github.com/CedarLoom/directory/compare/v0.21.0...v0.22.0) (2026-12-31)
+
+
+### Features
+
+* list all of CedarLoom's own items and write a sitemap ([#460](https://github.com/CedarLoom/directory/issues/460)) ([178a21b](https://github.com/CedarLoom/directory/commit/178a21bd9fcb26fd705d3921cfc1399d00353361))
+
+
+### Bug fixes
+
+* **deps:** update minimatch to 11.0.28 ([#458](https://github.com/CedarLoom/directory/issues/458)) ([788479f](https://github.com/CedarLoom/directory/commit/788479f3e7ccb2ee0da17a47b19be0a29e4c1b98))
+
 ## [0.21.0](https://github.com/CedarLoom/directory/compare/v0.20.1...v0.21.0) (2026-12-28)
 
 
