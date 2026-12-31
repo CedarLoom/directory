@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-30T21:36:25Z",
+    "pushedAt": "2026-12-31T10:18:58Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.6.1",
-      "date": "2026-12-30"
+      "tag": "v0.6.2",
+      "date": "2026-12-31"
     },
     "archived": false,
-    "headSha": "3750232c93580e923873463ef37e9cc0671d8a7c"
+    "headSha": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/226156814?v=4",
-  "itemLastCommit": "2026-12-16",
+  "itemLastCommit": "2026-12-31",
   "popularity": [
     {
       "signal": "stars",
@@ -51,7 +51,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 212,
-    "bodyTokens": 5488,
+    "bodyTokens": 5485,
     "whenToUse": true,
     "exampleBlocks": 21,
     "stepCount": 0,
@@ -79,7 +79,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Provides remote Xcode build, run, test and signing commands for Apple projects, which the plugin's own build and review flow does not cover."
+    "reason": "It shares the build step of CedarLoom's build, review and fix flow but adds remote Xcode builds, XCTest runs and signed device IPA uploads."
   },
   "score": {
     "rubric": {
@@ -145,7 +145,7 @@
       },
       {
         "signal": "bodyTokens",
-        "points": 1.93,
+        "points": 1.94,
         "max": 2
       },
       {
@@ -188,58 +188,32 @@
         "points": 3,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 87.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Builds, runs and tests Apple apps on Limrun's remote Xcode from any environment with the lim command, and hands simulator interaction to a separate skill.",
+    "text": "Builds iOS and Apple apps on remote Xcode with the lim CLI, then runs project commands and XCTest suites there from any operating system. Non-Bazel projects only, and interacting with the running app is handed to a separate simulator skill.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "5a38f654efffaa60e563b1a5c88e8e7d706241310b682d7477671367f2834a15",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "e284ae0c194c7ea0a6f32fd23c56988bf7a6347b5c51d3c388818c4517e0c828",
+    "generatedAt": "2026-12-31T11:07:18.486Z"
   },
   "changedAt": "2026-12-31",
-  "ratedCommit": "3750232c93580e923873463ef37e9cc0671d8a7c",
+  "ratedCommit": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b",
   "sinceLastRating": {
-    "commit": "dd6586e5ca8464d65082b776a78050e901f96195",
+    "commit": "3750232c93580e923873463ef37e9cc0671d8a7c",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 81,
-        "removed": 5,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "4cba47cebd4fa00c2205d768adc91d1f4c131d2b328ba31182c01201fbe77b82",
+  "instructionHash": "b4f23b7f717714658938bdf1dc05583a07376edab174ef51602aa98badadf42e",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -522,7 +496,7 @@
   },
   "tokens": {
     "metadata": 226,
-    "body": 5488
+    "body": 5485
   },
   "allowedTools": [],
   "agents": [
@@ -539,55 +513,32 @@
   "copyFrom": {
     "repository": "limrun-inc/skills",
     "path": "skills/limrun-xcode",
-    "commit": "3750232c93580e923873463ef37e9cc0671d8a7c"
+    "commit": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-31T11:07:18.486Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill clearly names its triggers, such as building or testing non-Bazel Apple projects, and it points Bazel workspaces to another skill."
+        "reason": "the description names the triggers, such as building, testing, reloading and shipping a signed IPA for non-Bazel projects."
       },
       "steps": {
         "answer": "yes",
-        "reason": "The skill gives ordered commands for building, recovering from failed builds, choosing an Xcode version and reading detached build logs."
+        "reason": "it gives a build procedure, a failed-build recovery flow and a detached build and log sequence."
       },
       "examples": {
         "answer": "yes",
-        "reason": "The skill includes many concrete command lines covering build flags, scheme selection, Xcode version pinning and log following."
+        "reason": "it includes concrete lim xcode commands with flags for schemes, configurations, Xcode versions and logs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "The skill states that remote work can keep running after a timeout, that local Xcode is excluded and that simulator interaction belongs to another skill."
+        "reason": "it names the Bazel and simulator exclusions and warns that a timeout can leave remote work running."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "The skill needs the lim CLI, a Limrun API key and upload rights for signed IPA builds, which reaches beyond a plain build task."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:53:19.066Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "The text gives plain procedures without capitals, repeated MUST rules, role-play preambles or crutches for old models. It only mentions model-era limits in passing as tool behaviour."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "The build, run, test and Mac sections agree on sync, sandbox and SDK rules. The description matches the scope of the body."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "Much of the body is useful, but the long Xcode version section, the scoped upload permission notes and the many gotchas could move to separate reference files. That would leave the main procedure lighter."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers such as lim xcode build, run and test, XcodeGen projects and device IPA signing. The body adds Limrun-specific procedures an agent would not know otherwise."
+        "reason": "it needs the lim CLI, an API key and remote sync of sources, which fits building but reaches beyond local files."
       }
     }
   }

@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-30T21:36:25Z",
+    "pushedAt": "2026-12-31T10:18:58Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.6.1",
-      "date": "2026-12-30"
+      "tag": "v0.6.2",
+      "date": "2026-12-31"
     },
     "archived": false,
-    "headSha": "3750232c93580e923873463ef37e9cc0671d8a7c"
+    "headSha": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/226156814?v=4",
-  "itemLastCommit": "2026-12-24",
+  "itemLastCommit": "2026-12-31",
   "popularity": [
     {
       "signal": "stars",
@@ -51,7 +51,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 251,
-    "bodyTokens": 4982,
+    "bodyTokens": 4979,
     "whenToUse": true,
     "exampleBlocks": 22,
     "stepCount": 0,
@@ -79,7 +79,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It drives a running device rather than running the build, review or watcher flow, so it adds on-device testing beside CedarLoom's build and review steps."
+    "reason": "it runs apps on cloud Android emulators for testing, which the plugin does not do, and it adds no repository, pull request or watcher steps beside the plugin's flows."
   },
   "score": {
     "rubric": {
@@ -194,26 +194,26 @@
     "github"
   ],
   "summary": {
-    "text": "Drives an app on a Limrun cloud Android emulator, covering APK install, launch, taps, typing, UI reads, screenshots, video, logs, performance, network capture and proxy routing after a build.",
+    "text": "Drives an app on a Limrun cloud Android emulator, covering install, launch, taps, typing, screenshots, video, logs, performance, battery, network traffic, proxies and adb access.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "b5de9ade52906fd92a93c282eec92f0bff9c2fe23959e5aac9cf2ee3bc1aaa81",
-    "generatedAt": "2026-12-25T10:42:06.744Z"
+    "sourceHash": "818f88e0a1e60c713154e139faef9e9491ac77a0250b1602e11aaee2dd77d521",
+    "generatedAt": "2026-12-31T11:07:18.486Z"
   },
   "changedAt": "2026-12-31",
-  "ratedCommit": "3750232c93580e923873463ef37e9cc0671d8a7c",
+  "ratedCommit": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b",
   "sinceLastRating": {
-    "commit": "92c7a1af96e9d5188f7e0fba2f97bb8c90360e31",
+    "commit": "3750232c93580e923873463ef37e9cc0671d8a7c",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 7,
-        "removed": 2,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "386b290446dbea91b916a21c9a9b351b04d0db466b070842525ae30f73fd6e9f",
+  "instructionHash": "3aa802fa94b8a14c3c40a706c367c0bba6e7ff2affe4ff1080948a979b08e538",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -556,7 +556,7 @@
   },
   "tokens": {
     "metadata": 265,
-    "body": 4982
+    "body": 4979
   },
   "allowedTools": [],
   "agents": [
@@ -573,32 +573,32 @@
   "copyFrom": {
     "repository": "limrun-inc/skills",
     "path": "skills/limrun-android-emulator",
-    "commit": "3750232c93580e923873463ef37e9cc0671d8a7c"
+    "commit": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-25T10:42:06.744Z",
+    "generatedAt": "2026-12-31T11:07:18.486Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names the trigger phrases and says to use it after a build when the user wants to see or test the app on an emulator."
+        "reason": "It states clearly that it applies after a build when the user wants to see, test or interact with the app on an emulator."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered procedures such as build, create, attach and install, with the commands for each step."
+        "reason": "It gives ordered commands for creating an emulator, attaching it to a build and installing an APK."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes bash command examples for creating an emulator, attaching it, installing an APK and choosing a proxy."
+        "reason": "It includes runnable bash examples for create, attach, install and detach commands."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states limits such as never using a local emulator, UDP and IPv6 being unavailable through proxies, and proxy choices being fixed per instance."
+        "reason": "It names constraints such as no local emulators, unavailable UDP and IPv6 through managed proxies, and a fixed proxy choice per instance."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs a shell and the lim CLI, and can run arbitrary shell commands and send feedback reports, which is broader than driving the screen alone."
+        "reason": "It grants shell, file transfer, adb and network interception commands, which is broader than launching and driving an app needs."
       }
     }
   }

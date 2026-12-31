@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-30T21:36:25Z",
+    "pushedAt": "2026-12-31T10:18:58Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.6.1",
-      "date": "2026-12-30"
+      "tag": "v0.6.2",
+      "date": "2026-12-31"
     },
     "archived": false,
-    "headSha": "3750232c93580e923873463ef37e9cc0671d8a7c"
+    "headSha": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/226156814?v=4",
-  "itemLastCommit": "2026-12-07",
+  "itemLastCommit": "2026-12-31",
   "popularity": [
     {
       "signal": "stars",
@@ -51,7 +51,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 58,
-    "bodyTokens": 1571,
+    "bodyTokens": 1554,
     "whenToUse": true,
     "exampleBlocks": 8,
     "stepCount": 0,
@@ -77,7 +77,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Shares the habit of reporting failures with the mishap log, but adds Detox test setup and iOS app launch steps that none of the listed capabilities cover."
+    "reason": "It covers Detox test runtime setup for iOS simulators, which the plugin does not, though its feedback reporting to Limrun resembles the mishap log."
   },
   "score": {
     "rubric": {
@@ -186,47 +186,32 @@
         "points": 3,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 75,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Guides configuring, running and debugging Detox end to end tests on Limrun cloud iOS simulators, covering the mediator, tester, tunnel and app launch steps.",
+    "text": "Guides setting up, running and debugging Detox end-to-end tests on Limrun cloud iOS simulators, covering the mediator, tester, tunnel and app launch steps.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "d9fa9361f33a6ace2e3336afaa6a8aa8970e949b2fc879425b4d356e598e3a87",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "e62c123cf6e32725dc35004ac078b8d744d2cd850902948b14eec804e5765ac1",
+    "generatedAt": "2026-12-31T11:07:18.486Z"
   },
   "changedAt": "2026-12-31",
-  "ratedCommit": "3750232c93580e923873463ef37e9cc0671d8a7c",
-  "instructionHash": "9d7f046b6be2daf6457c31722c3f3a4aebf1efffa11050adff576228773e4c16",
+  "ratedCommit": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b",
+  "sinceLastRating": {
+    "commit": "3750232c93580e923873463ef37e9cc0671d8a7c",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 3,
+        "removed": 3,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "1e2bcd2dea3f4f94bdadd1542659d77b21a6091b1e11fbdd0330080c373a9673",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -323,7 +308,7 @@
   },
   "tokens": {
     "metadata": 68,
-    "body": 1571
+    "body": 1554
   },
   "allowedTools": [],
   "agents": [
@@ -340,55 +325,32 @@
   "copyFrom": {
     "repository": "limrun-inc/skills",
     "path": "skills/limrun-detox-testing",
-    "commit": "3750232c93580e923873463ef37e9cc0671d8a7c"
+    "commit": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-31T11:07:18.486Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it applies when attaching the Detox runtime, wiring mediator connectivity or validating app and tester connections."
+        "reason": "The description and the opening section name the exact tasks, such as attaching the Detox runtime, wiring the mediator and validating connections."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives ordered terminal steps for the mediator, tunnel, tester and app launch, plus validation signals."
+        "reason": "It gives a numbered terminal flow with the commands to start the mediator, tunnel, tester and app launch in order."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes configuration snippets, lim and Detox commands and a SwiftUI accessibility identifier example."
+        "reason": "It includes a Detox configuration file, environment variable settings and launch command examples."
       },
       "limits": {
-        "answer": "yes",
-        "reason": "It names gotchas such as unsupported Detox versions, the lack of lifecycle ownership and the expected mediator message."
+        "answer": "partly",
+        "reason": "It lists gotchas such as the expected mediator message and version matching, but does not state a clear scope of supported Detox or iOS versions."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It needs shell use for lim, Detox and tunnel commands, but also suggests deleting instances and submitting feedback, which goes beyond testing alone."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.581Z",
-    "answers": {
-      "currentPractice": {
         "answer": "yes",
-        "reason": "The text avoids capitals, repeated MUST rules, role-play preambles and step-by-step crutches. It reads as plain guidance written for current models."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "A stray environment assignment sits inside the tunnel command block and reads as a leftover line. Otherwise the steps, defaults and gotchas agree with each other."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "The full Detox configuration file and repeated pointers to the same example repository add bulk to the context. Much of this reference material could move to a separate file read on demand."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers such as attaching the Limrun Detox runtime and validating tunnel connections. The body adds Limrun-specific launch flags, connection signals and known pitfalls that a generic agent would not know."
+        "reason": "It needs shell commands for the lim CLI and Detox, which the task requires, and feedback submission is optional."
       }
     }
   }

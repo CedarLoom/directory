@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-30T21:36:25Z",
+    "pushedAt": "2026-12-31T10:18:58Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.6.1",
-      "date": "2026-12-30"
+      "tag": "v0.6.2",
+      "date": "2026-12-31"
     },
     "archived": false,
-    "headSha": "3750232c93580e923873463ef37e9cc0671d8a7c"
+    "headSha": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/226156814?v=4",
-  "itemLastCommit": "2026-12-29",
+  "itemLastCommit": "2026-12-31",
   "popularity": [
     {
       "signal": "stars",
@@ -51,7 +51,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 253,
-    "bodyTokens": 5827,
+    "bodyTokens": 5824,
     "whenToUse": true,
     "exampleBlocks": 25,
     "stepCount": 0,
@@ -79,7 +79,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds control of a running cloud iOS simulator, which none of the listed capabilities cover, while building the app stays with separate build skills."
+    "reason": "It adds driving of cloud iOS simulators, which CedarLoom does not cover, and its build skills point to the separate limrun-bazel and limrun-xcode skills."
   },
   "score": {
     "rubric": {
@@ -194,27 +194,26 @@
     "github"
   ],
   "summary": {
-    "text": "Drives an app on a Limrun cloud iOS simulator from any environment, covering taps, screenshots, logs, network routing and device state. It assumes a build skill has already installed the app.",
+    "text": "Drives an app on a Limrun cloud iOS simulator from any environment, letting an agent launch it, tap and type, read the accessibility tree, take screenshots and videos, read logs, set up traffic routing and permissions, and run timed action chains.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "576625d58ec94e46876e90f9fab0ffa97bd1999d4d159b477d073c41113554f8",
-    "generatedAt": "2026-12-24T10:30:58.218Z"
+    "sourceHash": "4893b472854623dbcecc6e0940ad13e5774052b29492b844cd91d05d11cd4b84",
+    "generatedAt": "2026-12-31T11:07:18.486Z"
   },
   "changedAt": "2026-12-31",
-  "ratedCommit": "3750232c93580e923873463ef37e9cc0671d8a7c",
+  "ratedCommit": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b",
   "sinceLastRating": {
-    "commit": "e32f99242061e560534ccb6cadec491a72a0f5e2",
-    "newAuthors": 1,
+    "commit": "3750232c93580e923873463ef37e9cc0671d8a7c",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 32,
-        "removed": 0,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "8d0ede2cab1425d2232ed42d8584a21e7290381e8626da25a525f83da85c81e3",
+  "instructionHash": "d8308c45050cc42c4382d5123ff38db422c2ddd1c96af574945dbe7642caff13",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -627,7 +626,7 @@
   },
   "tokens": {
     "metadata": 267,
-    "body": 5827
+    "body": 5824
   },
   "allowedTools": [],
   "agents": [
@@ -644,32 +643,32 @@
   "copyFrom": {
     "repository": "limrun-inc/skills",
     "path": "skills/limrun-ios-simulator",
-    "commit": "3750232c93580e923873463ef37e9cc0671d8a7c"
+    "commit": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-24T10:30:58.218Z",
+    "generatedAt": "2026-12-31T11:07:18.486Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description lists trigger phrases and says to use it after a build when the user wants to see, test or interact with the app."
+        "reason": "The description and body name clear triggers such as launch on simulator, tap, or record a video."
       },
       "steps": {
         "answer": "partly",
-        "reason": "It gives commands and a setup flow, but several procedures are moved into reference files that the skill tells the agent to read later."
+        "reason": "It gives command groups and a setup sequence, but much of the detail sits in linked reference files."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes bash examples such as creating an iPad simulator on iOS 27 and sending an agent feedback report."
+        "reason": "It includes runnable lim commands for creating a simulator, choosing a model and attaching a build."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It states it is build-agnostic, forbids local Xcode and local simulators, and warns against proxy set or clear on managed simulators."
+        "reason": "It states it never uses local Xcode or local simulators and notes proxy and tunnel restrictions."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs the lim CLI and an API key and can run many device, network and debugging commands, which is broader than a single task usually needs."
+        "reason": "It needs shell access and the lim CLI, plus proxy, keychain and feedback commands that go beyond simple driving."
       }
     }
   }

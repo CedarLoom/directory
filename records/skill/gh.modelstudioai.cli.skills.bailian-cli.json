@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-30T16:42:31Z",
+    "pushedAt": "2026-12-31T08:46:07Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.32.0",
-      "date": "2026-12-30"
+      "tag": "v2.33.0",
+      "date": "2026-12-31"
     },
     "archived": false,
-    "headSha": "31e808a86fcd20c23dd0c804a34e1afe65fe62ee"
+    "headSha": "a8664805e6f44f7684ac0ca917a669bcec6d0afb"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/283556804?v=4",
-  "itemLastCommit": "2026-12-30",
+  "itemLastCommit": "2026-12-31",
   "popularity": [
     {
       "signal": "stars",
@@ -82,7 +82,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a model platform CLI for chat, document parsing and workflow calls, which none of the directory's repository, session and watcher capabilities cover."
+    "reason": "It routes Bailian model, app and skill tasks to its own manuals, adding no review, merge, release or watcher features beside the plugin's capabilities."
   },
   "score": {
     "rubric": {
@@ -197,27 +197,26 @@
     "github"
   ],
   "summary": {
-    "text": "Entry point for the Aliyun Bailian Model Studio CLI bl, routing text chat, PDF parsing, structured output, Batch, apps, MCP, connectors and Skill management, with hand-offs to domain skills for training, search and memory.",
+    "text": "Entry point for the Aliyun Bailian Model Studio CLI (bl), routing text chat, PDF parsing, structured output, embeddings, rerank, translation, Batch, apps, MCP, connectors and skill management to command manuals and domain skills.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "93992c9d91367360ed92fe8a2741f40884b3bd30027e2cefc1efeaa0cb716b04",
-    "generatedAt": "2026-12-30T10:52:54.399Z"
+    "sourceHash": "08214b119326ce5c05044d539b9717f94d9865b8af153cafa147461d1bb541d2",
+    "generatedAt": "2026-12-31T11:07:18.486Z"
   },
   "changedAt": "2026-12-31",
-  "ratedCommit": "31e808a86fcd20c23dd0c804a34e1afe65fe62ee",
+  "ratedCommit": "a8664805e6f44f7684ac0ca917a669bcec6d0afb",
   "sinceLastRating": {
-    "commit": "c6f1670ff5a989ab2518852823f495b11dfde70d",
-    "newAuthors": 1,
+    "commit": "31e808a86fcd20c23dd0c804a34e1afe65fe62ee",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 14,
-        "removed": 13,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "91b37410dfdc66d3efce14a3238bb5af8171425b173eac23925dc7b9651b598c",
+  "instructionHash": "7ac6210efb4c36e4935a2fb2ea0526df7e356c30e01e85fad0d924980f7a9071",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -266,32 +265,32 @@
   "copyFrom": {
     "repository": "modelstudioai/cli",
     "path": "skills/bailian-cli",
-    "commit": "31e808a86fcd20c23dd0c804a34e1afe65fe62ee"
+    "commit": "a8664805e6f44f7684ac0ca917a669bcec6d0afb"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-30T10:52:54.399Z",
+    "generatedAt": "2026-12-31T11:07:18.486Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill file lists which user intents map to which bl commands and domain skills, and says when to hand off."
+        "reason": "The skill has a routing table that maps each user intent to a command, a domain skill and a manual, and it says when to read a guide first."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered procedure, such as reading the shared protocol first, checking help before running commands and confirming high-risk operations."
+        "reason": "It gives a procedure, including reading the shared protocol, checking the command help before running, and asking for confirmation before high-risk operations."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It maps intents to commands in tables, but it shows no worked example of a full command run."
+        "reason": "Intent tables with sample commands act as examples, but the text is cut off after the first 8000 bytes, so the rest is not visible."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits, including mandatory confirmation for high-risk operations, no automatic confirmation flags and asking the owner before installing missing skills."
+        "reason": "It names limits such as no automatic confirmation flags, the requirement to read the shared protocol first, and hand-offs to other skills when a domain is not installed."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It needs the bl binary and cloud access across many domains, though confirmation gates and a stated check that a command supports local files narrow what it may do."
+        "reason": "It needs the bl binary and can run many bl commands, including paid or account-changing ones, though high-risk steps require owner confirmation."
       }
     }
   }

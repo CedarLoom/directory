@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-30T21:36:25Z",
+    "pushedAt": "2026-12-31T10:18:58Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.6.1",
-      "date": "2026-12-30"
+      "tag": "v0.6.2",
+      "date": "2026-12-31"
     },
     "archived": false,
-    "headSha": "3750232c93580e923873463ef37e9cc0671d8a7c"
+    "headSha": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/226156814?v=4",
-  "itemLastCommit": "2026-12-21",
+  "itemLastCommit": "2026-12-31",
   "popularity": [
     {
       "signal": "stars",
@@ -51,7 +51,7 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 181,
-    "bodyTokens": 4399,
+    "bodyTokens": 4396,
     "whenToUse": true,
     "exampleBlocks": 14,
     "stepCount": 0,
@@ -79,7 +79,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds remote Android Gradle builds and signing that none of the listed capabilities cover, though it shares the idea of running work on remote sandboxes."
+    "reason": "Adds remote Android Gradle builds through the lim command, a step that the plugin's build flow and watcher do not cover."
   },
   "score": {
     "rubric": {
@@ -194,26 +194,26 @@
     "github"
   ],
   "summary": {
-    "text": "Builds Android apps on a remote Gradle sandbox through the lim command from any environment, covering APK and AAB builds, release signing, Expo projects, cached outputs and private network access. It also reads build logs and hands off emulator interaction to a separate skill.",
+    "text": "Builds an Android app on a remote Gradle sandbox with the lim command instead of local Gradle, covering APK and AAB builds, release signing, disk snapshots and private network access.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "e7f46398dbf7284b478a706e17e3e3d6d968c44eebe819f4a83ced29b63d951d",
-    "generatedAt": "2026-12-22T10:22:11.730Z"
+    "sourceHash": "60b88bc2d6a2dbbe3d3b315635f42ff9753c21492a0d1fbd5e25250b1412e028",
+    "generatedAt": "2026-12-31T11:07:18.486Z"
   },
   "changedAt": "2026-12-31",
-  "ratedCommit": "3750232c93580e923873463ef37e9cc0671d8a7c",
+  "ratedCommit": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b",
   "sinceLastRating": {
-    "commit": "c0f0b1da0887fa3f3c4694ca4e82c2bfebab8757",
+    "commit": "3750232c93580e923873463ef37e9cc0671d8a7c",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 4,
-        "removed": 149,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "8b6981bde65329337341decef695ed15fc0af66236f12be1070235ac87379def",
+  "instructionHash": "03208925dc115618d370fd530b1b4c98e366d3097023a8aeaf78b64e8afaab7c",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -406,7 +406,7 @@
   },
   "tokens": {
     "metadata": 195,
-    "body": 4399
+    "body": 4396
   },
   "allowedTools": [],
   "agents": [
@@ -423,32 +423,32 @@
   "copyFrom": {
     "repository": "limrun-inc/skills",
     "path": "skills/limrun-gradle",
-    "commit": "3750232c93580e923873463ef37e9cc0671d8a7c"
+    "commit": "ba4fc6d0ffa27cf7d649b74fae5d6d41764bcc8b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-22T10:22:11.730Z",
+    "generatedAt": "2026-12-31T11:07:18.486Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states clearly which tasks call for it, such as building an APK or AAB, preparing a Play Store publish and inspecting build logs."
+        "reason": "the description and opening section state clearly when to build Android projects with this skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a numbered procedure of install, login, build, reuse and recovery commands for the sandbox."
+        "reason": "it gives a clear procedure of install, auth, build, recover and log commands."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes many concrete bash command examples for builds, tool selection, environment variables and detached runs."
+        "reason": "it includes many concrete command examples for builds, tools, environment variables and logs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as a timeout that can leave remote work running and that emulator interaction and iOS builds belong to other skills."
+        "reason": "it names limits such as timeouts that can leave remote work running and sends iOS and emulator tasks to other skills."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs shell commands and can store environment values on the sandbox, which goes beyond a plain build and should be granted with care."
+        "reason": "it runs arbitrary shell commands in a remote sandbox and passes tokens and environment variables, which reaches beyond a plain build."
       }
     }
   }
