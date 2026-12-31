@@ -13,14 +13,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-30T10:15:23Z",
+    "pushedAt": "2026-12-30T18:40:26Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v5.6.5",
+      "tag": "v5.6.7",
       "date": "2026-12-30"
     },
     "archived": false,
-    "headSha": "f598ccaa184890f3ec6ba7fffaacc2ff9a25609a"
+    "headSha": "5f90051dbb0bd019baff77a77309b58afacfe66b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/20648875?u=84f861929de1c0a2393c783cda80041ca725f657&v=4",
   "itemLastCommit": "2026-12-30",
@@ -47,19 +47,19 @@
     "release": true,
     "nameValid": true,
     "descriptionLength": 378,
-    "bodyLines": 158,
+    "bodyLines": 168,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 98,
-    "bodyTokens": 3240,
+    "bodyTokens": 3444,
     "whenToUse": true,
     "exampleBlocks": 1,
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 8300,
+    "installs": 8400,
     "testsShipped": false,
-    "readMinutes": 10,
+    "readMinutes": 11,
     "toolClasses": 0
   },
   "flags": [],
@@ -88,18 +88,18 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds local video and audio editing, which none of the plugin's session, repository, release or watcher capabilities cover."
+    "reason": "Adds media editing, which none of the CedarLoom capabilities cover, and shares only the idea of checking a result after a change."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 85.61,
+    "total": 85.58,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.81,
+        "points": 5.82,
         "max": 10
       },
       {
@@ -159,7 +159,7 @@
       },
       {
         "signal": "readMinutes",
-        "points": 0.8,
+        "points": 0.76,
         "max": 1
       },
       {
@@ -203,33 +203,33 @@
     "github"
   ],
   "summary": {
-    "text": "Edits video and audio with one command that checks its own result, covering cuts, joins, vertical framing, captions, loudness, noise removal, speed and short clips cut from talks, all run locally with FFmpeg.",
+    "text": "Edits video and audio from one command, running FFmpeg on the local machine and checking the result. It covers cuts, joins, vertical framing, captions, loudness, noise removal and turning a talk into a short clip.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "4109df3fabc37a93b343405bd6cb8aefb85ced1e59078919d9ebb3bf58b3bcbc",
-    "generatedAt": "2026-12-30T10:52:54.399Z"
+    "sourceHash": "523cc226a432306fbc26e030ed8ef3acab7a35b138ae4353538c76cf9e905dd3",
+    "generatedAt": "2026-12-31T00:33:41.620Z"
   },
-  "changedAt": "2026-12-30",
-  "ratedCommit": "f598ccaa184890f3ec6ba7fffaacc2ff9a25609a",
+  "changedAt": "2026-12-31",
+  "ratedCommit": "5f90051dbb0bd019baff77a77309b58afacfe66b",
   "sinceLastRating": {
-    "commit": "19c71d419dfeb6ef621a7e7d904ba23f9c9ca2a3",
+    "commit": "f598ccaa184890f3ec6ba7fffaacc2ff9a25609a",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 14,
+        "added": 11,
         "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "56c8538ef877795b921e623b24b2246dd3c5a3e342dc1f1d41894b2122539f9a",
+  "instructionHash": "4ffa2f87ca501a7a6e5b28425b5ea4ab3f45f887238c71cd19b439e3f9a1354d",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
-  "bodyLines": 158,
-  "words": 1997,
+  "bodyLines": 168,
+  "words": 2115,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -242,7 +242,7 @@
   },
   "tokens": {
     "metadata": 103,
-    "body": 3240
+    "body": 3444
   },
   "allowedTools": [],
   "agents": [
@@ -259,7 +259,33 @@
   "copyFrom": {
     "repository": "kajisho5/ffmpeg-skill",
     "path": "skills/ffmpeg-skill",
-    "commit": "f598ccaa184890f3ec6ba7fffaacc2ff9a25609a"
+    "commit": "5f90051dbb0bd019baff77a77309b58afacfe66b"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2026-12-31T00:33:41.620Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The skill says to use it for any request about a video or audio file, which states the trigger clearly."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives command syntax for each edit and a numbered procedure for choosing takes by conversation."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes concrete command examples for edits, shorts and speaker plans."
+      },
+      "limits": {
+        "answer": "yes",
+        "reason": "It names sandbox requirements, untrusted media risks, private transcript handling and preview size limits."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs local commands and expects access to footage folders and optional npx installs, which is more than a single edit strictly needs."
+      }
+    }
+  }
 }

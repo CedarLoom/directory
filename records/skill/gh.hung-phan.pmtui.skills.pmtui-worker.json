@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-30T10:46:15Z",
+    "pushedAt": "2026-12-31T00:20:42Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.4.12",
-      "date": "2026-12-26"
+      "tag": "v0.5.1",
+      "date": "2026-12-30"
     },
     "archived": false,
-    "headSha": "30841090eb9101d5a78f520050c2ffb8e2a885e9"
+    "headSha": "1a6b698e5fba9d60f317bff69058ca664bc76ae0"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/3093244?u=2c06ed193ef149fa3dfe3e3c8f68ccb2348aecee&v=4",
-  "itemLastCommit": "2026-12-20",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -45,12 +45,12 @@
     "sentiment": 0.5,
     "release": true,
     "nameValid": true,
-    "descriptionLength": 463,
+    "descriptionLength": 454,
     "bodyLines": 286,
     "licenseField": false,
     "noDatedModels": true,
-    "listingTokens": 119,
-    "bodyTokens": 3649,
+    "listingTokens": 117,
+    "bodyTokens": 3647,
     "whenToUse": false,
     "exampleBlocks": 0,
     "stepCount": 16,
@@ -79,7 +79,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares CedarLoom's switch between asking the owner and working alone, with questions queued for the human, and its ongoing goal tracking."
+    "reason": "Both keep an agent working across sessions and queue questions for the owner, much like the watcher and the switch between asking and working alone."
   },
   "score": {
     "rubric": {
@@ -194,26 +194,26 @@
     "github"
   ],
   "summary": {
-    "text": "Wake-loop protocol for a tmux-backed agent worker session, which reports status and next steps through a decision marker and reaches the human only when a decision is needed.",
+    "text": "Wake-loop protocol for a pmtui worker session that keeps a long-running agent moving toward its goal. It covers reporting each wake through a decision marker, asking the human for decisions, and handling slow background work.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "62d3b86aec70c2e1b5643a022abcc01e0f172b351efa28af1be2feaa4e6abbd4",
-    "generatedAt": "2026-12-22T10:22:11.730Z"
+    "sourceHash": "805b3387fa4fb4ce24dbe17d3e3a1f307b63d41babef73a6e0f949dc666d2786",
+    "generatedAt": "2026-12-31T00:33:41.620Z"
   },
-  "changedAt": "2026-12-30",
-  "ratedCommit": "30841090eb9101d5a78f520050c2ffb8e2a885e9",
+  "changedAt": "2026-12-31",
+  "ratedCommit": "1a6b698e5fba9d60f317bff69058ca664bc76ae0",
   "sinceLastRating": {
-    "commit": "3688983dd96a7cac1362d36ae309dc32f21a7114",
+    "commit": "30841090eb9101d5a78f520050c2ffb8e2a885e9",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 17,
-        "removed": 0,
+        "added": 2,
+        "removed": 2,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "c58e476013c6593a980752a49767f00c9582e0b74de020ae368a72ebc48132e7",
+  "instructionHash": "3d31ad0c1bb37aeafefd77061a9454da0681cfbcebff56bb50c7149db482afdc",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -232,8 +232,8 @@
     "lines": []
   },
   "tokens": {
-    "metadata": 124,
-    "body": 3649
+    "metadata": 122,
+    "body": 3647
   },
   "allowedTools": [],
   "agents": [
@@ -250,32 +250,32 @@
   "copyFrom": {
     "repository": "hung-phan/pmtui",
     "path": "skills/pmtui-worker",
-    "commit": "30841090eb9101d5a78f520050c2ffb8e2a885e9"
+    "commit": "1a6b698e5fba9d60f317bff69058ca664bc76ae0"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-22T10:22:11.730Z",
+    "generatedAt": "2026-12-31T00:33:41.620Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states it is invoked on every wake, and when the harness nudge names it."
+        "reason": "It says to invoke it on every wake or when the nudge names the skill, so the trigger is clear."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered list of steps for each wake, from reading the nudge to continuing or stopping."
+        "reason": "It gives an ordered list of wake steps and the fields to write in the decision marker."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes a marker template and sample option wording, but no complete worked wake."
+        "reason": "It includes sample option wordings and a marker template, but no full worked example of a wake."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as never deciding when the project is done and never holding the turn open with sleep or polling."
+        "reason": "It names limits such as never deciding that the project is done and reaching the human only through the marker."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "It needs only file writes for the marker and checkpoint and the pmd checkpoint command, which matches its task."
+        "answer": "partly",
+        "reason": "It relies on the pmd checkpoint command and writing marker files, which fit the task, but it states no explicit tool limits."
       }
     }
   }

@@ -11,13 +11,13 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-29T07:42:17Z",
+    "pushedAt": "2026-12-30T20:54:48Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "38e14cfa07264c985eedd0916fcf86a8306d67d0"
+    "headSha": "eaddfef74f670452c565bd1bdebf8c7ba167dc01"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/10226442?u=537e050b81a6efd31efdaf3a0a05cf16f1c8f634&v=4",
-  "itemLastCommit": "2026-12-20",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -41,11 +41,11 @@
     "release": false,
     "nameValid": true,
     "descriptionLength": 248,
-    "bodyLines": 86,
+    "bodyLines": 84,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 67,
-    "bodyTokens": 1682,
+    "bodyTokens": 1617,
     "whenToUse": true,
     "exampleBlocks": 1,
     "stepCount": 0,
@@ -65,7 +65,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It opens GitHub pull requests for finished work, like the CedarLoom capability that opens PRs, though it does not watch PRs, merge them or work on issues."
+    "reason": "Shares CedarLoom's capability of opening GitHub pull requests, though this skill adds no watcher follow-ups or per-issue worker handling."
   },
   "score": {
     "rubric": {
@@ -180,22 +180,33 @@
     "github"
   ],
   "summary": {
-    "text": "Publishes finished local changes as a ready-for-review GitHub pull request, committing and pushing them without force and updating a matching open PR. It runs the required checks, writes the title and body from the diff and issue, and reports results without merging.",
+    "text": "Opens a ready-for-review GitHub pull request for finished local changes, committing and pushing them first when needed. It checks the project's contribution rules, runs the required checks, and writes the title and body from the committed diff.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "77c7436a204689650107c7039a6438d6b6a53eb6a9fbb5c2e450a5d86e9f533e",
-    "generatedAt": "2026-12-20T09:28:30.032Z"
+    "sourceHash": "60e59223e469369be239ec1c00d61f14d367b3cf4ce4dee1f8b9be5d3e610e0b",
+    "generatedAt": "2026-12-31T00:33:41.620Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "38e14cfa07264c985eedd0916fcf86a8306d67d0",
-  "instructionHash": "082cca3dd1615c5584928ade204825ee8e6c7da65c6e9afe71588d9f70ada2d9",
+  "changedAt": "2026-12-31",
+  "ratedCommit": "eaddfef74f670452c565bd1bdebf8c7ba167dc01",
+  "sinceLastRating": {
+    "commit": "38e14cfa07264c985eedd0916fcf86a8306d67d0",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 2,
+        "removed": 4,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "024a9250daa21afe26f5d26777b4be60907a7909cc35098fff1adc408e5c4bca",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
-  "bodyLines": 86,
-  "words": 1158,
+  "bodyLines": 84,
+  "words": 1114,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -208,7 +219,7 @@
   },
   "tokens": {
     "metadata": 72,
-    "body": 1682
+    "body": 1617
   },
   "allowedTools": [],
   "agents": [
@@ -225,32 +236,32 @@
   "copyFrom": {
     "repository": "marcellocurto/skills",
     "path": "skills/create-pull-request",
-    "commit": "38e14cfa07264c985eedd0916fcf86a8306d67d0"
+    "commit": "eaddfef74f670452c565bd1bdebf8c7ba167dc01"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-20T09:28:30.032Z",
+    "generatedAt": "2026-12-31T00:33:41.620Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "it states it applies when the user asks to open a PR for finished work or when another skill runs it to publish."
+        "reason": "the description names the request to open, create or publish a pull request for finished work, and the skill names its callers."
       },
       "steps": {
         "answer": "yes",
-        "reason": "it gives an ordered procedure covering target choice, reviewing the diff, running checks, committing, pushing, writing the body and publishing."
+        "reason": "the file gives ordered sections for choosing the target, reading the change, verifying, committing, writing the text and publishing."
       },
       "examples": {
-        "answer": "yes",
-        "reason": "it gives a sample title and a Markdown body template with guidance on what each section should contain."
+        "answer": "partly",
+        "reason": "it gives one good title example and one limit example, but no complete worked run."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it lists stop conditions, rules out merging and force pushing, and explains how to report checks that cannot run here."
+        "reason": "it lists stop conditions, actions the request does not authorize, and the two check failures that do not stop publishing."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "it needs git and the GitHub CLI for publishing and bars installing system software without asking."
+        "reason": "it needs git and the GitHub CLI for publishing, and it bars merges, force pushes and admin steps, which fits the task."
       }
     }
   }

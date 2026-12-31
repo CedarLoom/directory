@@ -13,13 +13,13 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-11-21T04:50:38Z",
+    "pushedAt": "2026-12-30T18:19:11Z",
     "recentCommits": "1-4",
     "archived": false,
-    "headSha": "7682d2c38224e35366029dfac57e22d64d17f9f8"
+    "headSha": "161a413023932b710d5902f911bf89f20d54e5bb"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/313732614?v=4",
-  "itemLastCommit": "2026-11-21",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -47,7 +47,7 @@
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 136,
-    "bodyTokens": 1463,
+    "bodyTokens": 1474,
     "whenToUse": true,
     "exampleBlocks": 1,
     "stepCount": 7,
@@ -81,9 +81,9 @@
     "ui-design"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds a design research library for mobile screens, which the plugin does not offer, beside its repository and agent workflow rules."
+    "reason": "Matches the research and build-from-research role of the CedarLoom work flow, but it adds no repository, issue or release automation."
   },
   "score": {
     "rubric": {
@@ -192,47 +192,32 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 87.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Teaches an agent to use the Appllama library of top-grossing mobile apps, covering its research tools, sequential pagination, expiring media and playbooks for building mobile screens from real examples.",
+    "text": "Appllama usage skill; guides an agent to research top-grossing mobile apps through the Appllama MCP, covering screens, flows and UI elements, then build from what it finds. Pairs with a design skill for implementation.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "78124e24dc44eb85c8fc088fb0c0d9ab470e9c30b48cece343f17c860929636d",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "bedf1f9d71942225842810a64e805f9d0ada40392704b4f30ab3ba47ddf77e71",
+    "generatedAt": "2026-12-31T00:33:41.620Z"
   },
-  "changedAt": "2026-12-29",
-  "ratedCommit": "7682d2c38224e35366029dfac57e22d64d17f9f8",
-  "instructionHash": "2d075ff972b753b8c518abc476ecea9e5f10fc2872b3819d521fafd47cfbd793",
+  "changedAt": "2026-12-31",
+  "ratedCommit": "161a413023932b710d5902f911bf89f20d54e5bb",
+  "sinceLastRating": {
+    "commit": "7682d2c38224e35366029dfac57e22d64d17f9f8",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 1,
+        "removed": 1,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "a4519f4c83884b07657e78f22ad6b87d36f04c4d74886b020fe0f287f0e3be3c",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -241,7 +226,7 @@
     "metadata"
   ],
   "bodyLines": 94,
-  "words": 1008,
+  "words": 1014,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -254,7 +239,7 @@
   },
   "tokens": {
     "metadata": 159,
-    "body": 1463
+    "body": 1474
   },
   "allowedTools": [],
   "agents": [
@@ -271,55 +256,32 @@
   "copyFrom": {
     "repository": "Appllama/appllama-skills",
     "path": "skills/appllama-usage",
-    "commit": "7682d2c38224e35366029dfac57e22d64d17f9f8"
+    "commit": "161a413023932b710d5902f911bf89f20d54e5bb"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-31T00:33:41.620Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "the description lists the tasks and conditions under which the skill should be loaded."
+        "reason": "The skill states clearly when to load it, including when the Appllama MCP is connected and a mobile app or screen is being built."
       },
       "steps": {
         "answer": "yes",
-        "reason": "the ground rules and build and improve playbooks give ordered procedures for research and building."
+        "reason": "It gives a session start with get-credits, a tool map, and named build and improve playbooks."
       },
       "examples": {
         "answer": "partly",
-        "reason": "it shows one screen reference format and a folder layout but few worked examples of complete builds."
+        "reason": "It has a short example of a build request and a screen reference format, but no full worked example."
       },
       "limits": {
         "answer": "yes",
-        "reason": "it names credit limits, rate limits, expiring media links and the ban on harvesting the catalog."
+        "reason": "It names rate limits, expiring media links, sequential pagination, watermark handling and a rule against harvesting the catalog."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "it relies on the Appllama MCP tools and local file saving, which is broader than a single lookup needs."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.543Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "The text uses plain direct instructions without capitals or repeated MUST or NEVER. It has no role-play preamble or dated model-era crutches."
-      },
-      "consistent": {
-        "answer": "yes",
-        "reason": "No instruction conflicts with another or with the description. Credit rules and pagination rules line up across the sections."
-      },
-      "earnsContext": {
-        "answer": "partly",
-        "reason": "The tool map table and the folder layout are long reference material that could sit in a separate file. Some ground rules repeat details already given in the tool map."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete tasks like building a screen or studying paywall flows. The text adds procedural knowledge about expiring links and sequential pagination that an agent would not guess."
+        "reason": "It relies on the Appllama MCP tools and a local research folder, which fit the task, though it asks the agent to download many screens."
       }
     }
   }

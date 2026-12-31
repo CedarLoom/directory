@@ -7,16 +7,17 @@
   },
   "listedIn": [],
   "license": {
+    "source": "github-detected",
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-28T09:48:53Z",
+    "pushedAt": "2026-12-30T18:03:10Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3"
+    "headSha": "82b4a2d87e24bab5384976b91a8aa2ed3da4162a"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/85344006?v=4",
-  "itemLastCommit": "2026-12-28",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -62,14 +63,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds a Remotion specific package upgrade flow that none of the listed capabilities perform, beside the maintenance passes and changelog reading."
+    "reason": "It adds a Remotion package upgrade procedure, while the plugin only reads dependency changelogs and reports them without changing manifests."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 74,
+    "total": 76.5,
     "parts": [
       {
         "signal": "installs",
@@ -103,7 +104,7 @@
       },
       {
         "signal": "license",
-        "points": 0,
+        "points": 2.5,
         "max": 5
       },
       {
@@ -178,16 +179,16 @@
     "skills-sh"
   ],
   "summary": {
-    "text": "Upgrades a project's Remotion packages to the latest stable version and aligns their auxiliary packages, but only when the owner asks, and leaves agent skills and plugins unchanged.",
+    "text": "Upgrades a project's Remotion packages to the latest stable version and aligns related packages with the versions Remotion Studio lists, but only when the user asks for an upgrade.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "e78a8792db05307d7a6e7929689acfbf759b08a0a54e531031ff6cb94996c97e",
-    "generatedAt": "2026-12-28T11:41:32.810Z"
+    "sourceHash": "d66e392ca27e1ac012b38fda9ad5605cb65f88dfbe12f54eec533fde0f051277",
+    "generatedAt": "2026-12-31T00:33:41.620Z"
   },
-  "changedAt": "2026-12-30",
-  "ratedCommit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
+  "changedAt": "2026-12-31",
+  "ratedCommit": "82b4a2d87e24bab5384976b91a8aa2ed3da4162a",
   "sinceLastRating": {
-    "commit": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
+    "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3",
     "files": [
       {
         "path": "SKILL.md",
@@ -197,7 +198,7 @@
       }
     ]
   },
-  "instructionHash": "5f32ecdf6983c3380f1aeecc3ece9801f8f6915f531a6fe6d76ec9970c49d435",
+  "instructionHash": "9f8959ccc27f8802c0a1ebef08c429ed508e6a91b2f306c04437db333debf6d9",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -246,32 +247,32 @@
   "copyFrom": {
     "repository": "remotion-dev/skills",
     "path": "skills/remotion-upgrade",
-    "commit": "f5a5c35113cc558a1cadb5c2c1201adbdba368e3"
+    "commit": "82b4a2d87e24bab5384976b91a8aa2ed3da4162a"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-28T11:41:32.810Z",
+    "generatedAt": "2026-12-31T00:33:41.620Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The text states that packages are upgraded only when the user requests an upgrade."
+        "reason": "It states that packages are upgraded only when the user requests an upgrade."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps covering inspection, the CLI upgrade path, the manual path and a review of the diff."
+        "reason": "It gives a numbered procedure covering inspection, the CLI upgrade path, manual fallback and a diff review."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes one command example, but no worked case showing a full upgrade from start to finish."
+        "reason": "It shows the CLI commands to run, but it gives no worked example of the resulting changes."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It says to preserve unrelated changes and leave skills and plugins alone, but it names no risks such as breaking API changes."
+        "reason": "It says to leave skills, plugins and hooks unchanged and to keep unrelated changes, but it names no broader risks."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It needs shell commands and manifest edits, which is what the upgrade task requires and nothing beyond it."
+        "reason": "It runs package manager and npm commands, which the upgrade task needs, and it does not ask for more access."
       }
     }
   }

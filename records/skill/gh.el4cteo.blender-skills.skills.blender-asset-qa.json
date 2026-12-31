@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-26T20:33:30Z",
+    "pushedAt": "2026-12-30T12:54:46Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v2.1.3",
-      "date": "2026-12-26"
+      "tag": "v2.1.4",
+      "date": "2026-12-30"
     },
     "archived": false,
-    "headSha": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e"
+    "headSha": "b41afe28b202d88502666979493aaf093e3fccef"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/215285446?u=8af127f6271f707940754941331c7d20827ab1b0&v=4",
-  "itemLastCommit": "2026-12-26",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -39,11 +39,11 @@
     }
   ],
   "signals": {
-    "stars": 8400,
-    "starTrend": 0.58,
+    "stars": 8500,
+    "starTrend": 0.57,
     "starsGained30d": 0,
-    "adoption": 710,
-    "sentiment": 0.7,
+    "adoption": 720,
+    "sentiment": 0.75,
     "release": true,
     "nameValid": true,
     "descriptionLength": 202,
@@ -87,14 +87,14 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds mesh geometry and UV inspection for Blender assets, while CedarLoom's audits and diff reviews cover instructions, docs and code rather than 3D models."
+    "reason": "It adds Blender asset inspection, which none of the plugin's repository review, audit or watcher steps cover, though it shares the review idea."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 72.74,
+    "total": 72.76,
     "parts": [
       {
         "signal": "installs",
@@ -103,7 +103,7 @@
       },
       {
         "signal": "stars",
-        "points": 9.74,
+        "points": 9.76,
         "max": 10
       },
       {
@@ -202,16 +202,17 @@
     "github"
   ],
   "summary": {
-    "text": "Inspects a Blender mesh for z-fighting, floating parts, flipped normals, holes, UV defects, skin weights and missing textures, producing measurements and multi-angle preview images before delivery.",
+    "text": "Reviews a Blender mesh for z-fighting, floating parts, flipped normals, holes, UV defects, skin weights and missing textures, producing measurements and multi-angle images to check before delivery.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "324d73c34f20f611dd87395bda0a8c95d8bd10404757637a01dae51e710f796c",
-    "generatedAt": "2026-12-27T10:24:37.164Z"
+    "sourceHash": "d6998637403b60a1c50037c78ccbda7cbf3c61975ca238d359b973441145096d",
+    "generatedAt": "2026-12-31T00:33:41.620Z"
   },
-  "changedAt": "2026-12-30",
-  "ratedCommit": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e",
+  "changedAt": "2026-12-31",
+  "ratedCommit": "b41afe28b202d88502666979493aaf093e3fccef",
   "sinceLastRating": {
-    "commit": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+    "commit": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e",
+    "newAuthors": 1,
     "files": [
       {
         "path": "SKILL.md",
@@ -220,20 +221,14 @@
         "flagged": []
       },
       {
-        "path": "scripts/_bpyx.py",
-        "added": 77,
-        "removed": 2,
-        "flagged": []
-      },
-      {
         "path": "scripts/qa_check.py",
-        "added": 34,
-        "removed": 25,
+        "added": 2,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "c6f32bc2b0384b557e895c18de8c12383e5ef80a4550e05d2eef7816c0a4b5a9",
+  "instructionHash": "7a4c9dd41ea3b51198bf4aa9249976dfddd9b36f47d295705288facd6af20b6c",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -243,7 +238,7 @@
   ],
   "bodyLines": 46,
   "words": 733,
-  "scriptLines": 1032,
+  "scriptLines": 1033,
   "instructions": {
     "counts": {
       "command": 3,
@@ -298,32 +293,32 @@
   "copyFrom": {
     "repository": "el4cteo/blender-skills",
     "path": "skills/blender-asset-qa",
-    "commit": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e"
+    "commit": "b41afe28b202d88502666979493aaf093e3fccef"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-27T10:24:37.164Z",
+    "generatedAt": "2026-12-31T00:33:41.620Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states that it applies to reviewing geometry or producing multi-angle visual checks before delivery."
+        "reason": "It states when to use it, to review geometry or produce multi-angle visual checks before delivery, and which coherent parts to include."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered procedure of running checks, reading the output, choosing a profile and triaging each defect type."
+        "reason": "It gives an ordered procedure, from running measurement and image tools to prioritizing each defect type and rerunning on the saved result."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete run commands with arguments for measurements, material shots and wireframe views."
+        "reason": "It includes concrete command lines for the measurement tool and for material, wire and multi-view image previews."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names skipped checks above the triangle threshold, workbench preview limits, the coarse overlap estimate and the need for manual inspection of near-tangent details."
+        "reason": "It names coverage limits, such as the triangle threshold, coarse UV overlap estimates, workbench previews and tolerance settings, and warns against claiming full coverage."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs a Blender script and may edit the asset when repair is requested, which goes beyond pure inspection but fits its stated review and repair task."
+        "reason": "It runs Blender scripts that can edit the asset when repair is requested, though an audit-only mode returns findings without editing."
       }
     }
   }

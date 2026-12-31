@@ -13,17 +13,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2026-12-30T09:19:27Z",
+    "pushedAt": "2026-12-30T18:20:30Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "2026.12.30",
       "date": "2026-12-30"
     },
     "archived": false,
-    "headSha": "5546be3a4516fc9424cdfcdcb81cf6d5fe976392"
+    "headSha": "ea33b5445622cd2b47474ac54d565f221951838b"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/227486?u=3c4456ae378b94b193fe12061c9cc4ac0c01ae5b&v=4",
-  "itemLastCommit": "2026-11-25",
+  "itemLastCommit": "2026-12-30",
   "popularity": [
     {
       "signal": "stars",
@@ -47,14 +47,14 @@
     "release": true,
     "nameValid": true,
     "descriptionLength": 226,
-    "bodyLines": 48,
+    "bodyLines": 56,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 63,
-    "bodyTokens": 698,
+    "bodyTokens": 808,
     "whenToUse": true,
     "exampleBlocks": 0,
-    "stepCount": 7,
+    "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
     "installs": 2100,
@@ -75,7 +75,7 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Compose-specific API design guidance beside the audit capability, which covers instructions, docs and code in general rather than component signatures."
+    "reason": "It checks code against design rules, like the audit capability, but only for component API design and not for the wider repository."
   },
   "score": {
     "rubric": {
@@ -184,54 +184,39 @@
         "points": 0,
         "max": 3
       }
-    ],
-    "judged": {
-      "model": "claude-haiku-5-5",
-      "total": 87.5,
-      "parts": [
-        {
-          "criterion": "currentPractice",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "consistent",
-          "points": 12.5,
-          "max": 25
-        },
-        {
-          "criterion": "earnsContext",
-          "points": 25,
-          "max": 25
-        },
-        {
-          "criterion": "distinctUse",
-          "points": 25,
-          "max": 25
-        }
-      ]
-    }
+    ]
   },
   "provenance": [
     "github"
   ],
   "summary": {
-    "text": "Guides the design and review of reusable Jetpack Compose component APIs, covering modifier parameters, root layout placement, slots for caller-controlled content, optional content and Boolean shape flags.",
+    "text": "Guides the design and review of reusable Jetpack Compose component APIs, covering modifier parameters, root layout placement, slots for variable content, optional content and boolean shape flags. It also points to related skills for animations, state and UI testing.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "abc9fc8ad7cd2f5b244375d1c6a92ae7a72ab545490631d793328a547db776b7",
-    "generatedAt": "2026-12-18T18:37:25.099Z"
+    "sourceHash": "c121643886d2c4b1f7f57871def9f74b2ac680cd4feda907187acd350e32f2b3",
+    "generatedAt": "2026-12-31T00:33:41.620Z"
   },
-  "changedAt": "2026-12-30",
-  "ratedCommit": "5546be3a4516fc9424cdfcdcb81cf6d5fe976392",
-  "instructionHash": "b51ec6a3388d9b0a482b6a27da692b9527570fb14f4b99056ecda6e000db634b",
+  "changedAt": "2026-12-31",
+  "ratedCommit": "ea33b5445622cd2b47474ac54d565f221951838b",
+  "sinceLastRating": {
+    "commit": "5546be3a4516fc9424cdfcdcb81cf6d5fe976392",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 46,
+        "removed": 38,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "79e43c8420e0221f64864bfc679d81290770d86a1bc04b52d7a6a5140fd17bff",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
-  "bodyLines": 48,
-  "words": 417,
+  "bodyLines": 56,
+  "words": 433,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -244,7 +229,7 @@
   },
   "tokens": {
     "metadata": 68,
-    "body": 698
+    "body": 808
   },
   "allowedTools": [],
   "agents": [
@@ -255,61 +240,38 @@
   ],
   "files": {
     "scripts": 0,
-    "references": 2,
+    "references": 0,
     "assets": 0
   },
   "copyFrom": {
     "repository": "chrisbanes/skills",
     "path": "skills/compose-component-design",
-    "commit": "5546be3a4516fc9424cdfcdcb81cf6d5fe976392"
+    "commit": "ea33b5445622cd2b47474ac54d565f221951838b"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-18T18:37:25.099Z",
+    "generatedAt": "2026-12-31T00:33:41.620Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description names the tasks and triggers for designing or reviewing component APIs."
+        "reason": "The description states clearly that it applies to designing or reviewing component APIs with specific parameter and slot patterns."
       },
       "steps": {
         "answer": "yes",
-        "reason": "A numbered procedure covers scoping the request, inventorying regions, applying root modifiers and choosing slots or primitive parameters."
+        "reason": "It gives an ordered procedure with numbered steps covering scope, modifiers, slots and routing to related skills."
       },
       "examples": {
-        "answer": "no",
-        "reason": "The text gives rules and a topic router but no worked examples of component signatures."
+        "answer": "partly",
+        "reason": "It includes inline code fragments for slot types and modifier chains but no worked example section."
       },
       "limits": {
         "answer": "partly",
-        "reason": "It says to keep edits within the requested concern and to finish without edits when the API already fits, but names no wider risks."
+        "reason": "It names exceptions such as private primitives, previews and single-use helpers, but has no explicit section on its limits."
       },
       "toolAccess": {
         "answer": "yes",
-        "reason": "It names no tools or permissions and asks only for reading its references and editing signatures within the task."
-      }
-    }
-  },
-  "audit": {
-    "model": "claude-haiku-5-5",
-    "rubricVersion": "5.2.0",
-    "judgedAt": "2026-12-15T11:46:13.558Z",
-    "answers": {
-      "currentPractice": {
-        "answer": "yes",
-        "reason": "The skill is written as a plain procedure with no capitalised commands, repeated MUST or NEVER, role-play preamble or model-generation limits. It reads as current guidance."
-      },
-      "consistent": {
-        "answer": "partly",
-        "reason": "Step 1 limits edits to the requested concern, while step 3 and step 2 ask for broader inventories and root modifiers in broad reviews. The scope rules are layered but mostly reconcilable."
-      },
-      "earnsContext": {
-        "answer": "yes",
-        "reason": "The body is compact and pushes detailed rules into linked reference files read only when needed. The topic router is short and each row points to a distinct resource."
-      },
-      "distinctUse": {
-        "answer": "yes",
-        "reason": "The description names concrete triggers such as modifier parameters, root placement, slots and Boolean shape flags that a Compose API task would match. The procedure adds specific ownership and slot-versus-primitive decisions beyond general practice."
+        "reason": "It declares no tool access and only needs to read and judge component code, which matches its review task."
       }
     }
   }
