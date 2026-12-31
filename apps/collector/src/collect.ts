@@ -708,7 +708,7 @@ function extensionInput(
   }
   const manifest = read?.file.text;
   if (read === undefined || manifest === undefined) {
-    refuse(candidate.id, new Error(`no ${extensionManifestFile} at its root`));
+    refuse(candidate.id, new Error(`no ${extensionManifestFile} in its folder`));
     return 'refused';
   }
   return { input: { kind: 'extension', candidate, facts, manifest }, location, licenseFiles: read.licenseFiles };

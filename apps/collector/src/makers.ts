@@ -1,7 +1,8 @@
-import type { Candidate } from './candidate.ts';
-import type { Repository } from './github-contents.ts';
-import { type GitHubLocation, locationLink, repositoryId } from './github-location.ts';
-import { type MarketplaceRepository, marketplaceAdapter } from './marketplace-adapter.ts';
+import type { Candidate, Located } from './candidate.ts';
+import { readRepositoryFile, type Repository } from './github-contents.ts';
+import { type GitHubLocation, locationId, locationLink, repositoryId } from './github-location.ts';
+import type { HttpClient } from './http-client.ts';
+import { claudeCodeFormat, type MarketplaceRepository, marketplaceAdapter, notFound } from './marketplace-adapter.ts';
 import { currentId, type Renames } from './repository-renames.ts';
 import type { SourceAdapter } from './source-adapter.ts';
 
@@ -13,7 +14,11 @@ import type { SourceAdapter } from './source-adapter.ts';
 const marketplaceRepositories: readonly MarketplaceRepository[] = [
   { owner: 'CedarLoom', repo: 'cedarloom', marketplaceRef: 'stable' },
   { owner: 'CedarLoom', repo: 'vault' },
+  { owner: 'CedarLoom', repo: 'career' },
 ];
+
+/** The folder on main of each plugin the marketplace file on `stable` names by the folder the release builds it into. */
+const sourceFolders: ReadonlyMap<unknown, string> = new Map([['./plugins/claude-code', './plugins/cedarloom']]);
 
 /** The makers' Orca plugins, each at its repository's root; Orca reads no marketplace file, so this list names them. */
 const orcaPluginRepositories: readonly Repository[] = [
@@ -22,10 +27,10 @@ const orcaPluginRepositories: readonly Repository[] = [
   { owner: 'CedarLoom', repo: 'orca-ponytail' },
 ];
 
-/** The makers' CedarLoom extensions, each with its `cedarloom-extension.json` at its repository's root. */
-const extensionRepositories: readonly Repository[] = [
-  { owner: 'CedarLoom', repo: 'cedarloom-cswap' },
-  { owner: 'CedarLoom', repo: 'cedarloom-ponytail' },
+/** The makers' CedarLoom extensions, each a folder with its `cedarloom-extension.json`. */
+const extensionFolders: readonly (Repository & { path: string })[] = [
+  { owner: 'CedarLoom', repo: 'cedarloom', path: 'extensions/cswap' },
+  { owner: 'CedarLoom', repo: 'cedarloom', path: 'extensions/ponytail' },
 ];
 
 /**
@@ -34,10 +39,7 @@ const extensionRepositories: readonly Repository[] = [
  */
 export const makersRepositories: readonly Repository[] = [...marketplaceRepositories, ...orcaPluginRepositories];
 
-// An extension repository is the makers' too, though the run reads only its manifest.
-const makersIds: ReadonlySet<string> = new Set(
-  [...makersRepositories, ...extensionRepositories].map((repository) => repositoryId(repository)),
-);
+const makersIds: ReadonlySet<string> = new Set(makersRepositories.map((repository) => repositoryId(repository)));
 
 /** The ids of the makers' repositories under their current names after the renames GitHub answered with. */
 export function currentMakersIds(renames: Renames): ReadonlySet<string> {
@@ -61,13 +63,13 @@ export function pinsMakersRepository({ location }: Candidate): boolean {
   return location !== undefined && isMakersRepository(location) && !isFromMakers(location);
 }
 
-/** The item of the given kind a repository is at its root, at its default branch head. */
-function rootItem(kind: 'plugin' | 'extension', repository: Repository): Candidate {
-  const location = { ...repository, path: '', ref: 'HEAD' };
+/** The item of the given kind and name at a folder of a makers' repository, at its default branch head. */
+function makersItem(kind: 'plugin' | 'extension', name: string, folder: Repository & { path: string }): Located {
+  const location = { ...folder, ref: 'HEAD' };
   return {
     kind,
-    id: repositoryId(repository),
-    name: repository.repo,
+    id: locationId(location),
+    name,
     links: { source: locationLink(location) },
     location,
     listedIn: [],
@@ -76,13 +78,33 @@ function rootItem(kind: 'plugin' | 'extension', repository: Repository): Candida
 }
 
 /** The plugin an Orca plugin repository is. */
-function orcaPlugin(repository: Repository): Candidate {
+function orcaPlugin(repository: Repository): Located {
   // `orca plugin install` reads the repository at its default branch, as an unpinned GitHub source of a marketplace.
-  return { ...rootItem('plugin', repository), source: { kind: 'github', pin: 'none' } };
+  return {
+    ...makersItem('plugin', repository.repo, { ...repository, path: '' }),
+    source: { kind: 'github', pin: 'none' },
+  };
 }
 
 // The makers' marketplaces are read from GitHub like a topic repository, so they name no source of their own.
-const makersMarketplaces = marketplaceAdapter('github', marketplaceRepositories);
+const makersMarketplaces = marketplaceAdapter('github', marketplaceRepositories, {
+  ...claudeCodeFormat,
+  source: (value) => sourceFolders.get(value) ?? value,
+});
+
+/** Fails on an entry whose folder is not on the default branch, as the run would leave a moved item out unseen. */
+async function requireFolder(client: HttpClient, { id, name, location }: Located): Promise<void> {
+  if (location.path === '') return;
+  try {
+    // GitHub answers a folder's path with its listing.
+    await readRepositoryFile(client, location, location.path, { maxBytes: 1024 * 1024, handled: notFound });
+  } catch (error) {
+    if (!notFound(error)) throw error;
+    throw new Error(`${id}: the folder ${location.path} of the makers' entry ${name} is not on the default branch`, {
+      cause: error,
+    });
+  }
+}
 
 /**
  * The makers' marketplaces with only the entries in the makers' repositories, so they add no item that takes a place,
@@ -92,8 +114,14 @@ export const makersAdapter: SourceAdapter = {
   id: makersMarketplaces.id,
   async collect(client, log) {
     const result = await makersMarketplaces.collect(client, log);
-    const candidates = result.candidates.filter(({ location }) => location !== undefined && isFromMakers(location));
-    const extensions = extensionRepositories.map((repository) => rootItem('extension', repository));
-    return { ...result, candidates: [...candidates, ...orcaPluginRepositories.map(orcaPlugin), ...extensions] };
+    const listed = result.candidates.filter(
+      (candidate): candidate is Located => candidate.location !== undefined && isFromMakers(candidate.location),
+    );
+    const extensions = extensionFolders.map((folder) =>
+      makersItem('extension', folder.path.slice(folder.path.lastIndexOf('/') + 1), folder),
+    );
+    const candidates = [...listed, ...orcaPluginRepositories.map(orcaPlugin), ...extensions];
+    await Promise.all(candidates.map((candidate) => requireFolder(client, candidate)));
+    return { ...result, candidates };
   },
 };

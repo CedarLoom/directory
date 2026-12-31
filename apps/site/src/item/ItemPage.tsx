@@ -2,6 +2,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Anchor, Group, List, Stack, Text, Title } from '@mantine/core';
 import { createLink } from '@tanstack/react-router';
 import type { ItemRecord } from '../data-types.ts';
+import { repositoryOfId } from '../github-repository.ts';
 import { MakersMark } from '../glance/GlanceValues.tsx';
 import type { Item } from './load-item.ts';
 import { kindLabels } from '../labels.ts';
@@ -89,7 +90,8 @@ function Install({ item: { record, plugin } }: { item: Item }) {
     return <PluginInstalls installs={record.installs} pin={record.pin} codex={worksInCodex(record)} />;
   if (record.kind === 'skill' && record.copyFrom !== undefined && skillFolderName.test(record.name))
     return <SkillInstall name={record.name} copyFrom={record.copyFrom} plugin={plugin} />;
-  if (record.kind === 'extension' && record.links.source !== undefined)
+  // `cedarloom ext add` takes a repository, never a folder of one.
+  if (record.kind === 'extension' && record.links.source !== undefined && repositoryOfId(record.id) !== undefined)
     return <ExtensionInstall name={record.name} source={record.links.source} />;
   return null;
 }

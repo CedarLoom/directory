@@ -132,7 +132,7 @@ export function entryCandidates(raw: unknown, listing: Listing): Candidate[] {
   return [plugin, ...skills];
 }
 
-const notFound = (failure: unknown) => failure instanceof AnswerStatusError && failure.status === 404;
+export const notFound = (failure: unknown) => failure instanceof AnswerStatusError && failure.status === 404;
 
 /** A missing marketplace file in a repository that still exists is an error; only a missing repository drops out. */
 async function repositoryIsGone(client: HttpClient, { owner, repo }: Repository): Promise<boolean> {

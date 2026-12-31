@@ -623,12 +623,12 @@ export const skillRecord = z
 
 const { score: _score, ...unscored } = common;
 
-/** A CedarLoom extension at its repository's root, read from its `cedarloom-extension.json`; no rubric scores it. */
+/** A CedarLoom extension at its folder, read from its `cedarloom-extension.json`; no rubric scores it. */
 export const extensionRecord = z.strictObject({
   ...unscored,
   schemaVersion: z.literal(1).describe('The collector writes 1.'),
   name: itemName.describe(
-    'The repository name of the extension (the `<repo>` segment of `<owner>/<repo>`), not a manifest or frontmatter identifier.',
+    'The name of the folder the extension is in, or of its repository when it is at the root, not a manifest or frontmatter identifier.',
   ),
   kind: z.literal('extension'),
   host: z
