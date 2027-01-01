@@ -7,9 +7,8 @@ name: Release
 #
 # A push only releases; the release pull request refreshes daily and on a manual run, so a busy main rewrites it less.
 #
-# The release pull request opens with a GitHub App token when one is configured, so that its required checks run without
-# approval (a pull request changed with GITHUB_TOKEN starts no runs until someone approves them). Without one the job
-# falls back to GITHUB_TOKEN, and a maintainer approves the runs on the release pull request.
+# The shared workflow runs release-please in the environment `release`. The release pull request opens with the token of
+# the GitHub App named there, so that its required checks run without approval.
 on:
   push:
     branches: [main]
@@ -20,45 +19,20 @@ on:
 
 permissions: {}
 
+# A later push never cancels the run of the release merge, which creates the tag and the Release.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   release-please:
     if: github.repository == 'CedarLoom/directory' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    # The App's private key is a secret of this environment, which only runs on main.
-    environment: release
-    timeout-minutes: 10
-    # A later push never cancels the run of the release merge, which creates the tag and the Release.
-    concurrency:
-      group: ${{ github.workflow }}-release-please
-      cancel-in-progress: false
-    permissions:
-      contents: write
-      pull-requests: write
-      issues: write
-    outputs:
-      # Empty when a newer run replaced this job while it was pending, so it never ran (job failure-issue).
-      started: ${{ steps.started.outputs.started }}
-      released: ${{ steps.release.outputs.release_created }}
-      tag: ${{ steps.release.outputs.tag_name }}
-    steps:
-      - id: started
-        run: echo started=true >> "$GITHUB_OUTPUT"
-      - id: app-token
-        if: ${{ vars.RELEASE_APP_CLIENT_ID != '' }}
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          permission-contents: write
-          # GitHub refuses to create a release once main has changed a workflow file after its commit, without this.
-          permission-workflows: write
-          permission-pull-requests: write
-          permission-issues: write
-      - id: release
-        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
-        with:
-          token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
-          skip-github-pull-request: ${{ github.event_name == 'push' }}
+    permissions: { contents: write, pull-requests: write, issues: write }
+    uses: LandinHaus/workflows/.github/workflows/release-please.yml@a944910c700e076fbbdb764eb363f3a0726e71ed # v0.22.0
+    with:
+      skip-github-pull-request: ${{ github.event_name == 'push' }}
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
   # Names the release "<repository> v<version>" and rewrites its notes as one flat list (LandinHaus/handbook decision
   # 0020). A job of its own, so a failed rename reruns alone and holds back nothing else.
@@ -70,22 +44,20 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: LandinHaus/workflows/actions/finish-release@6604d42abf66d8107e44ad61c8f578a2cfae1720 # v0.20.0
+      - uses: LandinHaus/workflows/actions/finish-release@a944910c700e076fbbdb764eb363f3a0726e71ed # v0.22.0
         with:
           tag: ${{ needs.release-please.outputs.tag }}
 
   # One open issue while a release run on main fails (failure-issue.yml of LandinHaus/workflows); the next run that
-  # releases closes it. A job past its timeout-minutes ends as cancelled. So does a pending release-please job that a newer
-  # run replaces, without having started: such a run changes no issue unless another job failed.
+  # releases closes it. A job past its timeout-minutes ends as cancelled.
   failure-issue:
     needs: [release-please, finish]
     if: >-
       ${{ !cancelled() && github.ref == 'refs/heads/main'
-      && (contains(needs.*.result, 'failure')
-      || (!(needs.release-please.result == 'cancelled' && needs.release-please.outputs.started != 'true')
-      && (contains(needs.*.result, 'cancelled') || needs.release-please.outputs.released == 'true'))) }}
+      && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+      || needs.release-please.outputs.released == 'true') }}
     permissions: { issues: write }
-    uses: LandinHaus/workflows/.github/workflows/failure-issue.yml@6604d42abf66d8107e44ad61c8f578a2cfae1720 # v0.20.0
+    uses: LandinHaus/workflows/.github/workflows/failure-issue.yml@a944910c700e076fbbdb764eb363f3a0726e71ed # v0.22.0
     with:
       subject: Release run
       failed: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
