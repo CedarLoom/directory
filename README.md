@@ -23,10 +23,11 @@ The [Method page](https://cedarloom.github.io/directory/method/) explains how ea
 
 ## What it lists
 
-| Kind   | What it is                                                                                      |
-| ------ | ----------------------------------------------------------------------------------------------- |
-| Skill  | Instructions and files that a coding agent loads when a task needs them.                        |
-| Plugin | A package you install into a coding agent. It can bundle skills, agents, hooks and MCP servers. |
+| Kind      | What it is                                                                                      |
+| --------- | ----------------------------------------------------------------------------------------------- |
+| Skill     | Instructions and files that a coding agent loads when a task needs them.                        |
+| Plugin    | A package you install into a coding agent. It can bundle skills, agents, hooks and MCP servers. |
+| Extension | An add-on for CedarLoom by its makers. It has no score.                                         |
 
 ## What the score means
 
