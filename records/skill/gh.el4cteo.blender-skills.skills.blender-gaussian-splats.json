@@ -39,10 +39,10 @@
     }
   ],
   "signals": {
-    "stars": 8600,
-    "starTrend": 0.59,
+    "stars": 8800,
+    "starTrend": 0.6,
     "starsGained30d": 0,
-    "adoption": 730,
+    "adoption": 740,
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 1100,
+    "installs": 1200,
     "testsShipped": false,
     "readMinutes": 35,
     "toolClasses": 0
@@ -87,23 +87,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "Adds Gaussian splat import, header checks and filtering on top of the Directory's general Blender and skill tooling, which the capability list does not cover."
+    "reason": "Adds Blender splat inspection and trimming, which none of the directory's repository, review, or watcher capabilities cover."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 78.93,
+    "total": 79.07,
     "parts": [
       {
         "signal": "installs",
-        "points": 3.15,
+        "points": 3.26,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.78,
+        "points": 9.81,
         "max": 10
       },
       {
@@ -202,13 +202,13 @@
     "github"
   ],
   "summary": {
-    "text": "Inspects and imports 3D Gaussian splat scans from PLY or SPZ files into Blender, checks point counts, opacity, rotation and spherical harmonics, then previews a local crop or builds a filtered copy.",
+    "text": "Inspects and imports 3D Gaussian splat scans from PLY or SPZ files in Blender, checking point counts, opacity, rotation and spherical harmonics before previewing a crop or making a filtered copy. Native import needs a newer Blender release.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "63885ec47246f7ab6b89919f19098e06f7e824b686dbd0fa47051835958e1a6d",
-    "generatedAt": "2026-12-31T00:33:41.620Z"
+    "sourceHash": "f3f86b7022de3f8318c67f8a07c03189341c58b954655b747dfedaa4cbe3cfb2",
+    "generatedAt": "2027-01-01T11:14:25.966Z"
   },
-  "changedAt": "2026-12-31",
+  "changedAt": "2027-01-01",
   "ratedCommit": "b41afe28b202d88502666979493aaf093e3fccef",
   "sinceLastRating": {
     "commit": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e",
@@ -296,27 +296,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-31T00:33:41.620Z",
+    "generatedAt": "2027-01-01T11:14:25.966Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The skill states it is for trained 3D Gaussian splats and says that mesh PLY, LiDAR clouds and terrain splat maps need different workflows."
+        "reason": "It clearly says to use it for trained Gaussian splats and not for mesh PLY, LiDAR clouds or terrain splat maps."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps for identifying the capture, importing, measuring local bounds, filtering, copying and rendering checks."
+        "reason": "It gives numbered steps covering header inspection, import, measuring bounds, filtering and render checks."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete command lines for header inspection, import, filtering and creating a trimmed copy."
+        "reason": "It includes concrete command lines with filter arguments and copy options."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as the newer Blender requirement, header-only checks that do not decode payloads, memory estimates and invalid point handling."
+        "reason": "It names limits such as header checks not decoding payloads, peak memory needs and overlapping copies doubling opacity."
       },
       "toolAccess": {
-        "answer": "partly",
-        "reason": "It launches Blender as a background process and writes scene and render files, which goes beyond reading the input scan but fits its import task."
+        "answer": "yes",
+        "reason": "It only runs its Blender helper script with filter and save options, which matches the task."
       }
     }
   }

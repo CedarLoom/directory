@@ -39,10 +39,10 @@
     }
   ],
   "signals": {
-    "stars": 8600,
-    "starTrend": 0.59,
+    "stars": 8800,
+    "starTrend": 0.6,
     "starsGained30d": 0,
-    "adoption": 730,
+    "adoption": 740,
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 5700,
+    "installs": 5800,
     "testsShipped": false,
     "readMinutes": 49,
     "toolClasses": 0
@@ -85,24 +85,25 @@
     "unreal-engine"
   ],
   "cedarloomFit": {
-    "label": "not-assessed",
-    "tags": []
+    "label": "complements",
+    "tags": [],
+    "reason": "This is a 3D asset domain skill with no overlap with the repository watcher, review, release or setup capabilities, and it adds Blender tooling beside them."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 81.09,
+    "total": 81.15,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.31,
+        "points": 5.34,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.78,
+        "points": 9.81,
         "max": 10
       },
       {
@@ -200,12 +201,14 @@
   "provenance": [
     "github"
   ],
-  "droppedSummary": {
+  "summary": {
+    "text": "Gives agents a Blender workflow for running bpy through an MCP bridge or a headless runner, inspecting blend files, resolving API errors, and routing modeling, rigging, export and rendering work to specialist skills.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "f407a8e1d51e9254b51706031f7911de4743f0a0ed5ab625b9c0ece112f8f572"
+    "sourceHash": "9b8744ea4231afad56453fa5f0ce2df23c1d5782882bcdcaffa036bfc6c6c509",
+    "generatedAt": "2027-01-01T11:14:25.966Z"
   },
-  "changedAt": "2026-12-31",
+  "changedAt": "2027-01-01",
   "ratedCommit": "b41afe28b202d88502666979493aaf093e3fccef",
   "sinceLastRating": {
     "commit": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e",
@@ -297,5 +300,31 @@
     "path": "skills/blender-core",
     "commit": "b41afe28b202d88502666979493aaf093e3fccef"
   },
-  "flagLines": []
+  "flagLines": [],
+  "review": {
+    "model": "claude-haiku-5-5",
+    "generatedAt": "2027-01-01T11:14:25.966Z",
+    "checks": {
+      "whenToUse": {
+        "answer": "yes",
+        "reason": "The description and table state clearly when to run bpy, inspect a blend file, fix API errors or plan a project."
+      },
+      "steps": {
+        "answer": "yes",
+        "reason": "It gives numbered steps for runner arguments, exit codes, file handoffs and post-job checks."
+      },
+      "examples": {
+        "answer": "yes",
+        "reason": "It includes shell commands for headless runs and a Python snippet for live bridge calls."
+      },
+      "limits": {
+        "answer": "partly",
+        "reason": "It names exit codes, path rules and pitfalls, but the shown text is cut off before any dedicated limits section."
+      },
+      "toolAccess": {
+        "answer": "partly",
+        "reason": "It runs Blender and writes working copies, which fits the task, but live bridge calls can run arbitrary Python in an open session."
+      }
+    }
+  }
 }

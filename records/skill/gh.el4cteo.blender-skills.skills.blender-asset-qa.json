@@ -39,10 +39,10 @@
     }
   ],
   "signals": {
-    "stars": 8600,
-    "starTrend": 0.59,
+    "stars": 8800,
+    "starTrend": 0.6,
     "starsGained30d": 0,
-    "adoption": 730,
+    "adoption": 740,
     "sentiment": 0.75,
     "release": true,
     "nameValid": true,
@@ -57,7 +57,7 @@
     "stepCount": 0,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 4600,
+    "installs": 4700,
     "testsShipped": false,
     "readMinutes": 56,
     "toolClasses": 0
@@ -87,23 +87,23 @@
   "cedarloomFit": {
     "label": "complements",
     "tags": [],
-    "reason": "It adds Blender asset inspection, which none of the plugin's repository review, audit or watcher steps cover, though it shares the review idea."
+    "reason": "It shares the report-findings-without-editing pattern with the Directory's audit capability, but applies only to Blender mesh assets rather than instructions, docs or code."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 72.81,
+    "total": 72.87,
     "parts": [
       {
         "signal": "installs",
-        "points": 5.03,
+        "points": 5.06,
         "max": 10
       },
       {
         "signal": "stars",
-        "points": 9.78,
+        "points": 9.81,
         "max": 10
       },
       {
@@ -202,13 +202,13 @@
     "github"
   ],
   "summary": {
-    "text": "Reviews a Blender mesh for z-fighting, floating parts, flipped normals, holes, UV defects, skin weights and missing textures, producing measurements and multi-angle images to check before delivery.",
+    "text": "Reviews a Blender mesh for defects such as z-fighting, floating parts, flipped normals, holes, UV problems, skin weight issues and missing textures, using measurements and multi-angle images.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "d6998637403b60a1c50037c78ccbda7cbf3c61975ca238d359b973441145096d",
-    "generatedAt": "2026-12-31T00:33:41.620Z"
+    "sourceHash": "7d77c93280c7a97ab87cc7bafb4ee16d6d48934e8f4c7a309e82a198f902434e",
+    "generatedAt": "2027-01-01T11:14:25.966Z"
   },
-  "changedAt": "2026-12-31",
+  "changedAt": "2027-01-01",
   "ratedCommit": "b41afe28b202d88502666979493aaf093e3fccef",
   "sinceLastRating": {
     "commit": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e",
@@ -298,27 +298,27 @@
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-31T00:33:41.620Z",
+    "generatedAt": "2027-01-01T11:14:25.966Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It states when to use it, to review geometry or produce multi-angle visual checks before delivery, and which coherent parts to include."
+        "reason": "the description and the opening section state that it is for reviewing geometry or producing multi-angle checks before delivery."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered procedure, from running measurement and image tools to prioritizing each defect type and rerunning on the saved result."
+        "reason": "it gives an ordered procedure of running the QA tool, reading the pass, errors and skip fields, then inspecting the preview sheets and views."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete command lines for the measurement tool and for material, wire and multi-view image previews."
+        "reason": "it includes concrete command lines for the QA tool and the preview renders with their options."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names coverage limits, such as the triangle threshold, coarse UV overlap estimates, workbench previews and tolerance settings, and warns against claiming full coverage."
+        "reason": "it names coverage limits, such as skipped overlap checks above the triangle threshold, workbench preview shading and the coarse UV overlap estimate."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs Blender scripts that can edit the asset when repair is requested, though an audit-only mode returns findings without editing."
+        "reason": "it runs Blender scripts and may repair and rerun on the saved asset, which goes beyond read-only inspection, though it offers an audit-only mode."
       }
     }
   }

@@ -11,13 +11,13 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-30T20:54:48Z",
+    "pushedAt": "2027-01-01T09:23:59Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "eaddfef74f670452c565bd1bdebf8c7ba167dc01"
+    "headSha": "bf86f91149cba2fab9968b7a225f7af2c77d7da6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/10226442?u=537e050b81a6efd31efdaf3a0a05cf16f1c8f634&v=4",
-  "itemLastCommit": "2026-11-09",
+  "itemLastCommit": "2027-01-01",
   "popularity": [
     {
       "signal": "stars",
@@ -45,13 +45,13 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 70,
-    "bodyTokens": 3531,
+    "bodyTokens": 3681,
     "whenToUse": true,
     "exampleBlocks": 0,
     "stepCount": 3,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 99,
+    "installs": 100,
     "testsShipped": false,
     "readMinutes": 11,
     "toolClasses": 0
@@ -65,7 +65,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It audits code and reviews a branch diff in a fresh subagent, like the plugin's review and pull request capabilities, while adding a merge verdict and comment."
+    "reason": "It shares the branch review, diff inspection and pull request comment work with CedarLoom, which reviews diffs in a fresh subagent and hands pull request threads to its watcher."
   },
   "score": {
     "rubric": {
@@ -180,22 +180,33 @@
     "github"
   ],
   "summary": {
-    "text": "Audits a pull request for merge readiness across correctness, maintainability and complexity, and test quality, then publishes one actionable comment covering the whole contribution in a pinned checkout.",
+    "text": "Audits a pull request for merge readiness across correctness, maintainability and complexity, and test quality, then publishes one actionable comment. It pins the exact head in a checkout and covers the whole contribution, not just existing feedback.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "efa135834edfc22f8d8ac97aa602a75155912aa9328abc472eccac4d5053cf9a",
-    "generatedAt": "2026-12-20T09:28:30.032Z"
+    "sourceHash": "8fe1a81ff7ce937cadcc25074bbeaaa804cf269e1ecb8c5e0ccad27d61e8d288",
+    "generatedAt": "2027-01-01T11:14:25.966Z"
   },
-  "changedAt": "2026-12-31",
-  "ratedCommit": "eaddfef74f670452c565bd1bdebf8c7ba167dc01",
-  "instructionHash": "dd71bc11a3acb1dd3e46dcc59ec1bdb569900d1031875516f195723415b29215",
+  "changedAt": "2027-01-01",
+  "ratedCommit": "bf86f91149cba2fab9968b7a225f7af2c77d7da6",
+  "sinceLastRating": {
+    "commit": "eaddfef74f670452c565bd1bdebf8c7ba167dc01",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "added": 9,
+        "removed": 9,
+        "flagged": []
+      }
+    ]
+  },
+  "instructionHash": "93556b250e7899efb2fe6da5dce9ec25084071f74f045842212d17ae0ffbb66d",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 103,
-  "words": 2114,
+  "words": 2195,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -208,7 +219,7 @@
   },
   "tokens": {
     "metadata": 75,
-    "body": 3531
+    "body": 3681
   },
   "allowedTools": [],
   "agents": [
@@ -225,32 +236,32 @@
   "copyFrom": {
     "repository": "marcellocurto/skills",
     "path": "skills/pr-audit",
-    "commit": "eaddfef74f670452c565bd1bdebf8c7ba167dc01"
+    "commit": "bf86f91149cba2fab9968b7a225f7af2c77d7da6"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-20T09:28:30.032Z",
+    "generatedAt": "2027-01-01T11:14:25.966Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "The description says it applies when the user asks for a PR audit or whether a PR is ready to merge."
+        "reason": "It states it applies when the user asks for a PR audit or whether a PR is ready to merge."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered steps from resolving the PR and pinning the checkout through fetching metadata, reviewing, verifying and publishing."
+        "reason": "It gives numbered steps for pinning the comparison, managing resources, reviewing, verifying and publishing the comment."
       },
       "examples": {
         "answer": "no",
-        "reason": "It includes no worked examples or sample comments in the shown text."
+        "reason": "The visible text includes no worked example of inputs or outputs."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names merge gates, forbids edits, pushes, merges and thread resolution, and treats fork code as untrusted."
+        "reason": "It names limits such as no merging, no edits to reviewed files, sandboxing of untrusted PR code and cleanup on every exit."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It forbids edits and merges, yet needs git, gh, worktrees, disk checks and code execution in a sandbox, which is broad for a read-only audit."
+        "reason": "It needs git, worktrees, checks and comment publishing, and it also runs PR code and subagents, though rules restrict how."
       }
     }
   }

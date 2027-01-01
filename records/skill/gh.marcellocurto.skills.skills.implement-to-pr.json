@@ -11,13 +11,13 @@
     "class": "none"
   },
   "maintenance": {
-    "pushedAt": "2026-12-30T20:54:48Z",
+    "pushedAt": "2027-01-01T09:23:59Z",
     "recentCommits": "5+",
     "archived": false,
-    "headSha": "eaddfef74f670452c565bd1bdebf8c7ba167dc01"
+    "headSha": "bf86f91149cba2fab9968b7a225f7af2c77d7da6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/10226442?u=537e050b81a6efd31efdaf3a0a05cf16f1c8f634&v=4",
-  "itemLastCommit": "2026-12-28",
+  "itemLastCommit": "2027-01-01",
   "popularity": [
     {
       "signal": "stars",
@@ -45,13 +45,13 @@
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 74,
-    "bodyTokens": 1829,
+    "bodyTokens": 1872,
     "whenToUse": true,
     "exampleBlocks": 1,
     "stepCount": 4,
     "limits": false,
     "progressiveDisclosure": true,
-    "installs": 89,
+    "installs": 93,
     "testsShipped": false,
     "readMinutes": 7,
     "toolClasses": 0
@@ -65,7 +65,7 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "It shares the pull request opening and issue-to-PR work of CedarLoom, since it builds an issue's change and opens its pull request."
+    "reason": "It shares the build, review and pull request flow with CedarLoom, and adds the build, validate and final-response steps that feed the PR."
   },
   "score": {
     "rubric": {
@@ -180,33 +180,33 @@
     "github"
   ],
   "summary": {
-    "text": "Implements and validates an agreed change by following project rules and running its checks, then opens a ready for review pull request or hands the work back for local review.",
+    "text": "Implements and validates an agreed change, then either opens a ready-for-review pull request through another skill or returns the work for local review. It also reports unverified checks and out-of-scope problems found along the way.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "d56701e868546b8acc4706cb353b06a732a2939df7cce4f9a7f2979fb21f56fa",
-    "generatedAt": "2026-12-29T11:10:28.832Z"
+    "sourceHash": "829cd82dc85ef50d34f35ce3866b77e1a0da671586a08c1c90403b9676f05b47",
+    "generatedAt": "2027-01-01T11:14:25.966Z"
   },
-  "changedAt": "2026-12-31",
-  "ratedCommit": "eaddfef74f670452c565bd1bdebf8c7ba167dc01",
+  "changedAt": "2027-01-01",
+  "ratedCommit": "bf86f91149cba2fab9968b7a225f7af2c77d7da6",
   "sinceLastRating": {
-    "commit": "fd057089da93f946527c26229aba0b0ba8c31f18",
+    "commit": "eaddfef74f670452c565bd1bdebf8c7ba167dc01",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 16,
-        "removed": 7,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "3da0597201b859dd28a2275556854f6d9903f429370db748ff8e42f5c2e436e2",
+  "instructionHash": "95e927ea5594c60971c663de4a97ebe0e8f3c932fff5925ecdd6dd3d13cf587a",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
   "bodyLines": 80,
-  "words": 1306,
+  "words": 1335,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -219,7 +219,7 @@
   },
   "tokens": {
     "metadata": 79,
-    "body": 1829
+    "body": 1872
   },
   "allowedTools": [],
   "agents": [
@@ -236,32 +236,32 @@
   "copyFrom": {
     "repository": "marcellocurto/skills",
     "path": "skills/implement-to-pr",
-    "commit": "eaddfef74f670452c565bd1bdebf8c7ba167dc01"
+    "commit": "bf86f91149cba2fab9968b7a225f7af2c77d7da6"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-29T11:10:28.832Z",
+    "generatedAt": "2027-01-01T11:14:25.966Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It says when to run it and points to the ship-pr skill for review and CI follow-up."
+        "reason": "It says to use it when an issue or agreed change should become a PR, and points to ship-pr for review and CI follow-up."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives a clear build, validate, then hand-off or publish procedure with a required final response format."
+        "reason": "It gives ordered build, validate, hand-off and final response steps with clear stop conditions."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It has no sample invocations, though the final response section includes one example of a missing-tool note."
+        "reason": "It includes a sample sentence for a check that did not run, but no full worked example of a change from start to PR."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names stopping before publishing, asking when the request is unclear, never merging, and skipping end-to-end checks only for docs or agent instructions."
+        "reason": "It names stop-before-publishing, asking when requests are unclear, never merging, and leaving out-of-scope problems unfixed."
       },
       "toolAccess": {
-        "answer": "yes",
-        "reason": "Its tasks need git, pull request creation, and running the app, and it asks for nothing beyond those."
+        "answer": "partly",
+        "reason": "Publishing, browser runs and helper agents fit the task, but the skill reaches into commits, pushes and PR creation that a stop-before-publishing run would not need."
       }
     }
   }
