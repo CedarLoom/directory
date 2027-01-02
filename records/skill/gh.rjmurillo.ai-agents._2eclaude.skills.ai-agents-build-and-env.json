@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2027-01-01T11:13:17Z",
+    "pushedAt": "2027-01-02T10:28:56Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v0.7.0",
       "date": "2026-12-22"
     },
     "archived": false,
-    "headSha": "b460bc944d9f17af302e1f7888b43dc8bc886e60"
+    "headSha": "fc42abd78f7cd75b9a2703aa4c8ccd51f392914e"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/6811113?u=0bd25b59ed2c71d0e7c28aab2cc60740640e4d02&v=4",
-  "itemLastCommit": "2027-01-01",
+  "itemLastCommit": "2027-01-02",
   "popularity": [
     {
       "signal": "stars",
@@ -50,7 +50,7 @@
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 53,
-    "bodyTokens": 4280,
+    "bodyTokens": 4308,
     "whenToUse": true,
     "exampleBlocks": 5,
     "stepCount": 0,
@@ -93,9 +93,9 @@
     "subagents"
   ],
   "cedarloomFit": {
-    "label": "overlaps",
+    "label": "complements",
     "tags": [],
-    "reason": "shares environment bootstrap and session setup with the plugin's repository setup and session rules, and adds a contributor-only runbook for Python pins and hook installs."
+    "reason": "Covers local environment setup, git hooks and container bootstrapping, which the repository setup capability only touches on, so it adds rather than repeats."
   },
   "score": {
     "rubric": {
@@ -210,26 +210,33 @@
     "github"
   ],
   "summary": {
-    "text": "Rebuilds a dev environment for the ai-agents repository from a fresh clone, covering uv Python pins, git hooks, MCP setup and PEP 668 workarounds, then checks that the install works.",
+    "text": "Sets up a fresh clone of the ai-agents repository with the pinned uv Python, git hooks, the MCP layer and workarounds for PEP 668, then checks that the install works.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "74a1dbc1f29d53a88ee3401d93022c462e39cc63a52664c0d106dfdb34415492",
-    "generatedAt": "2027-01-01T11:14:25.966Z"
+    "sourceHash": "44d48999c3a4bf967869e7578669ff2889cc6e419db7d4c88ed896aba6d58089",
+    "generatedAt": "2027-01-02T10:29:39.718Z"
   },
-  "changedAt": "2027-01-01",
-  "ratedCommit": "b460bc944d9f17af302e1f7888b43dc8bc886e60",
+  "changedAt": "2027-01-02",
+  "ratedCommit": "fc42abd78f7cd75b9a2703aa4c8ccd51f392914e",
   "sinceLastRating": {
-    "commit": "0efaa9b9087cd41282bc0b0d00c6d9fc74bb963e",
+    "commit": "b460bc944d9f17af302e1f7888b43dc8bc886e60",
     "files": [
       {
         "path": "SKILL.md",
         "added": 2,
-        "removed": 3,
-        "flagged": []
+        "removed": 2,
+        "flagged": [
+          {
+            "line": 142,
+            "flags": [
+              "remote-instruction"
+            ]
+          }
+        ]
       }
     ]
   },
-  "instructionHash": "df18da9ac3ff4b40db04f64b7fd9e63bf988fe29a78e632660b4c2912ff9c0c4",
+  "instructionHash": "06bc63cb73b4bf6a0fb30664aa70ef42b84ee04dcaedb044b676daa5a9b4c3f3",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -239,7 +246,7 @@
     "metadata"
   ],
   "bodyLines": 239,
-  "words": 2510,
+  "words": 2527,
   "scriptLines": 251,
   "instructions": {
     "counts": {
@@ -308,7 +315,7 @@
   },
   "tokens": {
     "metadata": 130,
-    "body": 4280
+    "body": 4308
   },
   "allowedTools": [],
   "agents": [
@@ -325,7 +332,7 @@
   "copyFrom": {
     "repository": "rjmurillo/ai-agents",
     "path": ".claude/skills/ai-agents-build-and-env",
-    "commit": "b460bc944d9f17af302e1f7888b43dc8bc886e60"
+    "commit": "fc42abd78f7cd75b9a2703aa4c8ccd51f392914e"
   },
   "flagLines": [
     {
@@ -351,27 +358,27 @@
   ],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2027-01-01T11:14:25.966Z",
+    "generatedAt": "2027-01-02T10:29:39.718Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It names clear triggers such as set up this repo and ModuleNotFoundError yaml, and lists sibling skills for work it does not cover."
+        "reason": "The description and triggers name when to use it, and a do not use line points to sibling skills for other tasks."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives numbered phases with exact commands for prerequisites, core install, verification and MCP setup."
+        "reason": "Phases one to five give ordered commands for prerequisites, core install, verification, the MCP layer and editor setup."
       },
       "examples": {
         "answer": "yes",
-        "reason": "It includes concrete commands, expected outputs and exit codes, plus the error messages that signal each trap."
+        "reason": "Concrete shell commands and trigger phrases such as set up this repo appear throughout the text."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It has a scope table routing other problems elsewhere, states its contributor-only audience, and names known traps and platform limits."
+        "reason": "A scope table routes adjacent problems elsewhere, and it notes that Windows container images do not run on a Linux Docker host."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It runs shell commands and a bootstrap script that needs sudo and a token, which is broader than a setup check strictly requires."
+        "reason": "The bootstrap step needs sudo, a GitHub token export and shell commands that change the system, which goes beyond a read-only task."
       }
     }
   }

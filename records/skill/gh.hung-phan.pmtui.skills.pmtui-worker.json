@@ -12,14 +12,14 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2027-01-01T11:07:42Z",
+    "pushedAt": "2027-01-02T10:31:04Z",
     "recentCommits": "5+",
     "latestRelease": {
-      "tag": "v0.5.8",
-      "date": "2027-01-01"
+      "tag": "v0.5.13",
+      "date": "2027-01-02"
     },
     "archived": false,
-    "headSha": "69314e7616f8dcf041ba19e816d909d35d66d195"
+    "headSha": "7e7d32c8d8adefe837fefec8c3e754fa79826411"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/3093244?u=2c06ed193ef149fa3dfe3e3c8f68ccb2348aecee&v=4",
   "itemLastCommit": "2027-01-01",
@@ -46,19 +46,19 @@
     "release": true,
     "nameValid": true,
     "descriptionLength": 454,
-    "bodyLines": 286,
+    "bodyLines": 291,
     "licenseField": false,
     "noDatedModels": true,
     "listingTokens": 117,
-    "bodyTokens": 3647,
+    "bodyTokens": 3743,
     "whenToUse": false,
     "exampleBlocks": 0,
     "stepCount": 16,
     "limits": false,
     "progressiveDisclosure": false,
-    "installs": 22,
+    "installs": 27,
     "testsShipped": false,
-    "readMinutes": 12,
+    "readMinutes": 13,
     "toolClasses": 0
   },
   "flags": [],
@@ -79,14 +79,14 @@
   "cedarloomFit": {
     "label": "overlaps",
     "tags": [],
-    "reason": "Both keep an agent working across sessions and queue questions for the owner, much like the watcher and the switch between asking and working alone."
+    "reason": "It shares the idea of a session that asks the owner questions and otherwise works alone, much like CedarLoom's switch between asking and working on its own."
   },
   "score": {
     "rubric": {
       "kind": "skill",
       "version": "5.4.0"
     },
-    "total": 57.66,
+    "total": 57.62,
     "parts": [
       {
         "signal": "installs",
@@ -150,7 +150,7 @@
       },
       {
         "signal": "readMinutes",
-        "points": 0.72,
+        "points": 0.68,
         "max": 1
       },
       {
@@ -194,33 +194,33 @@
     "github"
   ],
   "summary": {
-    "text": "Wake-loop protocol for a pmtui worker session that keeps a long-running agent moving toward its goal. It covers reporting each wake through a decision marker, asking the human for decisions, and handling slow background work.",
+    "text": "Gives a worker agent the wake-loop rules for a tmux-run session, covering how it reads its goal, saves its memory, reports status through a decision marker, asks the human for decisions and decides whether to continue, wait or stop.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "805b3387fa4fb4ce24dbe17d3e3a1f307b63d41babef73a6e0f949dc666d2786",
-    "generatedAt": "2026-12-31T00:33:41.620Z"
+    "sourceHash": "b84724fc78e3907929dde24113040a0888c7e14da25f73ac979e5b57d86a33a8",
+    "generatedAt": "2027-01-02T10:29:39.718Z"
   },
-  "changedAt": "2027-01-01",
-  "ratedCommit": "69314e7616f8dcf041ba19e816d909d35d66d195",
+  "changedAt": "2027-01-02",
+  "ratedCommit": "7e7d32c8d8adefe837fefec8c3e754fa79826411",
   "sinceLastRating": {
-    "commit": "30841090eb9101d5a78f520050c2ffb8e2a885e9",
+    "commit": "69314e7616f8dcf041ba19e816d909d35d66d195",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 2,
-        "removed": 2,
+        "added": 5,
+        "removed": 0,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "3d31ad0c1bb37aeafefd77061a9454da0681cfbcebff56bb50c7149db482afdc",
+  "instructionHash": "9fbc185d080953a8d7a9a0565a0ceed44ffe2bbcf95f8724a3d096c96e617dcc",
   "kind": "skill",
   "frontmatterFields": [
     "name",
     "description"
   ],
-  "bodyLines": 286,
-  "words": 2372,
+  "bodyLines": 291,
+  "words": 2442,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -233,7 +233,7 @@
   },
   "tokens": {
     "metadata": 122,
-    "body": 3647
+    "body": 3743
   },
   "allowedTools": [],
   "agents": [
@@ -250,32 +250,32 @@
   "copyFrom": {
     "repository": "hung-phan/pmtui",
     "path": "skills/pmtui-worker",
-    "commit": "69314e7616f8dcf041ba19e816d909d35d66d195"
+    "commit": "7e7d32c8d8adefe837fefec8c3e754fa79826411"
   },
   "flagLines": [],
   "review": {
     "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-31T00:33:41.620Z",
+    "generatedAt": "2027-01-02T10:29:39.718Z",
     "checks": {
       "whenToUse": {
         "answer": "yes",
-        "reason": "It says to invoke it on every wake or when the nudge names the skill, so the trigger is clear."
+        "reason": "The description and the body say it is invoked on every wake or when the nudge says to continue per this skill."
       },
       "steps": {
         "answer": "yes",
-        "reason": "It gives an ordered list of wake steps and the fields to write in the decision marker."
+        "reason": "A numbered list of wake steps, in order, from reading the nudge to ending the turn."
       },
       "examples": {
         "answer": "partly",
-        "reason": "It includes sample option wordings and a marker template, but no full worked example of a wake."
+        "reason": "It gives a marker template and sample option wording, but the text is cut off before any further examples."
       },
       "limits": {
         "answer": "yes",
-        "reason": "It names limits such as never deciding that the project is done and reaching the human only through the marker."
+        "reason": "It states that the worker never decides when the project is done, that the decider only reads, and that the worker must not hold the turn open with sleep or polling."
       },
       "toolAccess": {
         "answer": "partly",
-        "reason": "It relies on the pmd checkpoint command and writing marker files, which fit the task, but it states no explicit tool limits."
+        "reason": "It needs file writes for the marker and checkpoint and the pmd command, which fit the task, but the rest of its tool scope is not shown."
       }
     }
   }

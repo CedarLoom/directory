@@ -42,12 +42,12 @@
       "name": "codex-qa",
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
-      "score": 60.96,
-      "stars": 71679,
+      "score": 60.99,
+      "stars": 71690,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2027-01-01T10:37:46Z",
+      "pushedAt": "2027-01-02T10:31:15Z",
       "archived": false,
       "flagCount": 1,
       "tags": [
@@ -83,11 +83,11 @@
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
       "score": 69.19,
-      "stars": 71679,
+      "stars": 71690,
       "licenseClass": "none",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2027-01-01T10:37:46Z",
+      "pushedAt": "2027-01-02T10:31:15Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -123,11 +123,11 @@
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
       "score": 72.92,
-      "stars": 71679,
+      "stars": 71690,
       "licenseClass": "none",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2027-01-01T10:37:46Z",
+      "pushedAt": "2027-01-02T10:31:15Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -163,11 +163,11 @@
       "owner": "code-yeongyu",
       "repo": "oh-my-openagent",
       "score": 82.07,
-      "stars": 71679,
+      "stars": 71690,
       "licenseClass": "none",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2027-01-01T10:37:46Z",
+      "pushedAt": "2027-01-02T10:31:15Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -203,7 +203,7 @@
       "owner": "herdrdev",
       "repo": "herdr",
       "score": 86.81,
-      "stars": 57093,
+      "stars": 57177,
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
@@ -231,7 +231,7 @@
         "workspace-manager"
       ],
       "summary": "Controls the Herdr terminal multiplexer from inside a Herdr pane, inspecting and creating workspaces, tabs and panes, and starting, prompting or reading coding agents and commands. Used only when the user asks.",
-      "installs": 102822,
+      "installs": 102994,
       "agents": [
         "claude-code",
         "codex",
@@ -246,12 +246,12 @@
       "name": "pmtui-coordinator",
       "owner": "hung-phan",
       "repo": "pmtui",
-      "score": 69.93,
+      "score": 69.89,
       "stars": 8,
       "licenseClass": "permissive",
-      "fit": "overlaps",
+      "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2027-01-01T11:07:42Z",
+      "pushedAt": "2027-01-02T10:31:04Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -268,14 +268,14 @@
         "tmux",
         "tui"
       ],
-      "summary": "Runs a coordinator session that keeps a queue of work, sends independent parts to child jobs under pmtui, collects their results on each wake, and reports the blockers that need a human decision.",
+      "summary": "Runs a session as a coordinator that keeps a queue of work, sends independent parts to child jobs in tmux, collects their results on each wake, and reports the blockers that need a human.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "it shares the queue, dispatch and wake-up flow with the watcher, but it coordinates child sessions rather than repository issues and pull requests."
+      "fitReason": "It shares the idea of parallel workers reporting back, but it manages tmux child jobs and a checkpoint queue rather than GitHub issues or pull requests."
     },
     {
       "id": "gh.hung-phan.pmtui.skills.pmtui-message",
@@ -288,7 +288,7 @@
       "licenseClass": "permissive",
       "fit": "complements",
       "listedOfficial": false,
-      "pushedAt": "2027-01-01T11:07:42Z",
+      "pushedAt": "2027-01-02T10:31:04Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -305,14 +305,14 @@
         "tmux",
         "tui"
       ],
-      "summary": "Lets an agent send a question, finding or reply to another pmtui managed session, with delivery reported as exit codes and a limit of six sends per ten minutes to one peer.",
+      "summary": "Sends a question, finding or reply to another pmtui session's agent, checking whether that peer can take the message and limiting how often messages go out.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It shares the pmtui session setting but adds direct agent to agent messaging, which the plugin's supervision, worker and watcher capabilities do not offer."
+      "fitReason": "CedarLoom runs its own watcher, dashboard and per-issue workers but has no feature for sending messages between live agent sessions."
     },
     {
       "id": "gh.hung-phan.pmtui.skills.pmtui-spawn",
@@ -325,7 +325,7 @@
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2027-01-01T11:07:42Z",
+      "pushedAt": "2027-01-02T10:31:04Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -342,14 +342,14 @@
         "tmux",
         "tui"
       ],
-      "summary": "Dispatches one independent part of a task to a headless child job run by the pmtui supervisor, then polls its result by request id and compares the files it touched. Works only inside a pmtui managed session.",
+      "summary": "Dispatches one independent part of a task to a headless child job inside a pmtui managed session, then polls for its JSON result and acts on each state and error code.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "It starts headless agent runs and tracks each to a result, as the supervisor's workers do for issues, but it runs inside a single session rather than watching repositories."
+      "fitReason": "it starts worker agents and tracks each one to its result, much like CedarLoom's per-issue workers, though it runs through the pmtui dashboard rather than git worktrees."
     },
     {
       "id": "gh.hung-phan.pmtui.skills.pmtui-worker",
@@ -357,12 +357,12 @@
       "name": "pmtui-worker",
       "owner": "hung-phan",
       "repo": "pmtui",
-      "score": 57.66,
+      "score": 57.62,
       "stars": 8,
       "licenseClass": "permissive",
       "fit": "overlaps",
       "listedOfficial": false,
-      "pushedAt": "2027-01-01T11:07:42Z",
+      "pushedAt": "2027-01-02T10:31:04Z",
       "archived": false,
       "flagCount": 0,
       "tags": [
@@ -379,14 +379,14 @@
         "tmux",
         "tui"
       ],
-      "summary": "Wake-loop protocol for a pmtui worker session that keeps a long-running agent moving toward its goal. It covers reporting each wake through a decision marker, asking the human for decisions, and handling slow background work.",
+      "summary": "Gives a worker agent the wake-loop rules for a tmux-run session, covering how it reads its goal, saves its memory, reports status through a decision marker, asks the human for decisions and decides whether to continue, wait or stop.",
       "agents": [
         "claude-code",
         "codex",
         "antigravity",
         "opencode"
       ],
-      "fitReason": "Both keep an agent working across sessions and queue questions for the owner, much like the watcher and the switch between asking and working alone."
+      "fitReason": "It shares the idea of a session that asks the owner questions and otherwise works alone, much like CedarLoom's switch between asking and working on its own."
     },
     {
       "id": "gh.khendzel.skills-janitor.skills.janitor-discover",
@@ -471,11 +471,11 @@
       "owner": "modem-dev",
       "repo": "hunk",
       "score": 74.88,
-      "stars": 10116,
+      "stars": 10118,
       "licenseClass": "permissive",
       "fit": "may-conflict",
       "listedOfficial": false,
-      "pushedAt": "2027-01-01T09:52:55Z",
+      "pushedAt": "2027-01-01T17:20:21Z",
       "archived": false,
       "flagCount": 1,
       "tags": [

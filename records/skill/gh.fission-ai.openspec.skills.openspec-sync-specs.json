@@ -12,17 +12,17 @@
     "class": "permissive"
   },
   "maintenance": {
-    "pushedAt": "2027-01-01T05:30:28Z",
+    "pushedAt": "2027-01-02T04:44:18Z",
     "recentCommits": "5+",
     "latestRelease": {
       "tag": "v2.5.0",
       "date": "2026-12-29"
     },
     "archived": false,
-    "headSha": "44db134422e9a8e730e00a5c789a6b7d23a57027"
+    "headSha": "b2285c82de615127b0047c4d0d01252a8cc7a0f6"
   },
   "ownerAvatarUrl": "https://avatars.githubusercontent.com/u/203414896?v=4",
-  "itemLastCommit": "2026-12-28",
+  "itemLastCommit": "2027-01-02",
   "popularity": [
     {
       "signal": "stars",
@@ -50,7 +50,7 @@
     "licenseField": true,
     "noDatedModels": true,
     "listingTokens": 61,
-    "bodyTokens": 2084,
+    "bodyTokens": 2106,
     "whenToUse": true,
     "exampleBlocks": 2,
     "stepCount": 6,
@@ -75,9 +75,9 @@
     "specification"
   ],
   "cedarloomFit": {
-    "label": "complements",
+    "label": "overlaps",
     "tags": [],
-    "reason": "It adds spec syncing for OpenSpec changes, which the directory's change flow, repository setup and audit passes do not cover."
+    "reason": "Both touch spec files and reports changes, but this one merges OpenSpec delta specs into main specs, which the CedarLoom capabilities do not cover."
   },
   "score": {
     "rubric": {
@@ -192,26 +192,26 @@
     "github"
   ],
   "summary": {
-    "text": "Skill that syncs delta specs from an OpenSpec change into the main specs without archiving the change, then validates the updated specs and reports the result.",
+    "text": "Syncs delta specs from an OpenSpec change into the main specs without archiving the change, by reading each delta and editing main specs by hand. It checks the project root, validates the results and reports a summary, then stops on conflicts or missing rules.",
     "model": "claude-haiku-5-5",
     "promptVersion": 9,
-    "sourceHash": "5b9806e1d16508c99eda93fbeafd800e1006bd7b3257c14891bce4ac7c8c1689",
-    "generatedAt": "2026-12-28T11:41:32.810Z"
+    "sourceHash": "980aee85c7ab8a1ecc9d0a0cfc06b4a25e717c0192d8f87ba9d7e9b8f8309628",
+    "generatedAt": "2027-01-02T10:29:39.718Z"
   },
-  "changedAt": "2027-01-01",
-  "ratedCommit": "44db134422e9a8e730e00a5c789a6b7d23a57027",
+  "changedAt": "2027-01-02",
+  "ratedCommit": "b2285c82de615127b0047c4d0d01252a8cc7a0f6",
   "sinceLastRating": {
-    "commit": "4f1cfc7be541eb04ecb11f4356d2642bdf6c9d17",
+    "commit": "44db134422e9a8e730e00a5c789a6b7d23a57027",
     "files": [
       {
         "path": "SKILL.md",
-        "added": 15,
-        "removed": 136,
+        "added": 1,
+        "removed": 1,
         "flagged": []
       }
     ]
   },
-  "instructionHash": "b50028076f32f4dceaa5847d9f867cd17c71107c517b6a4b98eda29de378f187",
+  "instructionHash": "dea485b324674a7df21c672ff7a872c79249d4e7815616ea2d66e16a05589fc0",
   "kind": "skill",
   "frontmatterFields": [
     "name",
@@ -222,7 +222,7 @@
     "metadata"
   ],
   "bodyLines": 161,
-  "words": 1298,
+  "words": 1314,
   "scriptLines": 0,
   "instructions": {
     "counts": {
@@ -256,7 +256,7 @@
   },
   "tokens": {
     "metadata": 105,
-    "body": 2084
+    "body": 2106
   },
   "allowedTools": [
     "bash"
@@ -275,33 +275,7 @@
   "copyFrom": {
     "repository": "fission-ai/openspec",
     "path": "skills/openspec-sync-specs",
-    "commit": "44db134422e9a8e730e00a5c789a6b7d23a57027"
+    "commit": "b2285c82de615127b0047c4d0d01252a8cc7a0f6"
   },
-  "flagLines": [],
-  "review": {
-    "model": "claude-haiku-5-5",
-    "generatedAt": "2026-12-28T11:41:32.810Z",
-    "checks": {
-      "whenToUse": {
-        "answer": "yes",
-        "reason": "It names when to use it, including the user asking to update main specs or saying openspec sync or opsx sync."
-      },
-      "steps": {
-        "answer": "yes",
-        "reason": "It gives numbered steps from selecting the change through resolving context, applying changes, validating and summarizing."
-      },
-      "examples": {
-        "answer": "no",
-        "reason": "The visible text includes no worked example, and the file is cut after its first 8000 bytes."
-      },
-      "limits": {
-        "answer": "yes",
-        "reason": "It names stop conditions, such as a missing main spec, invented requirements being refused and empty deltas being reported as blocked."
-      },
-      "toolAccess": {
-        "answer": "yes",
-        "reason": "Its allowed tools are limited to openspec commands, which matches a task driven by the openspec CLI."
-      }
-    }
-  }
+  "flagLines": []
 }
